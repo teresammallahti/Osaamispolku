@@ -1,0 +1,619 @@
+<title>Palkkakuitin purkaja · opettajan sivu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#EFF2F5; --surface:#FFFFFF; --surface-2:#F7F9FB;
+  --grid:#DCE3EA; --line:#C9D3DC;
+  --ink:#15222C; --ink-2:#4E626F; --ink-3:#7E8F9B;
+  --core:#1B5A9E; --core-soft:#E4EDF6;
+  --strong:#1F6E5C; --strong-soft:#E1F0EB;
+  --chal:#9A6A16; --chal-soft:#F6EDDC;
+  --alert:#A33A2B; --alert-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(21,34,44,.06), 0 8px 24px -12px rgba(21,34,44,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+    --grid:#22303A; --line:#2E3E4A;
+    --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+    --core:#7FB2E4; --core-soft:#16303F;
+    --strong:#77CDB4; --strong-soft:#123028;
+    --chal:#E0B267; --chal-soft:#33270F;
+    --alert:#E8907F; --alert-soft:#3A1E19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+  --grid:#22303A; --line:#2E3E4A;
+  --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+  --core:#7FB2E4; --core-soft:#16303F;
+  --strong:#77CDB4; --strong-soft:#123028;
+  --chal:#E0B267; --chal-soft:#33270F;
+  --alert:#E8907F; --alert-soft:#3A1E19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; line-height:1.6;
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+.wrap{max-width:880px; margin:0 auto; padding:28px 20px 90px}
+h1,h2,h3{font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif; text-wrap:balance}
+
+header.top{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 5px}
+header.top h1{margin:0; font-size:29px; font-weight:700; letter-spacing:-.015em}
+header.top p{margin:6px 0 0; color:var(--ink-2); font-size:14.5px; max-width:68ch}
+.oppilaslinkki{display:inline-block; margin-top:13px; font-size:13.5px; padding:7px 14px; border-radius:7px;
+  border:1px solid var(--core); color:var(--core); text-decoration:none}
+.oppilaslinkki:hover{background:var(--core-soft)}
+
+section.blk{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:20px 24px; margin-top:16px; box-shadow:var(--shadow)}
+section.blk > h2{margin:0 0 4px; font-size:19px; font-weight:600}
+section.blk > .ali{margin:0 0 16px; color:var(--ink-2); font-size:13.5px}
+
+/* tuntirunko */
+.saatava{background:var(--core-soft); border-left:3px solid var(--core); border-radius:7px;
+  padding:13px 17px; margin-bottom:18px}
+.saatava .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--core); display:block; margin-bottom:3px}
+.saatava p{margin:0; font-size:15.5px; font-weight:500}
+.vaiheet{display:grid; gap:14px}
+.vaihe{display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:start}
+.vaihe .aika{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:4px 0; text-align:center}
+.vaihe h4{margin:0 0 2px; font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:600}
+.vaihe p{margin:0; font-size:14px; color:var(--ink-2)}
+.tarvikkeet{margin:16px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+/* kriteerit */
+.krit{display:grid; grid-template-columns:auto 1fr; gap:8px 18px; margin:0; font-size:14.5px}
+.krit dt{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.krit dd{margin:0}
+
+/* opettajan huomiot harjoituksista */
+.huomiot{margin:0; padding-left:19px; font-size:14.5px; color:var(--ink-2)}
+.huomiot li{margin-bottom:9px}
+.huomiot li:last-child{margin-bottom:0}
+
+/* virhesanakirja */
+.virhe{border:1px solid var(--line); border-left:3px solid var(--alert); border-radius:8px;
+  padding:14px 17px; margin-bottom:10px; background:var(--surface-2)}
+.virhe:last-child{margin-bottom:0}
+.virhe .otsa{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; margin-bottom:8px}
+.virhe .koodi{font-family:"IBM Plex Mono",monospace; font-size:15px; font-weight:500; color:var(--alert)}
+.virhe .missa{font-size:12px; color:var(--ink-3)}
+.virhe dl{display:grid; grid-template-columns:auto 1fr; gap:5px 16px; margin:0; font-size:14px}
+.virhe dt{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.virhe dd{margin:0; color:var(--ink-2)}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:26px 0 4px}
+.toolbar h2{margin:0 auto 0 0; font-size:19px; font-weight:600}
+.btn{font:inherit; font-size:13.5px; padding:8px 16px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--core); background:var(--core); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+
+/* koe */
+.koe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.koe-head{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline;
+  border-bottom:2px solid var(--ink); padding-bottom:10px}
+.koe-head h3{margin:0; font-size:20px; font-weight:700}
+.koe-head .taito{font-size:13.5px; color:var(--ink-2)}
+.koe-head .tulosta{margin-left:auto}
+.kasik{display:inline-block; font-size:13px; color:var(--ink-2); margin:2px 0 3px}
+.kasik i{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink)}
+.kentat{display:flex; flex-wrap:wrap; gap:22px; margin:14px 0 16px; font-size:13.5px; color:var(--ink-2)}
+.kentat span{border-bottom:1px solid var(--line); min-width:145px; padding-bottom:3px}
+.koejohdanto{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:12px 16px; margin:0 0 16px; background:var(--surface-2)}
+.koejohdanto h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.koejohdanto p{margin:0 0 8px; font-size:14.5px; line-height:1.6}
+.koejohdanto p:last-child{margin-bottom:0}
+/* lukukokeet: ääneen lukemisen sujuvuuden seuranta */
+.lukukoe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.lukukoe .koe-head{border-bottom:2px solid var(--ink)}
+.kappale-otsikko{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:18px 0 8px;
+  border-bottom:1px solid var(--line); padding-bottom:4px}
+.lukuteksti{font-size:16px; line-height:2.0; max-width:62ch; hyphens:none}
+.lukuteksti.ope{font-size:14.5px; line-height:2.2; max-width:66ch}
+.sanamerkki{font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--ink-3);
+  vertical-align:super; margin:0 2px 0 1px; user-select:none}
+.kirjaus{width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px}
+.kirjaus th{text-align:left; font-weight:600; font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--line); padding:6px 8px}
+.kirjaus td{border-bottom:1px solid var(--line); padding:14px 8px; color:var(--ink-3)}
+.viiteasteikko{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:14px 18px; margin-top:14px; background:var(--surface-2)}
+.viiteasteikko h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.viiteasteikko p{margin:0 0 8px; font-size:13.5px; line-height:1.6; color:var(--ink-2); max-width:72ch}
+.viiteasteikko .lahde{font-size:12px; color:var(--ink-3)}
+.osio{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px}
+.tehtavat{display:grid; grid-template-columns:repeat(var(--sar,2),1fr); gap:10px 24px}
+.tehtavat.sanalliset{grid-template-columns:repeat(var(--sar-san,2),1fr)}
+.teht{break-inside:avoid}
+.teht .rivi{display:flex; gap:8px; align-items:baseline; font-size:14.5px}
+/* Koetehtävään voi kuulua luettavaa aineistoa (esim. pieni taulukko), jonka
+   rivit on erotettu rivinvaihdoilla. Tulostettavassa kokeessa niiden on
+   säilyttävä riveinä, muuten taulukko valuu yhdeksi rivipötköksi. */
+.teht .kys{white-space:pre-line}
+.teht .nro{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); min-width:1.8em; text-align:right}
+.teht .tila{display:block; margin-left:26px; margin-top:4px}
+.teht .tila i{display:block; border-bottom:1px solid var(--line); height:15px}
+.teht .tila i + i{display:none}   /* ruudulla vain yksi viiva, tulosteessa kaikki */
+
+.avain{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px;
+  margin-top:12px; box-shadow:var(--shadow)}
+.avain h3{margin:0 0 12px; font-size:17px; font-weight:600}
+.avain ol{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:5px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:13.5px; font-variant-numeric:tabular-nums}
+.avain li{display:flex; gap:8px}
+.avain li b{color:var(--ink-3); font-weight:400; min-width:2em; text-align:right}
+
+@media (max-width:640px){
+  .wrap{padding:16px 13px 70px}
+  .tehtavat, .tehtavat.sanalliset{grid-template-columns:1fr}
+  .avain ol{grid-template-columns:repeat(2,1fr)}
+  .vaihe{grid-template-columns:1fr; gap:5px}
+  .vaihe .aika{justify-self:start; padding:3px 12px}
+}
+
+/* ---------------- TULOSTUS ---------------- */
+@media print{
+  @page{size:A4; margin:10mm}
+  body{background:#fff !important; background-image:none !important; color:#000;
+       font-size:11pt; line-height:1.35}
+  .wrap{max-width:none; padding:0}
+  .noprint, header.top{display:none !important}
+  section.blk, .koe, .avain{border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+
+  /* oletus: tulostetaan kokeet ja avaimet */
+  body:not(.tulosta-ohje) #ohjeet{display:none !important}
+  body.tulosta-ohje #kokeet, body.tulosta-ohje #avaimet{display:none !important}
+  body.vain-yksi .koe:not(.valittu){display:none !important}
+  body.vain-yksi #avaimet, body.vain-yksi #ohjeet{display:none !important}
+
+  /* Sivunvaihto tehdään ENNEN lohkoa, ei sen jälkeen: break-after jättää
+     viimeisen tekstin perään tyhjän sivun, ja yhtä koetta tulostettaessa
+     tyhjiä tuli yhtä monta kuin sivuja. Selain ohittaa break-before:n
+     ensimmäisen tulostuvan laatikon edellä, joten tyhjiä ei synny. */
+  .lukukoe{break-before:page; border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+  .lukukoe:first-of-type{break-before:auto}
+  .lukukoe .lukusivu + .lukusivu{break-before:page}
+  /* Oppilaan kappale mahtuu yhdelle A4:lle: kesken lukemista tuleva sivunvaihto
+     katkaisee mittauksen. Riviväli on silti väljä, koska rivilläpysyminen on osa
+     luettavuutta. Opettajan kappale on tiiviimpi, koska siihen vain merkitään. */
+  .lukuteksti{font-size:12.5pt; line-height:1.72; max-width:none}
+  .lukuteksti.ope{font-size:10.5pt; line-height:1.62; max-width:none}
+  .sanamerkki{font-size:8pt; color:#555}
+  body.vain-yksi .lukukoe:not(.valittu){display:none !important}
+  body.vain-yksi #kirjauslomake, body.vain-yksi #lukuohjeet{display:none !important}
+  /* vain-luku: pelkät lukutekstit ja kirjauslomake, ei tuntirunkoa */
+  body.vain-luku #ohjeet, body.vain-luku #kokeet, body.vain-luku #avaimet{display:none !important}
+  body.vain-luku section.blk:not(#lukuohjeet section.blk):not(#kirjauslomake section.blk){display:none !important}
+  .koe{break-after:page}
+  .koe:last-of-type{break-after:auto}
+  .avain{break-before:page}
+
+  .koe-head{border-bottom:1.2pt solid #000; padding-bottom:4pt}
+  .koe-head h3{font-size:15pt}
+  .koe-head .taito{font-size:9.5pt}
+  .kentat{margin:6pt 0 7pt; gap:16pt; font-size:9.5pt}
+  .kentat span{border-bottom:.5pt solid #000; color:#000; min-width:98pt; padding-bottom:2pt}
+  .koejohdanto{border:.5pt solid #666; border-left:1.5pt solid #000; border-radius:0; background:none;
+    padding:4mm 5mm; margin:0 0 4mm; break-inside:avoid}
+  .koejohdanto h4{font-size:10.5pt; margin:0 0 2mm}
+  .koejohdanto p{font-size:10.5pt; line-height:1.5; margin:0 0 2mm; color:#000}
+  .osio{color:#000; border-bottom:.5pt solid #aaa; margin:4pt 0 2pt; font-size:8pt; padding-bottom:1.5pt;
+        break-after:avoid}
+  .osio.sivunvaihto{break-before:page; margin-top:0}
+  .tehtavat{gap:0 6mm}
+  .teht{padding-bottom:4mm}
+  .teht .rivi{font-size:11pt}
+  .teht .nro{color:#000; font-size:9.5pt}
+  .teht .tila{margin-left:18pt; margin-top:1.5mm}
+  .teht .tila i, .teht .tila i + i{display:block; border-bottom:.4pt solid #c4c4c4; height:7.3mm}
+  .tehtavat.sanalliset .teht .tila i{height:11mm}
+
+  .avain h3{font-size:12.5pt; margin-bottom:8pt}
+  .avain ol{font-size:10.5pt; gap:4pt 16pt}
+
+  /* tuntirunko + virhesanakirja tulostettuna */
+  section.blk{break-inside:avoid; margin-bottom:10pt}
+  section.blk > h2{font-size:14pt; margin-bottom:6pt}
+  .saatava{background:#f2f2f2; border-left:2pt solid #000; padding:7pt 10pt; margin-bottom:10pt}
+  .saatava .lbl{color:#000}
+  .vaihe .aika{border:.5pt solid #999; color:#000}
+  .virhe{background:#fff; border:.5pt solid #999; border-left:2pt solid #000; margin-bottom:7pt; padding:8pt 11pt}
+  .virhe .koodi{color:#000}
+}
+/*VIS{*/
+:root{--rl:14px}
+/* visualisoinnit (vis.css) */
+figure.vis{margin:22px 0}
+.vis .ohje{margin:0 0 12px; font-size:14.5px; color:var(--ink-2)}
+.vis-kuva{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.vis-svg{display:block; max-width:100%; height:auto; margin:4px 0}
+.vis-teksti{margin:10px 0 0; font-size:14px; color:var(--ink-2); white-space:pre-line}
+.vis-svg .v-t{font:500 13px "IBM Plex Sans",system-ui,sans-serif; fill:var(--ink)}
+.vis-svg .v-t.pieni{font-size:11.5px; fill:var(--ink-2)}
+.vis-svg .v-t.vahva{font-weight:600; fill:var(--core)}
+.vis-svg .v-t.kello{font-size:11px; fill:var(--ink-2)}
+.vis-svg .v-t.hyppy{font-size:12.5px; fill:var(--strong); font-weight:600}
+.vis-svg .v-t.akseli{font-style:italic; fill:var(--ink-2)}
+.vis-svg .v-t.kayra.v1{fill:var(--core)} .vis-svg .v-t.kayra.v2{fill:var(--strong)} .vis-svg .v-t.kayra.v3{fill:var(--chal)}
+.vis-svg .v-akseli{stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-nuoli{fill:var(--ink-2)}
+.vis-svg .v-tikki{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-tikki.pieni{stroke:var(--ink-3); stroke-width:1}
+.vis-svg .v-apu{stroke:var(--grid); stroke-width:1}
+.vis-svg .v-merkki{fill:var(--core); stroke:var(--surface); stroke-width:2}
+.vis-svg .v-hyppy{fill:none; stroke:var(--strong); stroke-width:2}
+.vis-svg .v-hyppy-k{fill:var(--strong)}
+.vis-svg .v-sata rect,.vis-svg .v-kymppi rect,.vis-svg .v-ykkonen{fill:var(--core-soft); stroke:var(--core); stroke-width:1}
+.vis-svg .v-kymppi rect{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ykkonen{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-kehys{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-piste{fill:var(--core)}
+.vis-svg .v-piste.pois{fill:var(--core-soft); stroke:var(--core); stroke-dasharray:2 2}
+.vis-svg .v-rasti{stroke:var(--alert); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tyhja{fill:none; stroke:var(--line); stroke-width:1.2}
+.vis-svg .v-ruutu{fill:var(--surface); stroke:var(--line); stroke-width:1}
+.vis-svg .v-ruutu.v1,.vis-svg .v-osa.v1{fill:var(--core-soft); stroke:var(--core)}
+.vis-svg .v-ruutu.v2{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ruutu.v3{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-osa{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-osa.v1{fill:var(--core); fill-opacity:.35}
+.vis-svg .v-osa-jana{stroke:var(--core); stroke-width:6; stroke-linecap:round}
+.vis-svg .v-kello{fill:var(--surface); stroke:var(--ink); stroke-width:2.2}
+.vis-svg .v-viisari{stroke:var(--core); stroke-width:3; stroke-linecap:round}
+.vis-svg .v-viisari.tunti{stroke:var(--ink); stroke-width:5}
+.vis-svg .v-napa{fill:var(--ink)}
+.vis-svg .v-kayra{fill:none; stroke-width:2.4} .vis-svg .v-kayra.v1{stroke:var(--core)} .vis-svg .v-kayra.v2{stroke:var(--strong)} .vis-svg .v-kayra.v3{stroke:var(--chal)}
+.vis-svg .v-jana{stroke:var(--ink); stroke-width:2}
+.vis-svg .v-monikulmio{fill:var(--core); fill-opacity:.15; stroke:var(--core); stroke-width:2}
+.vis-svg .v-pylvas{fill:var(--core); fill-opacity:.75} .vis-svg .v-pylvas.v2{fill:var(--chal)}
+/* ruutulasku: ruutupaperi */
+.rl{--rl:32px}
+.rl-paperi{overflow-x:auto; padding:6px 2px 4px}
+.rl-ruudut{display:grid; width:max-content; background:var(--surface);
+  border-top:1px solid var(--grid); border-left:1px solid var(--grid)}
+.rl-r{width:var(--rl); height:var(--rl); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  display:grid; place-items:center; position:relative;
+  font:500 19px/1 "IBM Plex Mono",ui-monospace,monospace; color:var(--ink); font-variant-numeric:tabular-nums}
+.rl-r.pv0{background:color-mix(in srgb, var(--core-soft) 55%, transparent)}
+.rl-r.pv1{background:color-mix(in srgb, var(--strong-soft) 55%, transparent)}
+.rl-r.pv2{background:color-mix(in srgb, var(--chal-soft) 55%, transparent)}
+.rl-r.ots{font:600 11px/1 "IBM Plex Mono",monospace; color:var(--ink-3)}
+.rl-r.merkki{font-weight:600; color:var(--ink-2)}
+.rl-r.viiva{border-bottom:2.5px solid var(--ink)}
+.rl-r.muisti,.rl-r.laina{font-size:12.5px; color:var(--alert); place-items:end center; padding-bottom:3px}
+.rl-r.laina{color:var(--chal); font-weight:600}
+.rl-r.vanha{color:var(--ink-3); text-decoration:line-through}
+.rl-r.yli{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:2px}
+.rl-r.nolla{color:var(--chal); font-weight:600}
+.rl-r.taytto{color:var(--ink-3)}
+.rl-r.osam{color:var(--core); font-weight:600}
+.rl-r.pudotus{color:var(--strong); font-weight:600}
+.rl-r.jakaja{font-weight:600}
+.rl-r.kulma-y{border-top:2.5px solid var(--ink)}
+.rl-r.kulma-v{border-right:2.5px solid var(--ink)}
+.rl-r.pilkku::after{content:","; position:absolute; right:-4px; bottom:2px; font-size:19px; color:var(--ink)}
+.rl-r.nyt{outline:2.5px solid var(--core); outline-offset:-3px; border-radius:3px; background:var(--core-soft)}
+.rl-selite{min-height:3.2em; margin:10px 0 8px; font-size:15px}
+.rl-ohjaus{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rl-laskuri{font:500 12.5px "IBM Plex Mono",monospace; color:var(--ink-3); padding:0 6px}
+@media (max-width:520px){ .rl{--rl:27px} .rl-r{font-size:16px} }
+@media print{ .rl-ohjaus{display:none} .rl-r.nyt{outline:none; background:none} }
+/* kartat (tee_kartta.js) */
+.vis-svg .v-meri{fill:color-mix(in srgb, var(--core-soft) 70%, var(--surface))}
+.vis-svg .v-maa{fill:var(--surface-2); stroke:var(--ink-3); stroke-width:.6}
+.vis-svg .v-maa.v1{fill:var(--core); fill-opacity:.45; stroke:var(--core)}
+.vis-svg .v-maa.v2{fill:var(--strong); fill-opacity:.45; stroke:var(--strong)}
+.vis-svg .v-maa.v3{fill:var(--chal); fill-opacity:.5; stroke:var(--chal)}
+.vis-svg .v-t.meri{fill:var(--core); font-style:italic}
+/* nuotit */
+.vis-svg .v-viivasto{stroke:var(--ink-2); stroke-width:1.2}
+.vis-svg .v-nuotti{fill:var(--ink); stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-nuotti.tyhja{fill:var(--surface)}
+.vis-svg .v-varsi{stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-palkki{fill:var(--ink)}
+.vis-svg .v-tahtiviiva{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-avain{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tauko{fill:var(--ink); stroke:var(--ink); stroke-width:1.5}
+/*}VIS*/
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="otsikko"></h1>
+    <p id="johdanto"></p>
+    <a class="oppilaslinkki" id="oppilaslinkki" target="_blank" rel="noopener">Katso oppilaan sivu →</a>
+  </header>
+
+  <div id="ohjeet">
+    <section class="blk">
+      <h2>Tuntirunko</h2>
+      <p class="ali" id="kesto"></p>
+      <div class="saatava">
+        <span class="lbl">Yksi asia, joka pitää sanoa ääneen</span>
+        <p id="sanottava"></p>
+      </div>
+      <div class="vaiheet" id="vaiheet"></div>
+      <p class="tarvikkeet" id="tarvikkeet"></p>
+    </section>
+
+    <section class="blk" id="huomiotlohko">
+      <h2>Mitä kannattaa katsoa harjoituksista</h2>
+      <p class="ali">Nämä kohdat erottavat ymmärtämisen ulkoa osaamisesta. Kierrä ja katso juuri ne.</p>
+      <ul class="huomiot" id="opeHuomiot"></ul>
+    </section>
+
+    <section class="blk">
+      <h2>Milloin taito on osattu</h2>
+      <p class="ali">Nämä ovat osaamistavoitteen omat kriteerit. Koe on niiden todentamista varten, ei niiden korvike.</p>
+      <dl class="krit">
+        <dt>Näyttö</dt><dd id="naytto"></dd>
+        <dt>Osaa kun</dt><dd id="osaakun"></dd>
+        <dt>OPS</dt><dd id="ops"></dd>
+      </dl>
+    </section>
+
+    <section class="blk">
+      <h2 id="virheotsikko">Virheiden sanakirja</h2>
+      <p class="ali" id="virheohje">Yleisimmät väärät vastaukset ja se, mitä kukin niistä kertoo. Väärä vastaus on diagnoosi, ei pelkkä virhe.</p>
+      <div id="virheet"></div>
+    </section>
+  </div>
+
+  <div class="toolbar noprint" id="koetoolbar">
+    <h2>Kokeet</h2>
+    <button type="button" class="btn ghost" id="tulostaOhje">Tulosta tuntirunko ja virheet</button>
+    <button type="button" class="btn" id="tulostaKaikki">Tulosta kaikki kokeet + vastaukset</button>
+  </div>
+  <p class="ali noprint" id="koeohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:70ch"></p>
+
+  <div class="toolbar noprint" id="lukutoolbar" style="display:none">
+    <h2>Lukukokeet</h2>
+    <button type="button" class="btn" id="tulostaLuku">Tulosta kaikki lukukokeet</button>
+  </div>
+  <p class="ali noprint" id="lukuohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:74ch"></p>
+  <div id="lukuohjeet"></div>
+  <div id="lukukokeet"></div>
+  <div id="kirjauslomake"></div>
+
+  <div id="kokeet"></div>
+
+  <div id="avaimet">
+    <div class="toolbar noprint"><h2>Vastausavaimet</h2></div>
+    <div id="avainlista"></div>
+  </div>
+
+</div>
+
+<script>
+const D = {"tavoite_id":"YH9-TAL-01","oppiaine":"YH","vuosiluokka":9,"taitoalue":"TAL","jakso":"J1","taso":"ydin","otsikko":"Palkkakuitin purkaja","kuvaus":"Osaan lukea palkkalaskelman, selittää bruttopalkan, ennakonpidätyksen ja muiden vähennysten merkityksen ja kertoa, miksi verokortti toimitetaan työnantajalle.","versio":"0.1","paivitetty":"2026-11-22","ops":{"T":["T8","T4"],"S":["S1","S4"]},"eyebrow":"Yhteiskuntaoppi · 9. luokka","ikoni":"teksti","naytto":"Paperikoe, laskin sallittu. Saan keksityn 18-vuotiaan Noora Lehdon kesätyön palkkalaskelman (esim. 120 tuntia, tuntipalkka 11 euroa, lomakorvaus, ennakonpidätys verokortin prosentin mukaan, työeläkemaksu ja työttömyysvakuutusmaksu; opettaja päivittää prosentit ajantasaisiksi; Noora on 18-vuotias, koska työttömyysvakuutusmaksu peritään vasta 18 vuotta täyttäneeltä). 1) Lasken bruttopalkan ja nettopalkan ja merkitsen jokaisen vähennyksen kohdalle, mihin se menee. 2) Selitän, mitä tapahtuu, jos Noora ei toimita verokorttia, ja miten liikaa pidätetty vero palautuu. 3) Selitän laskelman avulla, miksi Nooran veroprosentti on pienempi kuin kokoaikatyötä tekevän keksityn naapurin (opettaja antaa kummankin vuositulot ja veroprosentit). 4) Nimeän kaksi asiaa, jotka rahoitetaan Nooran maksamilla veroilla ja maksuilla.","osaa_kun":"Brutto- ja nettopalkka on laskettu oikein, ja jokainen vähennys on yhdistetty oikeaan kohteeseen (ennakonpidätys verotukseen, työeläkemaksu oman eläkkeen karttumiseen, työttömyysvakuutusmaksu työttömyysturvaan). Kerron, että ilman verokorttia ennakonpidätys on 60 prosenttia ja että liikaa pidätetty vero palautuu verotuksen valmistuttua. Selitän progressiivisuuden niin, että suuremmista tuloista maksetaan suurempi osuus veroa. Nimeän kaksi asiallista rahoituskohdetta. Ero 6. luokkaan (YH6-TAL-01): palkkatyön tulo käsitellään todellisena laskelmana ja verotuksen periaatteena.","teksti":[{"tyyppi":"johdanto","sisalto":"Veeti Koskela, 18, on ensimmäistä kesää töissä varastolla. Heinäkuun lopussa hän saa sähköpostiin palkkalaskelman, jonka ylimmällä rivillä lukee 1 308,00 € ja alimmalla 1 098,72 €. Mihin 209,28 € katosi? Ei mihinkään: jokainen euro on laskelmassa, kun tietää, miten se luetaan. Tässä taidossa opit lukemaan palkkalaskelman, laskemaan brutto- ja nettopalkan, kertomaan, mihin kukin vähennys menee, ja selittämään, miksi verokortti kannattaa toimittaa työnantajalle ja miksi suuremmista tuloista maksetaan suurempi osuus veroa. Henkilöt ja summat ovat keksittyjä. Laskuissa käytetään esimerkkiprosentteja: työeläkemaksu 7 %, työttömyysvakuutusmaksu 1 % ja lomakorvaus 9 %. Todelliset prosentit muuttuvat vuosittain; opettaja kertoo ajantasaiset."},{"tyyppi":"kappale","otsikko":"Bruttopalkka: kaikki ansaittu ennen vähennyksiä","sisalto":"Palkkalaskelma alkaa ansioista. Tuntipalkkaisella palkka on tehdyt tunnit kertaa tuntipalkka: Veeti teki 100 tuntia ja hänen tuntipalkkansa on 12,00 €, joten palkkaa kertyi 100 · 12,00 € = 1 200,00 €. Lyhyessä kesätyössä työntekijä ei yleensä ehdi pitää lomaa, joten hänelle maksetaan lomakorvaus. Tämän taidon esimerkissä lomakorvaus on 9 % palkasta: 0,09 · 1 200,00 € = 108,00 €. Lisäksi laskelmassa voi olla esimerkiksi ilta- tai viikonloppulisiä. Bruttopalkka on kaikkien ansioiden summa ennen vähennyksiä: Veetillä 1 200,00 € + 108,00 € = 1 308,00 €. Kaikki vähennykset lasketaan bruttopalkasta."},{"tyyppi":"taulukko","otsikko":"Veetin palkkalaskelma, heinäkuu","otsikkorivi":["Rivi","Lasku","Euroa"],"rivit":[["Tuntipalkka","100 h · 12,00 €","1 200,00"],["Lomakorvaus 9 %","0,09 · 1 200,00 €","108,00"],["Bruttopalkka","1 200,00 € + 108,00 €","1 308,00"],["Ennakonpidätys 8 % (verokortin mukaan)","0,08 · 1 308,00 €","−104,64"],["Työeläkemaksu 7 %","0,07 · 1 308,00 €","−91,56"],["Työttömyysvakuutusmaksu 1 %","0,01 · 1 308,00 €","−13,08"],["Vähennykset yhteensä","104,64 € + 91,56 € + 13,08 €","209,28"],["Nettopalkka (maksetaan tilille)","1 308,00 € − 209,28 €","1 098,72"]]},{"tyyppi":"kuva","otsikko":"Mihin Veetin bruttopalkka jakautuu","svg":"<svg viewBox=\"0 0 600 250\" role=\"img\" aria-label=\"Veetin bruttopalkka 1 308,00 euroa jakautuu nettopalkkaan 1 098,72 euroa, ennakonpidätykseen 104,64 euroa, työeläkemaksuun 91,56 euroa ja työttömyysvakuutusmaksuun 13,08 euroa.\"><text class=\"v-t vahva\" x=\"20\" y=\"24\" style=\"font-size:13px\">Bruttopalkka 1 308,00 €</text><line class=\"v-akseli\" x1=\"20\" y1=\"34\" x2=\"20\" y2=\"40\"/><line class=\"v-akseli\" x1=\"580\" y1=\"34\" x2=\"580\" y2=\"40\"/><line class=\"v-akseli\" x1=\"20\" y1=\"37\" x2=\"580\" y2=\"37\"/><rect class=\"v-osa v2\" x=\"20.0\" y=\"48\" width=\"470.4\" height=\"44\"/><rect class=\"v-osa v1\" x=\"490.4\" y=\"48\" width=\"44.8\" height=\"44\"/><rect class=\"v-osa v3\" x=\"535.2\" y=\"48\" width=\"39.2\" height=\"44\"/><rect class=\"v-osa\" x=\"574.4\" y=\"48\" width=\"5.6\" height=\"44\"/><rect class=\"v-akseli\" fill=\"none\" x=\"20\" y=\"48\" width=\"560\" height=\"44\"/><text class=\"v-t vahva\" x=\"255.2\" y=\"75\" text-anchor=\"middle\" style=\"font-size:13px\">Nettopalkka 1 098,72 €</text><line class=\"v-apu\" x1=\"512.8\" y1=\"92\" x2=\"512.8\" y2=\"126\"/><circle class=\"v-merkki\" cx=\"512.8\" cy=\"126\" r=\"2.5\"/><text class=\"v-t\" x=\"504.8\" y=\"130\" text-anchor=\"end\" style=\"font-size:12px\">Ennakonpidätys 8 %: 104,64 € → verotus</text><line class=\"v-apu\" x1=\"554.8\" y1=\"92\" x2=\"554.8\" y2=\"166\"/><circle class=\"v-merkki\" cx=\"554.8\" cy=\"166\" r=\"2.5\"/><text class=\"v-t\" x=\"546.8\" y=\"170\" text-anchor=\"end\" style=\"font-size:12px\">Työeläkemaksu 7 %: 91,56 € → oma eläke</text><line class=\"v-apu\" x1=\"577.2\" y1=\"92\" x2=\"577.2\" y2=\"206\"/><circle class=\"v-merkki\" cx=\"577.2\" cy=\"206\" r=\"2.5\"/><text class=\"v-t\" x=\"569.2\" y=\"210\" text-anchor=\"end\" style=\"font-size:12px\">Työttömyysvakuutusmaksu 1 %: 13,08 € → työttömyysturva</text><text class=\"v-t pieni\" x=\"20\" y=\"242\" style=\"font-size:11px\">Vähennykset yhteensä 209,28 €. Prosentit ovat tämän taidon esimerkkiprosentteja.</text></svg>","teksti":"Suurin osa bruttopalkasta maksetaan Veetin tilille. Kolme vähennystä lasketaan kaikki samasta bruttopalkasta."},{"tyyppi":"kappale","otsikko":"Kolme vähennystä ja kolme kohdetta","sisalto":"Ennakonpidätys on ennakkoa koko vuoden verosta. Työnantaja pidättää sen palkasta verokortin prosentin mukaan ja tilittää sen Verohallinnolle. Ennakonpidätykseen sisältyvät valtion ja kunnan tulovero ja esimerkiksi sairausvakuutusmaksut. Verotuloilla rahoitetaan yhteisiä palveluja, kuten kouluja, terveydenhuoltoa, poliisia ja teitä. Työeläkemaksu kartuttaa työntekijän omaa työeläkettä: jokainen palkkaeuro näkyy myöhemmin eläkkeessä. Työttömyysvakuutusmaksulla rahoitetaan työttömyysturvaa, josta maksetaan tukea työttömäksi jääneille. Työnantaja maksaa näiden lisäksi omia maksujaan, mutta ne eivät näy työntekijän vähennyksinä."},{"tyyppi":"kuva","otsikko":"Mihin vähennykset menevät","svg":"<svg viewBox=\"0 0 640 220\" role=\"img\" aria-label=\"Kaavio: ennakonpidätys menee verotukseen ja sillä rahoitetaan valtion ja kunnan palveluja; työeläkemaksu menee työeläkeyhtiölle ja kartuttaa omaa eläkettä; työttömyysvakuutusmaksu rahoittaa työttömyysturvaa.\"><text class=\"v-t vahva\" x=\"10\" y=\"18\" style=\"font-size:12px\">Palkasta vähennetään</text><text class=\"v-t vahva\" x=\"250\" y=\"18\" style=\"font-size:12px\">Raha menee</text><text class=\"v-t vahva\" x=\"420\" y=\"18\" style=\"font-size:12px\">Mihin se käytetään</text><rect class=\"v-osa v1\" x=\"10\" y=\"32\" width=\"190\" height=\"44\" rx=\"6\"/><text class=\"v-t vahva\" x=\"105\" y=\"59\" text-anchor=\"middle\" style=\"font-size:12px\">Ennakonpidätys</text><line class=\"v-jana\" x1=\"200\" y1=\"54\" x2=\"240\" y2=\"54\"/><path class=\"v-akseli\" d=\"M234 49 L242 54 L234 59\" fill=\"none\"/><rect class=\"v-osa\" x=\"245\" y=\"32\" width=\"165\" height=\"44\" rx=\"6\"/><text class=\"v-t\" x=\"327\" y=\"59\" text-anchor=\"middle\" style=\"font-size:11px\">Verohallinto → valtio, kunta</text><line class=\"v-jana\" x1=\"410\" y1=\"54\" x2=\"428\" y2=\"54\"/><path class=\"v-akseli\" d=\"M422 49 L430 54 L422 59\" fill=\"none\"/><text class=\"v-t\" x=\"434\" y=\"59\" style=\"font-size:11px\">esim. koulut, terveydenhuolto, poliisi</text><rect class=\"v-osa v1\" x=\"10\" y=\"94\" width=\"190\" height=\"44\" rx=\"6\"/><text class=\"v-t vahva\" x=\"105\" y=\"121\" text-anchor=\"middle\" style=\"font-size:12px\">Työeläkemaksu</text><line class=\"v-jana\" x1=\"200\" y1=\"116\" x2=\"240\" y2=\"116\"/><path class=\"v-akseli\" d=\"M234 111 L242 116 L234 121\" fill=\"none\"/><rect class=\"v-osa\" x=\"245\" y=\"94\" width=\"165\" height=\"44\" rx=\"6\"/><text class=\"v-t\" x=\"327\" y=\"121\" text-anchor=\"middle\" style=\"font-size:11px\">työeläkeyhtiö</text><line class=\"v-jana\" x1=\"410\" y1=\"116\" x2=\"428\" y2=\"116\"/><path class=\"v-akseli\" d=\"M422 111 L430 116 L422 121\" fill=\"none\"/><text class=\"v-t\" x=\"434\" y=\"121\" style=\"font-size:11px\">Veetin oma eläke kartuttuu</text><rect class=\"v-osa v1\" x=\"10\" y=\"156\" width=\"190\" height=\"44\" rx=\"6\"/><text class=\"v-t vahva\" x=\"105\" y=\"183\" text-anchor=\"middle\" style=\"font-size:12px\">Työttömyysvakuutusmaksu</text><line class=\"v-jana\" x1=\"200\" y1=\"178\" x2=\"240\" y2=\"178\"/><path class=\"v-akseli\" d=\"M234 173 L242 178 L234 183\" fill=\"none\"/><rect class=\"v-osa\" x=\"245\" y=\"156\" width=\"165\" height=\"44\" rx=\"6\"/><text class=\"v-t\" x=\"327\" y=\"183\" text-anchor=\"middle\" style=\"font-size:11px\">työttömyysvakuutus</text><line class=\"v-jana\" x1=\"410\" y1=\"178\" x2=\"428\" y2=\"178\"/><path class=\"v-akseli\" d=\"M422 173 L430 178 L422 183\" fill=\"none\"/><text class=\"v-t\" x=\"434\" y=\"183\" style=\"font-size:11px\">työttömyysturva</text></svg>","teksti":"Vain ennakonpidätys on veroa. Työeläkemaksu ja työttömyysvakuutusmaksu ovat vakuutusmaksuja, joilla turvataan oma eläke ja toimeentulo työttömyyden aikana."},{"tyyppi":"kappale","otsikko":"Verokortti kertoo, paljonko pidätetään","sisalto":"Verohallinto laskee veroprosentin sen perusteella, paljonko ihminen arvioi ansaitsevansa koko vuonna. Verokortissa on perusprosentti, tuloraja ja lisäprosentti. Vuoden alusta tulorajaan asti palkasta pidätetään perusprosentin mukaan, ja tulorajan ylittävästä osasta lisäprosentin mukaan. Työntekijä toimittaa verokortin työnantajalle, esimerkiksi OmaVerosta tulostettuna. Jos työnantaja ei saa verokorttia, sen on pidätettävä palkasta 60 prosenttia. Veetin palkasta olisi silloin pidätetty 0,60 · 1 308,00 € = 784,80 €, ja hänen tililleen olisi tullut vain 418,56 €. Raha ei katoa: kun verotus valmistuu seuraavana vuonna, Verohallinto laskee koko vuoden todellisen veron. Liikaa pidätetty vero palautetaan veronpalautuksena, ja liian vähän pidätetty maksetaan jäännösverona. Jos tulot muuttuvat kesken vuoden, verokortin voi muuttaa OmaVerossa (muutosverokortti)."},{"tyyppi":"kappale","otsikko":"Progressiivisuus: suuremmista tuloista suurempi osuus","sisalto":"Suomen tuloverotus on progressiivista: kun tulot kasvavat, veron osuus tuloista kasvaa. Valtion tuloveron prosentti nousee tulojen kasvaessa, ja verotuksessa tehtävät vähennykset keventävät pienten tulojen veroa. Siksi kesätyöntekijän, jonka vuositulot ovat pienet, veroprosentti on pieni, ja moni saa verokortin, jonka prosentti on hyvin pieni tai jopa nolla. Keksitty esimerkki: Veetin vuositulot ovat 4 500 € ja veroprosentti 8 %. Hänen naapurinsa Hanna tekee kokoaikatyötä, hänen vuositulonsa ovat 36 000 € ja veroprosenttinsa 24 %. Hannan kuukausipalkasta 3 000 € pidätetään 0,24 · 3 000 € = 720 €, Veetin 1 308 euron palkasta 104,64 €. Hanna maksaa sekä enemmän euroja että suuremman osuuden tuloistaan. Progressiivisuus ei kuitenkaan tarkoita, että palkankorotus pienentäisi käteen jäävää rahaa: suurempi prosentti koskee vain tulorajan ylittävää osaa."},{"tyyppi":"kuva","otsikko":"Perusprosentti ja lisäprosentti","svg":"<svg viewBox=\"0 0 600 190\" role=\"img\" aria-label=\"Vuoden tulot janana: tulorajaan 5 000 euroon asti pidätetään perusprosentti 8 %, tulorajan ylittävästä osasta lisäprosentti 30 %. Veetin uusi 1 000 euron palkka jakautuu 500 euroon tulorajan alla ja 500 euroon sen yli.\"><rect class=\"v-osa\" x=\"40.0\" y=\"40\" width=\"433.3\" height=\"34\"/><rect class=\"v-osa v1\" x=\"473.3\" y=\"40\" width=\"86.7\" height=\"34\"/><text class=\"v-t\" x=\"256.7\" y=\"62\" text-anchor=\"middle\" style=\"font-size:12px\">perusprosentti 8 %</text><text class=\"v-t vahva\" x=\"516.7\" y=\"62\" text-anchor=\"middle\" style=\"font-size:12px\">lisä 30 %</text><line class=\"v-akseli\" x1=\"473.3\" y1=\"30\" x2=\"473.3\" y2=\"84\"/><text class=\"v-t vahva\" x=\"473.3\" y=\"24\" text-anchor=\"middle\" style=\"font-size:12px\">tuloraja 5 000 €</text><line class=\"v-akseli\" x1=\"40.0\" y1=\"74\" x2=\"40.0\" y2=\"80\"/><text class=\"v-t pieni\" x=\"40.0\" y=\"94\" text-anchor=\"middle\" style=\"font-size:10px\">0</text><line class=\"v-akseli\" x1=\"126.7\" y1=\"74\" x2=\"126.7\" y2=\"80\"/><text class=\"v-t pieni\" x=\"126.7\" y=\"94\" text-anchor=\"middle\" style=\"font-size:10px\">1 000</text><line class=\"v-akseli\" x1=\"213.3\" y1=\"74\" x2=\"213.3\" y2=\"80\"/><text class=\"v-t pieni\" x=\"213.3\" y=\"94\" text-anchor=\"middle\" style=\"font-size:10px\">2 000</text><line class=\"v-akseli\" x1=\"300.0\" y1=\"74\" x2=\"300.0\" y2=\"80\"/><text class=\"v-t pieni\" x=\"300.0\" y=\"94\" text-anchor=\"middle\" style=\"font-size:10px\">3 000</text><line class=\"v-akseli\" x1=\"386.7\" y1=\"74\" x2=\"386.7\" y2=\"80\"/><text class=\"v-t pieni\" x=\"386.7\" y=\"94\" text-anchor=\"middle\" style=\"font-size:10px\">4 000</text><line class=\"v-akseli\" x1=\"473.3\" y1=\"74\" x2=\"473.3\" y2=\"80\"/><text class=\"v-t pieni\" x=\"473.3\" y=\"94\" text-anchor=\"middle\" style=\"font-size:10px\">5 000</text><line class=\"v-akseli\" x1=\"560.0\" y1=\"74\" x2=\"560.0\" y2=\"80\"/><text class=\"v-t pieni\" x=\"560.0\" y=\"94\" text-anchor=\"middle\" style=\"font-size:10px\">6 000</text><rect class=\"v-osa v2\" x=\"430.0\" y=\"112\" width=\"43.3\" height=\"22\"/><rect class=\"v-osa v3\" x=\"473.3\" y=\"112\" width=\"43.3\" height=\"22\"/><text class=\"v-t\" x=\"473.3\" y=\"107\" text-anchor=\"middle\" style=\"font-size:11px\">uusi palkka 1 000 €</text><text class=\"v-t pieni\" x=\"424.0\" y=\"127\" text-anchor=\"end\" style=\"font-size:11px\">500 € · 8 %</text><text class=\"v-t pieni\" x=\"522.7\" y=\"127\" style=\"font-size:11px\">500 € · 30 %</text><text class=\"v-t\" x=\"40.0\" y=\"178\" style=\"font-size:12px\">Ennakonpidätys: 500 € · 0,08 + 500 € · 0,30 = 40 € + 150 € = 190 €</text></svg>","teksti":"Veetin verokortissa on perusprosentti 8 %, tuloraja 5 000 € ja lisäprosentti 30 %. Kun hänellä on jo 4 500 € tuloja, seuraavasta 1 000 euron palkasta 500 € jää tulorajan alle ja 500 € ylittää sen."},{"tyyppi":"saanto","otsikko":"Näin luet ja lasket palkkalaskelman","askeleet":["Laske ansiot: tunnit · tuntipalkka, sitten lisät ja lomakorvaus. Niiden summa on bruttopalkka.","Laske jokainen vähennys bruttopalkasta: ennakonpidätys verokortin prosentilla, työeläkemaksu ja työttömyysvakuutusmaksu omilla prosenteillaan.","Nettopalkka = bruttopalkka − vähennykset yhteensä. Tarkista, että nettopalkka on pienempi kuin bruttopalkka mutta suurempi kuin puolet siitä, kun verokortti on toimitettu.","Yhdistä vähennys kohteeseensa: ennakonpidätys → verotus ja yhteiset palvelut, työeläkemaksu → oma eläke, työttömyysvakuutusmaksu → työttömyysturva.","Jos tulot ylittävät tulorajan, jaa palkka kahteen osaan: tulorajaan asti perusprosentti, ylittävä osa lisäprosentilla.","Ilman verokorttia pidätys on 60 %. Liika palautuu, kun verotus valmistuu."]},{"tyyppi":"ansa","otsikko":"Ansa 1: vähennykset lasketaan toistensa jälkeen","sisalto":"\"Ensin vero pois, sitten työeläkemaksu siitä, mikä jäi.\" Väärin. Jos Veeti laskisi työeläkemaksun ennakonpidätyksen jälkeen jääneestä summasta 1 203,36 €, hän saisi 84,24 €, vaikka oikea maksu on 91,56 €. Kaikki vähennykset lasketaan samasta bruttopalkasta, ja vasta lopuksi ne vähennetään yhdellä kertaa."},{"tyyppi":"ansa","otsikko":"Ansa 2: ilman verokorttia raha menee lopullisesti","sisalto":"\"Jos en vie verokorttia, menetän 60 prosenttia palkastani.\" Et menetä, mutta saat rahan vasta, kun verotus valmistuu seuraavana vuonna. Siihen asti raha on poissa käytöstä, vaikka vuokra pitäisi maksaa nyt. Toinen väärinkäsitys on, että ilman verokorttia veroa ei pidätetä lainkaan. Pidätetään, ja juuri tavallista enemmän."},{"tyyppi":"ansa","otsikko":"Ansa 3: palkankorotus vie rahat verottajalle","sisalto":"\"Älä ota lisätunteja, muuten veroprosentti nousee ja käteen jää vähemmän.\" Väärin. Lisäprosentti koskee vain tulorajan ylittävää osaa, ei koko vuoden tuloja. Kuvan esimerkissä Veetin 500 tulorajan ylittävästä eurosta pidätetään 30 %, joten niistäkin jää ennen muita vähennyksiä 350 €. Lisätyöstä jää aina käteen enemmän kuin ilman sitä."},{"tyyppi":"ansa","otsikko":"Ansa 4: kaikki vähennykset ovat veroa","sisalto":"Työeläkemaksu ja työttömyysvakuutusmaksu eivät mene kunnan tai valtion palveluihin. Ne ovat vakuutusmaksuja: työeläkemaksu kerryttää maksajan omaa eläkettä, ja työttömyysvakuutusmaksu rahoittaa työttömyysturvaa. Kun kysytään, mihin vähennys menee, vastaa jokaisen kohdalla erikseen."},{"tyyppi":"muistilappu","otsikko":"Muista nämä","kohdat":["Bruttopalkka = kaikki ansiot ennen vähennyksiä. Nettopalkka = bruttopalkka − vähennykset; se maksetaan tilille.","Kaikki vähennykset lasketaan bruttopalkasta.","Ennakonpidätys → verotus ja yhteiset palvelut. Työeläkemaksu → oma eläke. Työttömyysvakuutusmaksu → työttömyysturva.","Verokortti toimitetaan työnantajalle. Ilman sitä pidätys on 60 %. Liikaa pidätetty palautuu, kun verotus valmistuu.","Verokortissa on perusprosentti, tuloraja ja lisäprosentti. Lisäprosentti koskee vain tulorajan ylittävää osaa.","Progressiivisuus: suuremmista tuloista maksetaan suurempi osuus veroa. Lisätyöstä jää silti aina käteen enemmän."]}],"harjoitusryhmat":[{"id":"laskelma","nimi":"Palkkalaskelma riviltä riville","info":"Bruttopalkka = tunnit · tuntipalkka + lisät + lomakorvaus. Kaikki vähennykset lasketaan bruttopalkasta. Pyöristä sentin tarkkuuteen."},{"id":"verokortti","nimi":"Vähennysten kohteet ja verokortti","info":"Ennakonpidätys → verotus, työeläkemaksu → oma eläke, työttömyysvakuutusmaksu → työttömyysturva. Ilman verokorttia pidätys on 60 %."},{"id":"progressio","nimi":"Progressiivinen verotus","info":"Tulorajaan asti perusprosentti, ylittävä osa lisäprosentilla. Suuremmista tuloista maksetaan suurempi osuus veroa."}],"ryhmanimet":{"laskelma":"Palkkalaskelma riviltä riville","verokortti":"Vähennysten kohteet ja verokortti","progressio":"Progressiivinen verotus"},"harjoitukset":[{"id":"H01","ryhma":"laskelma","kysymys":"Aada teki kesäkuussa 80 tuntia työtä. Hänen tuntipalkkansa on 12,50 €.\n\nMontako euroa palkkaa hänelle kertyi ennen lomakorvausta?","vastaus":1000,"vinkki":"Kerro tunnit tuntipalkalla.","selitys":"80 · 12,50 € = 1 000,00 €."},{"id":"H02","ryhma":"laskelma","kysymys":"Oskarin kesätyön palkka ennen lomakorvausta on 1 140,00 €. Lomakorvaus on 9 % palkasta.\n\nMontako euroa lomakorvaus on?","vastaus":102.6,"vinkki":"9 % = 0,09.","selitys":"0,09 · 1 140,00 € = 102,60 €."},{"id":"H03","ryhma":"laskelma","kysymys":"Mean palkka ennen lomakorvausta on 950,00 €, iltalisät 46,00 € ja lomakorvaus 85,50 €.\n\nMontako euroa on bruttopalkka?","vastaus":1081.5,"vinkki":"Bruttopalkka on kaikkien ansioiden summa.","selitys":"950,00 € + 46,00 € + 85,50 € = 1 081,50 €. Iltalisät ja lomakorvaus kuuluvat bruttopalkkaan."},{"id":"H04","ryhma":"laskelma","kysymys":"Liisan bruttopalkka on 1 460,00 € ja verokortin prosentti 9 %.\n\nMontako euroa on ennakonpidätys?","vastaus":131.4,"vinkki":"Laske 9 % bruttopalkasta.","selitys":"0,09 · 1 460,00 € = 131,40 €."},{"id":"H05","ryhma":"laskelma","kysymys":"Eetun bruttopalkka on 1 620,00 €. Työeläkemaksu on 7 %.\n\nMontako euroa on työeläkemaksu?","vastaus":113.4,"vinkki":"Kaikki vähennykset lasketaan bruttopalkasta.","selitys":"0,07 · 1 620,00 € = 113,40 €."},{"id":"H06","ryhma":"laskelma","kysymys":"Ronjan bruttopalkka on 1 850,00 €. Työttömyysvakuutusmaksu on 1 %.\n\nMontako euroa on työttömyysvakuutusmaksu?","vastaus":18.5,"vinkki":"1 % = 0,01.","selitys":"0,01 · 1 850,00 € = 18,50 €."},{"id":"H07","ryhma":"laskelma","kysymys":"Kallen bruttopalkka on 1 200,00 €. Verokortin prosentti on 6 %, työeläkemaksu 7 % ja työttömyysvakuutusmaksu 1 %.\n\nMontako euroa on nettopalkka?","vastaus":1032,"vinkki":"Laske kolme vähennystä bruttopalkasta, laske ne yhteen ja vähennä bruttopalkasta.","selitys":"Ennakonpidätys 72,00 €, työeläkemaksu 84,00 € ja työttömyysvakuutusmaksu 12,00 € eli yhteensä 168,00 €. 1 200,00 € − 168,00 € = 1 032,00 €."},{"id":"H08","ryhma":"laskelma","kysymys":"Mistä summasta ennakonpidätys lasketaan?","vastaus":0,"vinkki":"Lasketaanko vähennykset ennen vai jälkeen toisiaan?","selitys":"Ennakonpidätys, kuten muutkin vähennykset, lasketaan bruttopalkasta (ansa 1).","tyyppi":"monivalinta","vaihtoehdot":["bruttopalkasta","nettopalkasta","palkasta, josta työeläkemaksu on jo vähennetty"]},{"id":"H09","ryhma":"verokortti","kysymys":"Iiro ei toimittanut verokorttia. Hänen bruttopalkkansa on 900,00 €.\n\nMontako euroa työnantaja pidättää ennakonpidätyksenä?","vastaus":540,"vinkki":"Ilman verokorttia pidätys on 60 %.","selitys":"0,60 · 900,00 € = 540,00 €."},{"id":"H10","ryhma":"verokortti","kysymys":"Sofialla ei ole verokorttia. Hänen bruttopalkkansa on 1 000,00 €, työeläkemaksu 7 % ja työttömyysvakuutusmaksu 1 %.\n\nMontako euroa on nettopalkka?","vastaus":320,"vinkki":"Ennakonpidätys on 60 %, ja muut vähennykset lasketaan kuten tavallisesti.","selitys":"Ennakonpidätys 600,00 €, työeläkemaksu 70,00 € ja työttömyysvakuutusmaksu 10,00 €. 1 000,00 € − 680,00 € = 320,00 €."},{"id":"H11","ryhma":"verokortti","kysymys":"Jesselta pidätettiin vuoden aikana veroa yhteensä 420,00 €. Verotuksessa hänen koko vuoden veroksi laskettiin 95,00 €.\n\nMontako euroa hän saa veronpalautusta?","vastaus":325,"vinkki":"Liikaa pidätetty palautetaan.","selitys":"420,00 € − 95,00 € = 325,00 €."},{"id":"H12","ryhma":"verokortti","kysymys":"Nellin palkasta pidätettiin vuoden aikana veroa 180,00 €. Verotuksessa hänen koko vuoden veroksi laskettiin 260,00 €.\n\nMontako euroa hän maksaa jäännösveroa?","vastaus":80,"vinkki":"Pidätettiin liian vähän. Paljonko puuttuu?","selitys":"260,00 € − 180,00 € = 80,00 €. Erotus maksetaan jäännösverona."},{"id":"H13","ryhma":"verokortti","kysymys":"Mihin työeläkemaksu menee?","vastaus":1,"vinkki":"Kenen eläkettä maksu kartuttaa?","selitys":"Työeläkemaksu kartuttaa työntekijän omaa työeläkettä. Työttömyysturvaa rahoitetaan työttömyysvakuutusmaksulla ja kunnan palveluja verolla (ansa 4).","tyyppi":"monivalinta","vaihtoehdot":["työttömyysturvaan","työntekijän oman eläkkeen kartuttamiseen","kunnan palveluihin"]},{"id":"H14","ryhma":"verokortti","kysymys":"Väitteet:\n1. Veroprosentti perustuu arvioon koko vuoden tuloista.\n2. Verokortti annetaan Kelalle.\n3. Jos verokortti puuttuu, työnantaja pidättää 60 %.\n4. Ylimääräinen pidätys jää valtiolle, eikä sitä palauteta.\n5. Jos tulot muuttuvat, verokortin voi muuttaa.\n\nMontako väitteistä pitää paikkansa?","vastaus":3,"vinkki":"Kenelle verokortti annetaan? Mitä liialle pidätykselle tapahtuu?","selitys":"Väitteet 1, 3 ja 5 pitävät paikkansa. Verokortti annetaan työnantajalle, ja liikaa pidätetty vero palautetaan (ansa 2)."},{"id":"H15","ryhma":"progressio","kysymys":"Ennin verokortissa on perusprosentti 9 %, tuloraja 8 000 € ja lisäprosentti 25 %. Hänellä on vuoden alusta tuloja 7 600 €. Nyt hänelle maksetaan 1 000 euron bruttopalkka.\n\nMontako euroa on ennakonpidätys?","vastaus":186,"vinkki":"Montako euroa palkasta mahtuu tulorajan alle? Loput lisäprosentilla.","selitys":"Tulorajaan on 8 000 € − 7 600 € = 400 €. 400 € · 0,09 = 36 € ja 600 € · 0,25 = 150 €. Yhteensä 186 €."},{"id":"H16","ryhma":"progressio","kysymys":"Tuomas tekee kokoaikatyötä. Hänen kuukausipalkkansa on 2 800 € ja veroprosentti 24 %.\n\nMontako euroa on ennakonpidätys?","vastaus":672,"vinkki":"24 % = 0,24.","selitys":"0,24 · 2 800 € = 672 €."},{"id":"H17","ryhma":"progressio","kysymys":"Mirjan tulot ovat jo ylittäneet tulorajan, ja hänen lisäprosenttinsa on 38 %. Hän saa 100 euron palkankorotuksen.\n\nMontako euroa korotuksesta jää hänelle ennakonpidätyksen jälkeen? (Jätä muut vähennykset huomiotta.)","vastaus":62,"vinkki":"Lisäprosentti koskee vain korotusta.","selitys":"100 € − 0,38 · 100 € = 62 €. Korotus kasvattaa käteen jäävää rahaa (ansa 3)."},{"id":"H18","ryhma":"progressio","kysymys":"Väitteet:\n1. Suuremmista tuloista maksetaan suurempi osuus veroa.\n2. Palkankorotuksen jälkeen käteen jää vähemmän euroja kuin ennen, koska veroprosentti nousee.\n3. Pienituloinen nuori voi maksaa veroa pienemmällä prosentilla kuin kokoaikatyötä tekevä.\n4. Kaikki maksavat tuloistaan saman prosentin veroa.\n\nMontako väitteistä pitää paikkansa?","vastaus":2,"vinkki":"Muista ansa 3.","selitys":"Väitteet 1 ja 3 pitävät paikkansa. Korotuksesta jää aina osa käteen, ja veroprosentit vaihtelevat tulojen mukaan."},{"id":"H19","ryhma":"progressio","kysymys":"Mitä rahoitetaan Veetin ennakonpidätyksellä?","vastaus":1,"vinkki":"Ennakonpidätys on veroa. Mitä verolla rahoitetaan?","selitys":"Kunnan kirjasto rahoitetaan verotuloilla. Oma työeläke kertyy työeläkemaksusta, ja ammattiliiton jäsenmaksu maksetaan erikseen, se ei ole veroa.","tyyppi":"monivalinta","vaihtoehdot":["Veetin oma työeläke","kunnan kirjasto","Veetin ammattiliiton jäsenmaksu"]},{"id":"H20","ryhma":"progressio","kysymys":"Asiat:\n1. peruskoulu\n2. poliisi\n3. yksityisen kuntosalin jäsenmaksu\n4. terveyskeskus\n5. naapurin auton korjaus\n\nMontako näistä rahoitetaan pääosin verotuloilla?","vastaus":3,"vinkki":"Mitkä ovat kaikille tarkoitettuja julkisia palveluja?","selitys":"Peruskoulu, poliisi ja terveyskeskus ovat verotuloilla rahoitettuja julkisia palveluja. Kuntosalin jäsenmaksun ja auton korjauksen maksaa käyttäjä itse."}],"kokeet":[{"id":"A","nimi":"Koe A","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin lasku ja vastaus yksikön kanssa. Pyöristä eurot sentin tarkkuuteen. Väitetehtävissä vastaa luvulla. Tehtävissä 17–20 kirjoita kokonaisin virkkein. Henkilöt ja summat ovat keksittyjä, ja prosentit ovat tämän taidon esimerkkiprosentteja.\n\nNoora Lehto, 18, on kesätyössä puutarhamyymälässä. Kesäkuussa hän teki 120 tuntia työtä, ja hänen tuntipalkkansa on 11,00 €. Lomakorvaus on 9 % palkasta. Nooran verokortin prosentti on 5 %. Työeläkemaksu on 7 % ja työttömyysvakuutusmaksu 1 %.\n\nNooran naapuri Mikko tekee kokoaikatyötä. Mikon kuukausipalkka on 3 100 €, vuositulot 37 200 € ja veroprosentti 23 %. Nooran vuositulot ovat 4 300 €.","tehtavat":[{"nro":1,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Noora ansaitsi kesäkuussa ennen lomakorvausta?","vastaus":"1 320,00 €"},{"nro":2,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Nooran lomakorvaus?","vastaus":"118,80 €"},{"nro":3,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Nooran bruttopalkka?","vastaus":"1 438,80 €"},{"nro":4,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Nooran palkasta pidätetään ennakonpidätyksenä?","vastaus":"71,94 €"},{"nro":5,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Nooran työeläkemaksu?","vastaus":"100,72 €"},{"nro":6,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Nooran työttömyysvakuutusmaksu?","vastaus":"14,39 €"},{"nro":7,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Nooran vähennykset ovat yhteensä?","vastaus":"187,05 €"},{"nro":8,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Nooran nettopalkka?","vastaus":"1 251,75 €"},{"nro":9,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Oletetaan, että Noora ei toimita verokorttia. Montako euroa hänen bruttopalkastaan pidätetään silloin ennakonpidätyksenä?","vastaus":"863,28 €"},{"nro":10,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Montako euroa Nooran nettopalkka on ilman verokorttia? Työeläkemaksu ja työttömyysvakuutusmaksu ovat samat kuin tehtävissä 5 ja 6.","vastaus":"460,41 €"},{"nro":11,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Oletetaan, että Nooran palkoista pidätettiin koko vuonna veroa yhteensä tehtävän 9 summa. Verotuksessa hänen koko vuoden veroksi laskettiin 60,00 €. Montako euroa hän saa veronpalautusta?","vastaus":"803,28 €"},{"nro":12,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Väitteet palkkalaskelman vähennyksistä:\n1. Lomakorvaus on osa bruttopalkkaa.\n2. Työeläkemaksu kerryttää palkansaajan omaa eläkettä.\n3. Työttömyysvakuutusmaksu peritään vasta, kun ihminen on itse työtön.\n4. Ennakonpidätys on ennakkomaksu koko vuoden verosta.\n5. Bruttopalkka on se summa, joka maksetaan työntekijän tilille.\n\nMontako väitteistä pitää paikkansa?","vastaus":3},{"nro":13,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Montako euroa Mikon kuukausipalkasta pidätetään ennakonpidätyksenä?","vastaus":"713,00 €"},{"nro":14,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Nooran serkun verokortissa on perusprosentti 5 %, tuloraja 4 000 € ja lisäprosentti 28 %. Serkulla on vuoden alusta tuloja 3 600 €. Nyt hänelle maksetaan 900 euron bruttopalkka. Montako euroa on ennakonpidätys?","vastaus":"160,00 €"},{"nro":15,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Väitteet verotuksen progressiivisuudesta:\n1. Palkankorotus pienentää aina nettopalkkaa, koska veroprosentti nousee.\n2. Progressiivisessa verotuksessa suuremmista tuloista maksetaan suurempi osuus veroa.\n3. Kokoaikatyötä tekevän veroprosentti on yleensä suurempi kuin kesätyöntekijän, jonka vuositulot ovat pienet.\n4. Jokainen maksaa tuloistaan saman prosentin veroa.\n\nMontako väitteistä pitää paikkansa?","vastaus":2},{"nro":16,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Väitteet verokortista:\n1. Verokortti toimitetaan pankkiin, joka maksaa palkan.\n2. Verohallinto laskee veroprosentin arvioitujen vuositulojen perusteella.\n3. Kun tulot muuttuvat, verokortin voi muuttaa OmaVerossa.\n4. Liikaa pidätetty vero menetetään lopullisesti.\n5. Jos työnantaja ei saa verokorttia, se pidättää palkasta 60 %.\n\nMontako väitteistä pitää paikkansa?","vastaus":3},{"nro":17,"ryhma":"verokortti","tyyppi":"sanallinen","kysymys":"Nooran palkkalaskelmassa on kolme vähennystä. Kerro jokaisen kohdalla, mihin se menee. Nimeä lisäksi kaksi asiaa, jotka rahoitetaan Nooran ennakonpidätyksellä.","vastaus":"Malliesimerkki: Ennakonpidätys menee verotukseen: se on ennakkoa koko vuoden verosta. Työeläkemaksu kartuttaa Nooran omaa työeläkettä. Työttömyysvakuutusmaksulla rahoitetaan työttömyysturvaa. Verotuloilla rahoitetaan esimerkiksi peruskouluja ja terveyskeskuksia."},{"nro":18,"ryhma":"verokortti","tyyppi":"sanallinen","kysymys":"Selitä, mitä tapahtuu, jos Noora ei toimita verokorttia työnantajalle, ja miten liikaa pidätetty vero palautuu hänelle.","vastaus":"Malliesimerkki: Ilman verokorttia työnantajan on pidätettävä palkasta 60 %, joten Nooran tilille tulee kesäkuussa vain 460,41 € eikä 1 251,75 €. Raha ei katoa: kun verotus valmistuu seuraavana vuonna, Verohallinto laskee koko vuoden veron, ja liikaa pidätetty vero palautetaan veronpalautuksena. Siihen asti raha on kuitenkin poissa käytöstä."},{"nro":19,"ryhma":"progressio","tyyppi":"sanallinen","kysymys":"Selitä Nooran ja Mikon tietojen avulla, miksi Nooran veroprosentti on pienempi kuin Mikon. Käytä sanaa progressiivinen.","vastaus":"Malliesimerkki: Suomen tuloverotus on progressiivista: mitä suuremmat tulot, sitä suurempi osuus niistä maksetaan veroa. Nooran vuositulot ovat 4 300 €, joten hänen veroprosenttinsa on 5 %. Mikon vuositulot ovat 37 200 €, ja hänen veroprosenttinsa on 23 %. Mikko maksaa siis sekä enemmän euroja (713,00 € kuukaudessa) että suuremman osuuden tuloistaan."},{"nro":20,"ryhma":"progressio","tyyppi":"sanallinen","kysymys":"Nooran kaveri sanoo: \"Älä ota lisätunteja. Jos tulosi ylittävät verokortin tulorajan, veroprosentti nousee ja käteen jää vähemmän kuin ilman lisätunteja.\" Oletetaan, että Noora tekee 20 lisätuntia ja niiden koko palkka ylittää tulorajan, jolloin siitä pidätetään lisäprosentti 28 %. Arvioi kaverin väitettä laskun avulla.","vastaus":"Malliesimerkki: Väite on väärä. Lisätunneista tulee bruttopalkkaa 20 · 11,00 € = 220,00 €. Lisäprosentti 28 % koskee vain tulorajan ylittävää osaa eli näitä lisätunteja, ei aiemmin ansaittua palkkaa. Kun lisäprosentti sekä työeläke- ja työttömyysvakuutusmaksu (8 %) vähennetään, käteen jää noin 140,80 € enemmän kuin ilman lisätunteja."}]},{"id":"B","nimi":"Koe B","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin lasku ja vastaus yksikön kanssa. Pyöristä eurot sentin tarkkuuteen. Väitetehtävissä vastaa luvulla. Tehtävissä 17–20 kirjoita kokonaisin virkkein. Henkilöt ja summat ovat keksittyjä, ja prosentit ovat tämän taidon esimerkkiprosentteja.\n\nAleksi Rinne, 18, on kesätyössä satamavarastossa. Kesäkuussa hän teki 140 tuntia työtä, ja hänen tuntipalkkansa on 10,50 €. Lomakorvaus on 9 % palkasta. Aleksin verokortin prosentti on 6 %. Työeläkemaksu on 7 % ja työttömyysvakuutusmaksu 1 %.\n\nAleksin naapuri Sari tekee kokoaikatyötä. Sarin kuukausipalkka on 2 900 €, vuositulot 34 800 € ja veroprosentti 21 %. Aleksin vuositulot ovat 4 600 €.","tehtavat":[{"nro":1,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Aleksi ansaitsi kesäkuussa ennen lomakorvausta?","vastaus":"1 470,00 €"},{"nro":2,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Aleksin lomakorvaus?","vastaus":"132,30 €"},{"nro":3,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Aleksin bruttopalkka?","vastaus":"1 602,30 €"},{"nro":4,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Aleksin palkasta pidätetään ennakonpidätyksenä?","vastaus":"96,14 €"},{"nro":5,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Aleksin työeläkemaksu?","vastaus":"112,16 €"},{"nro":6,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Aleksin työttömyysvakuutusmaksu?","vastaus":"16,02 €"},{"nro":7,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Aleksin vähennykset ovat yhteensä?","vastaus":"224,32 €"},{"nro":8,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Aleksin nettopalkka?","vastaus":"1 377,98 €"},{"nro":9,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Oletetaan, että Aleksi ei toimita verokorttia. Montako euroa hänen bruttopalkastaan pidätetään silloin ennakonpidätyksenä?","vastaus":"961,38 €"},{"nro":10,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Montako euroa Aleksin nettopalkka on ilman verokorttia? Työeläkemaksu ja työttömyysvakuutusmaksu ovat samat kuin tehtävissä 5 ja 6.","vastaus":"512,74 €"},{"nro":11,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Oletetaan, että Aleksin palkoista pidätettiin koko vuonna veroa yhteensä tehtävän 9 summa. Verotuksessa hänen koko vuoden veroksi laskettiin 75,00 €. Montako euroa hän saa veronpalautusta?","vastaus":"886,38 €"},{"nro":12,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Väitteet palkkalaskelman vähennyksistä:\n1. Lomakorvauksesta ei pidätetä veroa.\n2. Työeläkemaksu lasketaan bruttopalkasta.\n3. Ennakonpidätyksen määrä riippuu verokortin prosentista.\n4. Työttömyysvakuutusmaksu rahoittaa työttömyysturvaa.\n5. Nettopalkka on se summa, joka maksetaan työntekijän tilille.\n\nMontako väitteistä pitää paikkansa?","vastaus":"4"},{"nro":13,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Montako euroa Sarin kuukausipalkasta pidätetään ennakonpidätyksenä?","vastaus":"609,00 €"},{"nro":14,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Aleksin serkun verokortissa on perusprosentti 6 %, tuloraja 4 500 € ja lisäprosentti 30 %. Serkulla on vuoden alusta tuloja 4 100 €. Nyt hänelle maksetaan 1 000 euron bruttopalkka. Montako euroa on ennakonpidätys?","vastaus":"204,00 €"},{"nro":15,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Väitteet verotuksen progressiivisuudesta:\n1. Valtion tulovero on progressiivinen.\n2. Kun tuloraja ylittyy, lisäprosentti peritään koko vuoden tuloista.\n3. Kun tulot kasvavat, veron osuus tuloista kasvaa.\n4. Pienituloisen veroprosentti on yleensä pienempi kuin suurituloisen.\n\nMontako väitteistä pitää paikkansa?","vastaus":"3"},{"nro":16,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Väitteet verokortista:\n1. Verokortissa on perusprosentti, tuloraja ja lisäprosentti.\n2. Jos veroa pidätettiin liian vähän, erotus maksetaan jäännösverona.\n3. Liikaa pidätetty vero palautetaan, kun verotus valmistuu.\n4. Ilman verokorttia palkasta ei pidätetä veroa lainkaan.\n5. Verokortti toimitetaan työnantajalle.\n\nMontako väitteistä pitää paikkansa?","vastaus":"4"},{"nro":17,"ryhma":"verokortti","tyyppi":"sanallinen","kysymys":"Aleksin palkkalaskelmassa on kolme vähennystä. Kerro jokaisen kohdalla, mihin se menee. Nimeä lisäksi kaksi asiaa, jotka rahoitetaan Aleksin ennakonpidätyksellä.","vastaus":"Malliesimerkki: Ennakonpidätys menee verotukseen: se on ennakkoa koko vuoden verosta. Työeläkemaksu kartuttaa Aleksin omaa työeläkettä. Työttömyysvakuutusmaksulla rahoitetaan työttömyysturvaa. Verotuloilla rahoitetaan esimerkiksi peruskouluja ja terveyskeskuksia."},{"nro":18,"ryhma":"verokortti","tyyppi":"sanallinen","kysymys":"Selitä, mitä tapahtuu, jos Aleksi ei toimita verokorttia työnantajalle, ja miten liikaa pidätetty vero palautuu hänelle.","vastaus":"Malliesimerkki: Ilman verokorttia työnantajan on pidätettävä palkasta 60 %, joten Aleksin tilille tulee kesäkuussa vain 512,74 € eikä 1 377,98 €. Raha ei katoa: kun verotus valmistuu seuraavana vuonna, Verohallinto laskee koko vuoden veron, ja liikaa pidätetty vero palautetaan veronpalautuksena. Siihen asti raha on kuitenkin poissa käytöstä."},{"nro":19,"ryhma":"progressio","tyyppi":"sanallinen","kysymys":"Selitä Aleksin ja Sarin tietojen avulla, miksi Aleksin veroprosentti on pienempi kuin Sarin. Käytä sanaa progressiivinen.","vastaus":"Malliesimerkki: Suomen tuloverotus on progressiivista: mitä suuremmat tulot, sitä suurempi osuus niistä maksetaan veroa. Aleksin vuositulot ovat 4 600 €, joten hänen veroprosenttinsa on 6 %. Sarin vuositulot ovat 34 800 €, ja hänen veroprosenttinsa on 21 %. Sari maksaa siis sekä enemmän euroja (609,00 € kuukaudessa) että suuremman osuuden tuloistaan."},{"nro":20,"ryhma":"progressio","tyyppi":"sanallinen","kysymys":"Aleksin kaveri sanoo: \"Älä ota lisätunteja. Jos tulosi ylittävät verokortin tulorajan, veroprosentti nousee ja käteen jää vähemmän kuin ilman lisätunteja.\" Oletetaan, että Aleksi tekee 20 lisätuntia ja niiden koko palkka ylittää tulorajan, jolloin siitä pidätetään lisäprosentti 30 %. Arvioi kaverin väitettä laskun avulla.","vastaus":"Malliesimerkki: Väite on väärä. Lisätunneista tulee bruttopalkkaa 20 · 10,50 € = 210,00 €. Lisäprosentti 30 % koskee vain tulorajan ylittävää osaa eli näitä lisätunteja, ei aiemmin ansaittua palkkaa. Kun lisäprosentti sekä työeläke- ja työttömyysvakuutusmaksu (8 %) vähennetään, käteen jää noin 130,20 € enemmän kuin ilman lisätunteja."}]},{"id":"C","nimi":"Koe C","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin lasku ja vastaus yksikön kanssa. Pyöristä eurot sentin tarkkuuteen. Väitetehtävissä vastaa luvulla. Tehtävissä 17–20 kirjoita kokonaisin virkkein. Henkilöt ja summat ovat keksittyjä, ja prosentit ovat tämän taidon esimerkkiprosentteja.\n\nSanni Holm, 19, on kesätyössä kahvilassa. Kesäkuussa hän teki 115 tuntia työtä, ja hänen tuntipalkkansa on 12,00 €. Lomakorvaus on 9 % palkasta. Sannin verokortin prosentti on 9 %. Työeläkemaksu on 7 % ja työttömyysvakuutusmaksu 1 %.\n\nSannin naapuri Petteri tekee kokoaikatyötä. Petterin kuukausipalkka on 3 300 €, vuositulot 39 600 € ja veroprosentti 24 %. Sannin vuositulot ovat 4 800 €.","tehtavat":[{"nro":1,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Sanni ansaitsi kesäkuussa ennen lomakorvausta?","vastaus":"1 380,00 €"},{"nro":2,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Sannin lomakorvaus?","vastaus":"124,20 €"},{"nro":3,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Sannin bruttopalkka?","vastaus":"1 504,20 €"},{"nro":4,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Sannin palkasta pidätetään ennakonpidätyksenä?","vastaus":"135,38 €"},{"nro":5,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Sannin työeläkemaksu?","vastaus":"105,29 €"},{"nro":6,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Sannin työttömyysvakuutusmaksu?","vastaus":"15,04 €"},{"nro":7,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Sannin vähennykset ovat yhteensä?","vastaus":"255,71 €"},{"nro":8,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Sannin nettopalkka?","vastaus":"1 248,49 €"},{"nro":9,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Oletetaan, että Sanni ei toimita verokorttia. Montako euroa hänen bruttopalkastaan pidätetään silloin ennakonpidätyksenä?","vastaus":"902,52 €"},{"nro":10,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Montako euroa Sannin nettopalkka on ilman verokorttia? Työeläkemaksu ja työttömyysvakuutusmaksu ovat samat kuin tehtävissä 5 ja 6.","vastaus":"481,35 €"},{"nro":11,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Oletetaan, että Sannin palkoista pidätettiin koko vuonna veroa yhteensä tehtävän 9 summa. Verotuksessa hänen koko vuoden veroksi laskettiin 85,00 €. Montako euroa hän saa veronpalautusta?","vastaus":"817,52 €"},{"nro":12,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Väitteet palkkalaskelman vähennyksistä:\n1. Ennakonpidätys on työnantajan palkkio palkanmaksusta.\n2. Työeläkemaksu kartuttaa työntekijän omaa työeläkettä.\n3. Työeläkemaksu lasketaan nettopalkasta.\n4. Työttömyysvakuutusmaksulla rahoitetaan työttömyysturvaa.\n5. Ennakonpidätys on kaikilla työntekijöillä sama euromäärä.\n\nMontako väitteistä pitää paikkansa?","vastaus":"2"},{"nro":13,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Montako euroa Petterin kuukausipalkasta pidätetään ennakonpidätyksenä?","vastaus":"792,00 €"},{"nro":14,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Sannin serkun verokortissa on perusprosentti 7 %, tuloraja 5 000 € ja lisäprosentti 32 %. Serkulla on vuoden alusta tuloja 4 300 €. Nyt hänelle maksetaan 1 100 euron bruttopalkka. Montako euroa on ennakonpidätys?","vastaus":"177,00 €"},{"nro":15,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Väitteet verotuksen progressiivisuudesta:\n1. Progressiivisuus tarkoittaa, että vero kasvaa joka vuosi.\n2. Progressiivinen verotus tasaa tuloeroja.\n3. Suurempituloinen maksaa tuloistaan suuremman osuuden veroa.\n4. Palkankorotuksen jälkeen käteen jää aina vähemmän kuin ennen.\n\nMontako väitteistä pitää paikkansa?","vastaus":2},{"nro":16,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Väitteet verokortista:\n1. Alle kuukauden kesätyössä verokorttia ei tarvita.\n2. Ilman verokorttia työnantaja pidättää 60 % palkasta.\n3. Liian pieni pidätys annetaan anteeksi, eikä sitä tarvitse maksaa.\n4. Ilman verokorttia pidätetty 60 % on lopullinen vero.\n5. Verokortin prosentti määräytyy arvioitujen vuositulojen mukaan.\n\nMontako väitteistä pitää paikkansa?","vastaus":"2"},{"nro":17,"ryhma":"verokortti","tyyppi":"sanallinen","kysymys":"Sannin palkkalaskelmassa on kolme vähennystä. Kerro jokaisen kohdalla, mihin se menee. Nimeä lisäksi kaksi asiaa, jotka rahoitetaan Sannin ennakonpidätyksellä.","vastaus":"Malliesimerkki: Ennakonpidätys menee verotukseen: se on ennakkoa koko vuoden verosta. Työeläkemaksu kartuttaa Sannin omaa työeläkettä. Työttömyysvakuutusmaksulla rahoitetaan työttömyysturvaa. Verotuloilla rahoitetaan esimerkiksi peruskouluja ja terveyskeskuksia."},{"nro":18,"ryhma":"verokortti","tyyppi":"sanallinen","kysymys":"Selitä, mitä tapahtuu, jos Sanni ei toimita verokorttia työnantajalle, ja miten liikaa pidätetty vero palautuu hänelle.","vastaus":"Malliesimerkki: Ilman verokorttia työnantajan on pidätettävä palkasta 60 %, joten Sannin tilille tulee kesäkuussa vain 481,35 € eikä 1 248,49 €. Raha ei katoa: kun verotus valmistuu seuraavana vuonna, Verohallinto laskee koko vuoden veron, ja liikaa pidätetty vero palautetaan veronpalautuksena. Siihen asti raha on kuitenkin poissa käytöstä."},{"nro":19,"ryhma":"progressio","tyyppi":"sanallinen","kysymys":"Selitä Sannin ja Petterin tietojen avulla, miksi Sannin veroprosentti on pienempi kuin Petterin. Käytä sanaa progressiivinen.","vastaus":"Malliesimerkki: Suomen tuloverotus on progressiivista: mitä suuremmat tulot, sitä suurempi osuus niistä maksetaan veroa. Sannin vuositulot ovat 4 800 €, joten hänen veroprosenttinsa on 9 %. Petterin vuositulot ovat 39 600 €, ja hänen veroprosenttinsa on 24 %. Petteri maksaa siis sekä enemmän euroja (792,00 € kuukaudessa) että suuremman osuuden tuloistaan."},{"nro":20,"ryhma":"progressio","tyyppi":"sanallinen","kysymys":"Sannin kaveri sanoo: \"Älä ota lisätunteja. Jos tulosi ylittävät verokortin tulorajan, veroprosentti nousee ja käteen jää vähemmän kuin ilman lisätunteja.\" Oletetaan, että Sanni tekee 20 lisätuntia ja niiden koko palkka ylittää tulorajan, jolloin siitä pidätetään lisäprosentti 32 %. Arvioi kaverin väitettä laskun avulla.","vastaus":"Malliesimerkki: Väite on väärä. Lisätunneista tulee bruttopalkkaa 20 · 12,00 € = 240,00 €. Lisäprosentti 32 % koskee vain tulorajan ylittävää osaa eli näitä lisätunteja, ei aiemmin ansaittua palkkaa. Kun lisäprosentti sekä työeläke- ja työttömyysvakuutusmaksu (8 %) vähennetään, käteen jää noin 144,00 € enemmän kuin ilman lisätunteja."}]},{"id":"D","nimi":"Koe D","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin lasku ja vastaus yksikön kanssa. Pyöristä eurot sentin tarkkuuteen. Väitetehtävissä vastaa luvulla. Tehtävissä 17–20 kirjoita kokonaisin virkkein. Henkilöt ja summat ovat keksittyjä, ja prosentit ovat tämän taidon esimerkkiprosentteja.\n\nJoel Virta, 18, on kesätyössä huoltoasemalla. Kesäkuussa hän teki 130 tuntia työtä, ja hänen tuntipalkkansa on 11,50 €. Lomakorvaus on 9 % palkasta. Joelin verokortin prosentti on 4 %. Työeläkemaksu on 7 % ja työttömyysvakuutusmaksu 1 %.\n\nJoelin naapuri Riikka tekee kokoaikatyötä. Riikan kuukausipalkka on 3 000 €, vuositulot 36 000 € ja veroprosentti 22 %. Joelin vuositulot ovat 4 100 €.","tehtavat":[{"nro":1,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Joel ansaitsi kesäkuussa ennen lomakorvausta?","vastaus":"1 495,00 €"},{"nro":2,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Joelin lomakorvaus?","vastaus":"134,55 €"},{"nro":3,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Joelin bruttopalkka?","vastaus":"1 629,55 €"},{"nro":4,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Joelin palkasta pidätetään ennakonpidätyksenä?","vastaus":"65,18 €"},{"nro":5,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Joelin työeläkemaksu?","vastaus":"114,07 €"},{"nro":6,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Joelin työttömyysvakuutusmaksu?","vastaus":"16,30 €"},{"nro":7,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Joelin vähennykset ovat yhteensä?","vastaus":"195,55 €"},{"nro":8,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Joelin nettopalkka?","vastaus":"1 434,00 €"},{"nro":9,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Oletetaan, että Joel ei toimita verokorttia. Montako euroa hänen bruttopalkastaan pidätetään silloin ennakonpidätyksenä?","vastaus":"977,73 €"},{"nro":10,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Montako euroa Joelin nettopalkka on ilman verokorttia? Työeläkemaksu ja työttömyysvakuutusmaksu ovat samat kuin tehtävissä 5 ja 6.","vastaus":"521,45 €"},{"nro":11,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Oletetaan, että Joelin palkoista pidätettiin koko vuonna veroa yhteensä tehtävän 9 summa. Verotuksessa hänen koko vuoden veroksi laskettiin 55,00 €. Montako euroa hän saa veronpalautusta?","vastaus":"922,73 €"},{"nro":12,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Väitteet palkkalaskelman vähennyksistä:\n1. Ennakonpidätys lasketaan verokortin prosentilla.\n2. Lomakorvaus lasketaan mukaan bruttopalkkaan.\n3. Työttömyysvakuutusmaksu maksetaan vain työttömänä ollessa.\n4. Nettopalkka saadaan, kun bruttopalkasta vähennetään vähennykset.\n5. Työeläkemaksu käytetään kunnan palveluihin.\n\nMontako väitteistä pitää paikkansa?","vastaus":3},{"nro":13,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Montako euroa Riikan kuukausipalkasta pidätetään ennakonpidätyksenä?","vastaus":"660,00 €"},{"nro":14,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Joelin serkun verokortissa on perusprosentti 4 %, tuloraja 3 800 € ja lisäprosentti 27 %. Serkulla on vuoden alusta tuloja 3 300 €. Nyt hänelle maksetaan 900 euron bruttopalkka. Montako euroa on ennakonpidätys?","vastaus":"128,00 €"},{"nro":15,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Väitteet verotuksen progressiivisuudesta:\n1. Tulojen kasvaessa myös veron osuus tuloista kasvaa.\n2. Palkankorotus pienentää käteen jäävää rahaa, koska veroprosentti nousee.\n3. Kaikkien veroprosentti on sama tuloista riippumatta.\n4. Lisäprosentti koskee koko vuoden tuloja, jos tuloraja ylittyy.\n\nMontako väitteistä pitää paikkansa?","vastaus":"1"},{"nro":16,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Väitteet verokortista:\n1. Jos verokortti puuttuu, veroa ei pidätetä.\n2. Verokortissa on tuloraja, jonka ylittävästä osasta pidätetään lisäprosentin mukaan.\n3. Verotuksen valmistuttua liika pidätys maksetaan takaisin.\n4. Verokortti toimitetaan Verohallinnolle eikä työnantajalle.\n5. Jos tulot muuttuvat, voi hakea muutosverokortin.\n\nMontako väitteistä pitää paikkansa?","vastaus":3},{"nro":17,"ryhma":"verokortti","tyyppi":"sanallinen","kysymys":"Joelin palkkalaskelmassa on kolme vähennystä. Kerro jokaisen kohdalla, mihin se menee. Nimeä lisäksi kaksi asiaa, jotka rahoitetaan Joelin ennakonpidätyksellä.","vastaus":"Malliesimerkki: Ennakonpidätys menee verotukseen: se on ennakkoa koko vuoden verosta. Työeläkemaksu kartuttaa Joelin omaa työeläkettä. Työttömyysvakuutusmaksulla rahoitetaan työttömyysturvaa. Verotuloilla rahoitetaan esimerkiksi peruskouluja ja terveyskeskuksia."},{"nro":18,"ryhma":"verokortti","tyyppi":"sanallinen","kysymys":"Selitä, mitä tapahtuu, jos Joel ei toimita verokorttia työnantajalle, ja miten liikaa pidätetty vero palautuu hänelle.","vastaus":"Malliesimerkki: Ilman verokorttia työnantajan on pidätettävä palkasta 60 %, joten Joelin tilille tulee kesäkuussa vain 521,45 € eikä 1 434,00 €. Raha ei katoa: kun verotus valmistuu seuraavana vuonna, Verohallinto laskee koko vuoden veron, ja liikaa pidätetty vero palautetaan veronpalautuksena. Siihen asti raha on kuitenkin poissa käytöstä."},{"nro":19,"ryhma":"progressio","tyyppi":"sanallinen","kysymys":"Selitä Joelin ja Riikan tietojen avulla, miksi Joelin veroprosentti on pienempi kuin Riikan. Käytä sanaa progressiivinen.","vastaus":"Malliesimerkki: Suomen tuloverotus on progressiivista: mitä suuremmat tulot, sitä suurempi osuus niistä maksetaan veroa. Joelin vuositulot ovat 4 100 €, joten hänen veroprosenttinsa on 4 %. Riikan vuositulot ovat 36 000 €, ja hänen veroprosenttinsa on 22 %. Riikka maksaa siis sekä enemmän euroja (660,00 € kuukaudessa) että suuremman osuuden tuloistaan."},{"nro":20,"ryhma":"progressio","tyyppi":"sanallinen","kysymys":"Joelin kaveri sanoo: \"Älä ota lisätunteja. Jos tulosi ylittävät verokortin tulorajan, veroprosentti nousee ja käteen jää vähemmän kuin ilman lisätunteja.\" Oletetaan, että Joel tekee 20 lisätuntia ja niiden koko palkka ylittää tulorajan, jolloin siitä pidätetään lisäprosentti 27 %. Arvioi kaverin väitettä laskun avulla.","vastaus":"Malliesimerkki: Väite on väärä. Lisätunneista tulee bruttopalkkaa 20 · 11,50 € = 230,00 €. Lisäprosentti 27 % koskee vain tulorajan ylittävää osaa eli näitä lisätunteja, ei aiemmin ansaittua palkkaa. Kun lisäprosentti sekä työeläke- ja työttömyysvakuutusmaksu (8 %) vähennetään, käteen jää noin 149,50 € enemmän kuin ilman lisätunteja."}]},{"id":"E","nimi":"Koe E","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin lasku ja vastaus yksikön kanssa. Pyöristä eurot sentin tarkkuuteen. Väitetehtävissä vastaa luvulla. Tehtävissä 17–20 kirjoita kokonaisin virkkein. Henkilöt ja summat ovat keksittyjä, ja prosentit ovat tämän taidon esimerkkiprosentteja.\n\nElla Mäkelä, 19, on kesätyössä kaupan kassalla. Kesäkuussa hän teki 150 tuntia työtä, ja hänen tuntipalkkansa on 10,80 €. Lomakorvaus on 9 % palkasta. Ellan verokortin prosentti on 6 %. Työeläkemaksu on 7 % ja työttömyysvakuutusmaksu 1 %.\n\nEllan naapuri Antti tekee kokoaikatyötä. Antin kuukausipalkka on 3 200 €, vuositulot 38 400 € ja veroprosentti 23 %. Ellan vuositulot ovat 5 000 €.","tehtavat":[{"nro":1,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Ella ansaitsi kesäkuussa ennen lomakorvausta?","vastaus":"1 620,00 €"},{"nro":2,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Ellan lomakorvaus?","vastaus":"145,80 €"},{"nro":3,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Ellan bruttopalkka?","vastaus":"1 765,80 €"},{"nro":4,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Ellan palkasta pidätetään ennakonpidätyksenä?","vastaus":"105,95 €"},{"nro":5,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Ellan työeläkemaksu?","vastaus":"123,61 €"},{"nro":6,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Ellan työttömyysvakuutusmaksu?","vastaus":"17,66 €"},{"nro":7,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa Ellan vähennykset ovat yhteensä?","vastaus":"247,22 €"},{"nro":8,"ryhma":"laskelma","tyyppi":"lasku","kysymys":"Montako euroa on Ellan nettopalkka?","vastaus":"1 518,58 €"},{"nro":9,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Oletetaan, että Ella ei toimita verokorttia. Montako euroa hänen bruttopalkastaan pidätetään silloin ennakonpidätyksenä?","vastaus":"1 059,48 €"},{"nro":10,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Montako euroa Ellan nettopalkka on ilman verokorttia? Työeläkemaksu ja työttömyysvakuutusmaksu ovat samat kuin tehtävissä 5 ja 6.","vastaus":"565,05 €"},{"nro":11,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Oletetaan, että Ellan palkoista pidätettiin koko vuonna veroa yhteensä tehtävän 9 summa. Verotuksessa hänen koko vuoden veroksi laskettiin 80,00 €. Montako euroa hän saa veronpalautusta?","vastaus":"979,48 €"},{"nro":12,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Väitteet palkkalaskelman vähennyksistä:\n1. Ennakonpidätys on ennakkoa vuoden lopullisesta verosta.\n2. Työttömyysvakuutusmaksu rahoittaa työttömyysturvaa.\n3. Bruttopalkkaan lasketaan kaikki ansiot ennen vähennyksiä.\n4. Työeläkemaksusta kertyy palkansaajalle omaa eläkettä.\n5. Ennakonpidätys on palkkio, jonka työnantaja pitää itsellään.\n\nMontako väitteistä pitää paikkansa?","vastaus":"4"},{"nro":13,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Montako euroa Antin kuukausipalkasta pidätetään ennakonpidätyksenä?","vastaus":"736,00 €"},{"nro":14,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Ellan serkun verokortissa on perusprosentti 6 %, tuloraja 4 800 € ja lisäprosentti 29 %. Serkulla on vuoden alusta tuloja 4 200 €. Nyt hänelle maksetaan 1 000 euron bruttopalkka. Montako euroa on ennakonpidätys?","vastaus":"152,00 €"},{"nro":15,"ryhma":"progressio","tyyppi":"lasku","kysymys":"Väitteet verotuksen progressiivisuudesta:\n1. Progressiivisuus tarkoittaa, että veroprosentti nousee joka vuosi.\n2. Progressiivinen verotus kaventaa tuloeroja.\n3. Kesätyöntekijän, jonka vuositulot ovat pienet, veroprosentti on yleensä pienempi kuin kokoaikatyötä tekevän.\n4. Suurituloinen maksaa tuloistaan suuremman osuuden veroa kuin pienituloinen.\n\nMontako väitteistä pitää paikkansa?","vastaus":"3"},{"nro":16,"ryhma":"verokortti","tyyppi":"lasku","kysymys":"Väitteet verokortista:\n1. 60 %:n pidätys on lopullinen, eikä siitä palaudu mitään.\n2. Veroprosentti lasketaan sen mukaan, paljonko arvioi ansaitsevansa vuodessa.\n3. Ilman verokorttia pidätys on 60 % palkasta.\n4. Jäännösveroa maksetaan, jos veroa pidätettiin liikaa.\n5. Kaikilla on sama veroprosentti.\n\nMontako väitteistä pitää paikkansa?","vastaus":"2"},{"nro":17,"ryhma":"verokortti","tyyppi":"sanallinen","kysymys":"Ellan palkkalaskelmassa on kolme vähennystä. Kerro jokaisen kohdalla, mihin se menee. Nimeä lisäksi kaksi asiaa, jotka rahoitetaan Ellan ennakonpidätyksellä.","vastaus":"Malliesimerkki: Ennakonpidätys menee verotukseen: se on ennakkoa koko vuoden verosta. Työeläkemaksu kartuttaa Ellan omaa työeläkettä. Työttömyysvakuutusmaksulla rahoitetaan työttömyysturvaa. Verotuloilla rahoitetaan esimerkiksi peruskouluja ja terveyskeskuksia."},{"nro":18,"ryhma":"verokortti","tyyppi":"sanallinen","kysymys":"Selitä, mitä tapahtuu, jos Ella ei toimita verokorttia työnantajalle, ja miten liikaa pidätetty vero palautuu hänelle.","vastaus":"Malliesimerkki: Ilman verokorttia työnantajan on pidätettävä palkasta 60 %, joten Ellan tilille tulee kesäkuussa vain 565,05 € eikä 1 518,58 €. Raha ei katoa: kun verotus valmistuu seuraavana vuonna, Verohallinto laskee koko vuoden veron, ja liikaa pidätetty vero palautetaan veronpalautuksena. Siihen asti raha on kuitenkin poissa käytöstä."},{"nro":19,"ryhma":"progressio","tyyppi":"sanallinen","kysymys":"Selitä Ellan ja Antin tietojen avulla, miksi Ellan veroprosentti on pienempi kuin Antin. Käytä sanaa progressiivinen.","vastaus":"Malliesimerkki: Suomen tuloverotus on progressiivista: mitä suuremmat tulot, sitä suurempi osuus niistä maksetaan veroa. Ellan vuositulot ovat 5 000 €, joten hänen veroprosenttinsa on 6 %. Antin vuositulot ovat 38 400 €, ja hänen veroprosenttinsa on 23 %. Antti maksaa siis sekä enemmän euroja (736,00 € kuukaudessa) että suuremman osuuden tuloistaan."},{"nro":20,"ryhma":"progressio","tyyppi":"sanallinen","kysymys":"Ellan kaveri sanoo: \"Älä ota lisätunteja. Jos tulosi ylittävät verokortin tulorajan, veroprosentti nousee ja käteen jää vähemmän kuin ilman lisätunteja.\" Oletetaan, että Ella tekee 20 lisätuntia ja niiden koko palkka ylittää tulorajan, jolloin siitä pidätetään lisäprosentti 29 %. Arvioi kaverin väitettä laskun avulla.","vastaus":"Malliesimerkki: Väite on väärä. Lisätunneista tulee bruttopalkkaa 20 · 10,80 € = 216,00 €. Lisäprosentti 29 % koskee vain tulorajan ylittävää osaa eli näitä lisätunteja, ei aiemmin ansaittua palkkaa. Kun lisäprosentti sekä työeläke- ja työttömyysvakuutusmaksu (8 %) vähennetään, käteen jää noin 136,08 € enemmän kuin ilman lisätunteja."}]}],"tulostus":{"sivuja":6,"sarakkeita":2,"sanalliset_sarakkeita":1,"apuviivoja":6,"sivunvaihto_ennen":17},"opettajalle":{"kesto":"3 · 45 min","huomiot":["Muoto: koeperustainen (kartan näyttö: \"Paperikoe, laskin sallittu\"). Laskelman rivit, vähennysten kohteet, verokortin säännöt ja lisäprosentti ovat yksikäsitteisesti tarkistettavia (tehtävät 1–16); verokortin merkitys, progressiivisuuden selitys ja rahoituskohteet ovat lyhyitä kirjoitettuja vastauksia (17–20). Koe A on kartan Noora Lehdon tilanne (120 h, 11 €/h); B–E ovat rinnakkaisia: sama rakenne, samat ansat, eri henkilöt ja luvut.","Mittaritehtävät: 8, 17, 18 ja 19. Tehtävä 8 on oikein, kun nettopalkka on oikein sentilleen (pyöristysero enintään 0,01 € hyväksytään); se vaatii, että bruttopalkka ja kaikki kolme vähennystä on laskettu oikein. Tehtävä 17 on oikein, kun kaikki kolme vähennystä on yhdistetty oikeaan kohteeseen (ennakonpidätys → verotus, työeläkemaksu → oma eläke, työttömyysvakuutusmaksu → työttömyysturva) ja kaksi rahoituskohdetta on asiallisia julkisia palveluja tai tehtäviä (esim. koulu, terveydenhuolto, poliisi, tiet, kirjasto, puolustus). Tehtävä 18 on oikein, kun vastauksessa on 60 %:n pidätys ja se, että liika palautuu verotuksen valmistuttua (veronpalautus). Tehtävä 19 on oikein, kun progressiivisuus on selitetty niin, että suuremmista tuloista maksetaan suurempi osuus (ei pelkästään \"enemmän euroja\"), ja vastaus nojaa annettuihin tuloihin tai prosentteihin.","Taito on osattu, kun vähintään 16/20 on oikein ja mittaritehtävät ovat oikein. Laskutehtävissä 4–7 ja 10 hyväksytään vastaus, joka on laskettu oikein oppilaan oman (väärän) tehtävän 3 bruttopalkan pohjalta, koska kartta mittaa vähennysten laskutavan; tehtävä 8 vaatii oikean luvun. Jos oppilas laskee vähennykset peräkkäin (ansa 1), tehtävät 5–8 ovat väärin.","Tehtävän 20 kriteeri: väite todetaan vääräksi ja perustelu näyttää, että lisäprosentti koskee vain tulorajan ylittävää osaa ja että lisätunneista jää käteen rahaa. Sentin tarkkuutta ei vaadita. Tehtävä ei ole mittari, mutta se mittaa kartan progressiivisuuskriteerin tavallisinta väärinkäsitystä.","Väitetehtävien avaimet (oikeat väitteet): A: 12 → [1, 2, 4], 15 → [2, 3], 16 → [2, 3, 5]; B: 12 → [2, 3, 4, 5], 15 → [1, 3, 4], 16 → [1, 2, 3, 5]; C: 12 → [2, 4], 15 → [2, 3], 16 → [2, 5]; D: 12 → [1, 2, 4], 15 → [1], 16 → [2, 3, 5]; E: 12 → [1, 2, 3, 4], 15 → [2, 3, 4], 16 → [2, 3]. Oikeiden väitteiden määrä vaihtelee versioittain tarkoituksella.","Sanalliset tehtävät 17–20: hyväksytään mikä tahansa oikea muotoilu, ei vain mallivastauksen sanamuoto.","Esimerkkiprosentit: työeläkemaksu 7 %, työttömyysvakuutusmaksu 1 % ja lomakorvaus 9 % ovat tämän taidon pyöristettyjä esimerkkejä (kartan mukaan opettaja päivittää prosentit ajantasaisiksi). Jos vaihdat prosentit ajantasaisiin (palkansaajan työeläkemaksu https://www.tyoelake.fi, työttömyysvakuutusmaksu https://www.tyollisyysrahasto.fi), laske avain uudelleen kaikista viidestä versiosta ja muuta myös oppilaan sivun esimerkkiä. Keksityt veroprosentit eivät vastaa todellista verotusta: todellisuudessa hyvin pienistä vuosituloista ei välttämättä pidätetä veroa lainkaan.","Tarkistettavat asiatiedot (lähteet https://www.vero.fi/henkiloasiakkaat/verokortti-ja-veroilmoitus/verokortti/ ja https://www.vero.fi): 60 %:n pidätys ilman verokorttia; verokortin rakenne (perusprosentti, tuloraja, lisäprosentti); muutosverokortti OmaVerossa; veronpalautus ja jäännösvero verotuksen valmistuttua; ennakonpidätykseen sisältyvät sairausvakuutusmaksut. Lomakorvaus 9 % vastaa vuosilomalain korvausta lyhyessä työsuhteessa, jossa ei ansaita lomapäiviä (vuosilomalaki 16 §, https://www.finlex.fi); työehtosopimus voi määrätä toisin, ja jos työsuhde on jatkunut yli vuoden, korvaus on suurempi. Kartan maininta, että työttömyysvakuutusmaksu peritään vasta 18 vuotta täyttäneeltä, kannattaa tarkistaa vuoden säännöistä (https://www.tyollisyysrahasto.fi); materiaalin kaikki henkilöt ovat 18–19-vuotiaita, joten ikäraja ei vaikuta avaimeen.","Rajaus: taito ei käsittele työnantajan sivukuluja, verovähennyksiä eikä ammattiliiton jäsenmaksua, vaikka ne voivat näkyä oikeassa palkkalaskelmassa. Jos oppilas kysyy, kerro, että jäsenmaksu ei ole veroa eikä vakuutusmaksu. Veroeuron jakautumista kunnalle, valtiolle ja hyvinvointialueille käsiteltiin 6. luokalla (YH6-TAL-04); tässä riittää, että ennakonpidätys on veroa ja sillä rahoitetaan yhteisiä palveluja. Lukujen prosenttilaskut nojaavat 8. luokan taitoon MAT8-PRO-02.","Älä kysy oppilaan omista tai perheen tuloista, verokortista tai veroista. Kaikki harjoittelu tehdään keksityillä henkilöillä.","Kokeen sivumäärä on arvio; mitataan rakennuksen jälkeen."]},"tuntirunko":{"kesto":"3 · 45 min","sanottava_aaneen":"Bruttopalkka on kaikki ansaittu, nettopalkka se, mikä tulee tilille. Jokainen vähennys lasketaan bruttopalkasta, ja jokaisella on oma kohteensa: vero yhteisiin palveluihin, työeläkemaksu omaan eläkkeeseen, työttömyysvakuutusmaksu työttömyysturvaan. Verokortti kannattaa viedä, koska ilman sitä pidätetään 60 prosenttia.","vaiheet":[{"aika":"10 min","otsikko":"Aloitus (1. tunti)","sisalto":"Näytä johdannon kaksi lukua: 1 308,00 € ja 1 098,72 €. Kysy: mihin erotus meni? Kerää arvaukset taululle ja palaa niihin tunnin lopussa."},{"aika":"20 min","otsikko":"Palkkalaskelma riviltä riville","sisalto":"Käy läpi kappale Bruttopalkka ja taulukko Veetin palkkalaskelma. Laskekaa rivit yhdessä laskimella. Pysähdy ansaan 1: laskekaa työeläkemaksu väärin ja oikein ja verratkaa."},{"aika":"15 min","otsikko":"Harjoittelu","sisalto":"Harjoitusryhmä 1 (H01–H08) pareittain, jokainen laskee itse. Pysähdy tehtävään H07: tarkistakaa, että nettopalkka on yli puolet bruttopalkasta."},{"aika":"15 min","otsikko":"Vähennysten kohteet (2. tunti)","sisalto":"Kuva Mihin vähennykset menevät. Kysy jokaisesta vähennyksestä: kenen hyväksi raha käytetään? Korosta ansaa 4: vain ennakonpidätys on veroa."},{"aika":"15 min","otsikko":"Verokortti","sisalto":"Kappale Verokortti. Laskekaa Veetin palkka ilman verokorttia (784,80 € pidätystä). Kysy: menettääkö Veeti rahan? Mitä hän ei voi tehdä kesällä, jos raha palautuu vasta seuraavana vuonna?"},{"aika":"15 min","otsikko":"Harjoittelu","sisalto":"Harjoitusryhmä 2 (H09–H14). Pysähdy tehtäviin H11 ja H12: veronpalautus ja jäännösvero."},{"aika":"20 min","otsikko":"Progressiivisuus (3. tunti)","sisalto":"Kappale ja kuva Perusprosentti ja lisäprosentti. Laskekaa yhdessä 190 €. Keskustelkaa ansan 3 väitteestä \"lisätunneista jää vähemmän\" ja laskekaa, paljonko lisätunneista jää. Harjoitusryhmä 3 (H15–H20)."},{"aika":"25 min","otsikko":"Näyttö","sisalto":"Paperikoe (versio A–E), laskin sallittu. Muistuta kokeen ohjeesta: laskut näkyviin, eurot sentin tarkkuuteen, tehtävissä 17–20 kokonaiset virkkeet."}],"tarvikkeet":"Laskimet. Oppilaan sivu laitteelta tai tulostettuna. Tulostetut kokeet A–E."},"virhesanakirja":[{"virhe":"Laskee vähennykset peräkkäin: työeläkemaksun ennakonpidätyksen jälkeen jääneestä summasta","tehtava":"vähennykset (H07, H08, kokeen tehtävät 5–8)","mita_kertoo":"Oppilas ei vielä hahmota, että kaikilla vähennyksillä on sama laskentapohja (ansa 1).","mita_tehda":"Kirjoita taululle bruttopalkka ja sen alle kolme nuolta, joista jokainen lähtee samasta luvusta. Laske Veetin työeläkemaksu molemmilla tavoilla ja vertaa."},{"virhe":"Jättää lomakorvauksen tai lisät pois bruttopalkasta","tehtava":"bruttopalkka (H03, kokeen tehtävät 2–3)","mita_kertoo":"Oppilas pitää bruttopalkkana vain tunnit kertaa tuntipalkka.","mita_tehda":"Pyydä luettelemaan kaikki ansiorivit ennen vähennyksiä. Määritelmä: bruttopalkka = kaikki ansiot."},{"virhe":"Sanoo, että työeläkemaksu tai työttömyysvakuutusmaksu on veroa tai menee kunnalle","tehtava":"vähennysten kohteet (H13, kokeen tehtävät 12 ja 17)","mita_kertoo":"Oppilas pitää kaikkia vähennyksiä yhtenä veroeränä (ansa 4).","mita_tehda":"Palaa kuvaan Mihin vähennykset menevät. Kysy jokaisesta: kuka hyötyy tästä rahasta ja milloin?"},{"virhe":"Uskoo, että ilman verokorttia veroa ei pidätetä tai että 60 % menetetään lopullisesti","tehtava":"verokortti (H09–H11, H14, kokeen tehtävät 9–11, 16 ja 18)","mita_kertoo":"Oppilas ei erota ennakonpidätystä lopullisesta verosta (ansa 2).","mita_tehda":"Piirrä aikajana: palkka kesällä → pidätys → verotus valmistuu seuraavana vuonna → palautus tai jäännösvero. Kysy: kumpi on lopullinen vero?"},{"virhe":"Laskee lisäprosentin koko palkasta tai koko vuoden tuloista","tehtava":"tuloraja (H15, kokeen tehtävät 14 ja 20)","mita_kertoo":"Oppilas ei vielä jaa palkkaa tulorajan alle ja yli jäävään osaan.","mita_tehda":"Käytä kuvaa Perusprosentti ja lisäprosentti. Pyydä ensin laskemaan, montako euroa mahtuu tulorajaan, ja vasta sitten kertomaan prosenteilla."},{"virhe":"Selittää progressiivisuuden pelkästään niin, että rikkaat maksavat enemmän euroja","tehtava":"progressiivisuus (H18, kokeen tehtävät 15 ja 19)","mita_kertoo":"Oppilas sekoittaa veron määrän ja veron osuuden; tasaverossakin suurituloinen maksaa enemmän euroja.","mita_tehda":"Vertaa kahta laskua: 10 % sekä 1 000 eurosta että 3 000 eurosta ja sitten 8 % ja 24 %. Kysy: kummassa osuus muuttuu?"}],"huoltajalle":{"mista_on_kyse":"Nuori oppii lukemaan palkkalaskelman: mikä on bruttopalkka ja nettopalkka, mitä ennakonpidätys, työeläkemaksu ja työttömyysvakuutusmaksu ovat ja mihin ne menevät. Hän oppii myös, miksi verokortti toimitetaan työnantajalle ja mitä progressiivinen verotus tarkoittaa. Harjoittelu tehdään keksityillä henkilöillä ja esimerkkiprosenteilla. Perheen tuloista tai veroista ei kysytä.","kotona":["Kysy nuorelta: jos kesätyön palkkalaskelmassa lukee ylhäällä 1 300 € ja alhaalla 1 100 €, mihin erotus menee?","Kysy: mitä tapahtuu, jos kesätyöpaikalle ei vie verokorttia? Saako rahat takaisin, ja milloin?","Jos nuori on menossa kesätöihin, voitte katsoa yhdessä Verohallinnon sivuilta, miten nuoren verokortti haetaan ja toimitetaan työnantajalle.","Omaa palkkaa, palkkalaskelmaa tai perheen veroja ei tarvitse näyttää. Taito harjoitellaan keksityillä esimerkeillä."],"milloin_huolestua":"Jos nuori ei harjoittelun jälkeenkään erota bruttopalkkaa nettopalkasta tai pitää kaikkia vähennyksiä samana verona, kerro siitä opettajalle. Laskimen käyttöä prosenttilaskuissa voi harjoitella kotona millä tahansa keksityllä luvulla."},"ulkoiset":{},"valmis_teksti":"Osaat purkaa palkkalaskelman: lasket brutto- ja nettopalkan, tiedät, mihin jokainen vähennys menee, miksi verokortti viedään työnantajalle ja miksi suuremmista tuloista maksetaan suurempi osuus veroa. Kun ensimmäinen palkkalaskelmasi tulee, osaat lukea sen."};
+/* Kokeen osio-otsikot: ryhmanimet on kirjoitettu nimenomaan koetta varten
+   (esim. "Laske ilman sulkeita"), harjoitusryhmien nimet ovat oppilaan sivun
+   otsikoita ja toimivat varalla. Näyttötaidoilla kumpaakaan ei ole. */
+const RN = Object.assign(
+  Object.fromEntries((D.harjoitusryhmat||[]).map(r=>[r.id, r.nimi])),
+  D.ryhmanimet || {});
+
+document.getElementById("eyebrow").textContent = D.eyebrow + " · " + D.tavoite_id + " · opettajan sivu";
+document.getElementById("otsikko").textContent = D.otsikko;
+document.getElementById("johdanto").textContent =
+  D.kuvaus + " Tällä sivulla on tuntirunko, arviointikriteerit ja virheiden sanakirja" +
+  (D.kokeet && D.kokeet.length ? ", sekä " + D.kokeet.length + " tulostettavaa koetta vastausavaimineen."
+   : D.lukukokeet ? ", sekä " + D.lukukokeet.tekstit.length + " tulostettavaa lukutekstiä ja kirjauslomake."
+   : ". Tämä taito arvioidaan tekemällä, ei paperikokeella — koe-osiota ei siksi ole.") +
+  " Oppilas ei näe tätä sivua.";
+const ol=document.getElementById("oppilaslinkki");
+if(D.oppilas_url) ol.href=D.oppilas_url; else ol.remove();
+
+/* tuntirunko */
+(function(){ const k = String(D.tuntirunko.kesto); const m = k.match(/^(\d+)\s*·/);
+  const sanat = {2:"Kaksi",3:"Kolme",4:"Neljä",5:"Viisi"};
+  document.getElementById("kesto").textContent = m ? (sanat[m[1]] || m[1]) + " oppituntia, " + k + "." : "Yksi oppitunti, " + k + "."; })();
+
+const huomiot = (D.opettajalle && D.opettajalle.huomiot) || [];
+if(huomiot.length){
+  document.getElementById("opeHuomiot").innerHTML = huomiot.map(h=>`<li>${h}</li>`).join("");
+} else {
+  document.getElementById("huomiotlohko").style.display = "none";
+}
+document.getElementById("sanottava").textContent = D.tuntirunko.sanottava_aaneen;
+document.getElementById("vaiheet").innerHTML = D.tuntirunko.vaiheet.map(v=>
+  `<div class="vaihe"><span class="aika">${v.aika}</span>
+   <div><h4>${v.otsikko}</h4><p>${v.sisalto}</p></div></div>`).join("");
+document.getElementById("tarvikkeet").textContent = "Tarvikkeet: " + D.tuntirunko.tarvikkeet;
+
+/* kriteerit */
+document.getElementById("naytto").textContent = D.naytto;
+document.getElementById("osaakun").textContent = D.osaa_kun;
+document.getElementById("ops").textContent =
+  `Perusteiden tavoitteet ${D.ops.T.join(", ")} · sisältöalueet ${D.ops.S.join(", ")}`;
+
+/* virhesanakirja (kirjallisissa taidoissa) tai havainnointikriteerit (näyttötaidoissa) */
+if(D.havainnointikriteerit && D.havainnointikriteerit.length){
+  document.getElementById("virheotsikko").textContent = "Havainnointikriteerit";
+  document.getElementById("virheohje").textContent =
+    "Tätä taitoa ei arvioida paperikokeella vaan tekemällä. Nämä ovat kohdat, joita opettaja tarkkailee suorituksen aikana.";
+  document.getElementById("virheet").innerHTML = D.havainnointikriteerit.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+} else {
+  document.getElementById("virheet").innerHTML = D.virhesanakirja.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+}
+
+/* kokeet */
+const TUL = Object.assign(
+  {sarakkeita:2, sanalliset_sarakkeita:2, apuviivoja:1, sivuja:1, sivunvaihto_ennen:null}, D.tulostus||{});
+const VIIVAT = "<i></i>".repeat(Math.max(1, TUL.apuviivoja));
+
+function tehtava(t){
+  return `<div class="teht"><div class="rivi"><span class="nro">${t.nro}.</span><span class="kys">${t.kysymys}</span></div>
+    <span class="tila">${VIIVAT}</span></div>`;
+}
+/* Sanalliset tehtävät tarvitsevat leveämmän palstan kuin pelkät laskut, joten
+   ryhmän sisällä peräkkäiset samantyyppiset tehtävät kootaan omaksi ruudukokseen. */
+function ruudukot(tehtavat){
+  if(TUL.sanalliset_sarakkeita === TUL.sarakkeita)
+    return `<div class="tehtavat">${tehtavat.map(tehtava).join("")}</div>`;
+  const jonot=[];
+  tehtavat.forEach(t=>{
+    const san = t.tyyppi === "sanallinen";
+    const viim = jonot[jonot.length-1];
+    if(viim && viim.san === san) viim.lista.push(t);
+    else jonot.push({san, lista:[t]});
+  });
+  return jonot.map(j=>
+    `<div class="tehtavat${j.san?" sanalliset":""}">${j.lista.map(tehtava).join("")}</div>`).join("");
+}
+
+/* ---------- lukukokeet ----------
+   Ääneen lukemisen sujuvuuden seuranta. Jokaisesta tekstistä tulostuu kaksi
+   sivua: oppilaan kappale ilman merkintöjä ja opettajan kappale, jossa joka
+   kymmenennen sanan kohdalla on juokseva sanaluku. Näin opettaja voi merkitä
+   pysäytyskohdan eikä joudu laskemaan sanoja jälkikäteen.
+   Tämä osio EI päädy oppilaan sivulle: lukukokeet ei ole OPPILAAN_KENTAT-listalla. */
+const LK = D.lukukokeet;
+if(LK){
+  const sanoiksi = s => s.split(/\s+/).filter(Boolean);
+
+  function oppilaanKappale(teksti){
+    return `<div class="lukuteksti">${teksti}</div>`;
+  }
+  function opettajanKappale(teksti){
+    const sanat = sanoiksi(teksti);
+    return `<div class="lukuteksti ope">${sanat.map((s,i)=>
+      (i+1) % 10 === 0 ? `${s}<span class="sanamerkki">${i+1}</span>` : s).join(" ")}</div>`;
+  }
+
+  document.getElementById("lukukokeet").innerHTML = LK.tekstit.map(x=>{
+    const n = sanoiksi(x.teksti).length;
+    return `<section class="lukukoe" id="luku-${x.id}">
+      <div class="koe-head"><h3>${x.nimi}</h3>
+        <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${n} sanaa</span>
+        <button type="button" class="btn ghost tulosta-luku noprint" data-luku="${x.id}">Tulosta tämä</button></div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Oppilaan kappale · luettavaksi ääneen</div>
+        <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span></div>
+        ${oppilaanKappale(x.teksti)}
+      </div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Opettajan kappale · sanaluku joka kymmenennen sanan kohdalla</div>
+        <div class="kentat"><span>Nimi</span><span>Päivämäärä</span><span>Oikein luetut sanat ___ / ${n}</span></div>
+        ${opettajanKappale(x.teksti)}
+      </div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("lukuohjeet").innerHTML =
+    `<section class="blk"><h2>Näin mittaus tehdään</h2><ol>${
+      LK.ohje.map(o=>`<li>${o}</li>`).join("")}</ol></section>`;
+
+  const va = LK.viiteasteikko;
+  document.getElementById("kirjauslomake").innerHTML =
+    `<section class="blk"><h2>Kirjauslomake</h2>
+      <p class="ali">${LK.kirjaus_ohje}</p>
+      <table class="kirjaus"><thead><tr>
+        <th>Ajankohta</th><th>Päivämäärä</th><th>Teksti</th>
+        <th>Oikein luetut sanat</th><th>Sanaa minuutissa</th><th>Huomiot</th>
+      </tr></thead><tbody>${
+        ["Syksy","Talvi","Kevät"].map(a=>
+          `<tr><td>${a}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}
+      </tbody></table></section>` +
+    (va ? `<div class="viiteasteikko"><h4>${va.otsikko}</h4>${
+        va.selite.map(s=>`<p>${s}</p>`).join("")}
+      ${va.rivit && va.rivit.length ? `<table class="kirjaus"><thead><tr>${
+        va.sarakkeet.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${
+        va.rivit.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <p class="lahde">${va.lahde}</p></div>` : "");
+
+  document.getElementById("lukutoolbar").style.display = "";
+  document.getElementById("lukuohje").textContent =
+    `${LK.tekstit.length} lukutekstiä: kolme lukuvuoden mittauspisteisiin ja kaksi varalle. ` +
+    `Jokaisesta tulostuu oppilaan kappale ja opettajan kappale sanalukuineen. Lukuaika on ` +
+    `${LK.kesto_sekuntia} sekuntia, ja tulos on oikein luettujen sanojen määrä.`;
+
+  document.getElementById("tulostaLuku").addEventListener("click", ()=> tulosta(["vain-luku"]));
+  document.querySelectorAll(".tulosta-luku").forEach(b=> b.addEventListener("click", ()=>{
+    const el = document.getElementById("luku-" + b.dataset.luku);
+    el.classList.add("valittu");
+    tulosta(["vain-yksi"], ()=> el.classList.remove("valittu"));
+  }));
+}
+
+document.getElementById("kokeet").innerHTML = (D.kokeet||[]).map(k=>{
+  const ryhmat=[...new Set(k.tehtavat.map(t=>t.ryhma))];
+  return `<section class="koe" id="koe-${k.id}"
+      style="--sar:${TUL.sarakkeita}; --sar-san:${TUL.sanalliset_sarakkeita}">
+    <div class="koe-head"><h3>${k.nimi}</h3>
+      <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${k.tehtavat.length} tehtävää</span>
+      <button type="button" class="btn ghost tulosta noprint" data-koe="${k.id}">Tulosta tämä</button></div>
+    <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span><span>Pisteet ___ / ${k.tehtavat.length}</span></div>
+    ${k.johdanto ? `<div class="koejohdanto">${k.johdanto_otsikko ? `<h4>${k.johdanto_otsikko}</h4>` : ""}${
+        k.johdanto.split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("")}</div>` : ""}
+    ${ryhmat.map(r=>`<div class="osio${r===TUL.sivunvaihto_ennen?" sivunvaihto":""}">${RN[r]||r}</div>
+      ${ruudukot(k.tehtavat.filter(t=>t.ryhma===r))}`).join("")}
+  </section>`;
+}).join("");
+
+if(!D.kokeet || !D.kokeet.length){
+  document.getElementById("koetoolbar").style.display="none";
+  document.getElementById("koeohje").style.display="none";
+  document.getElementById("avaimet").style.display="none";
+} else {
+  document.getElementById("koeohje").textContent =
+    `Viisi keskenään samantasoista koetta, kussakin ${D.kokeet[0].tehtavat.length} tehtävää. Sama osiojakauma ja samat ` +
+    `sudenkuopat, eri luvut. Yksikään tehtävä ei toistu harjoituksista eikä toisesta kokeesta. ` +
+    (TUL.sivuja === 1
+      ? "Koe tulostuu yhdelle A4:lle niin, että tehtävän alle jää tilaa laskea kynällä."
+      : `Koe tulostuu ${TUL.sivuja} A4-sivulle, ja jokaisen tehtävän alla on ${TUL.apuviivoja} apuviivaa laskemista varten.`) +
+    ` Oletusraja: taito merkitään osatuksi, kun vähintään ${Math.ceil(0.8*D.kokeet[0].tehtavat.length)}/${D.kokeet[0].tehtavat.length} tehtävää on oikein ja opettajan huomioissa taidon mittariksi nimetyt tehtävät ovat oikein. Koulu voi muuttaa rajaa.`;
+}
+
+document.getElementById("avainlista").innerHTML = (D.kokeet||[]).map(k=>
+  `<div class="avain"><h3>Vastaukset · ${k.nimi}</h3><ol>${
+    k.tehtavat.map(t=>`<li><b>${t.nro}.</b> ${t.kasikirjoitus ? `<span class="kasik">Lue ääneen kahdesti: <i>${t.kasikirjoitus}</i></span><br>` : ""}${
+      /* Murtolukutaidoissa vastausavain on merkkijono ("5/7"): se tulostetaan
+         sellaisenaan, vain luvut muotoillaan suomalaisittain. */
+      typeof t.vastaus === "number" ? t.vastaus.toLocaleString("fi-FI",{maximumFractionDigits:10}) : t.vastaus
+    }</li>`).join("")}</ol></div>`).join("");
+
+/* tulostus */
+function tulosta(luokat, jalkeen){
+  luokat.forEach(l=>document.body.classList.add(l));
+  window.print();
+  setTimeout(()=>{luokat.forEach(l=>document.body.classList.remove(l)); if(jalkeen) jalkeen();},400);
+}
+document.querySelectorAll(".tulosta").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById("koe-"+b.dataset.koe);
+  el.classList.add("valittu");
+  tulosta(["vain-yksi"], ()=>el.classList.remove("valittu"));
+}));
+document.getElementById("tulostaKaikki").addEventListener("click",()=>window.print());
+document.getElementById("tulostaOhje").addEventListener("click",()=>tulosta(["tulosta-ohje"]));
+</script>

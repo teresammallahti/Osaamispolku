@@ -1,0 +1,619 @@
+<title>Kehityserojen kartasto · opettajan sivu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#EFF2F5; --surface:#FFFFFF; --surface-2:#F7F9FB;
+  --grid:#DCE3EA; --line:#C9D3DC;
+  --ink:#15222C; --ink-2:#4E626F; --ink-3:#7E8F9B;
+  --core:#1B5A9E; --core-soft:#E4EDF6;
+  --strong:#1F6E5C; --strong-soft:#E1F0EB;
+  --chal:#9A6A16; --chal-soft:#F6EDDC;
+  --alert:#A33A2B; --alert-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(21,34,44,.06), 0 8px 24px -12px rgba(21,34,44,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+    --grid:#22303A; --line:#2E3E4A;
+    --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+    --core:#7FB2E4; --core-soft:#16303F;
+    --strong:#77CDB4; --strong-soft:#123028;
+    --chal:#E0B267; --chal-soft:#33270F;
+    --alert:#E8907F; --alert-soft:#3A1E19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+  --grid:#22303A; --line:#2E3E4A;
+  --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+  --core:#7FB2E4; --core-soft:#16303F;
+  --strong:#77CDB4; --strong-soft:#123028;
+  --chal:#E0B267; --chal-soft:#33270F;
+  --alert:#E8907F; --alert-soft:#3A1E19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; line-height:1.6;
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+.wrap{max-width:880px; margin:0 auto; padding:28px 20px 90px}
+h1,h2,h3{font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif; text-wrap:balance}
+
+header.top{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 5px}
+header.top h1{margin:0; font-size:29px; font-weight:700; letter-spacing:-.015em}
+header.top p{margin:6px 0 0; color:var(--ink-2); font-size:14.5px; max-width:68ch}
+.oppilaslinkki{display:inline-block; margin-top:13px; font-size:13.5px; padding:7px 14px; border-radius:7px;
+  border:1px solid var(--core); color:var(--core); text-decoration:none}
+.oppilaslinkki:hover{background:var(--core-soft)}
+
+section.blk{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:20px 24px; margin-top:16px; box-shadow:var(--shadow)}
+section.blk > h2{margin:0 0 4px; font-size:19px; font-weight:600}
+section.blk > .ali{margin:0 0 16px; color:var(--ink-2); font-size:13.5px}
+
+/* tuntirunko */
+.saatava{background:var(--core-soft); border-left:3px solid var(--core); border-radius:7px;
+  padding:13px 17px; margin-bottom:18px}
+.saatava .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--core); display:block; margin-bottom:3px}
+.saatava p{margin:0; font-size:15.5px; font-weight:500}
+.vaiheet{display:grid; gap:14px}
+.vaihe{display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:start}
+.vaihe .aika{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:4px 0; text-align:center}
+.vaihe h4{margin:0 0 2px; font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:600}
+.vaihe p{margin:0; font-size:14px; color:var(--ink-2)}
+.tarvikkeet{margin:16px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+/* kriteerit */
+.krit{display:grid; grid-template-columns:auto 1fr; gap:8px 18px; margin:0; font-size:14.5px}
+.krit dt{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.krit dd{margin:0}
+
+/* opettajan huomiot harjoituksista */
+.huomiot{margin:0; padding-left:19px; font-size:14.5px; color:var(--ink-2)}
+.huomiot li{margin-bottom:9px}
+.huomiot li:last-child{margin-bottom:0}
+
+/* virhesanakirja */
+.virhe{border:1px solid var(--line); border-left:3px solid var(--alert); border-radius:8px;
+  padding:14px 17px; margin-bottom:10px; background:var(--surface-2)}
+.virhe:last-child{margin-bottom:0}
+.virhe .otsa{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; margin-bottom:8px}
+.virhe .koodi{font-family:"IBM Plex Mono",monospace; font-size:15px; font-weight:500; color:var(--alert)}
+.virhe .missa{font-size:12px; color:var(--ink-3)}
+.virhe dl{display:grid; grid-template-columns:auto 1fr; gap:5px 16px; margin:0; font-size:14px}
+.virhe dt{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.virhe dd{margin:0; color:var(--ink-2)}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:26px 0 4px}
+.toolbar h2{margin:0 auto 0 0; font-size:19px; font-weight:600}
+.btn{font:inherit; font-size:13.5px; padding:8px 16px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--core); background:var(--core); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+
+/* koe */
+.koe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.koe-head{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline;
+  border-bottom:2px solid var(--ink); padding-bottom:10px}
+.koe-head h3{margin:0; font-size:20px; font-weight:700}
+.koe-head .taito{font-size:13.5px; color:var(--ink-2)}
+.koe-head .tulosta{margin-left:auto}
+.kasik{display:inline-block; font-size:13px; color:var(--ink-2); margin:2px 0 3px}
+.kasik i{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink)}
+.kentat{display:flex; flex-wrap:wrap; gap:22px; margin:14px 0 16px; font-size:13.5px; color:var(--ink-2)}
+.kentat span{border-bottom:1px solid var(--line); min-width:145px; padding-bottom:3px}
+.koejohdanto{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:12px 16px; margin:0 0 16px; background:var(--surface-2)}
+.koejohdanto h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.koejohdanto p{margin:0 0 8px; font-size:14.5px; line-height:1.6}
+.koejohdanto p:last-child{margin-bottom:0}
+/* lukukokeet: ääneen lukemisen sujuvuuden seuranta */
+.lukukoe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.lukukoe .koe-head{border-bottom:2px solid var(--ink)}
+.kappale-otsikko{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:18px 0 8px;
+  border-bottom:1px solid var(--line); padding-bottom:4px}
+.lukuteksti{font-size:16px; line-height:2.0; max-width:62ch; hyphens:none}
+.lukuteksti.ope{font-size:14.5px; line-height:2.2; max-width:66ch}
+.sanamerkki{font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--ink-3);
+  vertical-align:super; margin:0 2px 0 1px; user-select:none}
+.kirjaus{width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px}
+.kirjaus th{text-align:left; font-weight:600; font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--line); padding:6px 8px}
+.kirjaus td{border-bottom:1px solid var(--line); padding:14px 8px; color:var(--ink-3)}
+.viiteasteikko{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:14px 18px; margin-top:14px; background:var(--surface-2)}
+.viiteasteikko h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.viiteasteikko p{margin:0 0 8px; font-size:13.5px; line-height:1.6; color:var(--ink-2); max-width:72ch}
+.viiteasteikko .lahde{font-size:12px; color:var(--ink-3)}
+.osio{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px}
+.tehtavat{display:grid; grid-template-columns:repeat(var(--sar,2),1fr); gap:10px 24px}
+.tehtavat.sanalliset{grid-template-columns:repeat(var(--sar-san,2),1fr)}
+.teht{break-inside:avoid}
+.teht .rivi{display:flex; gap:8px; align-items:baseline; font-size:14.5px}
+/* Koetehtävään voi kuulua luettavaa aineistoa (esim. pieni taulukko), jonka
+   rivit on erotettu rivinvaihdoilla. Tulostettavassa kokeessa niiden on
+   säilyttävä riveinä, muuten taulukko valuu yhdeksi rivipötköksi. */
+.teht .kys{white-space:pre-line}
+.teht .nro{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); min-width:1.8em; text-align:right}
+.teht .tila{display:block; margin-left:26px; margin-top:4px}
+.teht .tila i{display:block; border-bottom:1px solid var(--line); height:15px}
+.teht .tila i + i{display:none}   /* ruudulla vain yksi viiva, tulosteessa kaikki */
+
+.avain{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px;
+  margin-top:12px; box-shadow:var(--shadow)}
+.avain h3{margin:0 0 12px; font-size:17px; font-weight:600}
+.avain ol{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:5px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:13.5px; font-variant-numeric:tabular-nums}
+.avain li{display:flex; gap:8px}
+.avain li b{color:var(--ink-3); font-weight:400; min-width:2em; text-align:right}
+
+@media (max-width:640px){
+  .wrap{padding:16px 13px 70px}
+  .tehtavat, .tehtavat.sanalliset{grid-template-columns:1fr}
+  .avain ol{grid-template-columns:repeat(2,1fr)}
+  .vaihe{grid-template-columns:1fr; gap:5px}
+  .vaihe .aika{justify-self:start; padding:3px 12px}
+}
+
+/* ---------------- TULOSTUS ---------------- */
+@media print{
+  @page{size:A4; margin:10mm}
+  body{background:#fff !important; background-image:none !important; color:#000;
+       font-size:11pt; line-height:1.35}
+  .wrap{max-width:none; padding:0}
+  .noprint, header.top{display:none !important}
+  section.blk, .koe, .avain{border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+
+  /* oletus: tulostetaan kokeet ja avaimet */
+  body:not(.tulosta-ohje) #ohjeet{display:none !important}
+  body.tulosta-ohje #kokeet, body.tulosta-ohje #avaimet{display:none !important}
+  body.vain-yksi .koe:not(.valittu){display:none !important}
+  body.vain-yksi #avaimet, body.vain-yksi #ohjeet{display:none !important}
+
+  /* Sivunvaihto tehdään ENNEN lohkoa, ei sen jälkeen: break-after jättää
+     viimeisen tekstin perään tyhjän sivun, ja yhtä koetta tulostettaessa
+     tyhjiä tuli yhtä monta kuin sivuja. Selain ohittaa break-before:n
+     ensimmäisen tulostuvan laatikon edellä, joten tyhjiä ei synny. */
+  .lukukoe{break-before:page; border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+  .lukukoe:first-of-type{break-before:auto}
+  .lukukoe .lukusivu + .lukusivu{break-before:page}
+  /* Oppilaan kappale mahtuu yhdelle A4:lle: kesken lukemista tuleva sivunvaihto
+     katkaisee mittauksen. Riviväli on silti väljä, koska rivilläpysyminen on osa
+     luettavuutta. Opettajan kappale on tiiviimpi, koska siihen vain merkitään. */
+  .lukuteksti{font-size:12.5pt; line-height:1.72; max-width:none}
+  .lukuteksti.ope{font-size:10.5pt; line-height:1.62; max-width:none}
+  .sanamerkki{font-size:8pt; color:#555}
+  body.vain-yksi .lukukoe:not(.valittu){display:none !important}
+  body.vain-yksi #kirjauslomake, body.vain-yksi #lukuohjeet{display:none !important}
+  /* vain-luku: pelkät lukutekstit ja kirjauslomake, ei tuntirunkoa */
+  body.vain-luku #ohjeet, body.vain-luku #kokeet, body.vain-luku #avaimet{display:none !important}
+  body.vain-luku section.blk:not(#lukuohjeet section.blk):not(#kirjauslomake section.blk){display:none !important}
+  .koe{break-after:page}
+  .koe:last-of-type{break-after:auto}
+  .avain{break-before:page}
+
+  .koe-head{border-bottom:1.2pt solid #000; padding-bottom:4pt}
+  .koe-head h3{font-size:15pt}
+  .koe-head .taito{font-size:9.5pt}
+  .kentat{margin:6pt 0 7pt; gap:16pt; font-size:9.5pt}
+  .kentat span{border-bottom:.5pt solid #000; color:#000; min-width:98pt; padding-bottom:2pt}
+  .koejohdanto{border:.5pt solid #666; border-left:1.5pt solid #000; border-radius:0; background:none;
+    padding:4mm 5mm; margin:0 0 4mm; break-inside:avoid}
+  .koejohdanto h4{font-size:10.5pt; margin:0 0 2mm}
+  .koejohdanto p{font-size:10.5pt; line-height:1.5; margin:0 0 2mm; color:#000}
+  .osio{color:#000; border-bottom:.5pt solid #aaa; margin:4pt 0 2pt; font-size:8pt; padding-bottom:1.5pt;
+        break-after:avoid}
+  .osio.sivunvaihto{break-before:page; margin-top:0}
+  .tehtavat{gap:0 6mm}
+  .teht{padding-bottom:4mm}
+  .teht .rivi{font-size:11pt}
+  .teht .nro{color:#000; font-size:9.5pt}
+  .teht .tila{margin-left:18pt; margin-top:1.5mm}
+  .teht .tila i, .teht .tila i + i{display:block; border-bottom:.4pt solid #c4c4c4; height:7.3mm}
+  .tehtavat.sanalliset .teht .tila i{height:11mm}
+
+  .avain h3{font-size:12.5pt; margin-bottom:8pt}
+  .avain ol{font-size:10.5pt; gap:4pt 16pt}
+
+  /* tuntirunko + virhesanakirja tulostettuna */
+  section.blk{break-inside:avoid; margin-bottom:10pt}
+  section.blk > h2{font-size:14pt; margin-bottom:6pt}
+  .saatava{background:#f2f2f2; border-left:2pt solid #000; padding:7pt 10pt; margin-bottom:10pt}
+  .saatava .lbl{color:#000}
+  .vaihe .aika{border:.5pt solid #999; color:#000}
+  .virhe{background:#fff; border:.5pt solid #999; border-left:2pt solid #000; margin-bottom:7pt; padding:8pt 11pt}
+  .virhe .koodi{color:#000}
+}
+/*VIS{*/
+:root{--rl:14px}
+/* visualisoinnit (vis.css) */
+figure.vis{margin:22px 0}
+.vis .ohje{margin:0 0 12px; font-size:14.5px; color:var(--ink-2)}
+.vis-kuva{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.vis-svg{display:block; max-width:100%; height:auto; margin:4px 0}
+.vis-teksti{margin:10px 0 0; font-size:14px; color:var(--ink-2); white-space:pre-line}
+.vis-svg .v-t{font:500 13px "IBM Plex Sans",system-ui,sans-serif; fill:var(--ink)}
+.vis-svg .v-t.pieni{font-size:11.5px; fill:var(--ink-2)}
+.vis-svg .v-t.vahva{font-weight:600; fill:var(--core)}
+.vis-svg .v-t.kello{font-size:11px; fill:var(--ink-2)}
+.vis-svg .v-t.hyppy{font-size:12.5px; fill:var(--strong); font-weight:600}
+.vis-svg .v-t.akseli{font-style:italic; fill:var(--ink-2)}
+.vis-svg .v-t.kayra.v1{fill:var(--core)} .vis-svg .v-t.kayra.v2{fill:var(--strong)} .vis-svg .v-t.kayra.v3{fill:var(--chal)}
+.vis-svg .v-akseli{stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-nuoli{fill:var(--ink-2)}
+.vis-svg .v-tikki{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-tikki.pieni{stroke:var(--ink-3); stroke-width:1}
+.vis-svg .v-apu{stroke:var(--grid); stroke-width:1}
+.vis-svg .v-merkki{fill:var(--core); stroke:var(--surface); stroke-width:2}
+.vis-svg .v-hyppy{fill:none; stroke:var(--strong); stroke-width:2}
+.vis-svg .v-hyppy-k{fill:var(--strong)}
+.vis-svg .v-sata rect,.vis-svg .v-kymppi rect,.vis-svg .v-ykkonen{fill:var(--core-soft); stroke:var(--core); stroke-width:1}
+.vis-svg .v-kymppi rect{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ykkonen{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-kehys{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-piste{fill:var(--core)}
+.vis-svg .v-piste.pois{fill:var(--core-soft); stroke:var(--core); stroke-dasharray:2 2}
+.vis-svg .v-rasti{stroke:var(--alert); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tyhja{fill:none; stroke:var(--line); stroke-width:1.2}
+.vis-svg .v-ruutu{fill:var(--surface); stroke:var(--line); stroke-width:1}
+.vis-svg .v-ruutu.v1,.vis-svg .v-osa.v1{fill:var(--core-soft); stroke:var(--core)}
+.vis-svg .v-ruutu.v2{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ruutu.v3{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-osa{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-osa.v1{fill:var(--core); fill-opacity:.35}
+.vis-svg .v-osa-jana{stroke:var(--core); stroke-width:6; stroke-linecap:round}
+.vis-svg .v-kello{fill:var(--surface); stroke:var(--ink); stroke-width:2.2}
+.vis-svg .v-viisari{stroke:var(--core); stroke-width:3; stroke-linecap:round}
+.vis-svg .v-viisari.tunti{stroke:var(--ink); stroke-width:5}
+.vis-svg .v-napa{fill:var(--ink)}
+.vis-svg .v-kayra{fill:none; stroke-width:2.4} .vis-svg .v-kayra.v1{stroke:var(--core)} .vis-svg .v-kayra.v2{stroke:var(--strong)} .vis-svg .v-kayra.v3{stroke:var(--chal)}
+.vis-svg .v-jana{stroke:var(--ink); stroke-width:2}
+.vis-svg .v-monikulmio{fill:var(--core); fill-opacity:.15; stroke:var(--core); stroke-width:2}
+.vis-svg .v-pylvas{fill:var(--core); fill-opacity:.75} .vis-svg .v-pylvas.v2{fill:var(--chal)}
+/* ruutulasku: ruutupaperi */
+.rl{--rl:32px}
+.rl-paperi{overflow-x:auto; padding:6px 2px 4px}
+.rl-ruudut{display:grid; width:max-content; background:var(--surface);
+  border-top:1px solid var(--grid); border-left:1px solid var(--grid)}
+.rl-r{width:var(--rl); height:var(--rl); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  display:grid; place-items:center; position:relative;
+  font:500 19px/1 "IBM Plex Mono",ui-monospace,monospace; color:var(--ink); font-variant-numeric:tabular-nums}
+.rl-r.pv0{background:color-mix(in srgb, var(--core-soft) 55%, transparent)}
+.rl-r.pv1{background:color-mix(in srgb, var(--strong-soft) 55%, transparent)}
+.rl-r.pv2{background:color-mix(in srgb, var(--chal-soft) 55%, transparent)}
+.rl-r.ots{font:600 11px/1 "IBM Plex Mono",monospace; color:var(--ink-3)}
+.rl-r.merkki{font-weight:600; color:var(--ink-2)}
+.rl-r.viiva{border-bottom:2.5px solid var(--ink)}
+.rl-r.muisti,.rl-r.laina{font-size:12.5px; color:var(--alert); place-items:end center; padding-bottom:3px}
+.rl-r.laina{color:var(--chal); font-weight:600}
+.rl-r.vanha{color:var(--ink-3); text-decoration:line-through}
+.rl-r.yli{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:2px}
+.rl-r.nolla{color:var(--chal); font-weight:600}
+.rl-r.taytto{color:var(--ink-3)}
+.rl-r.osam{color:var(--core); font-weight:600}
+.rl-r.pudotus{color:var(--strong); font-weight:600}
+.rl-r.jakaja{font-weight:600}
+.rl-r.kulma-y{border-top:2.5px solid var(--ink)}
+.rl-r.kulma-v{border-right:2.5px solid var(--ink)}
+.rl-r.pilkku::after{content:","; position:absolute; right:-4px; bottom:2px; font-size:19px; color:var(--ink)}
+.rl-r.nyt{outline:2.5px solid var(--core); outline-offset:-3px; border-radius:3px; background:var(--core-soft)}
+.rl-selite{min-height:3.2em; margin:10px 0 8px; font-size:15px}
+.rl-ohjaus{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rl-laskuri{font:500 12.5px "IBM Plex Mono",monospace; color:var(--ink-3); padding:0 6px}
+@media (max-width:520px){ .rl{--rl:27px} .rl-r{font-size:16px} }
+@media print{ .rl-ohjaus{display:none} .rl-r.nyt{outline:none; background:none} }
+/* kartat (tee_kartta.js) */
+.vis-svg .v-meri{fill:color-mix(in srgb, var(--core-soft) 70%, var(--surface))}
+.vis-svg .v-maa{fill:var(--surface-2); stroke:var(--ink-3); stroke-width:.6}
+.vis-svg .v-maa.v1{fill:var(--core); fill-opacity:.45; stroke:var(--core)}
+.vis-svg .v-maa.v2{fill:var(--strong); fill-opacity:.45; stroke:var(--strong)}
+.vis-svg .v-maa.v3{fill:var(--chal); fill-opacity:.5; stroke:var(--chal)}
+.vis-svg .v-t.meri{fill:var(--core); font-style:italic}
+/* nuotit */
+.vis-svg .v-viivasto{stroke:var(--ink-2); stroke-width:1.2}
+.vis-svg .v-nuotti{fill:var(--ink); stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-nuotti.tyhja{fill:var(--surface)}
+.vis-svg .v-varsi{stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-palkki{fill:var(--ink)}
+.vis-svg .v-tahtiviiva{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-avain{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tauko{fill:var(--ink); stroke:var(--ink); stroke-width:1.5}
+/*}VIS*/
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="otsikko"></h1>
+    <p id="johdanto"></p>
+    <a class="oppilaslinkki" id="oppilaslinkki" target="_blank" rel="noopener">Katso oppilaan sivu →</a>
+  </header>
+
+  <div id="ohjeet">
+    <section class="blk">
+      <h2>Tuntirunko</h2>
+      <p class="ali" id="kesto"></p>
+      <div class="saatava">
+        <span class="lbl">Yksi asia, joka pitää sanoa ääneen</span>
+        <p id="sanottava"></p>
+      </div>
+      <div class="vaiheet" id="vaiheet"></div>
+      <p class="tarvikkeet" id="tarvikkeet"></p>
+    </section>
+
+    <section class="blk" id="huomiotlohko">
+      <h2>Mitä kannattaa katsoa harjoituksista</h2>
+      <p class="ali">Nämä kohdat erottavat ymmärtämisen ulkoa osaamisesta. Kierrä ja katso juuri ne.</p>
+      <ul class="huomiot" id="opeHuomiot"></ul>
+    </section>
+
+    <section class="blk">
+      <h2>Milloin taito on osattu</h2>
+      <p class="ali">Nämä ovat osaamistavoitteen omat kriteerit. Koe on niiden todentamista varten, ei niiden korvike.</p>
+      <dl class="krit">
+        <dt>Näyttö</dt><dd id="naytto"></dd>
+        <dt>Osaa kun</dt><dd id="osaakun"></dd>
+        <dt>OPS</dt><dd id="ops"></dd>
+      </dl>
+    </section>
+
+    <section class="blk">
+      <h2 id="virheotsikko">Virheiden sanakirja</h2>
+      <p class="ali" id="virheohje">Yleisimmät väärät vastaukset ja se, mitä kukin niistä kertoo. Väärä vastaus on diagnoosi, ei pelkkä virhe.</p>
+      <div id="virheet"></div>
+    </section>
+  </div>
+
+  <div class="toolbar noprint" id="koetoolbar">
+    <h2>Kokeet</h2>
+    <button type="button" class="btn ghost" id="tulostaOhje">Tulosta tuntirunko ja virheet</button>
+    <button type="button" class="btn" id="tulostaKaikki">Tulosta kaikki kokeet + vastaukset</button>
+  </div>
+  <p class="ali noprint" id="koeohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:70ch"></p>
+
+  <div class="toolbar noprint" id="lukutoolbar" style="display:none">
+    <h2>Lukukokeet</h2>
+    <button type="button" class="btn" id="tulostaLuku">Tulosta kaikki lukukokeet</button>
+  </div>
+  <p class="ali noprint" id="lukuohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:74ch"></p>
+  <div id="lukuohjeet"></div>
+  <div id="lukukokeet"></div>
+  <div id="kirjauslomake"></div>
+
+  <div id="kokeet"></div>
+
+  <div id="avaimet">
+    <div class="toolbar noprint"><h2>Vastausavaimet</h2></div>
+    <div id="avainlista"></div>
+  </div>
+
+</div>
+
+<script>
+const D = {"tavoite_id":"GE9-KES-02","oppiaine":"GE","vuosiluokka":9,"taitoalue":"KES","jakso":"J4","taso":"ydin","otsikko":"Kehityserojen kartasto","kuvaus":"Osaan kuvata alueellisia kehityseroja ja globalisaation vaikutuksia eri aluetasoilla ja selittää, miten yksilö, yhteisö, valtio ja kansainvälinen yhteistyö voivat vaikuttaa globaaleihin ilmiöihin ja kehityskysymyksiin.","versio":"0.1","paivitetty":"2026-11-22","ops":{"T":["T11","T5","T3","T12","T13","T7"],"S":["S6","S5"]},"eyebrow":"Maantieto · 9. luokka","ikoni":"maapallo","naytto":"Saan opettajalta kehitystä kuvaavia teemakarttoja (esimerkiksi inhimillisen kehityksen indeksi, lasten kouluun pääsy, lapsikuolleisuus ja puhtaan veden saatavuus) ja kuvaan kehityseroja kolmella aluetasolla: maailma, yksi maanosa ja Suomi (esimerkiksi maakuntien väliset erot). Perustelen, miksi kehitystä kuvataan useilla mittareilla eikä vain tulotasolla. Kerron kahdella esimerkillä, miten globalisaatio vaikuttaa alueisiin (esimerkiksi tuotannon siirtyminen, kansainvälinen kauppa ja tiedonkulku), ja nimeän kummastakin hyödyn ja haitan. Valitsen yhden kehityskysymyksen tai globaalin ilmiön (esimerkiksi lasten koulunkäynti, puhdas vesi tai ilmastonmuutos) ja taulukoin, miten siihen voi vaikuttaa yksilönä, kansalaisjärjestössä, kunnassa tai valtiossa ja kansainvälisessä yhteistyössä. Selitän, mitä YK:n kestävän kehityksen tavoitteet ja YK:n lapsen oikeuksien sopimus ovat ja miten valitsemani kysymys liittyy niihin.","osaa_kun":"Kehityserojen kuvaus perustuu karttoihin ja tunnistaa, että erot ovat eri aluetasoilla erisuuruisia (esimerkiksi suurimmat maailman tasolla, pienemmät mutta todelliset Suomen sisällä). Selitän, että kehitystä mitataan useilla mittareilla, koska tulotaso ei yksin kerro terveydestä tai koulutuksesta. Globalisaatioesimerkeissä on sekä hyöty että haitta, ja ne liittyvät tiettyyn alueeseen. Vaikuttamistaulukossa jokainen keino kohdistuu valitun ilmiön syyhyn ja on oikealla tasolla (esimerkiksi yksilö voi äänestää täysi-ikäisenä, tukea järjestöä tai tehdä kuluttajavalintoja, valtio säätää lakeja ja rahoittaa kehitysyhteistyötä, valtiot sopivat yhteisistä tavoitteista). 6. luokalla kuvasin globaaleja uhkia ja ratkaisuja yleisesti, ja 7. luokalla taulukoin ilmastonmuutoksen hillintä- ja sopeutumiskeinoja koulun, kunnan, valtion ja kansainvälisen yhteistyön tasoilla; nyt selitän alueellisia kehityseroja aineiston avulla ja vaikuttamisen kanavia eri tasoilla yksilöstä kansainväliseen yhteistyöhön ja käytän hillinnän ja sopeutumisen eroa tiedettynä. Oppilaan omia kulutusvalintoja, osallistumista vapaa-ajalla tai poliittista kantaa ei arvioida.","teksti":[{"tyyppi":"johdanto","sisalto":"Uutisotsikossa lukee: ”Maan talous kasvoi viisi prosenttia.” Toisessa uutisessa samasta maasta kerrotaan, että joka kolmas lapsi ei käy koulua ja kylissä vesi haetaan kaukaa. Molemmat voivat olla totta yhtä aikaa. Kehitystä ei voi kuvata yhdellä luvulla, eikä yhden maan keskiarvo kerro, miten maan eri alueilla eletään. 7. luokalla taulukoit ilmastonmuutoksen hillintä- ja sopeutumiskeinoja eri tasoilla, ja tämän vuoden aiemmissa taidoissa vertasit väestöpyramideja ja teemakarttoja. Nyt kuvaat kehityseroja teemakarttojen avulla kolmella aluetasolla, selität, miten globalisaatio muuttaa alueita, ja kerrot, miten yksilö, järjestö, kunta, valtio ja kansainvälinen yhteistyö voivat vaikuttaa kehityskysymyksiin."},{"tyyppi":"kappale","otsikko":"Miten kehitystä mitataan","sisalto":"Kehityksellä tarkoitetaan maantiedossa sitä, kuinka hyvät edellytykset ihmisillä on elää terveinä, oppia, toimeentulla ja vaikuttaa omaan elämäänsä. Kehitystä kuvataan mittareilla eli indikaattoreilla. Bruttokansantulo asukasta kohti (BKTL/asukas) kertoo, kuinka paljon tuloja maassa syntyy keskimäärin yhtä asukasta kohden; se ilmoitetaan yleensä dollareina vuodessa ja usein ostovoimakorjattuna, jolloin hintatasojen erot on otettu huomioon. Elinajanodote kertoo, kuinka monta vuotta vastasyntynyt keskimäärin eläisi, jos kuolleisuus pysyisi nykyisellään. Alle 5-vuotiaiden kuolleisuus kertoo, montako lasta tuhannesta elävänä syntyneestä kuolee ennen viidettä syntymäpäiväänsä. Koulutusta kuvaavat esimerkiksi kouluun pääsevien lasten osuus ja aikuisten keskimääräiset kouluvuodet. Puhtaan veden saatavuus kertoo, kuinka suurella osalla väestöstä on turvallinen juomavesi. YK:n kehitysohjelma UNDP kokoaa inhimillisen kehityksen indeksin (HDI). Siinä yhdistyvät kolme ulottuvuutta: pitkä ja terve elämä (elinajanodote), tieto (kouluvuodet) ja elintaso (BKTL/asukas). Indeksi on luku nollan ja yhden välillä; mitä lähempänä yhtä, sitä korkeampi kehitys."},{"tyyppi":"taulukko","otsikko":"Kehityksen mittarit","otsikkorivi":["Mittari","Mitä kertoo","Yksikkö","Mitä ei kerro"],"rivit":[["BKTL/asukas","maan tulotaso keskimäärin","dollaria asukasta kohti vuodessa","miten tulot jakautuvat, terveyttä tai koulutusta"],["elinajanodote","terveys ja elinolot kokonaisuutena","vuotta","eroja maan sisällä tai elämänlaatua"],["alle 5-vuotiaiden kuolleisuus","terveydenhuolto, ravinto, puhdas vesi","kuolleita / 1 000 elävänä syntynyttä","aikuisten terveyttä"],["kouluun pääsy, kouluvuodet","koulutus ja mahdollisuudet","% lapsista, vuotta","opetuksen laatua"],["puhtaan veden saatavuus","terveyden ja arjen perusedellytys","% väestöstä","veden riittävyyttä kuivina kausina"],["HDI","terveys, koulutus ja elintaso yhdessä","luku 0–1","eriarvoisuutta ja osa-alueiden eroja, ellei niitä erotella"]]},{"tyyppi":"kappale","otsikko":"Miksi yksi mittari ei riitä","sisalto":"Tulotaso on tärkeä, mutta se kertoo vain, kuinka paljon rahaa maassa keskimäärin on. Se ei kerro, miten rahat jakautuvat, käytetäänkö niitä kouluihin ja terveydenhuoltoon ja pääsevätkö kaikki palveluihin. Esimerkiksi maassa, jonka tulot tulevat pääosin yhdestä vientituotteesta, keskimääräinen tulotaso voi olla korkea, vaikka moni asukas jää koulutuksen ja terveyspalvelujen ulkopuolelle. Toisaalta matalamman tulotason maa voi panostaa peruskouluun ja neuvoloihin niin, että elinajanodote ja kouluvuodet ovat korkeampia kuin tulotaso antaisi odottaa. Siksi kehitystä kuvataan useilla mittareilla ja yhdistelmäindekseillä. Keskiarvo kätkee myös erot maan sisällä: kaupungissa ja maaseudulla, rikkaimmilla ja köyhimmillä, tytöillä ja pojilla voi olla hyvin erilaiset mahdollisuudet."},{"tyyppi":"kuva","otsikko":"Sama maa, eri järjestys (keksitty aineisto)","svg":"<svg viewBox=\"0 0 620 290\" role=\"img\" aria-label=\"Keksityt maat Aurora, Borea, Celsa ja Dalia järjestetty kolmella mittarilla. Aurora on tuloissa ensimmäinen mutta elinajanodotteessa ja kouluvuosissa kolmas. Borea nousee tuloissa toisesta kahdella muulla mittarilla ensimmäiseksi.\"><text class=\"v-t vahva\" x=\"150\" y=\"22\" text-anchor=\"middle\" style=\"font-size:13px\">tulot asukasta kohti</text><text class=\"v-t pieni\" x=\"150\" y=\"39\" text-anchor=\"middle\" style=\"font-size:11px\">(dollaria vuodessa)</text><text class=\"v-t vahva\" x=\"330\" y=\"22\" text-anchor=\"middle\" style=\"font-size:13px\">elinajanodote</text><text class=\"v-t pieni\" x=\"330\" y=\"39\" text-anchor=\"middle\" style=\"font-size:11px\">(vuotta)</text><text class=\"v-t vahva\" x=\"510\" y=\"22\" text-anchor=\"middle\" style=\"font-size:13px\">aikuisten kouluvuodet</text><text class=\"v-t pieni\" x=\"510\" y=\"39\" text-anchor=\"middle\" style=\"font-size:11px\">(keskimäärin)</text><text class=\"v-t pieni\" x=\"36\" y=\"82\" text-anchor=\"middle\" style=\"font-size:12px\">1.</text><text class=\"v-t pieni\" x=\"36\" y=\"134\" text-anchor=\"middle\" style=\"font-size:12px\">2.</text><text class=\"v-t pieni\" x=\"36\" y=\"186\" text-anchor=\"middle\" style=\"font-size:12px\">3.</text><text class=\"v-t pieni\" x=\"36\" y=\"238\" text-anchor=\"middle\" style=\"font-size:12px\">4.</text><line class=\"v-kayra v1\" x1=\"208\" y1=\"78\" x2=\"272\" y2=\"182\"/><line class=\"v-kayra v1\" x1=\"388\" y1=\"182\" x2=\"452\" y2=\"182\"/><rect class=\"v-osa v1\" x=\"94\" y=\"62\" width=\"112\" height=\"30\" rx=\"5\"/><text class=\"v-t\" x=\"150\" y=\"76\" text-anchor=\"middle\" style=\"font-size:12px\">Aurora</text><text class=\"v-t pieni\" x=\"150\" y=\"89\" text-anchor=\"middle\" style=\"font-size:10.5px\">48 000</text><rect class=\"v-osa v1\" x=\"274\" y=\"166\" width=\"112\" height=\"30\" rx=\"5\"/><text class=\"v-t\" x=\"330\" y=\"180\" text-anchor=\"middle\" style=\"font-size:12px\">Aurora</text><text class=\"v-t pieni\" x=\"330\" y=\"193\" text-anchor=\"middle\" style=\"font-size:10.5px\">71</text><rect class=\"v-osa v1\" x=\"454\" y=\"166\" width=\"112\" height=\"30\" rx=\"5\"/><text class=\"v-t\" x=\"510\" y=\"180\" text-anchor=\"middle\" style=\"font-size:12px\">Aurora</text><text class=\"v-t pieni\" x=\"510\" y=\"193\" text-anchor=\"middle\" style=\"font-size:10.5px\">8</text><line class=\"v-kayra v2\" x1=\"208\" y1=\"130\" x2=\"272\" y2=\"78\"/><line class=\"v-kayra v2\" x1=\"388\" y1=\"78\" x2=\"452\" y2=\"78\"/><rect class=\"v-osa v1\" x=\"94\" y=\"114\" width=\"112\" height=\"30\" rx=\"5\"/><text class=\"v-t\" x=\"150\" y=\"128\" text-anchor=\"middle\" style=\"font-size:12px\">Borea</text><text class=\"v-t pieni\" x=\"150\" y=\"141\" text-anchor=\"middle\" style=\"font-size:10.5px\">31 000</text><rect class=\"v-osa v1\" x=\"274\" y=\"62\" width=\"112\" height=\"30\" rx=\"5\"/><text class=\"v-t\" x=\"330\" y=\"76\" text-anchor=\"middle\" style=\"font-size:12px\">Borea</text><text class=\"v-t pieni\" x=\"330\" y=\"89\" text-anchor=\"middle\" style=\"font-size:10.5px\">81</text><rect class=\"v-osa v1\" x=\"454\" y=\"62\" width=\"112\" height=\"30\" rx=\"5\"/><text class=\"v-t\" x=\"510\" y=\"76\" text-anchor=\"middle\" style=\"font-size:12px\">Borea</text><text class=\"v-t pieni\" x=\"510\" y=\"89\" text-anchor=\"middle\" style=\"font-size:10.5px\">13</text><line class=\"v-apu\" x1=\"208\" y1=\"182\" x2=\"272\" y2=\"130\" style=\"stroke-width:1.6\"/><line class=\"v-apu\" x1=\"388\" y1=\"130\" x2=\"452\" y2=\"130\" style=\"stroke-width:1.6\"/><rect class=\"v-osa\" x=\"94\" y=\"166\" width=\"112\" height=\"30\" rx=\"5\"/><text class=\"v-t\" x=\"150\" y=\"180\" text-anchor=\"middle\" style=\"font-size:12px\">Celsa</text><text class=\"v-t pieni\" x=\"150\" y=\"193\" text-anchor=\"middle\" style=\"font-size:10.5px\">19 000</text><rect class=\"v-osa\" x=\"274\" y=\"114\" width=\"112\" height=\"30\" rx=\"5\"/><text class=\"v-t\" x=\"330\" y=\"128\" text-anchor=\"middle\" style=\"font-size:12px\">Celsa</text><text class=\"v-t pieni\" x=\"330\" y=\"141\" text-anchor=\"middle\" style=\"font-size:10.5px\">77</text><rect class=\"v-osa\" x=\"454\" y=\"114\" width=\"112\" height=\"30\" rx=\"5\"/><text class=\"v-t\" x=\"510\" y=\"128\" text-anchor=\"middle\" style=\"font-size:12px\">Celsa</text><text class=\"v-t pieni\" x=\"510\" y=\"141\" text-anchor=\"middle\" style=\"font-size:10.5px\">11</text><line class=\"v-apu\" x1=\"208\" y1=\"234\" x2=\"272\" y2=\"234\" style=\"stroke-width:1.6\"/><line class=\"v-apu\" x1=\"388\" y1=\"234\" x2=\"452\" y2=\"234\" style=\"stroke-width:1.6\"/><rect class=\"v-osa\" x=\"94\" y=\"218\" width=\"112\" height=\"30\" rx=\"5\"/><text class=\"v-t\" x=\"150\" y=\"232\" text-anchor=\"middle\" style=\"font-size:12px\">Dalia</text><text class=\"v-t pieni\" x=\"150\" y=\"245\" text-anchor=\"middle\" style=\"font-size:10.5px\">4 000</text><rect class=\"v-osa\" x=\"274\" y=\"218\" width=\"112\" height=\"30\" rx=\"5\"/><text class=\"v-t\" x=\"330\" y=\"232\" text-anchor=\"middle\" style=\"font-size:12px\">Dalia</text><text class=\"v-t pieni\" x=\"330\" y=\"245\" text-anchor=\"middle\" style=\"font-size:10.5px\">62</text><rect class=\"v-osa\" x=\"454\" y=\"218\" width=\"112\" height=\"30\" rx=\"5\"/><text class=\"v-t\" x=\"510\" y=\"232\" text-anchor=\"middle\" style=\"font-size:12px\">Dalia</text><text class=\"v-t pieni\" x=\"510\" y=\"245\" text-anchor=\"middle\" style=\"font-size:10.5px\">5</text></svg>","teksti":"Keksityt maat. Aurora on tuloissa ensimmäinen, mutta elinajanodotteessa ja kouluvuosissa kolmas. Borea on tuloissa toinen, mutta kahdella muulla mittarilla ensimmäinen. Järjestys riippuu siitä, mitä mitataan."},{"tyyppi":"kappale","otsikko":"Kolme aluetasoa","sisalto":"Kehityseroja voi tarkastella eri aluetasoilla, ja erojen suuruus riippuu tasosta. Maailman tasolla erot ovat suurimmat. Esimerkiksi alle 5-vuotiaiden kuolleisuus oli maailmassa keskimäärin noin 37 tuhatta elävänä syntynyttä kohden vuonna 2022, mutta Saharan eteläpuolisessa Afrikassa yli 60 ja Suomessa alle 5 (YK:n lapsikuolleisuusarvioryhmä UN IGME, 2023). Maanosan tasolla erot näkyvät valtioiden ja alueiden välillä: Afrikka tai Aasia ei ole yksi kehitystaso, vaan niissä on sekä korkean että matalan kehityksen maita ja alueita. Myös Euroopan sisällä on eroja esimerkiksi tulotasossa ja elinajanodotteessa. Suomen sisällä erot ovat pienempiä, mutta todellisia. Maakuntien ja kuntien välillä on eroja esimerkiksi koulutustasossa, työttömyydessä, väestön ikärakenteessa ja elinajanodotteessa. Kun vertaat aluetasoja, käytä samaa mittaria ja kerro sekä erojen suunta että suuruus: ”suurin ero on moninkertainen” on eri asia kuin ”ero on muutaman prosentin”."},{"tyyppi":"kuva","otsikko":"Kolme aluetasoa","svg":"<svg viewBox=\"0 0 620 300\" role=\"img\" aria-label=\"Kolme sisäkkäistä aluetasoa: maailma, maanosa ja Suomi. Erot ovat suurimmat maailman tasolla ja pienemmät mutta todelliset Suomen sisällä.\"><rect class=\"v-osa\" x=\"10\" y=\"10\" width=\"600\" height=\"280\" rx=\"10\"/><text class=\"v-t vahva\" x=\"24\" y=\"36\" text-anchor=\"start\" style=\"font-size:15px\">Maailma</text><text class=\"v-t pieni\" x=\"24\" y=\"56\" text-anchor=\"start\" style=\"font-size:11.5px\">suurimmat erot: valtioiden välillä</text><text class=\"v-t pieni\" x=\"24\" y=\"72\" text-anchor=\"start\" style=\"font-size:11.5px\">lapsikuolleisuus moninkertainen,</text><text class=\"v-t pieni\" x=\"24\" y=\"88\" text-anchor=\"start\" style=\"font-size:11.5px\">elinajanodotteessa kymmeniä vuosia</text><rect class=\"v-osa v1\" x=\"230\" y=\"40\" width=\"360\" height=\"192\" rx=\"10\" style=\"fill-opacity:.18\"/><text class=\"v-t vahva\" x=\"246\" y=\"66\" text-anchor=\"start\" style=\"font-size:14px\">Maanosa, esim. Eurooppa tai Afrikka</text><text class=\"v-t pieni\" x=\"246\" y=\"86\" text-anchor=\"start\" style=\"font-size:11.5px\">erot valtioiden ja alueiden välillä;</text><text class=\"v-t pieni\" x=\"246\" y=\"102\" text-anchor=\"start\" style=\"font-size:11.5px\">yksi maanosa ei ole yhtä aluetta</text><rect class=\"v-osa v1\" x=\"380\" y=\"114\" width=\"190\" height=\"112\" rx=\"10\" style=\"fill-opacity:.4\"/><text class=\"v-t vahva\" x=\"396\" y=\"136\" text-anchor=\"start\" style=\"font-size:14px\">Suomi</text><text class=\"v-t pieni\" x=\"396\" y=\"154\" text-anchor=\"start\" style=\"font-size:11.5px\">erot maakuntien ja</text><text class=\"v-t pieni\" x=\"396\" y=\"169\" text-anchor=\"start\" style=\"font-size:11.5px\">kuntien välillä: pienemmät,</text><text class=\"v-t pieni\" x=\"396\" y=\"184\" text-anchor=\"start\" style=\"font-size:11.5px\">mutta todelliset (esim.</text><text class=\"v-t pieni\" x=\"396\" y=\"199\" text-anchor=\"start\" style=\"font-size:11.5px\">koulutustaso, työttömyys,</text><text class=\"v-t pieni\" x=\"396\" y=\"214\" text-anchor=\"start\" style=\"font-size:11.5px\">elinajanodote)</text><line class=\"v-akseli\" x1=\"40\" y1=\"264\" x2=\"330\" y2=\"264\"/><path class=\"v-nuoli\" d=\"M326,258 L340,264 L326,270 Z\"/><text class=\"v-t pieni\" x=\"40\" y=\"254\" text-anchor=\"start\" style=\"font-size:11.5px\">erot suurimmat</text><text class=\"v-t pieni\" x=\"330\" y=\"254\" text-anchor=\"end\" style=\"font-size:11.5px\">pienemmät</text><text class=\"v-t pieni\" x=\"190\" y=\"282\" text-anchor=\"middle\" style=\"font-size:11.5px\">Sama mittari, eri aluetaso: vertaa aina samalla mittarilla.</text></svg>","teksti":"Jokainen taso sisältää pienempiä alueita, joiden välillä on eroja. Erot ovat suurimmat maailman tasolla."},{"tyyppi":"saanto","otsikko":"Näin kuvaat kehityseroja teemakartalta","askeleet":["Lue kartan otsikko, mittari, yksikkö, vuosi ja lähde. Kirjoita ne vastaukseesi.","Lue selitteestä luokat: mitkä värit ovat korkeita ja mitkä matalia arvoja?","Etsi alueet, joilla arvo on korkein ja matalin, ja nimeä ne. Kerro, kuinka suuri ero on (esimerkiksi moninkertainen tai muutama prosentti).","Kuvaa erot jokaisella aluetasolla erikseen: maailma, valitsemasi maanosa ja Suomi.","Vertaa tasoja: missä erot ovat suurimmat ja missä pienimmät?","Erota havainto ja selitys. Kartta kertoo, missä arvo on matala; selitys (esimerkiksi puhtaan veden puute) on oma päätelmäsi, joka perustellaan."]},{"tyyppi":"kappale","otsikko":"Globalisaatio muuttaa alueita","sisalto":"Globalisaatio tarkoittaa, että maailman alueet kytkeytyvät yhä tiiviimmin toisiinsa kaupan, tuotannon, rahan, tiedon ja ihmisten liikkumisen kautta. Sen vaikutukset näkyvät aina jossakin paikassa, ja samalla alueella sama ilmiö voi tuoda sekä hyötyä että haittaa. Tuotannon siirtyminen tarkoittaa, että yritykset siirtävät valmistusta maihin, joissa työvoima ja tuotanto ovat halvempia. Vaatteiden valmistus on esimerkki: Bangladeshista on tullut yksi maailman suurimmista vaatteiden viejistä, ja ala työllistää miljoonia ihmisiä, monet heistä naisia. Samalla palkat ovat matalia, ja työturvallisuus on ollut heikkoa: vuonna 2013 Rana Plaza -tehdasrakennuksen romahdus Daccan lähellä surmasi yli tuhat työntekijää. Kansainvälinen kauppa avaa markkinoita, mutta tekee alueesta riippuvaisen maailmanmarkkinahinnoista. Norsunluurannikko on maailman suurin kaakaon tuottaja; kaakao tuo vientituloja, mutta pienviljelijöiden tulot vaihtelevat hinnan mukana. Suomessa metsäteollisuus on tärkeä vientiala, ja paperitehtaita on suljettu, kun paperin kysyntä on pienentynyt ja tuotanto on keskittynyt. Tiedonkulku on nopeutunut: Keniassa vuonna 2007 käyttöön otettu M-Pesa-mobiilimaksaminen toi rahansiirrot myös alueille, joilla ei ole pankkikonttoria. Toisaalta alueet, joilla ei ole verkkoyhteyksiä, jäävät jälkeen, ja tätä kutsutaan digitaaliseksi kuiluksi."},{"tyyppi":"taulukko","otsikko":"Globalisaation vaikutuksia alueittain","otsikkorivi":["Ilmiö","Alue","Hyöty","Haitta"],"rivit":[["tuotannon siirtyminen","Bangladesh, vaateteollisuus","työpaikkoja ja vientituloja, myös naisille","matalat palkat, heikko työturvallisuus, jätevedet"],["tuotannon siirtyminen","lähtöalue, esimerkiksi suomalainen tehdaspaikkakunta","tuotteet halvempia kuluttajille","työpaikat vähenevät, väki muuttaa pois"],["kansainvälinen kauppa","Norsunluurannikko, kaakao","vientitulot, maa on tärkeä tuottaja","tulot riippuvat maailmanmarkkinahinnasta"],["kansainvälinen kauppa","Suomi, metsäteollisuus","vientitulot ja työpaikat metsäalueilla","kysynnän muutokset sulkevat tehtaita"],["tiedonkulku","Kenia, mobiilimaksaminen","rahansiirrot ilman pankkikonttoria","verkon ulkopuoliset alueet jäävät jälkeen"]]},{"tyyppi":"kappale","otsikko":"Vaikuttamisen tasot","sisalto":"Globaaleihin ilmiöihin ja kehityskysymyksiin vaikutetaan monella tasolla, ja kullakin tasolla on omat keinonsa. Yksilö voi tehdä kuluttajavalintoja, tukea järjestöä rahalla tai vapaaehtoistyöllä, kertoa asiasta ja ottaa siihen kantaa sekä täysi-ikäisenä äänestää kunta-, eduskunta- ja Euroopan parlamentin vaaleissa. Kansalaisjärjestöt keräävät varoja, toteuttavat hankkeita esimerkiksi koulujen ja vesihuollon parantamiseksi ja vaikuttavat päättäjiin. Kunta päättää esimerkiksi omista hankinnoistaan, vesihuollostaan, joukkoliikenteestä ja kaavoituksesta, ja se voi tehdä yhteistyötä muiden maiden kuntien kanssa. Valtio säätää lakeja, kerää veroja, päättää kehitysyhteistyön rahoituksesta ja toimii kansainvälisissä järjestöissä; Suomen kauppapolitiikasta päätetään pääosin Euroopan unionissa. Kansainvälisessä yhteistyössä valtiot sopivat yhteisistä tavoitteista ja säännöistä, esimerkiksi YK:ssa ja EU:ssa. Kun valitset keinon, kysy kaksi asiaa: kohdistuuko keino ilmiön syyhyn, ja voiko tämä taso todella tehdä sen? Yksilö ei säädä lakeja, eikä yksi kunta voi yksin muuttaa maailmankauppaa."},{"tyyppi":"kuva","otsikko":"Syy, keino ja taso: miksi lapsi ei pääse kouluun","svg":"<svg viewBox=\"0 0 640 330\" role=\"img\" aria-label=\"Esimerkki: miksi lapsi ei pääse kouluun. Neljä syytä ja kullekin keino oikealla tasolla: yksilö, järjestö, kunta tai valtio ja kansainvälinen yhteistyö.\"><rect class=\"v-osa v1\" x=\"10\" y=\"135\" width=\"150\" height=\"60\" rx=\"8\"/><text class=\"v-t vahva\" x=\"85\" y=\"160\" text-anchor=\"middle\" style=\"font-size:13px\">Lapsi ei pääse</text><text class=\"v-t vahva\" x=\"85\" y=\"177\" text-anchor=\"middle\" style=\"font-size:13px\">kouluun</text><line class=\"v-apu\" x1=\"160\" y1=\"165\" x2=\"200\" y2=\"50\" style=\"stroke-width:1.4\"/><rect class=\"v-osa\" x=\"200\" y=\"22\" width=\"170\" height=\"56\" rx=\"6\"/><text class=\"v-t\" x=\"285\" y=\"46\" text-anchor=\"middle\" style=\"font-size:12px\">koulumaksut, perheellä</text><text class=\"v-t\" x=\"285\" y=\"63\" text-anchor=\"middle\" style=\"font-size:12px\">ei varaa</text><line class=\"v-akseli\" x1=\"372\" y1=\"50\" x2=\"392\" y2=\"50\"/><path class=\"v-nuoli\" d=\"M390,45 L400,50 L390,55 Z\"/><rect class=\"v-osa v1\" x=\"402\" y=\"22\" width=\"228\" height=\"56\" rx=\"6\" style=\"fill-opacity:.15\"/><text class=\"v-t pieni\" x=\"516\" y=\"40\" text-anchor=\"middle\" style=\"font-size:11.5px\">valtio poistaa maksut, rahoittaa</text><text class=\"v-t pieni\" x=\"516\" y=\"55\" text-anchor=\"middle\" style=\"font-size:11.5px\">opettajat</text><text class=\"v-t vahva\" x=\"516\" y=\"72\" text-anchor=\"middle\" style=\"font-size:11.5px\">valtio</text><line class=\"v-apu\" x1=\"160\" y1=\"165\" x2=\"200\" y2=\"126\" style=\"stroke-width:1.4\"/><rect class=\"v-osa\" x=\"200\" y=\"98\" width=\"170\" height=\"56\" rx=\"6\"/><text class=\"v-t\" x=\"285\" y=\"122\" text-anchor=\"middle\" style=\"font-size:12px\">koulu on kaukana</text><text class=\"v-t\" x=\"285\" y=\"139\" text-anchor=\"middle\" style=\"font-size:12px\"></text><line class=\"v-akseli\" x1=\"372\" y1=\"126\" x2=\"392\" y2=\"126\"/><path class=\"v-nuoli\" d=\"M390,121 L400,126 L390,131 Z\"/><rect class=\"v-osa v1\" x=\"402\" y=\"98\" width=\"228\" height=\"56\" rx=\"6\" style=\"fill-opacity:.15\"/><text class=\"v-t pieni\" x=\"516\" y=\"116\" text-anchor=\"middle\" style=\"font-size:11.5px\">valtio tai kunta rakentaa koulun,</text><text class=\"v-t pieni\" x=\"516\" y=\"131\" text-anchor=\"middle\" style=\"font-size:11.5px\">järjestö rahoittaa koulukyydin</text><text class=\"v-t vahva\" x=\"516\" y=\"148\" text-anchor=\"middle\" style=\"font-size:11.5px\">valtio / järjestö</text><line class=\"v-apu\" x1=\"160\" y1=\"165\" x2=\"200\" y2=\"202\" style=\"stroke-width:1.4\"/><rect class=\"v-osa\" x=\"200\" y=\"174\" width=\"170\" height=\"56\" rx=\"6\"/><text class=\"v-t\" x=\"285\" y=\"198\" text-anchor=\"middle\" style=\"font-size:12px\">vesi haetaan kaukaa,</text><text class=\"v-t\" x=\"285\" y=\"215\" text-anchor=\"middle\" style=\"font-size:12px\">aika ei riitä kouluun</text><line class=\"v-akseli\" x1=\"372\" y1=\"202\" x2=\"392\" y2=\"202\"/><path class=\"v-nuoli\" d=\"M390,197 L400,202 L390,207 Z\"/><rect class=\"v-osa v1\" x=\"402\" y=\"174\" width=\"228\" height=\"56\" rx=\"6\" style=\"fill-opacity:.15\"/><text class=\"v-t pieni\" x=\"516\" y=\"192\" text-anchor=\"middle\" style=\"font-size:11.5px\">kaivo tai vesijohto lähelle kylää,</text><text class=\"v-t pieni\" x=\"516\" y=\"207\" text-anchor=\"middle\" style=\"font-size:11.5px\">aikaa jää koulunkäyntiin</text><text class=\"v-t vahva\" x=\"516\" y=\"224\" text-anchor=\"middle\" style=\"font-size:11.5px\">kunta / järjestö</text><line class=\"v-apu\" x1=\"160\" y1=\"165\" x2=\"200\" y2=\"278\" style=\"stroke-width:1.4\"/><rect class=\"v-osa\" x=\"200\" y=\"250\" width=\"170\" height=\"56\" rx=\"6\"/><text class=\"v-t\" x=\"285\" y=\"274\" text-anchor=\"middle\" style=\"font-size:12px\">aseellinen konflikti</text><text class=\"v-t\" x=\"285\" y=\"291\" text-anchor=\"middle\" style=\"font-size:12px\"></text><line class=\"v-akseli\" x1=\"372\" y1=\"278\" x2=\"392\" y2=\"278\"/><path class=\"v-nuoli\" d=\"M390,273 L400,278 L390,283 Z\"/><rect class=\"v-osa v1\" x=\"402\" y=\"250\" width=\"228\" height=\"56\" rx=\"6\" style=\"fill-opacity:.15\"/><text class=\"v-t pieni\" x=\"516\" y=\"268\" text-anchor=\"middle\" style=\"font-size:11.5px\">valtiot sopivat rauhasta, YK</text><text class=\"v-t pieni\" x=\"516\" y=\"283\" text-anchor=\"middle\" style=\"font-size:11.5px\">tukee kouluja pakolaisleireillä</text><text class=\"v-t vahva\" x=\"516\" y=\"300\" text-anchor=\"middle\" style=\"font-size:11.5px\">kansainvälinen</text><text class=\"v-t pieni\" x=\"285\" y=\"326\" text-anchor=\"middle\" style=\"font-size:11.5px\">syy</text><text class=\"v-t pieni\" x=\"516\" y=\"326\" text-anchor=\"middle\" style=\"font-size:11.5px\">keino ja taso</text></svg>","teksti":"Esimerkki ongelmasta ja sen syistä. Jokainen keino kohdistuu yhteen syyhyn ja on tasolla, joka voi sen toteuttaa."},{"tyyppi":"kappale","otsikko":"YK:n kestävän kehityksen tavoitteet ja lapsen oikeudet","sisalto":"YK:n jäsenmaat hyväksyivät vuonna 2015 kestävän kehityksen toimintaohjelman Agenda 2030. Siinä on 17 kestävän kehityksen tavoitetta, jotka koskevat kaikkia maita, myös Suomea, ja jotka pyritään saavuttamaan vuoteen 2030 mennessä. Esimerkiksi tavoite 3 on terveyttä ja hyvinvointia, tavoite 4 hyvä koulutus, tavoite 6 puhdas vesi ja sanitaatio ja tavoite 13 ilmastotoimet. Tavoitteet ovat valtioiden yhteinen poliittinen sitoumus, eivät laki. YK:n lapsen oikeuksien sopimus taas on valtioita oikeudellisesti sitova ihmisoikeussopimus. YK:n yleiskokous hyväksyi sen vuonna 1989, ja Suomessa se tuli voimaan vuonna 1991. Sopimus koskee kaikkia alle 18-vuotiaita. Sen yleisperiaatteita ovat syrjimättömyys, lapsen edun huomioiminen, oikeus elämään ja kehittymiseen sekä lapsen näkemysten kunnioittaminen. Sopimuksessa turvataan muun muassa oikeus terveyteen, johon kuuluu puhdas juomavesi, ja oikeus koulutukseen, johon kuuluu maksuton perusopetus. Kun valitset kehityskysymyksen, etsi, mihin kestävän kehityksen tavoitteeseen ja mihin lapsen oikeuteen se liittyy."},{"tyyppi":"taulukko","otsikko":"Esimerkki vaikuttamistaulukosta: puhdas vesi","otsikkorivi":["Taso","Keino","Mihin syyhyn keino kohdistuu"],"rivit":[["yksilö","lahjoitus tai vapaaehtoistyö vesihankkeita tekevälle järjestölle; tiedon jakaminen","rahoituksen puute kaivojen ja vesihuollon rakentamiseen"],["kansalaisjärjestö","kaivojen rakentaminen ja kunnossapidon koulutus kylissä","kaivoja ei ole tai ne rikkoutuvat, kun huoltoa ei osata"],["kunta tai paikallishallinto","vesijohtoverkon ja jätevesien käsittelyn rakentaminen","jätevedet saastuttavat juomaveden lähteitä"],["valtio","vesihuollon lait ja rahoitus; Suomessa kehitysyhteistyön vesihankkeet","vesihuolto ei ole kenenkään vastuulla tai rahat puuttuvat"],["kansainvälinen yhteistyö","Agenda 2030:n tavoite 6, yhteisrahoitus ja rajajokien vesisopimukset","vesi ylittää valtioiden rajat, ja köyhimmillä mailla ei ole varoja"]]},{"tyyppi":"ansa","otsikko":"Ansa 1: kehitys on vain rahaa","sisalto":"”Rikas maa on kehittynyt” on puolitotuus. Tulotaso ei kerro, miten tulot jakautuvat, eikä sitä, pääsevätkö lapset kouluun ja terveydenhuoltoon. Perustele siksi useiden mittareiden käyttö: tulotaso, terveys (esimerkiksi elinajanodote tai lapsikuolleisuus) ja koulutus kertovat eri asioista, ja maiden järjestys voi vaihtua mittarin mukaan."},{"tyyppi":"ansa","otsikko":"Ansa 2: maanosa yhtenä alueena tai Suomi ilman eroja","sisalto":"”Afrikka on köyhä” tai ”Suomessa kaikilla on samat mahdollisuudet” ovat yleistyksiä, joita kartat eivät tue. Afrikassa on sekä korkean että matalan kehityksen maita, ja Suomen maakuntien välillä on todellisia eroja esimerkiksi koulutustasossa ja työttömyydessä. Kuvaa erot jokaisella aluetasolla omalla kartallaan ja kerro, missä ne ovat suurimmat."},{"tyyppi":"ansa","otsikko":"Ansa 3: keino ei osu syyhyn tai on väärällä tasolla","sisalto":"Jos lapset eivät pääse kouluun koulumaksujen takia, uusi koulurakennus ei auta, mutta maksujen poistaminen ja opettajien rahoittaminen auttavat. Tarkista myös taso: 15-vuotias ei voi äänestää eduskuntavaaleissa, yksilö ei säädä lakeja eikä yksi kunta solmi kansainvälisiä sopimuksia. Kirjoita jokaisen keinon viereen, mihin syyhyn se vaikuttaa ja kuka sen voi toteuttaa. Jos valitset ilmastonmuutoksen, merkitse myös, onko keino hillintää vai sopeutumista."},{"tyyppi":"ansa","otsikko":"Ansa 4: globalisaatio on vain hyvä tai vain paha","sisalto":"Sama ilmiö tuo samalle alueelle usein sekä hyötyä että haittaa: vaatetehtaat tuovat Bangladeshiin työpaikkoja, mutta palkat ovat matalia ja työturvallisuus on ollut heikkoa. Nimeä jokaiselle esimerkille alue sekä vähintään yksi hyöty ja yksi haitta. Pelkkä ”globalisaatio lisää kauppaa” ei kerro, kenelle ja missä."},{"tyyppi":"saanto","otsikko":"Näin teet näytön","askeleet":["Kuvaa opettajan teemakarttojen avulla kehityseroja kolmella aluetasolla: maailma, yksi maanosa ja Suomi. Kerro jokaisesta kartasta mittari, vuosi ja lähde.","Vertaa aluetasoja: missä erot ovat suurimmat ja missä pienimmät?","Perustele, miksi kehitystä kuvataan useilla mittareilla eikä vain tulotasolla.","Kirjoita kaksi globalisaatioesimerkkiä. Nimeä kummastakin alue, yksi hyöty ja yksi haitta.","Valitse yksi kehityskysymys tai globaali ilmiö ja nimeä sen syitä. Taulukoi keinot tasoittain (yksilö, järjestö, kunta tai valtio, kansainvälinen yhteistyö) ja kirjoita jokaisen keinon viereen, mihin syyhyn se kohdistuu.","Selitä, mitä ovat YK:n kestävän kehityksen tavoitteet ja YK:n lapsen oikeuksien sopimus, ja kerro, mihin tavoitteeseen ja oikeuteen valitsemasi kysymys liittyy."]},{"tyyppi":"muistilappu","otsikko":"Muista nämä","kohdat":["Kehitystä mitataan useilla mittareilla: tulotaso (BKTL/asukas), terveys (elinajanodote, alle 5-vuotiaiden kuolleisuus), koulutus, puhdas vesi. HDI yhdistää terveyden, tiedon ja elintason.","Erot ovat suurimmat maailman tasolla, pienemmät mutta todelliset maanosan ja Suomen sisällä.","Globalisaatio = alueiden kytkeytyminen kaupan, tuotannon, rahan, tiedon ja ihmisten kautta. Sama ilmiö tuo samalle alueelle hyötyä ja haittaa.","Keino kohdistuu syyhyn ja on oikealla tasolla: yksilö, järjestö, kunta, valtio, kansainvälinen yhteistyö.","Agenda 2030: 17 kestävän kehityksen tavoitetta (2015), poliittinen sitoumus. Lapsen oikeuksien sopimus (1989, Suomessa 1991): valtioita sitova, koskee alle 18-vuotiaita.","Kartta näyttää, missä arvo on matala; selitys on perusteltu päätelmä."]}],"kokeet":[],"havainnointikriteerit":[{"virhe":"Kuvaa kehityseroja yleisellä tasolla (”Afrikka on köyhä”, ”Suomessa ei ole eroja”) eikä nimeä karttaa, mittaria tai alueita, tai jokin kolmesta aluetasosta puuttuu.","tehtava":"Kehityserot kolmella aluetasolla","mita_kertoo":"Oppilas tuntee kehityseroista yleiskuvan, mutta ei vielä lue sitä kartasta. Kriteeri vaatii, että kuvaus perustuu karttoihin ja kattaa maailman, yhden maanosan ja Suomen.","mita_tehda":"Anna sääntö Näin kuvaat kehityseroja teemakartalta ja pyydä täyttämään jokaisesta kartasta neljä riviä: mittari ja vuosi, korkein alue, matalin alue, ero sanoin. Kertaa ansa 2."},{"virhe":"Ei vertaa aluetasoja tai väittää erojen olevan joka tasolla yhtä suuria; vertaa eri tasoja eri mittareilla.","tehtava":"Aluetasojen vertailu","mita_kertoo":"Oppilas kuvaa jokaisen kartan erikseen, mutta ei vielä tee johtopäätöstä siitä, että erot ovat suurimmat maailman tasolla ja pienemmät mutta todelliset Suomen sisällä.","mita_tehda":"Pyydä valitsemaan yksi mittari, joka on kaikilla tasoilla, ja kirjoittamaan kunkin tason korkein ja matalin arvo allekkain. Kysy: millä tasolla ero on suurin? Näytä kuva Kolme aluetasoa."},{"virhe":"Perustelee useiden mittareiden käytön ylimalkaisesti (”on hyvä tietää monta asiaa”) tai pitää tulotasoa riittävänä mittarina.","tehtava":"Miksi useita mittareita","mita_kertoo":"Oppilas ei vielä erota, mitä tulotaso kertoo ja mitä se jättää kertomatta (terveys, koulutus, tulojen jakautuminen).","mita_tehda":"Näytä kuva Sama maa, eri järjestys ja kysy: miksi Aurora on yhdellä mittarilla ensimmäinen ja kahdella kolmas? Pyydä kirjoittamaan perustelu muotoon ”tulotaso ei kerro …, siksi tarvitaan …”. Kertaa ansa 1."},{"virhe":"Globalisaatioesimerkistä puuttuu alue, hyöty tai haitta, tai esimerkki on yleinen (”kauppa lisääntyy”).","tehtava":"Kaksi globalisaatioesimerkkiä","mita_kertoo":"Oppilas tuntee globalisaation käsitteenä, mutta ei vielä liitä sitä tiettyyn alueeseen eikä punnitse saman ilmiön hyviä ja huonoja puolia.","mita_tehda":"Anna taulukon Globalisaation vaikutuksia alueittain sarakeotsikot tyhjään taulukkoon ja pyydä täyttämään kaksi riviä: ilmiö, alue, hyöty, haitta. Kertaa ansa 4."},{"virhe":"Vaikuttamistaulukon keino ei kohdistu ilmiön syyhyn tai on väärällä tasolla (esimerkiksi yksilö säätää lain, alaikäinen äänestää eduskuntavaaleissa); ilmastokysymyksessä hillintä ja sopeutuminen ovat sekaisin.","tehtava":"Vaikuttamistaulukko","mita_kertoo":"Oppilas luettelee hyviä tekoja, mutta ei vielä kytke niitä ongelman syihin eikä tiedä, mitä kukin taso voi tehdä. Oppilaan omia kulutusvalintoja, vapaa-ajan osallistumista tai poliittista kantaa ei arvioida.","mita_tehda":"Pyydä kirjoittamaan ensin ilmiön kolme syytä ja vasta sitten keinot niin, että jokaisen keinon vieressä on syy, johon se vaikuttaa. Kysy jokaisesta keinosta: voiko tämä taso tehdä sen? Näytä kuva Syy, keino ja taso ja kertaa ansa 3."},{"virhe":"Ei selitä, mitä YK:n kestävän kehityksen tavoitteet ja lapsen oikeuksien sopimus ovat, sekoittaa ne keskenään tai ei liitä valittua kysymystä niihin.","tehtava":"Agenda 2030 ja lapsen oikeudet","mita_kertoo":"Oppilas on kuullut nimet, mutta ei vielä erota poliittista tavoiteohjelmaa ja valtioita sitovaa ihmisoikeussopimusta eikä etsi niistä valitsemaansa kysymystä koskevaa kohtaa.","mita_tehda":"Pyydä kirjoittamaan kummastakin kolme asiaa: kuka hyväksyi ja milloin, mitä se sisältää ja sitooko se valtioita. Etsikää yhdessä valittua kysymystä vastaava tavoite (esimerkiksi 4 tai 6) ja oikeus (koulutus tai terveys). Kertaa kappale YK:n kestävän kehityksen tavoitteet ja lapsen oikeudet."}],"opettajalle":{"kesto":"3 · 45 min","huomiot":["Muoto: havainnointitaito. Kartan näyttö alkaa sanoilla ”Saan opettajalta kehitystä kuvaavia teemakarttoja”, ja tuotos on perusteltu kirjallinen kuvaus, kaksi globalisaatioesimerkkiä ja vaikuttamistaulukko, joita ei voi rinnakkaistaa viideksi yksikäsitteiseksi koeversioksi. Siksi arvioidaan kuudella havainnointikriteerillä.","Taito on näytetty, kun (1) kehityserot on kuvattu karttojen perusteella kolmella aluetasolla (maailma, yksi maanosa, Suomi) ja jokaisesta kartasta on nimetty mittari ja vähintään yksi korkean ja yksi matalan arvon alue, (2) aluetasoja on verrattu ja todettu, että erot ovat suurimmat maailman tasolla ja pienemmät mutta todelliset Suomen sisällä, (3) useiden mittareiden käyttö on perusteltu sillä, ettei tulotaso yksin kerro terveydestä, koulutuksesta tai tulojen jakautumisesta, (4) kummassakin globalisaatioesimerkissä on nimetty alue, hyöty ja haitta, (5) vaikuttamistaulukossa jokainen keino kohdistuu valitun ilmiön syyhyn ja on tasolla, joka voi sen toteuttaa, ja ilmastonmuutoksessa hillintä ja sopeutuminen on erotettu, ja (6) oppilas selittää, mitä Agenda 2030:n kestävän kehityksen tavoitteet ja lapsen oikeuksien sopimus ovat, ja liittää valitsemansa kysymyksen vähintään yhteen tavoitteeseen ja yhteen oikeuteen. Hyväksytään mikä tahansa oikea muotoilu.","Mikä kelpaa: aluetasoiksi kelpaa mikä tahansa maanosa, jonka kartta on annettu. Suomen tasolla kelpaavat maakuntien tai kuntien erot millä tahansa annetulla mittarilla. Globalisaatioesimerkeiksi kelpaavat opetustekstin esimerkit tai oppilaan omat, kun alue on nimetty ja hyöty ja haitta liittyvät siihen. Vaikuttamistaulukossa tasoja on vähintään kolme (yksilö, järjestö, kunta tai valtio, kansainvälinen yhteistyö; kunta ja valtio voivat olla samalla rivillä). Yksilön keinoksi kelpaa äänestäminen vain täysi-ikäisenä (”kun olen 18”). Oppilaan omia kulutusvalintoja, osallistumista vapaa-ajalla tai poliittista kantaa ei arvioida, eikä niitä kysytä.","<b>Näyttöaineisto:</b> anna jokaiselle oppilaalle tai parille vähintään neljä teemakarttaa: kaksi maailman karttaa eri mittareista (esimerkiksi HDI ja alle 5-vuotiaiden kuolleisuus tai puhtaan veden saatavuus ja kouluun pääsy), yksi maanosan kartta tai maailmankartan rajaus yhdestä maanosasta sekä yksi Suomen maakuntakartta (esimerkiksi koulutustaso, työttömyysaste tai elinajanodote). Käytä ajantasaisia lähteitä ja merkitse karttaan lähde ja vuosi: UNDP Human Development Reports, https://hdr.undp.org/data-center ; UN IGME (lapsikuolleisuus), https://childmortality.org ; WHO/UNICEF JMP (vesi ja sanitaatio), https://washdata.org ; UNESCO UIS (koulutus), https://uis.unesco.org ; Our World in Data (valmiit maailmankartat), https://ourworldindata.org ; Tilastokeskus, https://stat.fi ja Sotkanet (maakuntien hyvinvointi-indikaattorit), https://sotkanet.fi . Parityö sallitaan karttojen lukemisessa, mutta jokainen kirjoittaa oman kuvauksensa ja taulukkonsa.","<p><b>Vaikuttamistaulukon pohja</b> (tulosta tai kopioi oppilaille):</p><table><tr><th>Taso</th><th>Keino</th><th>Mihin syyhyn keino kohdistuu</th><th>Hillintää vai sopeutumista (vain ilmastonmuutos)</th></tr><tr><td>yksilö</td><td></td><td></td><td></td></tr><tr><td>kansalaisjärjestö</td><td></td><td></td><td></td></tr><tr><td>kunta tai valtio</td><td></td><td></td><td></td></tr><tr><td>kansainvälinen yhteistyö</td><td></td><td></td><td></td></tr></table>","Varamuodot: kuvauksen ja taulukon voi kirjoittaa käsin tai tietokoneella, tai oppilas voi selittää kuvauksen suullisesti opettajalle, joka kirjaa havainnot. Jos teemakarttoja ei voi tulostaa, ne voi näyttää näytöltä. Läpäisy ei riipu parista.","Rajaus: hajontakuvio ja kahden muuttujan yhteys ovat taidossa GE9-KAR-02 ja väestörakenne taidossa GE9-IHM-02; tässä niitä käytetään vain taustana. Hillinnän ja sopeutumisen ero on opittu 7. luokan taidossa GE7-KES-02, ja 6. luokan YMP6-KES-01:ssä kuvattiin globaaleja uhkia yleisesti. Päästöjen vertailu eri mittareilla ja kulutusperäiset päästöt ovat haastetaidossa GE9-KES-03. Äänestäminen, puolueet ja EU:n päätöksenteko kuuluvat yhteiskuntaoppiin.","Herkkä aihe: köyhyyttä, lapsikuolleisuutta ja konflikteja käsitellään alueiden ja ilmiöiden kautta, ei yksittäisten kansojen tai uskontojen ominaisuuksina. Vältä yleistyksiä (”Afrikka on köyhä”) ja korosta maanosien sisäisiä eroja. Oppilaan tai perheen taustaa, taloutta tai kulutusta ei kysytä. Rana Plazan onnettomuus mainitaan tosiasiana ilman kuvia.","Tarkistettavat asiatiedot (lähteet): (1) HDI:n ulottuvuudet ja asteikko 0–1, UNDP, https://hdr.undp.org/data-center/human-development-index ; (2) alle 5-vuotiaiden kuolleisuus maailmassa noin 37/1 000 (2022), Saharan eteläpuolinen Afrikka yli 60 ja Suomi alle 5: UN IGME, Levels and Trends in Child Mortality 2023, https://childmortality.org (tarkista ajantasaiset luvut ennen käyttöä); (3) Agenda 2030 hyväksytty 2015, 17 tavoitetta, tavoitteiden numerot 3, 4, 6 ja 13: YK, https://sdgs.un.org/goals ja https://www.ykliitto.fi ; (4) lapsen oikeuksien sopimus hyväksytty YK:n yleiskokouksessa 20.11.1989, Suomessa voimaan 1991 (SopS 59–60/1991), yleisperiaatteet ja artiklat 24 (terveys, puhdas juomavesi) ja 28 (koulutus, maksuton perusopetus): https://www.unicef.fi/lapsen-oikeudet ja https://www.finlex.fi ; (5) Bangladesh yksi suurimmista vaatteiden viejistä ja Rana Plazan romahdus 24.4.2013, yli 1 100 kuollutta: ILO, https://www.ilo.org ; (6) Norsunluurannikko maailman suurin kaakaon tuottaja: ICCO, https://www.icco.org ; (7) M-Pesa käyttöön Keniassa 2007; (8) Suomen kauppapolitiikka EU:n yksinomaista toimivaltaa: ulkoministeriö, https://um.fi ; (9) suomalaisten paperitehtaiden sulkemiset ja paperin kysynnän lasku: Metsäteollisuus ry, https://www.metsateollisuus.fi ; (10) äänioikeus kunta-, eduskunta- ja EU-vaaleissa 18 vuotta. Kuvan Sama maa, eri järjestys maat ja luvut ovat keksittyjä.","Kuvat: kaikki kolme kuvaa ovat itse piirrettyjä kaavioita (keksityt maat, aluetasojen kaavio, syy–keino-kaavio). Teemakartat oppilaat saavat opettajalta; materiaalissa ei ole jäljennöksiä tilastokartoista."]},"tuntirunko":{"kesto":"3 · 45 min","sanottava_aaneen":"Kehitystä mitataan useilla mittareilla, koska tulotaso ei kerro terveydestä eikä koulutuksesta. Erot ovat suurimmat maailman tasolla, mutta niitä on myös Suomessa. Hyvä keino osuu ongelman syyhyn ja on tasolla, joka voi sen toteuttaa.","tarvikkeet":"Opettajan valitsemat teemakartat tulostettuina tai näytöllä (lähteet huomioissa), vaikuttamistaulukon pohja, kartasto.","vaiheet":[{"aika":"10 min","otsikko":"Aloitus (1. tunti): kaksi uutista","sisalto":"Lukekaa johdanto. Kysy: voivatko molemmat uutiset olla totta? Kirjatkaa taululle, mitä kumpikin uutinen mittaa."},{"aika":"20 min","otsikko":"Mittarit","sisalto":"Kappale ja taulukko Kehityksen mittarit, kappale Miksi yksi mittari ei riitä ja kuva Sama maa, eri järjestys. Ansa 1. Katsokaa yhdessä yksi maailman HDI-kartta."},{"aika":"15 min","otsikko":"Kolme aluetasoa","sisalto":"Kappale ja kuva Kolme aluetasoa sekä sääntö teemakartan lukemisesta. Ansa 2. Oppilaat kuvaavat parin kanssa yhden kartan säännön mukaan."},{"aika":"25 min","otsikko":"Globalisaatio (2. tunti)","sisalto":"Kappale ja taulukko globalisaatiosta, ansa 4. Paikantakaa esimerkkialueet kartastosta. Oppilaat keksivät yhden oman esimerkin (alue, hyöty, haitta)."},{"aika":"20 min","otsikko":"Vaikuttaminen ja YK","sisalto":"Kappaleet Vaikuttamisen tasot ja YK:n kestävän kehityksen tavoitteet ja lapsen oikeudet, kuva Syy, keino ja taso ja vesitaulukko. Ansa 3. Oppilaat valitsevat näytön kehityskysymyksen."},{"aika":"45 min","otsikko":"Näyttö (3. tunti)","sisalto":"Jaa teemakartat ja taulukkopohja. Oppilas tekee näytön säännön Näin teet näytön mukaan. Kierrä ja havainnoi kriteerien mukaan; pyydä tarkennusta, jos jokin osa puuttuu."}]},"huoltajalle":{"mista_on_kyse":"Nuori opettelee kuvaamaan alueellisia kehityseroja teemakarttojen avulla maailmassa, yhdessä maanosassa ja Suomessa ja selittämään, miksi kehitystä mitataan useilla mittareilla eikä vain tulotasolla. Hän kertoo, miten globalisaatio vaikuttaa eri alueisiin, ja taulukoi, miten yksilö, järjestö, kunta, valtio ja kansainvälinen yhteistyö voivat vaikuttaa valitsemaansa kehityskysymykseen. Kyseessä on ydintaito, joka näytetään tunnilla kirjallisena tuotoksena.","kotona":["Kun uutisissa kerrotaan jonkin maan talouskasvusta, kysykää, mitä luku ei kerro ihmisten terveydestä tai koulunkäynnistä.","Katsokaa yhdessä jotakin maailmankarttaa esimerkiksi elinajanodotteesta ja pyytäkää nuorta kertomaan, missä erot ovat suurimmat.","Kun puhutte jostakin tuotteesta, kysykää, missä se on tehty ja mitä hyötyä ja haittaa valmistuksesta on valmistusmaalle.","Kysykää, mitä ovat YK:n kestävän kehityksen tavoitteet ja mikä niistä nuoren mielestä koskee myös Suomea."],"milloin_huolestua":"Jos nuori ei harjoittelun jälkeenkään osaa kertoa, miksi kehitystä mitataan useilla mittareilla, tai ei osaa nimetä yhtään keinoa, joka kohdistuisi ongelman syyhyn, kertokaa siitä opettajalle. Tämä on ydintaito, ja sitä tarvitaan myös yhteiskuntaopissa."},"ulkoiset":{},"valmis_teksti":"Osaat kuvata alueellisia kehityseroja ja globalisaation vaikutuksia eri aluetasoilla ja selittää, miten yksilö, yhteisö, valtio ja kansainvälinen yhteistyö voivat vaikuttaa kehityskysymyksiin. Taito on nyt näytetty."};
+/* Kokeen osio-otsikot: ryhmanimet on kirjoitettu nimenomaan koetta varten
+   (esim. "Laske ilman sulkeita"), harjoitusryhmien nimet ovat oppilaan sivun
+   otsikoita ja toimivat varalla. Näyttötaidoilla kumpaakaan ei ole. */
+const RN = Object.assign(
+  Object.fromEntries((D.harjoitusryhmat||[]).map(r=>[r.id, r.nimi])),
+  D.ryhmanimet || {});
+
+document.getElementById("eyebrow").textContent = D.eyebrow + " · " + D.tavoite_id + " · opettajan sivu";
+document.getElementById("otsikko").textContent = D.otsikko;
+document.getElementById("johdanto").textContent =
+  D.kuvaus + " Tällä sivulla on tuntirunko, arviointikriteerit ja virheiden sanakirja" +
+  (D.kokeet && D.kokeet.length ? ", sekä " + D.kokeet.length + " tulostettavaa koetta vastausavaimineen."
+   : D.lukukokeet ? ", sekä " + D.lukukokeet.tekstit.length + " tulostettavaa lukutekstiä ja kirjauslomake."
+   : ". Tämä taito arvioidaan tekemällä, ei paperikokeella — koe-osiota ei siksi ole.") +
+  " Oppilas ei näe tätä sivua.";
+const ol=document.getElementById("oppilaslinkki");
+if(D.oppilas_url) ol.href=D.oppilas_url; else ol.remove();
+
+/* tuntirunko */
+(function(){ const k = String(D.tuntirunko.kesto); const m = k.match(/^(\d+)\s*·/);
+  const sanat = {2:"Kaksi",3:"Kolme",4:"Neljä",5:"Viisi"};
+  document.getElementById("kesto").textContent = m ? (sanat[m[1]] || m[1]) + " oppituntia, " + k + "." : "Yksi oppitunti, " + k + "."; })();
+
+const huomiot = (D.opettajalle && D.opettajalle.huomiot) || [];
+if(huomiot.length){
+  document.getElementById("opeHuomiot").innerHTML = huomiot.map(h=>`<li>${h}</li>`).join("");
+} else {
+  document.getElementById("huomiotlohko").style.display = "none";
+}
+document.getElementById("sanottava").textContent = D.tuntirunko.sanottava_aaneen;
+document.getElementById("vaiheet").innerHTML = D.tuntirunko.vaiheet.map(v=>
+  `<div class="vaihe"><span class="aika">${v.aika}</span>
+   <div><h4>${v.otsikko}</h4><p>${v.sisalto}</p></div></div>`).join("");
+document.getElementById("tarvikkeet").textContent = "Tarvikkeet: " + D.tuntirunko.tarvikkeet;
+
+/* kriteerit */
+document.getElementById("naytto").textContent = D.naytto;
+document.getElementById("osaakun").textContent = D.osaa_kun;
+document.getElementById("ops").textContent =
+  `Perusteiden tavoitteet ${D.ops.T.join(", ")} · sisältöalueet ${D.ops.S.join(", ")}`;
+
+/* virhesanakirja (kirjallisissa taidoissa) tai havainnointikriteerit (näyttötaidoissa) */
+if(D.havainnointikriteerit && D.havainnointikriteerit.length){
+  document.getElementById("virheotsikko").textContent = "Havainnointikriteerit";
+  document.getElementById("virheohje").textContent =
+    "Tätä taitoa ei arvioida paperikokeella vaan tekemällä. Nämä ovat kohdat, joita opettaja tarkkailee suorituksen aikana.";
+  document.getElementById("virheet").innerHTML = D.havainnointikriteerit.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+} else {
+  document.getElementById("virheet").innerHTML = D.virhesanakirja.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+}
+
+/* kokeet */
+const TUL = Object.assign(
+  {sarakkeita:2, sanalliset_sarakkeita:2, apuviivoja:1, sivuja:1, sivunvaihto_ennen:null}, D.tulostus||{});
+const VIIVAT = "<i></i>".repeat(Math.max(1, TUL.apuviivoja));
+
+function tehtava(t){
+  return `<div class="teht"><div class="rivi"><span class="nro">${t.nro}.</span><span class="kys">${t.kysymys}</span></div>
+    <span class="tila">${VIIVAT}</span></div>`;
+}
+/* Sanalliset tehtävät tarvitsevat leveämmän palstan kuin pelkät laskut, joten
+   ryhmän sisällä peräkkäiset samantyyppiset tehtävät kootaan omaksi ruudukokseen. */
+function ruudukot(tehtavat){
+  if(TUL.sanalliset_sarakkeita === TUL.sarakkeita)
+    return `<div class="tehtavat">${tehtavat.map(tehtava).join("")}</div>`;
+  const jonot=[];
+  tehtavat.forEach(t=>{
+    const san = t.tyyppi === "sanallinen";
+    const viim = jonot[jonot.length-1];
+    if(viim && viim.san === san) viim.lista.push(t);
+    else jonot.push({san, lista:[t]});
+  });
+  return jonot.map(j=>
+    `<div class="tehtavat${j.san?" sanalliset":""}">${j.lista.map(tehtava).join("")}</div>`).join("");
+}
+
+/* ---------- lukukokeet ----------
+   Ääneen lukemisen sujuvuuden seuranta. Jokaisesta tekstistä tulostuu kaksi
+   sivua: oppilaan kappale ilman merkintöjä ja opettajan kappale, jossa joka
+   kymmenennen sanan kohdalla on juokseva sanaluku. Näin opettaja voi merkitä
+   pysäytyskohdan eikä joudu laskemaan sanoja jälkikäteen.
+   Tämä osio EI päädy oppilaan sivulle: lukukokeet ei ole OPPILAAN_KENTAT-listalla. */
+const LK = D.lukukokeet;
+if(LK){
+  const sanoiksi = s => s.split(/\s+/).filter(Boolean);
+
+  function oppilaanKappale(teksti){
+    return `<div class="lukuteksti">${teksti}</div>`;
+  }
+  function opettajanKappale(teksti){
+    const sanat = sanoiksi(teksti);
+    return `<div class="lukuteksti ope">${sanat.map((s,i)=>
+      (i+1) % 10 === 0 ? `${s}<span class="sanamerkki">${i+1}</span>` : s).join(" ")}</div>`;
+  }
+
+  document.getElementById("lukukokeet").innerHTML = LK.tekstit.map(x=>{
+    const n = sanoiksi(x.teksti).length;
+    return `<section class="lukukoe" id="luku-${x.id}">
+      <div class="koe-head"><h3>${x.nimi}</h3>
+        <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${n} sanaa</span>
+        <button type="button" class="btn ghost tulosta-luku noprint" data-luku="${x.id}">Tulosta tämä</button></div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Oppilaan kappale · luettavaksi ääneen</div>
+        <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span></div>
+        ${oppilaanKappale(x.teksti)}
+      </div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Opettajan kappale · sanaluku joka kymmenennen sanan kohdalla</div>
+        <div class="kentat"><span>Nimi</span><span>Päivämäärä</span><span>Oikein luetut sanat ___ / ${n}</span></div>
+        ${opettajanKappale(x.teksti)}
+      </div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("lukuohjeet").innerHTML =
+    `<section class="blk"><h2>Näin mittaus tehdään</h2><ol>${
+      LK.ohje.map(o=>`<li>${o}</li>`).join("")}</ol></section>`;
+
+  const va = LK.viiteasteikko;
+  document.getElementById("kirjauslomake").innerHTML =
+    `<section class="blk"><h2>Kirjauslomake</h2>
+      <p class="ali">${LK.kirjaus_ohje}</p>
+      <table class="kirjaus"><thead><tr>
+        <th>Ajankohta</th><th>Päivämäärä</th><th>Teksti</th>
+        <th>Oikein luetut sanat</th><th>Sanaa minuutissa</th><th>Huomiot</th>
+      </tr></thead><tbody>${
+        ["Syksy","Talvi","Kevät"].map(a=>
+          `<tr><td>${a}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}
+      </tbody></table></section>` +
+    (va ? `<div class="viiteasteikko"><h4>${va.otsikko}</h4>${
+        va.selite.map(s=>`<p>${s}</p>`).join("")}
+      ${va.rivit && va.rivit.length ? `<table class="kirjaus"><thead><tr>${
+        va.sarakkeet.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${
+        va.rivit.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <p class="lahde">${va.lahde}</p></div>` : "");
+
+  document.getElementById("lukutoolbar").style.display = "";
+  document.getElementById("lukuohje").textContent =
+    `${LK.tekstit.length} lukutekstiä: kolme lukuvuoden mittauspisteisiin ja kaksi varalle. ` +
+    `Jokaisesta tulostuu oppilaan kappale ja opettajan kappale sanalukuineen. Lukuaika on ` +
+    `${LK.kesto_sekuntia} sekuntia, ja tulos on oikein luettujen sanojen määrä.`;
+
+  document.getElementById("tulostaLuku").addEventListener("click", ()=> tulosta(["vain-luku"]));
+  document.querySelectorAll(".tulosta-luku").forEach(b=> b.addEventListener("click", ()=>{
+    const el = document.getElementById("luku-" + b.dataset.luku);
+    el.classList.add("valittu");
+    tulosta(["vain-yksi"], ()=> el.classList.remove("valittu"));
+  }));
+}
+
+document.getElementById("kokeet").innerHTML = (D.kokeet||[]).map(k=>{
+  const ryhmat=[...new Set(k.tehtavat.map(t=>t.ryhma))];
+  return `<section class="koe" id="koe-${k.id}"
+      style="--sar:${TUL.sarakkeita}; --sar-san:${TUL.sanalliset_sarakkeita}">
+    <div class="koe-head"><h3>${k.nimi}</h3>
+      <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${k.tehtavat.length} tehtävää</span>
+      <button type="button" class="btn ghost tulosta noprint" data-koe="${k.id}">Tulosta tämä</button></div>
+    <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span><span>Pisteet ___ / ${k.tehtavat.length}</span></div>
+    ${k.johdanto ? `<div class="koejohdanto">${k.johdanto_otsikko ? `<h4>${k.johdanto_otsikko}</h4>` : ""}${
+        k.johdanto.split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("")}</div>` : ""}
+    ${ryhmat.map(r=>`<div class="osio${r===TUL.sivunvaihto_ennen?" sivunvaihto":""}">${RN[r]||r}</div>
+      ${ruudukot(k.tehtavat.filter(t=>t.ryhma===r))}`).join("")}
+  </section>`;
+}).join("");
+
+if(!D.kokeet || !D.kokeet.length){
+  document.getElementById("koetoolbar").style.display="none";
+  document.getElementById("koeohje").style.display="none";
+  document.getElementById("avaimet").style.display="none";
+} else {
+  document.getElementById("koeohje").textContent =
+    `Viisi keskenään samantasoista koetta, kussakin ${D.kokeet[0].tehtavat.length} tehtävää. Sama osiojakauma ja samat ` +
+    `sudenkuopat, eri luvut. Yksikään tehtävä ei toistu harjoituksista eikä toisesta kokeesta. ` +
+    (TUL.sivuja === 1
+      ? "Koe tulostuu yhdelle A4:lle niin, että tehtävän alle jää tilaa laskea kynällä."
+      : `Koe tulostuu ${TUL.sivuja} A4-sivulle, ja jokaisen tehtävän alla on ${TUL.apuviivoja} apuviivaa laskemista varten.`) +
+    ` Oletusraja: taito merkitään osatuksi, kun vähintään ${Math.ceil(0.8*D.kokeet[0].tehtavat.length)}/${D.kokeet[0].tehtavat.length} tehtävää on oikein ja opettajan huomioissa taidon mittariksi nimetyt tehtävät ovat oikein. Koulu voi muuttaa rajaa.`;
+}
+
+document.getElementById("avainlista").innerHTML = (D.kokeet||[]).map(k=>
+  `<div class="avain"><h3>Vastaukset · ${k.nimi}</h3><ol>${
+    k.tehtavat.map(t=>`<li><b>${t.nro}.</b> ${t.kasikirjoitus ? `<span class="kasik">Lue ääneen kahdesti: <i>${t.kasikirjoitus}</i></span><br>` : ""}${
+      /* Murtolukutaidoissa vastausavain on merkkijono ("5/7"): se tulostetaan
+         sellaisenaan, vain luvut muotoillaan suomalaisittain. */
+      typeof t.vastaus === "number" ? t.vastaus.toLocaleString("fi-FI",{maximumFractionDigits:10}) : t.vastaus
+    }</li>`).join("")}</ol></div>`).join("");
+
+/* tulostus */
+function tulosta(luokat, jalkeen){
+  luokat.forEach(l=>document.body.classList.add(l));
+  window.print();
+  setTimeout(()=>{luokat.forEach(l=>document.body.classList.remove(l)); if(jalkeen) jalkeen();},400);
+}
+document.querySelectorAll(".tulosta").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById("koe-"+b.dataset.koe);
+  el.classList.add("valittu");
+  tulosta(["vain-yksi"], ()=>el.classList.remove("valittu"));
+}));
+document.getElementById("tulostaKaikki").addEventListener("click",()=>window.print());
+document.getElementById("tulostaOhje").addEventListener("click",()=>tulosta(["tulosta-ohje"]));
+</script>

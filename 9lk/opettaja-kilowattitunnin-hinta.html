@@ -1,0 +1,619 @@
+<title>Kilowattitunnin hinta · opettajan sivu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#EFF2F5; --surface:#FFFFFF; --surface-2:#F7F9FB;
+  --grid:#DCE3EA; --line:#C9D3DC;
+  --ink:#15222C; --ink-2:#4E626F; --ink-3:#7E8F9B;
+  --core:#1B5A9E; --core-soft:#E4EDF6;
+  --strong:#1F6E5C; --strong-soft:#E1F0EB;
+  --chal:#9A6A16; --chal-soft:#F6EDDC;
+  --alert:#A33A2B; --alert-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(21,34,44,.06), 0 8px 24px -12px rgba(21,34,44,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+    --grid:#22303A; --line:#2E3E4A;
+    --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+    --core:#7FB2E4; --core-soft:#16303F;
+    --strong:#77CDB4; --strong-soft:#123028;
+    --chal:#E0B267; --chal-soft:#33270F;
+    --alert:#E8907F; --alert-soft:#3A1E19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+  --grid:#22303A; --line:#2E3E4A;
+  --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+  --core:#7FB2E4; --core-soft:#16303F;
+  --strong:#77CDB4; --strong-soft:#123028;
+  --chal:#E0B267; --chal-soft:#33270F;
+  --alert:#E8907F; --alert-soft:#3A1E19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; line-height:1.6;
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+.wrap{max-width:880px; margin:0 auto; padding:28px 20px 90px}
+h1,h2,h3{font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif; text-wrap:balance}
+
+header.top{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 5px}
+header.top h1{margin:0; font-size:29px; font-weight:700; letter-spacing:-.015em}
+header.top p{margin:6px 0 0; color:var(--ink-2); font-size:14.5px; max-width:68ch}
+.oppilaslinkki{display:inline-block; margin-top:13px; font-size:13.5px; padding:7px 14px; border-radius:7px;
+  border:1px solid var(--core); color:var(--core); text-decoration:none}
+.oppilaslinkki:hover{background:var(--core-soft)}
+
+section.blk{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:20px 24px; margin-top:16px; box-shadow:var(--shadow)}
+section.blk > h2{margin:0 0 4px; font-size:19px; font-weight:600}
+section.blk > .ali{margin:0 0 16px; color:var(--ink-2); font-size:13.5px}
+
+/* tuntirunko */
+.saatava{background:var(--core-soft); border-left:3px solid var(--core); border-radius:7px;
+  padding:13px 17px; margin-bottom:18px}
+.saatava .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--core); display:block; margin-bottom:3px}
+.saatava p{margin:0; font-size:15.5px; font-weight:500}
+.vaiheet{display:grid; gap:14px}
+.vaihe{display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:start}
+.vaihe .aika{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:4px 0; text-align:center}
+.vaihe h4{margin:0 0 2px; font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:600}
+.vaihe p{margin:0; font-size:14px; color:var(--ink-2)}
+.tarvikkeet{margin:16px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+/* kriteerit */
+.krit{display:grid; grid-template-columns:auto 1fr; gap:8px 18px; margin:0; font-size:14.5px}
+.krit dt{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.krit dd{margin:0}
+
+/* opettajan huomiot harjoituksista */
+.huomiot{margin:0; padding-left:19px; font-size:14.5px; color:var(--ink-2)}
+.huomiot li{margin-bottom:9px}
+.huomiot li:last-child{margin-bottom:0}
+
+/* virhesanakirja */
+.virhe{border:1px solid var(--line); border-left:3px solid var(--alert); border-radius:8px;
+  padding:14px 17px; margin-bottom:10px; background:var(--surface-2)}
+.virhe:last-child{margin-bottom:0}
+.virhe .otsa{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; margin-bottom:8px}
+.virhe .koodi{font-family:"IBM Plex Mono",monospace; font-size:15px; font-weight:500; color:var(--alert)}
+.virhe .missa{font-size:12px; color:var(--ink-3)}
+.virhe dl{display:grid; grid-template-columns:auto 1fr; gap:5px 16px; margin:0; font-size:14px}
+.virhe dt{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.virhe dd{margin:0; color:var(--ink-2)}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:26px 0 4px}
+.toolbar h2{margin:0 auto 0 0; font-size:19px; font-weight:600}
+.btn{font:inherit; font-size:13.5px; padding:8px 16px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--core); background:var(--core); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+
+/* koe */
+.koe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.koe-head{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline;
+  border-bottom:2px solid var(--ink); padding-bottom:10px}
+.koe-head h3{margin:0; font-size:20px; font-weight:700}
+.koe-head .taito{font-size:13.5px; color:var(--ink-2)}
+.koe-head .tulosta{margin-left:auto}
+.kasik{display:inline-block; font-size:13px; color:var(--ink-2); margin:2px 0 3px}
+.kasik i{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink)}
+.kentat{display:flex; flex-wrap:wrap; gap:22px; margin:14px 0 16px; font-size:13.5px; color:var(--ink-2)}
+.kentat span{border-bottom:1px solid var(--line); min-width:145px; padding-bottom:3px}
+.koejohdanto{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:12px 16px; margin:0 0 16px; background:var(--surface-2)}
+.koejohdanto h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.koejohdanto p{margin:0 0 8px; font-size:14.5px; line-height:1.6}
+.koejohdanto p:last-child{margin-bottom:0}
+/* lukukokeet: ääneen lukemisen sujuvuuden seuranta */
+.lukukoe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.lukukoe .koe-head{border-bottom:2px solid var(--ink)}
+.kappale-otsikko{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:18px 0 8px;
+  border-bottom:1px solid var(--line); padding-bottom:4px}
+.lukuteksti{font-size:16px; line-height:2.0; max-width:62ch; hyphens:none}
+.lukuteksti.ope{font-size:14.5px; line-height:2.2; max-width:66ch}
+.sanamerkki{font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--ink-3);
+  vertical-align:super; margin:0 2px 0 1px; user-select:none}
+.kirjaus{width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px}
+.kirjaus th{text-align:left; font-weight:600; font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--line); padding:6px 8px}
+.kirjaus td{border-bottom:1px solid var(--line); padding:14px 8px; color:var(--ink-3)}
+.viiteasteikko{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:14px 18px; margin-top:14px; background:var(--surface-2)}
+.viiteasteikko h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.viiteasteikko p{margin:0 0 8px; font-size:13.5px; line-height:1.6; color:var(--ink-2); max-width:72ch}
+.viiteasteikko .lahde{font-size:12px; color:var(--ink-3)}
+.osio{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px}
+.tehtavat{display:grid; grid-template-columns:repeat(var(--sar,2),1fr); gap:10px 24px}
+.tehtavat.sanalliset{grid-template-columns:repeat(var(--sar-san,2),1fr)}
+.teht{break-inside:avoid}
+.teht .rivi{display:flex; gap:8px; align-items:baseline; font-size:14.5px}
+/* Koetehtävään voi kuulua luettavaa aineistoa (esim. pieni taulukko), jonka
+   rivit on erotettu rivinvaihdoilla. Tulostettavassa kokeessa niiden on
+   säilyttävä riveinä, muuten taulukko valuu yhdeksi rivipötköksi. */
+.teht .kys{white-space:pre-line}
+.teht .nro{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); min-width:1.8em; text-align:right}
+.teht .tila{display:block; margin-left:26px; margin-top:4px}
+.teht .tila i{display:block; border-bottom:1px solid var(--line); height:15px}
+.teht .tila i + i{display:none}   /* ruudulla vain yksi viiva, tulosteessa kaikki */
+
+.avain{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px;
+  margin-top:12px; box-shadow:var(--shadow)}
+.avain h3{margin:0 0 12px; font-size:17px; font-weight:600}
+.avain ol{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:5px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:13.5px; font-variant-numeric:tabular-nums}
+.avain li{display:flex; gap:8px}
+.avain li b{color:var(--ink-3); font-weight:400; min-width:2em; text-align:right}
+
+@media (max-width:640px){
+  .wrap{padding:16px 13px 70px}
+  .tehtavat, .tehtavat.sanalliset{grid-template-columns:1fr}
+  .avain ol{grid-template-columns:repeat(2,1fr)}
+  .vaihe{grid-template-columns:1fr; gap:5px}
+  .vaihe .aika{justify-self:start; padding:3px 12px}
+}
+
+/* ---------------- TULOSTUS ---------------- */
+@media print{
+  @page{size:A4; margin:10mm}
+  body{background:#fff !important; background-image:none !important; color:#000;
+       font-size:11pt; line-height:1.35}
+  .wrap{max-width:none; padding:0}
+  .noprint, header.top{display:none !important}
+  section.blk, .koe, .avain{border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+
+  /* oletus: tulostetaan kokeet ja avaimet */
+  body:not(.tulosta-ohje) #ohjeet{display:none !important}
+  body.tulosta-ohje #kokeet, body.tulosta-ohje #avaimet{display:none !important}
+  body.vain-yksi .koe:not(.valittu){display:none !important}
+  body.vain-yksi #avaimet, body.vain-yksi #ohjeet{display:none !important}
+
+  /* Sivunvaihto tehdään ENNEN lohkoa, ei sen jälkeen: break-after jättää
+     viimeisen tekstin perään tyhjän sivun, ja yhtä koetta tulostettaessa
+     tyhjiä tuli yhtä monta kuin sivuja. Selain ohittaa break-before:n
+     ensimmäisen tulostuvan laatikon edellä, joten tyhjiä ei synny. */
+  .lukukoe{break-before:page; border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+  .lukukoe:first-of-type{break-before:auto}
+  .lukukoe .lukusivu + .lukusivu{break-before:page}
+  /* Oppilaan kappale mahtuu yhdelle A4:lle: kesken lukemista tuleva sivunvaihto
+     katkaisee mittauksen. Riviväli on silti väljä, koska rivilläpysyminen on osa
+     luettavuutta. Opettajan kappale on tiiviimpi, koska siihen vain merkitään. */
+  .lukuteksti{font-size:12.5pt; line-height:1.72; max-width:none}
+  .lukuteksti.ope{font-size:10.5pt; line-height:1.62; max-width:none}
+  .sanamerkki{font-size:8pt; color:#555}
+  body.vain-yksi .lukukoe:not(.valittu){display:none !important}
+  body.vain-yksi #kirjauslomake, body.vain-yksi #lukuohjeet{display:none !important}
+  /* vain-luku: pelkät lukutekstit ja kirjauslomake, ei tuntirunkoa */
+  body.vain-luku #ohjeet, body.vain-luku #kokeet, body.vain-luku #avaimet{display:none !important}
+  body.vain-luku section.blk:not(#lukuohjeet section.blk):not(#kirjauslomake section.blk){display:none !important}
+  .koe{break-after:page}
+  .koe:last-of-type{break-after:auto}
+  .avain{break-before:page}
+
+  .koe-head{border-bottom:1.2pt solid #000; padding-bottom:4pt}
+  .koe-head h3{font-size:15pt}
+  .koe-head .taito{font-size:9.5pt}
+  .kentat{margin:6pt 0 7pt; gap:16pt; font-size:9.5pt}
+  .kentat span{border-bottom:.5pt solid #000; color:#000; min-width:98pt; padding-bottom:2pt}
+  .koejohdanto{border:.5pt solid #666; border-left:1.5pt solid #000; border-radius:0; background:none;
+    padding:4mm 5mm; margin:0 0 4mm; break-inside:avoid}
+  .koejohdanto h4{font-size:10.5pt; margin:0 0 2mm}
+  .koejohdanto p{font-size:10.5pt; line-height:1.5; margin:0 0 2mm; color:#000}
+  .osio{color:#000; border-bottom:.5pt solid #aaa; margin:4pt 0 2pt; font-size:8pt; padding-bottom:1.5pt;
+        break-after:avoid}
+  .osio.sivunvaihto{break-before:page; margin-top:0}
+  .tehtavat{gap:0 6mm}
+  .teht{padding-bottom:4mm}
+  .teht .rivi{font-size:11pt}
+  .teht .nro{color:#000; font-size:9.5pt}
+  .teht .tila{margin-left:18pt; margin-top:1.5mm}
+  .teht .tila i, .teht .tila i + i{display:block; border-bottom:.4pt solid #c4c4c4; height:7.3mm}
+  .tehtavat.sanalliset .teht .tila i{height:11mm}
+
+  .avain h3{font-size:12.5pt; margin-bottom:8pt}
+  .avain ol{font-size:10.5pt; gap:4pt 16pt}
+
+  /* tuntirunko + virhesanakirja tulostettuna */
+  section.blk{break-inside:avoid; margin-bottom:10pt}
+  section.blk > h2{font-size:14pt; margin-bottom:6pt}
+  .saatava{background:#f2f2f2; border-left:2pt solid #000; padding:7pt 10pt; margin-bottom:10pt}
+  .saatava .lbl{color:#000}
+  .vaihe .aika{border:.5pt solid #999; color:#000}
+  .virhe{background:#fff; border:.5pt solid #999; border-left:2pt solid #000; margin-bottom:7pt; padding:8pt 11pt}
+  .virhe .koodi{color:#000}
+}
+/*VIS{*/
+:root{--rl:14px}
+/* visualisoinnit (vis.css) */
+figure.vis{margin:22px 0}
+.vis .ohje{margin:0 0 12px; font-size:14.5px; color:var(--ink-2)}
+.vis-kuva{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.vis-svg{display:block; max-width:100%; height:auto; margin:4px 0}
+.vis-teksti{margin:10px 0 0; font-size:14px; color:var(--ink-2); white-space:pre-line}
+.vis-svg .v-t{font:500 13px "IBM Plex Sans",system-ui,sans-serif; fill:var(--ink)}
+.vis-svg .v-t.pieni{font-size:11.5px; fill:var(--ink-2)}
+.vis-svg .v-t.vahva{font-weight:600; fill:var(--core)}
+.vis-svg .v-t.kello{font-size:11px; fill:var(--ink-2)}
+.vis-svg .v-t.hyppy{font-size:12.5px; fill:var(--strong); font-weight:600}
+.vis-svg .v-t.akseli{font-style:italic; fill:var(--ink-2)}
+.vis-svg .v-t.kayra.v1{fill:var(--core)} .vis-svg .v-t.kayra.v2{fill:var(--strong)} .vis-svg .v-t.kayra.v3{fill:var(--chal)}
+.vis-svg .v-akseli{stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-nuoli{fill:var(--ink-2)}
+.vis-svg .v-tikki{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-tikki.pieni{stroke:var(--ink-3); stroke-width:1}
+.vis-svg .v-apu{stroke:var(--grid); stroke-width:1}
+.vis-svg .v-merkki{fill:var(--core); stroke:var(--surface); stroke-width:2}
+.vis-svg .v-hyppy{fill:none; stroke:var(--strong); stroke-width:2}
+.vis-svg .v-hyppy-k{fill:var(--strong)}
+.vis-svg .v-sata rect,.vis-svg .v-kymppi rect,.vis-svg .v-ykkonen{fill:var(--core-soft); stroke:var(--core); stroke-width:1}
+.vis-svg .v-kymppi rect{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ykkonen{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-kehys{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-piste{fill:var(--core)}
+.vis-svg .v-piste.pois{fill:var(--core-soft); stroke:var(--core); stroke-dasharray:2 2}
+.vis-svg .v-rasti{stroke:var(--alert); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tyhja{fill:none; stroke:var(--line); stroke-width:1.2}
+.vis-svg .v-ruutu{fill:var(--surface); stroke:var(--line); stroke-width:1}
+.vis-svg .v-ruutu.v1,.vis-svg .v-osa.v1{fill:var(--core-soft); stroke:var(--core)}
+.vis-svg .v-ruutu.v2{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ruutu.v3{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-osa{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-osa.v1{fill:var(--core); fill-opacity:.35}
+.vis-svg .v-osa-jana{stroke:var(--core); stroke-width:6; stroke-linecap:round}
+.vis-svg .v-kello{fill:var(--surface); stroke:var(--ink); stroke-width:2.2}
+.vis-svg .v-viisari{stroke:var(--core); stroke-width:3; stroke-linecap:round}
+.vis-svg .v-viisari.tunti{stroke:var(--ink); stroke-width:5}
+.vis-svg .v-napa{fill:var(--ink)}
+.vis-svg .v-kayra{fill:none; stroke-width:2.4} .vis-svg .v-kayra.v1{stroke:var(--core)} .vis-svg .v-kayra.v2{stroke:var(--strong)} .vis-svg .v-kayra.v3{stroke:var(--chal)}
+.vis-svg .v-jana{stroke:var(--ink); stroke-width:2}
+.vis-svg .v-monikulmio{fill:var(--core); fill-opacity:.15; stroke:var(--core); stroke-width:2}
+.vis-svg .v-pylvas{fill:var(--core); fill-opacity:.75} .vis-svg .v-pylvas.v2{fill:var(--chal)}
+/* ruutulasku: ruutupaperi */
+.rl{--rl:32px}
+.rl-paperi{overflow-x:auto; padding:6px 2px 4px}
+.rl-ruudut{display:grid; width:max-content; background:var(--surface);
+  border-top:1px solid var(--grid); border-left:1px solid var(--grid)}
+.rl-r{width:var(--rl); height:var(--rl); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  display:grid; place-items:center; position:relative;
+  font:500 19px/1 "IBM Plex Mono",ui-monospace,monospace; color:var(--ink); font-variant-numeric:tabular-nums}
+.rl-r.pv0{background:color-mix(in srgb, var(--core-soft) 55%, transparent)}
+.rl-r.pv1{background:color-mix(in srgb, var(--strong-soft) 55%, transparent)}
+.rl-r.pv2{background:color-mix(in srgb, var(--chal-soft) 55%, transparent)}
+.rl-r.ots{font:600 11px/1 "IBM Plex Mono",monospace; color:var(--ink-3)}
+.rl-r.merkki{font-weight:600; color:var(--ink-2)}
+.rl-r.viiva{border-bottom:2.5px solid var(--ink)}
+.rl-r.muisti,.rl-r.laina{font-size:12.5px; color:var(--alert); place-items:end center; padding-bottom:3px}
+.rl-r.laina{color:var(--chal); font-weight:600}
+.rl-r.vanha{color:var(--ink-3); text-decoration:line-through}
+.rl-r.yli{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:2px}
+.rl-r.nolla{color:var(--chal); font-weight:600}
+.rl-r.taytto{color:var(--ink-3)}
+.rl-r.osam{color:var(--core); font-weight:600}
+.rl-r.pudotus{color:var(--strong); font-weight:600}
+.rl-r.jakaja{font-weight:600}
+.rl-r.kulma-y{border-top:2.5px solid var(--ink)}
+.rl-r.kulma-v{border-right:2.5px solid var(--ink)}
+.rl-r.pilkku::after{content:","; position:absolute; right:-4px; bottom:2px; font-size:19px; color:var(--ink)}
+.rl-r.nyt{outline:2.5px solid var(--core); outline-offset:-3px; border-radius:3px; background:var(--core-soft)}
+.rl-selite{min-height:3.2em; margin:10px 0 8px; font-size:15px}
+.rl-ohjaus{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rl-laskuri{font:500 12.5px "IBM Plex Mono",monospace; color:var(--ink-3); padding:0 6px}
+@media (max-width:520px){ .rl{--rl:27px} .rl-r{font-size:16px} }
+@media print{ .rl-ohjaus{display:none} .rl-r.nyt{outline:none; background:none} }
+/* kartat (tee_kartta.js) */
+.vis-svg .v-meri{fill:color-mix(in srgb, var(--core-soft) 70%, var(--surface))}
+.vis-svg .v-maa{fill:var(--surface-2); stroke:var(--ink-3); stroke-width:.6}
+.vis-svg .v-maa.v1{fill:var(--core); fill-opacity:.45; stroke:var(--core)}
+.vis-svg .v-maa.v2{fill:var(--strong); fill-opacity:.45; stroke:var(--strong)}
+.vis-svg .v-maa.v3{fill:var(--chal); fill-opacity:.5; stroke:var(--chal)}
+.vis-svg .v-t.meri{fill:var(--core); font-style:italic}
+/* nuotit */
+.vis-svg .v-viivasto{stroke:var(--ink-2); stroke-width:1.2}
+.vis-svg .v-nuotti{fill:var(--ink); stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-nuotti.tyhja{fill:var(--surface)}
+.vis-svg .v-varsi{stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-palkki{fill:var(--ink)}
+.vis-svg .v-tahtiviiva{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-avain{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tauko{fill:var(--ink); stroke:var(--ink); stroke-width:1.5}
+/*}VIS*/
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="otsikko"></h1>
+    <p id="johdanto"></p>
+    <a class="oppilaslinkki" id="oppilaslinkki" target="_blank" rel="noopener">Katso oppilaan sivu →</a>
+  </header>
+
+  <div id="ohjeet">
+    <section class="blk">
+      <h2>Tuntirunko</h2>
+      <p class="ali" id="kesto"></p>
+      <div class="saatava">
+        <span class="lbl">Yksi asia, joka pitää sanoa ääneen</span>
+        <p id="sanottava"></p>
+      </div>
+      <div class="vaiheet" id="vaiheet"></div>
+      <p class="tarvikkeet" id="tarvikkeet"></p>
+    </section>
+
+    <section class="blk" id="huomiotlohko">
+      <h2>Mitä kannattaa katsoa harjoituksista</h2>
+      <p class="ali">Nämä kohdat erottavat ymmärtämisen ulkoa osaamisesta. Kierrä ja katso juuri ne.</p>
+      <ul class="huomiot" id="opeHuomiot"></ul>
+    </section>
+
+    <section class="blk">
+      <h2>Milloin taito on osattu</h2>
+      <p class="ali">Nämä ovat osaamistavoitteen omat kriteerit. Koe on niiden todentamista varten, ei niiden korvike.</p>
+      <dl class="krit">
+        <dt>Näyttö</dt><dd id="naytto"></dd>
+        <dt>Osaa kun</dt><dd id="osaakun"></dd>
+        <dt>OPS</dt><dd id="ops"></dd>
+      </dl>
+    </section>
+
+    <section class="blk">
+      <h2 id="virheotsikko">Virheiden sanakirja</h2>
+      <p class="ali" id="virheohje">Yleisimmät väärät vastaukset ja se, mitä kukin niistä kertoo. Väärä vastaus on diagnoosi, ei pelkkä virhe.</p>
+      <div id="virheet"></div>
+    </section>
+  </div>
+
+  <div class="toolbar noprint" id="koetoolbar">
+    <h2>Kokeet</h2>
+    <button type="button" class="btn ghost" id="tulostaOhje">Tulosta tuntirunko ja virheet</button>
+    <button type="button" class="btn" id="tulostaKaikki">Tulosta kaikki kokeet + vastaukset</button>
+  </div>
+  <p class="ali noprint" id="koeohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:70ch"></p>
+
+  <div class="toolbar noprint" id="lukutoolbar" style="display:none">
+    <h2>Lukukokeet</h2>
+    <button type="button" class="btn" id="tulostaLuku">Tulosta kaikki lukukokeet</button>
+  </div>
+  <p class="ali noprint" id="lukuohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:74ch"></p>
+  <div id="lukuohjeet"></div>
+  <div id="lukukokeet"></div>
+  <div id="kirjauslomake"></div>
+
+  <div id="kokeet"></div>
+
+  <div id="avaimet">
+    <div class="toolbar noprint"><h2>Vastausavaimet</h2></div>
+    <div id="avainlista"></div>
+  </div>
+
+</div>
+
+<script>
+const D = {"tavoite_id":"FY9-SAH-05","oppiaine":"FY","vuosiluokka":9,"taitoalue":"SAH","jakso":"J2","taso":"ydin","otsikko":"Kilowattitunnin hinta","kuvaus":"Osaan laskea sähkölaitteen tehon kaavalla P = U · I ja sen käyttämän sähköenergian kaavalla E = P · t, erottaa tehon ja energian toisistaan ja vertailla laitteiden energiankulutusta ja käytön hintaa.","versio":"0.1","paivitetty":"2026-11-22","ops":{"T":["T14","T10","T4","T3"],"S":["S6","S3"]},"eyebrow":"Fysiikka · 9. luokka","ikoni":"mittari","naytto":"Mittaan pienjännitelampun jännitteen ja sähkövirran ja lasken sen tehon. Paperikokeessa saan kolmen keksityn laitteen tyyppikilven tiedot (esimerkiksi vedenkeitin 230 V, 2000 W) ja lasken jokaisen laitteen sähkövirran. Lasken, kuinka paljon sähköenergiaa (kWh) kaksi keksittyä jääkaappia käyttävät vuodessa annetuilla tehoilla ja käyttötunneilla, ja mitä niiden käyttö maksaa annetulla sähkön hinnalla (esimerkiksi 15 snt/kWh). Muunnan yhden energian kilowattitunneista jouleiksi ja selitän, kumman jääkaapin valinta on kestävämpi ja miksi. Lopuksi selitän omin sanoin, mitä eroa on laitteen teholla ja sen käyttämällä energialla ja kumpaan sähkölaskun energiamaksu perustuu.","osaa_kun":"Käytän tehon yksikköä watti (W = V · A) ja energian yksiköitä kilowattitunti ja joule ja tiedän, että 1 kWh = 3,6 MJ. Erotan tehon (kuinka paljon energiaa laite käyttää aikayksikössä, kW) ja energian (kuinka paljon energiaa käytetään yhteensä, kWh) ja selitän, että sähkölaskun energiamaksu perustuu käytettyyn energiaan (kWh) eikä laitteen tehoon. Laskuissa kirjoitan kaavan, sijoituksen ja yksiköt ja muunnan tehon kilowateiksi ja ajan tunneiksi ennen kilowattituntien laskemista. Kestävyysvertailu perustuu laskemiini vuosienergioihin. 8. luokalla laskin mekaanisen työn tehon kaavalla P = W/t; nyt lasken sähkötehon jännitteestä ja sähkövirrasta ja energian tehosta ja käyttöajasta.","teksti":[{"tyyppi":"johdanto","sisalto":"Sähkölaskussa ei lue, montako laitetta kotona on tai kuinka suuritehoisia ne ovat. Siinä lukee kilowattitunteja. Vedenkeittimen tyyppikilvessä voi lukea yli 2 000 W ja jääkaapin kilvessä vain sata wattia, mutta jääkaappi voi silti maksaa vuodessa moninkertaisesti enemmän. Taidoissa Sarjaan vai rinnan ja Ohmin suora mittasit jännitettä ja sähkövirtaa, ja 8. luokalla laskit mekaanisen työn tehon kaavalla P = W/t. Nyt yhdistät nämä: lasket sähkölaitteen tehon jännitteestä ja sähkövirrasta, laitteen käyttämän energian tehosta ja käyttöajasta ja lopuksi sen, mitä käyttö maksaa ja kumpi laite on kestävämpi valinta."},{"tyyppi":"kappale","otsikko":"Sähköteho P = U · I","sisalto":"Sähkölaitteen teho kertoo, kuinka paljon sähköenergiaa laite muuttaa muiksi energiamuodoiksi (lämmöksi, valoksi, liike-energiaksi) aikayksikössä. Teho lasketaan kertomalla laitteen jännite ja sen läpi kulkeva sähkövirta: P = U · I. Kun jännite U on voltteina (V) ja sähkövirta I ampeereina (A), teho P on watteina (W). Siis 1 W = 1 V · A = 1 J/s. Esimerkki: pienjännitelampun jännitteeksi mitataan 6,0 V ja sähkövirraksi 0,50 A. Lampun teho on P = 6,0 V · 0,50 A = 3,0 W. Lamppu muuttaa siis sähköenergiaa valoksi ja lämmöksi 3,0 joulea sekuntia kohden. Kyse on samasta tehosta kuin 8. luokalla: P = W/t kertoo, kuinka nopeasti energiaa siirtyy, ja sähkölaitteelle sen voi laskea jännitteestä ja sähkövirrasta."},{"tyyppi":"kuva","otsikko":"Näin mittaat lampun tehon","svg":"<svg viewBox=\"0 0 660 220\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Kytkentäkaavio: jännitelähde, kytkin, ampeerimittari ja lamppu sarjassa, volttimittari rinnan lampun kanssa\"><line class=\"v-jana\" x1=\"150\" y1=\"60\" x2=\"150\" y2=\"122\"/><line class=\"v-jana\" x1=\"130\" y1=\"122\" x2=\"170\" y2=\"122\"/><line class=\"v-jana\" x1=\"140\" y1=\"138\" x2=\"160\" y2=\"138\" style=\"stroke-width:5\"/><line class=\"v-jana\" x1=\"150\" y1=\"138\" x2=\"150\" y2=\"200\"/><text class=\"v-t pieni\" x=\"122\" y=\"126\" text-anchor=\"end\">jännite-</text><text class=\"v-t pieni\" x=\"122\" y=\"141\" text-anchor=\"end\">lähde</text><text class=\"v-t vahva\" x=\"176\" y=\"116\" text-anchor=\"start\">+</text><line class=\"v-jana\" x1=\"150\" y1=\"60\" x2=\"200\" y2=\"60\"/><circle class=\"v-napa\" cx=\"200\" cy=\"60\" r=\"3.5\"/><circle class=\"v-napa\" cx=\"240\" cy=\"60\" r=\"3.5\"/><line class=\"v-jana\" x1=\"200\" y1=\"60\" x2=\"236\" y2=\"42\"/><line class=\"v-jana\" x1=\"240\" y1=\"60\" x2=\"304\" y2=\"60\"/><circle class=\"v-osa\" cx=\"320\" cy=\"60\" r=\"16\"/><text class=\"v-t vahva\" x=\"320\" y=\"65\" text-anchor=\"middle\">A</text><line class=\"v-jana\" x1=\"336\" y1=\"60\" x2=\"430\" y2=\"60\"/><text class=\"v-t pieni\" x=\"220\" y=\"84\" text-anchor=\"middle\">kytkin</text><text class=\"v-t pieni\" x=\"320\" y=\"96\" text-anchor=\"middle\">ampeerimittari</text><text class=\"v-t pieni\" x=\"320\" y=\"111\" text-anchor=\"middle\">sarjaan</text><line class=\"v-jana\" x1=\"430\" y1=\"60\" x2=\"430\" y2=\"114\"/><circle class=\"v-osa\" cx=\"430\" cy=\"130\" r=\"16\"/><line class=\"v-jana\" x1=\"418.7\" y1=\"118.7\" x2=\"441.3\" y2=\"141.3\"/><line class=\"v-jana\" x1=\"441.3\" y1=\"118.7\" x2=\"418.7\" y2=\"141.3\"/><line class=\"v-jana\" x1=\"430\" y1=\"146\" x2=\"430\" y2=\"200\"/><text class=\"v-t pieni\" x=\"406\" y=\"134\" text-anchor=\"end\">lamppu</text><circle class=\"v-napa\" cx=\"430\" cy=\"92\" r=\"3.5\"/><circle class=\"v-napa\" cx=\"430\" cy=\"168\" r=\"3.5\"/><line class=\"v-jana\" x1=\"430\" y1=\"92\" x2=\"530\" y2=\"92\"/><line class=\"v-jana\" x1=\"530\" y1=\"92\" x2=\"530\" y2=\"114\"/><circle class=\"v-osa\" cx=\"530\" cy=\"130\" r=\"16\"/><text class=\"v-t vahva\" x=\"530\" y=\"135\" text-anchor=\"middle\">V</text><line class=\"v-jana\" x1=\"530\" y1=\"146\" x2=\"530\" y2=\"168\"/><line class=\"v-jana\" x1=\"530\" y1=\"168\" x2=\"430\" y2=\"168\"/><text class=\"v-t pieni\" x=\"556\" y=\"126\" text-anchor=\"start\">volttimittari</text><text class=\"v-t pieni\" x=\"556\" y=\"141\" text-anchor=\"start\">rinnan</text><line class=\"v-jana\" x1=\"430\" y1=\"200\" x2=\"150\" y2=\"200\"/></svg>","teksti":"Ampeerimittari kytketään sarjaan lampun kanssa ja mittaa lampun läpi kulkevan sähkövirran I. Volttimittari kytketään rinnan lampun kanssa ja mittaa lampun jännitteen U. Teho lasketaan mittareiden lukemista: P = U · I."},{"tyyppi":"saanto","otsikko":"Näin mittaat turvallisesti","askeleet":["Käytä vain paristoa tai opettajan antamaa pienjännitelähdettä ja sen jännitettä. Koulun sähkökokeita ei koskaan kytketä pistorasiaan.","Rakenna kytkentä kytkin auki. Kytke ampeerimittari sarjaan ja volttimittari rinnan lampun kanssa. Älä koskaan kytke ampeerimittaria suoraan jännitelähteen napoihin: syntyy oikosulku, mittarin sulake palaa ja johtimet kuumenevat.","Valitse ampeerimittariin suurin mittausalue (esimerkiksi 10 A), ja siirry pienempään vasta, kun näet lukeman suuruusluokan.","Näytä kytkentä opettajalle ennen kuin suljet kytkimen.","Lue molemmat mittarit samaan aikaan, kun lamppu palaa, ja kirjaa lukemat yksiköineen taulukkoon.","Lamppu kuumenee. Avaa kytkin heti mittauksen jälkeen äläkä koske lamppuun ennen kuin se on jäähtynyt."]},{"tyyppi":"kappale","otsikko":"Tyyppikilpi kertoo jännitteen ja tehon","sisalto":"Pistorasiaan kytkettävässä laitteessa on tyyppikilpi tai -tarra, jossa lukee laitteen jännite ja teho, esimerkiksi pölynimurissa 230 V ja 1 150 W. Merkintä tarkoittaa, että laite ottaa 1 150 W:n tehon, kun se on kytketty kodin 230 V:n jännitteeseen. Laitteen sähkövirran saat ratkaisemalla sen tehon kaavasta: I = P / U = 1 150 W / 230 V = 5,0 A. Sähkövirtaa tarvitaan esimerkiksi silloin, kun selvitetään, kuinka monta laitetta samaan sulakkeeseen voi kytkeä. Siitä opit lisää taidossa Sulake pelastaa."},{"tyyppi":"kappale","otsikko":"Energia E = P · t ja kilowattitunti","sisalto":"Teho ei vielä kerro, kuinka paljon energiaa laite käyttää. Siihen tarvitaan myös käyttöaika: E = P · t. Jos teho on watteina ja aika sekunteina, energia saadaan jouleina (J), joka on energian SI-yksikkö. Sähkölaskussa ja laitteiden energiamerkinnöissä energia ilmoitetaan kilowattitunteina (kWh), koska joule on arkikäyttöön pieni yksikkö. Yksi kilowattitunti on energia, jonka 1 kW:n teholla toimiva laite käyttää yhden tunnin ajan: 1 kWh = 1 000 W · 3 600 s = 3 600 000 J = 3,6 MJ. Kilowattitunnit lasket helpoimmin, kun muunnat ensin tehon kilowateiksi ja ajan tunneiksi. Esimerkki: sähköpatteri, jonka teho on 800 W, on päällä 6 tuntia. P = 800 W = 0,8 kW, joten E = 0,8 kW · 6 h = 4,8 kWh. Jouleina sama energia on 4,8 · 3,6 MJ ≈ 17 MJ."},{"tyyppi":"kuva","otsikko":"Sama energia, eri teho","svg":"<svg viewBox=\"0 0 640 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Kaksi teho–aika-kuvaajaa: 1 000 W:n laite tunnin ajan ja 200 W:n laite viiden tunnin ajan käyttävät saman energian 1 kWh\"><text class=\"v-t vahva\" x=\"190\" y=\"22\" text-anchor=\"middle\">Laite A: 1 000 W, 1 h</text><line class=\"v-akseli\" x1=\"80\" y1=\"200\" x2=\"305\" y2=\"200\"/><line class=\"v-akseli\" x1=\"80\" y1=\"200\" x2=\"80\" y2=\"55\"/><line class=\"v-tikki\" x1=\"80\" y1=\"200\" x2=\"80\" y2=\"205\"/><text class=\"v-t pieni\" x=\"80\" y=\"219\" text-anchor=\"middle\">0</text><line class=\"v-tikki\" x1=\"120\" y1=\"200\" x2=\"120\" y2=\"205\"/><text class=\"v-t pieni\" x=\"120\" y=\"219\" text-anchor=\"middle\">1</text><line class=\"v-tikki\" x1=\"160\" y1=\"200\" x2=\"160\" y2=\"205\"/><text class=\"v-t pieni\" x=\"160\" y=\"219\" text-anchor=\"middle\">2</text><line class=\"v-tikki\" x1=\"200\" y1=\"200\" x2=\"200\" y2=\"205\"/><text class=\"v-t pieni\" x=\"200\" y=\"219\" text-anchor=\"middle\">3</text><line class=\"v-tikki\" x1=\"240\" y1=\"200\" x2=\"240\" y2=\"205\"/><text class=\"v-t pieni\" x=\"240\" y=\"219\" text-anchor=\"middle\">4</text><line class=\"v-tikki\" x1=\"280\" y1=\"200\" x2=\"280\" y2=\"205\"/><text class=\"v-t pieni\" x=\"280\" y=\"219\" text-anchor=\"middle\">5</text><line class=\"v-tikki\" x1=\"75\" y1=\"140.0\" x2=\"80\" y2=\"140.0\"/><text class=\"v-t pieni\" x=\"72\" y=\"144.0\" text-anchor=\"end\">0,5</text><line class=\"v-tikki\" x1=\"75\" y1=\"80.0\" x2=\"80\" y2=\"80.0\"/><text class=\"v-t pieni\" x=\"72\" y=\"84.0\" text-anchor=\"end\">1,0</text><rect class=\"v-osa v1\" x=\"80\" y=\"80.0\" width=\"40\" height=\"120.0\"/><text class=\"v-t vahva\" x=\"128\" y=\"144.0\" text-anchor=\"start\">1 kWh</text><text class=\"v-t akseli\" x=\"305\" y=\"238\" text-anchor=\"end\">aika t (h)</text><text class=\"v-t akseli\" x=\"86\" y=\"50\" text-anchor=\"start\">teho P (kW)</text><text class=\"v-t vahva\" x=\"500\" y=\"22\" text-anchor=\"middle\">Laite B: 200 W, 5 h</text><line class=\"v-akseli\" x1=\"390\" y1=\"200\" x2=\"615\" y2=\"200\"/><line class=\"v-akseli\" x1=\"390\" y1=\"200\" x2=\"390\" y2=\"55\"/><line class=\"v-tikki\" x1=\"390\" y1=\"200\" x2=\"390\" y2=\"205\"/><text class=\"v-t pieni\" x=\"390\" y=\"219\" text-anchor=\"middle\">0</text><line class=\"v-tikki\" x1=\"430\" y1=\"200\" x2=\"430\" y2=\"205\"/><text class=\"v-t pieni\" x=\"430\" y=\"219\" text-anchor=\"middle\">1</text><line class=\"v-tikki\" x1=\"470\" y1=\"200\" x2=\"470\" y2=\"205\"/><text class=\"v-t pieni\" x=\"470\" y=\"219\" text-anchor=\"middle\">2</text><line class=\"v-tikki\" x1=\"510\" y1=\"200\" x2=\"510\" y2=\"205\"/><text class=\"v-t pieni\" x=\"510\" y=\"219\" text-anchor=\"middle\">3</text><line class=\"v-tikki\" x1=\"550\" y1=\"200\" x2=\"550\" y2=\"205\"/><text class=\"v-t pieni\" x=\"550\" y=\"219\" text-anchor=\"middle\">4</text><line class=\"v-tikki\" x1=\"590\" y1=\"200\" x2=\"590\" y2=\"205\"/><text class=\"v-t pieni\" x=\"590\" y=\"219\" text-anchor=\"middle\">5</text><line class=\"v-tikki\" x1=\"385\" y1=\"140.0\" x2=\"390\" y2=\"140.0\"/><text class=\"v-t pieni\" x=\"382\" y=\"144.0\" text-anchor=\"end\">0,5</text><line class=\"v-tikki\" x1=\"385\" y1=\"80.0\" x2=\"390\" y2=\"80.0\"/><text class=\"v-t pieni\" x=\"382\" y=\"84.0\" text-anchor=\"end\">1,0</text><rect class=\"v-osa v1\" x=\"390\" y=\"176.0\" width=\"200\" height=\"24.0\"/><text class=\"v-t vahva\" x=\"490.0\" y=\"168.0\" text-anchor=\"middle\">1 kWh</text><text class=\"v-t akseli\" x=\"615\" y=\"238\" text-anchor=\"end\">aika t (h)</text><text class=\"v-t akseli\" x=\"396\" y=\"50\" text-anchor=\"start\">teho P (kW)</text></svg>","teksti":"Energia on tehon ja ajan tulo, eli teho–aika-kuvaajassa suorakulmion pinta-ala: 1,0 kW · 1 h = 0,2 kW · 5 h = 1 kWh. Suuritehoinen laite käyttää lyhyessä ajassa saman energian kuin pienitehoinen pitkässä ajassa."},{"tyyppi":"taulukko","otsikko":"Suureet, tunnukset ja yksiköt","otsikkorivi":["Suure","Tunnus","Yksikkö","Mitä kertoo"],"rivit":[["jännite","U","voltti (V)","jännitelähteen kyky saada aikaan sähkövirta"],["sähkövirta","I","ampeeri (A)","kuinka paljon sähkövarausta kulkee johtimen läpi aikayksikössä"],["teho","P","watti (W), kilowatti (kW)","kuinka paljon energiaa laite muuttaa aikayksikössä: P = U · I"],["energia","E","joule (J), kilowattitunti (kWh)","kuinka paljon energiaa käytetään yhteensä: E = P · t"],["aika","t","sekunti (s), tunti (h)","1 h = 3 600 s; 1 kWh = 3,6 MJ"]]},{"tyyppi":"kappale","otsikko":"Mitä käyttö maksaa?","sisalto":"Sähkön hinta ilmoitetaan sentteinä kilowattituntia kohden (snt/kWh). Käytön hinta = käytetty energia · energian hinta. Esimerkin sähköpatteri käytti 4,8 kWh. Jos sähkö maksaa 12 snt/kWh, käyttö maksaa 4,8 kWh · 12 snt/kWh = 57,6 snt ≈ 0,58 €. Sähkölaskun energiamaksu perustuu siis käytettyyn energiaan (kWh) eikä laitteen tehoon: suuritehoinen laite, jota käytetään vähän, voi maksaa vähemmän kuin pienitehoinen laite, joka on päällä pitkään. Oikeassa sähkölaskussa on lisäksi kiinteitä kuukausimaksuja, sähkönsiirron maksuja ja veroja, ja sähkön hinta vaihtelee. Tässä taidossa lasketaan vain energian hinta, ja sivun hinnat ovat esimerkkejä."},{"tyyppi":"kappale","otsikko":"Kestävämpi valinta lasketaan vuoden energiasta","sisalto":"Kun kahta laitetta verrataan, kummankin energia lasketaan samalta ajalta, yleensä vuodelta (365 vuorokautta). Esimerkki (keksityt luvut): valaisin palaa 3 tuntia vuorokaudessa eli 3 h · 365 = 1 095 h vuodessa. Hehkulampun teho on 60 W, ja yhtä paljon valoa antavan LED-lampun teho on 8 W. Hehkulamppu käyttää vuodessa 0,060 kW · 1 095 h ≈ 65,7 kWh ja LED-lamppu 0,008 kW · 1 095 h ≈ 8,8 kWh. Hinnalla 12 snt/kWh käyttö maksaa vuodessa noin 7,88 € ja 1,05 €. LED-lamppu on kestävämpi valinta, koska se tuottaa saman valon noin 57 kWh pienemmällä energialla vuodessa. Sitä energiaa ei tarvitse tuottaa voimalaitoksissa, joten energiavaroja kuluu vähemmän ja tuotannon ympäristöhaitat pienenevät. Perustele kestävyys aina laskemillasi energioilla, älä pelkillä tehoilla."},{"tyyppi":"saanto","otsikko":"Näin lasket energian ja hinnan","askeleet":["Muunna teho kilowateiksi: 1 kW = 1 000 W, joten 800 W = 0,8 kW.","Muunna aika tunneiksi: minuutit jaetaan 60:llä (45 min = 0,75 h). Vuoden käyttöaika = tunnit vuorokaudessa · 365.","Laske energia: E = P · t. Kirjoita kaava, sijoitus yksiköineen ja vastaus kilowattitunteina.","Laske hinta: energia (kWh) · hinta (snt/kWh). Tulos on sentteinä; 100 snt = 1 €.","Tarvittaessa muunna jouleiksi: kilowattitunnit · 3,6 MJ.","Vertaile laitteita samalta ajalta lasketuilla energioilla ja kirjoita johtopäätös, jossa on luvut."]},{"tyyppi":"ansa","otsikko":"Ansa 1: teho ja energia sekaisin","sisalto":"”Vedenkeitin vie eniten sähköä, koska sen teho on suurin.” Teho kertoo vain, kuinka nopeasti laite käyttää energiaa. Vedenkeitin on päällä muutaman minuutin kerrallaan, jääkaapin kompressori useita tunteja vuorokaudessa. Suuremman tehon laite voi siis käyttää vähemmän energiaa, jos se on päällä lyhyemmän ajan. Energia ja hinta riippuvat sekä tehosta että ajasta, joten vertaa aina laskettuja kilowattitunteja."},{"tyyppi":"ansa","otsikko":"Ansa 2: kilowattitunti ei ole ”kilowattia tunnissa”","sisalto":"Kilowattitunti on tehon ja ajan tulo (kW · h), ei osamäärä. Siksi energia lasketaan kertomalla teho ajalla, ei jakamalla. Tehon yksikkö on kW, energian kWh. Jos kirjoitat laitteen tehoksi 2 kWh, sekoitat kaksi eri suuretta."},{"tyyppi":"ansa","otsikko":"Ansa 3: minuutit, watit ja wattitunnit","sisalto":"15 min ei ole 0,15 h vaan 15/60 h = 0,25 h. 800 W on 0,8 kW, ei 800 kW. Jos kerrot watit tunneilla muuntamatta, saat wattitunteja (Wh): 800 W · 6 h = 4 800 Wh = 4,8 kWh. Tarkista lopuksi, onko tulos järkevä: kodin laite ei käytä tunnissa satoja kilowattitunteja."},{"tyyppi":"ansa","otsikko":"Ansa 4: sentit ja eurot","sisalto":"Kun hinta on sentteinä kilowattitunnilta, tulos on sentteinä. Esimerkiksi 250 kWh · 14 snt/kWh = 3 500 snt = 35,00 €, ei 3 500 €. Muunna sentit euroiksi jakamalla sadalla."},{"tyyppi":"muistilappu","otsikko":"Muista nämä","kohdat":["Teho P = U · I, yksikkö watti: 1 W = 1 V · A = 1 J/s. Laitteen sähkövirta I = P / U.","Energia E = P · t. Kilowattitunnit: teho kilowatteina, aika tunteina.","1 kWh = 1 000 W · 3 600 s = 3,6 MJ.","Teho kertoo, kuinka nopeasti energiaa käytetään; energia kertoo, kuinka paljon sitä käytetään yhteensä.","Sähkölaskun energiamaksu perustuu käytettyihin kilowattitunteihin, ei laitteen tehoon.","Hinta = energia (kWh) · hinta (snt/kWh); 100 snt = 1 €.","Kestävämpi valinta: pienempi energia samalta ajalta, esimerkiksi vuodelta.","Mittauksessa ampeerimittari sarjaan, volttimittari rinnan, vain paristo tai pienjännite."]}],"harjoitusryhmat":[{"id":"teho","nimi":"Sähköteho P = U · I","info":"P = U · I ja I = P / U. Vastaa lukuarvolla; yksikkö on annettu kysymyksessä. Laitteet ja luvut ovat keksittyjä."},{"id":"energia","nimi":"Energia E = P · t","info":"E = P · t. Kilowattitunteja laskiessa teho kilowatteina ja aika tunteina; jouleja laskiessa teho watteina ja aika sekunteina. 1 kWh = 3,6 MJ."},{"id":"hinta","nimi":"Käytön hinta ja vertailu","info":"Hinta = energia (kWh) · hinta (snt/kWh). 100 snt = 1 €. Vuodessa on 365 vuorokautta."}],"ryhmanimet":{"teho":"Sähköteho","energia":"Sähköenergia","hinta":"Käytön hinta ja kestävä valinta"},"harjoitukset":[{"id":"H01","ryhma":"teho","tyyppi":"luku","kysymys":"Pienjännitelampun jännite on 3,0 V ja sähkövirta 0,20 A. Montako wattia on lampun teho?","vastaus":0.6,"vinkki":"P = U · I.","selitys":"P = 3,0 V · 0,20 A = 0,60 W."},{"id":"H02","ryhma":"teho","tyyppi":"luku","kysymys":"Laitteen tyyppikilvessä lukee 230 V ja 460 W. Montako ampeeria on laitteen sähkövirta?","vastaus":2,"vinkki":"Ratkaise I kaavasta P = U · I: I = P / U.","selitys":"I = 460 W / 230 V = 2,0 A."},{"id":"H03","ryhma":"teho","tyyppi":"luku","kysymys":"Montako wattia on 2,3 kW?","vastaus":2300,"vinkki":"1 kW = 1 000 W.","selitys":"2,3 kW = 2,3 · 1 000 W = 2 300 W."},{"id":"H04","ryhma":"teho","tyyppi":"luku","kysymys":"Auton lisävalo toimii 12 V:n jännitteellä, ja sen läpi kulkee 4,0 A:n sähkövirta. Montako wattia on lisävalon teho?","vastaus":48,"vinkki":"P = U · I.","selitys":"P = 12 V · 4,0 A = 48 W."},{"id":"H05","ryhma":"teho","tyyppi":"monivalinta","kysymys":"Laitteen tyyppikilvessä lukee 1 200 W. Mitä luku kertoo?","vastaus":0,"vinkki":"Teho on energiaa aikayksikköä kohden: 1 W = 1 J/s.","selitys":"Teho 1 200 W tarkoittaa, että päällä ollessaan laite muuttaa sähköenergiaa muiksi energiamuodoiksi 1 200 joulea sekuntia kohden. Vuoden energia riippuu myös käyttöajasta, ja sähkövirta lasketaan I = P / U.","vaihtoehdot":["Päällä ollessaan laite käyttää energiaa 1 200 joulea sekuntia kohden.","Laite käyttää vuodessa 1 200 kWh energiaa.","Laitteen läpi kulkee 1 200 A:n sähkövirta."]},{"id":"H06","ryhma":"teho","tyyppi":"luku","kysymys":"Lämpöpatterin tyyppikilvessä lukee 230 V ja 1 380 W. Montako ampeeria on patterin sähkövirta?","vastaus":6,"vinkki":"I = P / U.","selitys":"I = 1 380 W / 230 V = 6,0 A."},{"id":"H07","ryhma":"teho","tyyppi":"luku","kysymys":"Laite on kytketty 230 V:n jännitteeseen, ja sen läpi kulkee 0,25 A:n sähkövirta. Montako wattia on laitteen teho?","vastaus":57.5,"vinkki":"P = U · I.","selitys":"P = 230 V · 0,25 A = 57,5 W."},{"id":"H08","ryhma":"energia","tyyppi":"luku","kysymys":"Lämmitin, jonka teho on 2 000 W, on päällä 3 tuntia. Montako kilowattituntia energiaa se käyttää?","vastaus":6,"vinkki":"Muunna teho kilowateiksi ja kerro tunneilla.","selitys":"P = 2 000 W = 2,0 kW. E = 2,0 kW · 3 h = 6,0 kWh."},{"id":"H09","ryhma":"energia","tyyppi":"luku","kysymys":"Montako megajoulea on 1 kWh?","vastaus":3.6,"vinkki":"1 kWh = 1 000 W · 3 600 s.","selitys":"1 kWh = 1 000 W · 3 600 s = 3 600 000 J = 3,6 MJ."},{"id":"H10","ryhma":"energia","tyyppi":"luku","kysymys":"Laite, jonka teho on 500 W, on päällä 30 minuuttia. Montako kilowattituntia energiaa se käyttää?","vastaus":0.25,"vinkki":"30 min = 0,5 h ja 500 W = 0,5 kW.","selitys":"E = 0,5 kW · 0,5 h = 0,25 kWh."},{"id":"H11","ryhma":"energia","tyyppi":"luku","kysymys":"Laturin teho on 20 W, ja se on päällä 10 minuuttia. Montako joulea energiaa se käyttää?","vastaus":12000,"vinkki":"Jouleja varten teho watteina ja aika sekunteina: 10 min = 600 s.","selitys":"E = 20 W · 600 s = 12 000 J (= 12 kJ)."},{"id":"H12","ryhma":"energia","tyyppi":"luku","kysymys":"60 W:n lamppu palaa 5 tuntia vuorokaudessa 30 vuorokauden ajan. Montako kilowattituntia energiaa se käyttää?","vastaus":9,"vinkki":"Laske ensin käyttötunnit yhteensä.","selitys":"Aika 5 h · 30 = 150 h. E = 0,060 kW · 150 h = 9,0 kWh."},{"id":"H13","ryhma":"energia","tyyppi":"monivalinta","kysymys":"Mitä kilowattitunti tarkoittaa?","vastaus":0,"vinkki":"Kilowattitunti on tehon ja ajan tulo.","selitys":"Kilowattitunti on energian yksikkö: energia, jonka 1 kW:n teholla toimiva laite käyttää yhden tunnin ajan (1 kWh = 3,6 MJ).","vaihtoehdot":["Energiaa, jonka 1 kW:n teholla toimiva laite käyttää yhden tunnin ajan.","Tehoa, jonka laite ottaa yhden tunnin ajan.","Sähkövirtaa, joka kulkee laitteen läpi yhden tunnin ajan."]},{"id":"H14","ryhma":"energia","tyyppi":"luku","kysymys":"Lämmittimen teho on 2 kW. Montako tuntia se voi olla päällä, kun energiaa saa kulua 8 kWh?","vastaus":4,"vinkki":"Ratkaise t kaavasta E = P · t: t = E / P.","selitys":"t = 8 kWh / 2 kW = 4 h."},{"id":"H15","ryhma":"hinta","tyyppi":"luku","kysymys":"Laite käyttää 10 kWh energiaa, ja sähkön hinta on 15 snt/kWh. Montako euroa käyttö maksaa?","vastaus":1.5,"vinkki":"Hinta = energia · hinta. Muunna sentit euroiksi.","selitys":"10 kWh · 15 snt/kWh = 150 snt = 1,50 €."},{"id":"H16","ryhma":"hinta","tyyppi":"luku","kysymys":"Sähkökiukaan teho on 8 kW, ja se on päällä 1,5 tuntia. Sähkön hinta on 10 snt/kWh. Montako euroa lämmitys maksaa?","vastaus":1.2,"vinkki":"Laske ensin energia kilowattitunteina.","selitys":"E = 8 kW · 1,5 h = 12 kWh. Hinta 12 kWh · 10 snt/kWh = 120 snt = 1,20 €."},{"id":"H17","ryhma":"hinta","tyyppi":"luku","kysymys":"60 W:n hehkulamppu vaihdetaan 8 W:n LED-lamppuun. Lamppu palaa 1 000 tuntia vuodessa. Montako kilowattituntia energiaa säästyy vuodessa?","vastaus":52,"vinkki":"Laske tehojen erotus kilowatteina ja kerro tunneilla, tai laske molemmat energiat.","selitys":"Hehkulamppu 0,060 kW · 1 000 h = 60 kWh, LED 0,008 kW · 1 000 h = 8 kWh. Säästö 60 kWh − 8 kWh = 52 kWh."},{"id":"H18","ryhma":"hinta","tyyppi":"luku","kysymys":"Vuodessa säästyy 52 kWh sähköenergiaa. Montako euroa säästyy, kun sähkön hinta on 15 snt/kWh?","vastaus":7.8,"vinkki":"Säästö = energia · hinta.","selitys":"52 kWh · 15 snt/kWh = 780 snt = 7,80 €."},{"id":"H19","ryhma":"hinta","tyyppi":"monivalinta","kysymys":"Pakastimen P teho on 150 W, ja sen kompressori käy 6 tuntia vuorokaudessa. Pakastimen Q teho on 100 W, ja sen kompressori käy 12 tuntia vuorokaudessa. Kumpi on kestävämpi valinta energiankulutuksen perusteella?","vastaus":0,"vinkki":"Laske kummankin energia vuorokaudessa: E = P · t.","selitys":"P käyttää 0,15 kW · 6 h = 0,9 kWh ja Q 0,10 kW · 12 h = 1,2 kWh vuorokaudessa. Suurempitehoinen P käyttää vähemmän energiaa, joten se on kestävämpi valinta.","vaihtoehdot":["P, koska se käyttää vuorokaudessa vähemmän energiaa.","Q, koska sen teho on pienempi.","Ne ovat yhtä kestäviä, koska kumpikin pitää ruoan jäässä."]},{"id":"H20","ryhma":"hinta","tyyppi":"luku","kysymys":"Montako kilowattituntia sähköenergiaa saa 6 eurolla, kun hinta on 15 snt/kWh?","vastaus":40,"vinkki":"Muunna eurot senteiksi ja jaa kilowattitunnin hinnalla.","selitys":"6 € = 600 snt. 600 snt / 15 snt/kWh = 40 kWh."}],"tulostus":{"sivuja":3,"sarakkeita":2,"sanalliset_sarakkeita":1,"apuviivoja":4,"sivunvaihto_ennen":null},"opettajalle":{"kesto":"3 · 45 min","huomiot":["Muoto: koeperustainen, jossa mittaus havainnoidaan erikseen. Kartan näyttö alkaa sanalla Mittaan, joten muoto ratkaistiin osaa_kun-kohdan mukaan: tehon, sähkövirran, energian ja hinnan laskut, yksikkömuunnokset ja tehon ja energian ero ovat yksikäsitteisesti tarkistettavia. Näytön paperikoeosa on kokeessa: kolmen laitteen tyyppikilvet (tehtävät 3–5), kahden jääkaapin vuosienergiat ja hinnat (14–17), kilowattituntien muunnos jouleiksi (9), kestävyyden perustelu (18) sekä tehon ja energian ero ja energiamaksu (12). Mittauksen tulosten käsittely on tehtävänä 2. Pienjännitelampun mittaus tehdään tunnilla (tuntirungon 1. tunti) ja havainnoidaan alla olevilla kohdilla. Taito on suoritettu, kun koe on hyväksytty ja mittaus (tai varamuoto) on havainnoitu hyväksytyksi.","Mittauksen havainnointi (kaikkien kohtien pitää täyttyä): 1) jännitelähteenä paristo tai opettajan pienjännitelähde annetulla jännitteellä; 2) ampeerimittari on sarjassa ja volttimittari rinnan lampun kanssa, ampeerimittarissa aluksi suurin mittausalue, ja kytkentä on näytetty ennen kytkimen sulkemista; 3) oppilas osaa kertoa, miksi ampeerimittaria ei kytketä suoraan jännitelähteen napoihin (oikosulku, mittarin sulake palaa, johtimet kuumenevat); 4) lukemat on kirjattu yksiköineen; 5) teho on laskettu P = U · I yksikön kanssa; 6) kytkin avataan mittauksen jälkeen, eikä kuumaan lamppuun kosketa. Mittaus voidaan tehdä parin kanssa, mutta jokainen kytkee ja lukee mittarit itse, kirjaa omat lukemansa ja laskee itse.","Varamuoto (jos mittareita tai jännitelähdettä ei ole tai mittaus epäonnistuu): valmis mittaustaulukko. Pienjännitelamppu: jännite 5,9 V, sähkövirta 0,48 A. Oppilas laskee P = 5,9 V · 0,48 A ≈ 2,8 W (2,832 W) ja kertoo suullisesti mittarien kytkennän ja oikosulun vaaran. Virtapiirisimulaatio käy myös, jos sellainen on käytössä.","Mittaritehtävät ovat 12, 15, 16 ja 18. Niiden pitää olla oikein. Tehtävä 12 on oikein, kun vastauksessa erotetaan teho (energiaa aikayksikössä, W) ja energia (yhteensä käytetty energia, kWh tai J) ja todetaan energiamaksun perustuvan käytettyyn energiaan eli kilowattitunteihin. Tehtävä 15 on oikein, kun vuosienergia on laskettu E = P · t kilowateilla ja vuoden tunneilla (tunnit vuorokaudessa · 365) ja yksikkö on kWh. Tehtävä 16 on oikein, kun molempien jääkaappien hinnat on laskettu kilowattitunneista ja muunnettu euroiksi; virhe tehtävän 14 tai 15 energiassa siirtyy tehtävään 16, ja jatkovirhe hyväksytään, jos lasku on muuten oikein. Tehtävä 18 on oikein, kun kestävämmäksi valitaan jääkaappi, jonka vuosienergia on pienempi, perusteluna lasketut energiat, ja todetaan, ettei teho yksin kerro energiaa, koska energia riippuu myös käyttöajasta.","Mikä kelpaa: vastaus ilman yksikköä tai väärässä yksikössä on väärin (esimerkiksi tehtävässä 8 tulos wattitunteina, jos kysytään kilowattitunteja, ja tehtävässä 19 senteissä, jos euroja ei ole mainittu: senttivastaus hyväksytään, kun yksikkö snt on merkitty). Sähkövirrat hyväksytään kahden merkitsevän numeron tarkkuudella tai tarkemmin (esim. 8,7 A tai 8,70 A). Tehtävässä 9 tarvitaan sekä joulet että megajoulet. Tehtävässä 11 vastataan luvulla. Tehtävä 17 on oikein, kun erotus on laskettu tehtävän 16 hinnoista (jatkovirhe hyväksytään). Sanallisissa tehtävissä hyväksytään mikä tahansa oikea muotoilu.","Kokeen rakenne: tehtävissä 14–18 kestävämpi jääkaappi on kaikissa versioissa se, jonka teho on suurempi mutta kompressori käy vähemmän tunteja. Näin tehtävä mittaa tehon ja energian erottamista, eikä oikeaan vastaukseen pääse valitsemalla pienemmän tehon. Laskin on sallittu.","Turvallisuus: mittauksessa vain paristo tai pienjännitelähde (esimerkiksi enintään 6–12 V lampun mukaan), ei verkkovirtaa. Ampeerimittari sarjaan ja aluksi suurimmalle mittausalueelle; kytkentä tarkistetaan ennen virran kytkemistä. Pienjännitelamppu ja sen kanta kuumenevat; virta katkaistaan mittauksen jälkeen. Kodin laitteita (vedenkeitin, jääkaappi) käsitellään vain tyyppikilven tietoina; niitä ei avata eikä mitata verkkojännitteellä. Tyyppikilpien tutkiminen koulussa onnistuu katsomalla kilpeä laitteen ollessa irti pistorasiasta.","Rajaus: sulakkeen mitoitus ja kodin sähköturvallisuus ovat taidossa FY9-SAH-06; tässä sähkövirta lasketaan vain yksittäiselle laitteelle. Mekaaninen teho P = W/t (FY8-ENE-02) ja kilowattitunti energian yksikkönä (FY8-ENE-06, FY8-MAK-01) ovat 8. luokalta; uutta on sähköteho P = U · I, energian laskeminen tehosta ja käyttöajasta, hinta ja vuosienergiaan perustuva vertailu. Aurinkosähkön tuotantolaskelma on haastetaidossa FY9-ENE-02. Kaavan ratkaiseminen (I = P / U, t = E / P) nojaa matematiikan taitoon MAT8-YHT-03; tehtävät 3–5, 10 ja 20 vaativat sitä.","Laskettu uudelleen: kaikki kokeiden ja harjoitusten vastaukset on laskettu uudelleen pelkästä kysymystekstistä (loki-FY9-3.md). Opetustekstin esimerkit: 6,0 V · 0,50 A = 3,0 W; 1 150 W / 230 V = 5,0 A; 0,8 kW · 6 h = 4,8 kWh; 4,8 · 3,6 MJ = 17,28 MJ ≈ 17 MJ; 4,8 kWh · 12 snt/kWh = 57,6 snt; 0,060 kW · 1 095 h = 65,7 kWh; 0,008 kW · 1 095 h = 8,76 kWh; 65,7 · 0,12 € = 7,88 €; 8,76 · 0,12 € = 1,05 €; 65,7 − 8,76 = 56,94 ≈ 57 kWh; 250 kWh · 14 snt/kWh = 3 500 snt = 35,00 €.","Tarkistettavat asiatiedot: sähkön hinnat (8–20 snt/kWh) ja laitteiden tehot ja käyttötunnit ovat keksittyjä mutta suuruusluokaltaan tavallisia; todellinen hinta vaihtelee sopimuksen ja ajan mukaan. Sähkölaskussa on energiamaksun lisäksi myyjän perusmaksu sekä verkkoyhtiön siirtomaksut ja sähkövero; tämä on mainittu oppilaan tekstissä yleisellä tasolla. 1 kWh = 3,6 MJ on tarkka arvo."]},"virhesanakirja":[{"virhe":"Ratkaisee sähkövirran väärin päin: I = U / P tai I = U · P (tulos esimerkiksi 0,12 A tai 460 000 A).","tehtava":"teho (3–5), harjoitukset H02 ja H06","mita_kertoo":"Kaavan ratkaiseminen halutun muuttujan suhteen ei ole vielä varma (MAT8-YHT-03), eikä tulosta verrata arkikokemukseen.","mita_tehda":"Kirjoita P = U · I ja jaa molemmat puolet U:lla. Kysy: onko 0,12 A tai 460 000 A järkevä vedenkeittimelle? Kodin laitteiden sähkövirrat ovat yleensä alle 16 A."},{"virhe":"Jakaa tehon ajalla tai kirjoittaa energian yksiköksi kW ja tehon yksiköksi kWh.","tehtava":"energia (7, 8, 10, 11), harjoitus H13","mita_kertoo":"Teho ja energia ovat vielä yksi ja sama ”sähkö”; kilowattitunti luetaan ”kilowattia tunnissa”.","mita_tehda":"Kertaa ansa 2 ja kuva Sama energia, eri teho: energia on tehon ja ajan tulo eli suorakulmion pinta-ala. Pyydä sanomaan ääneen jokaisen luvun suure ja yksikkö."},{"virhe":"Muuntaa minuutit tunneiksi desimaalipilkulla (15 min = 0,15 h) tai jättää watit muuntamatta (tulos tuhatkertainen).","tehtava":"energia (7, 8), hinta (14, 15)","mita_kertoo":"Yksikkömuunnokset tehdään ulkoa muistetulla kaavalla ilman järkevyystarkistusta.","mita_tehda":"Kertaa ansa 3: 15 min on neljännestunti eli 0,25 h. Pyydä arvioimaan tulos: voiko hiustenkuivain käyttää vartissa satoja kilowattitunteja?"},{"virhe":"Kertoo kilowattitunnit luvulla 3 600 tai 1 000 (1 kWh = 3 600 J).","tehtava":"energia (9, 11), harjoitus H09","mita_kertoo":"Oppilas muistaa kertoimen osittain, mutta ei osaa johtaa sitä: 1 kW = 1 000 W ja 1 h = 3 600 s.","mita_tehda":"Johda yhdessä: 1 kWh = 1 000 W · 3 600 s = 3 600 000 J = 3,6 MJ. Pyydä muuntamaan sama luku vielä megajouleiksi."},{"virhe":"Vertaa laitteita tyyppikilven tehoilla ja valitsee pienempitehoisen kestävämmäksi, vaikka sen vuosienergia on suurempi.","tehtava":"hinta (16–18), energia (12), harjoitus H19","mita_kertoo":"Teho ja energia sekoittuvat; kestävyysvertailu ei perustu laskettuihin energioihin, kuten kriteeri vaatii.","mita_tehda":"Pyydä laskemaan kummankin vuosienergia ja vertaamaan vasta sitten. Kertaa ansa 1 ja kysy: mikä kertoo energian, teho vai teho kertaa aika?"},{"virhe":"Jättää sentit euroiksi muuntamatta (4 380 €) tai jakaa energian hinnalla väärin päin.","tehtava":"hinta (16, 17, 19, 20), harjoitukset H15–H20","mita_kertoo":"Yksikkö snt/kWh ei vielä ohjaa laskua: oppilas ei tarkista, mitä yksikköä tulokseen jää.","mita_tehda":"Kirjoita yksiköt näkyviin: kWh · snt/kWh = snt. Kysy: voiko jääkaapin vuoden sähkö maksaa tuhansia euroja? Kertaa ansa 4."}],"tuntirunko":{"kesto":"3 · 45 min","sanottava_aaneen":"Teho kertoo, kuinka nopeasti laite käyttää energiaa: P = U · I. Energia on teho kertaa aika, ja sähkölasku maksetaan energiasta eli kilowattitunneista, ei tehosta.","vaiheet":[{"aika":"10 min","otsikko":"Aloitus: mikä vie sähköä? (1. tunti)","sisalto":"Kysy, kumpi vie vuodessa enemmän sähköä, vedenkeitin vai jääkaappi, ja kirjaa arvaukset. Palataan niihin 2. tunnilla. Johdanto ja kappale Sähköteho P = U · I."},{"aika":"30 min","otsikko":"Mittaus: pienjännitelampun teho","sisalto":"Kytkentäkaavio, mittausohje ja turvallisuus. Jokainen kytkee ampeerimittarin sarjaan ja volttimittarin rinnan, näyttää kytkennän, mittaa ja laskee tehon. Havainnoi kuusi kohtaa (opettajan huomiot). Varamuoto: valmis mittaustaulukko."},{"aika":"5 min","otsikko":"Tyyppikilpi","sisalto":"Kappale tyyppikilvestä ja I = P / U. Harjoitusryhmä Sähköteho kotitehtäväksi tai seuraavan tunnin alkuun."},{"aika":"20 min","otsikko":"Energia ja kilowattitunti (2. tunti)","sisalto":"E = P · t, johda 1 kWh = 3,6 MJ. Kuva Sama energia, eri teho ja ansat 2–3. Harjoitusryhmä Sähköenergia."},{"aika":"25 min","otsikko":"Hinta ja kestävä valinta","sisalto":"Kappaleet hinnasta ja vuosienergiasta, ansat 1 ja 4. Palatkaa aloituksen arvauksiin: laskekaa vedenkeittimen (esim. 2 kW, 10 min päivässä) ja jääkaapin vuosienergia. Harjoitusryhmä Käytön hinta ja kestävä valinta."},{"aika":"10 min","otsikko":"Kertaus (3. tunti)","sisalto":"Muistilappu ja epäselvät harjoitukset."},{"aika":"35 min","otsikko":"Koe","sisalto":"Koe A–E, laskin sallittu. Tehtävät 12, 15, 16 ja 18 ovat mittaritehtäviä."}],"tarvikkeet":"Pienjännitelähteet tai paristot (4,5–6 V), pienjännitelamput kantoineen, kytkimet, johtimet, kaksi yleismittaria (tai ampeeri- ja volttimittari) per työpari, laskimet, valmis mittaustaulukko varamuodoksi; valinnaisesti kuvia kodin laitteiden tyyppikilvistä."},"huoltajalle":{"mista_on_kyse":"Nuori opettelee laskemaan sähkölaitteen tehon jännitteestä ja sähkövirrasta (P = U · I) ja laitteen käyttämän sähköenergian tehosta ja käyttöajasta (E = P · t), kilowattitunteina ja jouleina. Hän laskee, mitä laitteen käyttö maksaa, ja vertaa kahden laitteen vuoden energiankulutusta. Tärkein ajatus on tehon ja energian ero: sähkölaskun energiamaksu perustuu käytettyihin kilowattitunteihin, ei laitteen tehoon.","kotona":["Katsokaa yhdessä jonkin laitteen tyyppikilpeä tai käyttöohjetta (laite irti pistorasiasta) ja pyytäkää nuorta kertomaan, mitä jännite ja teho tarkoittavat.","Kysykää, kumpi vie vuodessa enemmän energiaa: laite, jolla on suuri teho mutta joka on päällä hetken, vai pienitehoinen laite, joka on päällä koko ajan. Pyytäkää perustelemaan laskulla.","Kun näette kaupassa tai mainoksessa laitteen energiamerkinnän, kysykää, mitä vuotuinen kulutus kilowattitunteina kertoo ja miten siitä voisi laskea vuoden käyttöhinnan.","Pyytäkää selittämään, miksi kilowattitunti ei ole ”kilowattia tunnissa”."],"milloin_huolestua":"Jos nuori ei osaa laskea energiaa tehon ja ajan tulona tai sekoittaa edelleen tehon ja energian (”suuritehoinen laite maksaa aina eniten”), kertokaa siitä opettajalle. Taito on ydintaito, ja sitä tarvitaan seuraavaksi sähköturvallisuudessa (sulakkeen mitoitus) ja voimaloiden energiantuotannon vertailussa."},"ulkoiset":{},"valmis_teksti":"Osaat laskea sähkölaitteen tehon jännitteestä ja sähkövirrasta, laitteen käyttämän energian kilowattitunteina ja jouleina sekä käytön hinnan. Erotat tehon ja energian ja perustelet kestävän valinnan laskemillasi energioilla. Tämä taito on nyt näytetty.","kokeet":[{"id":"A","nimi":"Koe A","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin näkyviin kaava, sijoitus yksiköineen ja vastaus lukuarvona ja yksikkönä. Muunna teho kilowateiksi ja aika tunneiksi ennen kilowattituntien laskemista. Vastaus ilman yksikköä tai väärässä yksikössä on väärin. Kodin sähköverkon jännite on 230 V, ja vuodessa on 365 vuorokautta. Kun kysytään montako, vastaa luvulla.\nTehtävissä 12 ja 18 vastaa kokonaisin virkkein. Laitteet, luvut ja hinnat ovat keksittyjä.","tehtavat":[{"nro":1,"ryhma":"teho","tyyppi":"lasku","kysymys":"Muunna 1 800 W kilowateiksi.","vastaus":"1,8 kW"},{"nro":2,"ryhma":"teho","tyyppi":"lasku","kysymys":"Mittauksessa pienjännitelampun jännitteeksi saatiin 6,0 V ja sähkövirraksi 0,40 A. Laske lampun teho.","vastaus":"2,4 W"},{"nro":3,"ryhma":"teho","tyyppi":"lasku","kysymys":"Vedenkeitin: tyyppikilvessä lukee 230 V, 2 000 W. Laske laitteen sähkövirta.","vastaus":"8,7 A"},{"nro":4,"ryhma":"teho","tyyppi":"lasku","kysymys":"Leivänpaahdin: tyyppikilvessä lukee 230 V, 920 W. Laske laitteen sähkövirta.","vastaus":"4,0 A"},{"nro":5,"ryhma":"teho","tyyppi":"lasku","kysymys":"Televisio: tyyppikilvessä lukee 230 V, 115 W. Laske laitteen sähkövirta.","vastaus":"0,50 A"},{"nro":6,"ryhma":"teho","tyyppi":"lasku","kysymys":"Veneen pilssipumppu toimii 12 V:n jännitteellä, ja sen läpi kulkee 5,0 A:n sähkövirta. Laske laitteen teho.","vastaus":"60 W"},{"nro":7,"ryhma":"energia","tyyppi":"lasku","kysymys":"Lämmitin, jonka teho on 1 500 W, on päällä 4 tuntia. Laske, montako kilowattituntia energiaa se käyttää.","vastaus":"6 kWh"},{"nro":8,"ryhma":"energia","tyyppi":"lasku","kysymys":"Hiustenkuivain, jonka teho on 1 600 W, on päällä 15 minuuttia. Laske käytetty energia kilowattitunteina.","vastaus":"0,4 kWh"},{"nro":9,"ryhma":"energia","tyyppi":"lasku","kysymys":"Muunna 2,5 kWh jouleiksi ja megajouleiksi.","vastaus":"9 000 000 J = 9,0 MJ"},{"nro":10,"ryhma":"energia","tyyppi":"lasku","kysymys":"Lämpöpuhaltimen teho on 2,0 kW. Laske, kuinka monta tuntia se voi olla päällä, kun energiaa saa kulua 5 kWh.","vastaus":"2,5 h"},{"nro":11,"ryhma":"energia","tyyppi":"lasku","kysymys":"Lue väitteet.\n1. Kilowattitunti on energian yksikkö.\n2. 1 kWh on 3,6 MJ.\n3. Laite, jonka teho on suurempi, käyttää aina enemmän energiaa.\n4. Watti on sama kuin joule sekuntia kohden.\n5. Sähkölaskun energiamaksu perustuu laitteiden tehoon.\n\nMontako väitteistä on totta?","vastaus":3},{"nro":12,"ryhma":"energia","tyyppi":"sanallinen","kysymys":"Selitä omin sanoin, mitä eroa on sähkölaitteen teholla ja sen käyttämällä energialla. Kumpaan sähkölaskun energiamaksu perustuu?","vastaus":"Malliesimerkki: Teho kertoo, kuinka nopeasti laite käyttää energiaa eli kuinka paljon energiaa se käyttää aikayksikössä (W, kW). Energia kertoo, kuinka paljon energiaa laite käyttää yhteensä tietyssä ajassa (E = P · t, kWh tai J). Energiamaksu perustuu käytettyyn energiaan eli kilowattitunteihin, ei laitteen tehoon: pienitehoinen laite, joka on päällä pitkään, voi käyttää enemmän energiaa kuin suuritehoinen laite, joka on päällä hetken."},{"nro":13,"ryhma":"energia","tyyppi":"lasku","kysymys":"Pöytätuuletin, jonka teho on 40 W, on päällä 6 minuuttia. Laske käytetty energia jouleina.","vastaus":"14 400 J"},{"nro":14,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Kaksi jääkaappia, keksityt mallit Aalto ja Kuura: Aalto-jääkaapin teho on 120 W, ja sen kompressori käy keskimäärin 5 tuntia vuorokaudessa. Kuura-jääkaapin teho on 80 W, ja sen kompressori käy keskimäärin 10 tuntia vuorokaudessa.\n\nLaske Aalto-jääkaapin vuodessa käyttämä sähköenergia kilowattitunteina.","vastaus":"219 kWh"},{"nro":15,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Laske tehtävän 14 Kuura-jääkaapin vuodessa käyttämä sähköenergia kilowattitunteina.","vastaus":"292 kWh"},{"nro":16,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Laske, mitä tehtävän 14 jääkaappien käyttö maksaa vuodessa, kun sähkön hinta on 15 snt/kWh.","vastaus":"Aalto 32,85 €, Kuura 43,80 €"},{"nro":17,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Montako euroa vuodessa säästää, kun valitsee tehtävän 14 jääkaapeista sen, jonka käyttö maksaa vähemmän?","vastaus":"10,95 € (Aalto)"},{"nro":18,"ryhma":"hinta","tyyppi":"sanallinen","kysymys":"Kumpi tehtävän 14 jääkaapeista on kestävämpi valinta? Perustele laskemiesi vuosienergioiden avulla ja selitä, miksi pelkkä tyyppikilven teho ei riitä vertailuun.","vastaus":"Malliesimerkki: Aalto-jääkaappi on kestävämpi, koska se käyttää vuodessa 219 kWh ja Kuura 292 kWh eli 73 kWh enemmän. Kun energiaa kuluu vähemmän, sitä ei tarvitse tuottaa voimalaitoksissa, joten energiavaroja kuluu vähemmän ja ympäristöhaitat pienenevät. Aalto-jääkaapin teho on suurempi, mutta sen kompressori käy vähemmän tunteja, joten energia ratkaisee eikä teho: energia = teho · aika."},{"nro":19,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Sähkökiukaan teho on 6,0 kW, ja kiuas on päällä 1,5 tuntia. Laske, mitä saunan lämmitys maksaa, kun sähkön hinta on 12 snt/kWh.","vastaus":"9 kWh; 1,08 €"},{"nro":20,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Montako kilowattituntia sähköenergiaa saa 3,00 eurolla, kun hinta on 12 snt/kWh?","vastaus":"25 kWh"}]},{"id":"B","nimi":"Koe B","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin näkyviin kaava, sijoitus yksiköineen ja vastaus lukuarvona ja yksikkönä. Muunna teho kilowateiksi ja aika tunneiksi ennen kilowattituntien laskemista. Vastaus ilman yksikköä tai väärässä yksikössä on väärin. Kodin sähköverkon jännite on 230 V, ja vuodessa on 365 vuorokautta. Kun kysytään montako, vastaa luvulla.\nTehtävissä 12 ja 18 vastaa kokonaisin virkkein. Laitteet, luvut ja hinnat ovat keksittyjä.","tehtavat":[{"nro":1,"ryhma":"teho","tyyppi":"lasku","kysymys":"Muunna 2 500 W kilowateiksi.","vastaus":"2,5 kW"},{"nro":2,"ryhma":"teho","tyyppi":"lasku","kysymys":"Mittauksessa pienjännitelampun jännitteeksi saatiin 5,0 V ja sähkövirraksi 0,30 A. Laske lampun teho.","vastaus":"1,5 W"},{"nro":3,"ryhma":"teho","tyyppi":"lasku","kysymys":"Kahvinkeitin: tyyppikilvessä lukee 230 V, 1 500 W. Laske laitteen sähkövirta.","vastaus":"6,5 A"},{"nro":4,"ryhma":"teho","tyyppi":"lasku","kysymys":"Hiustenkuivain: tyyppikilvessä lukee 230 V, 1 610 W. Laske laitteen sähkövirta.","vastaus":"7,0 A"},{"nro":5,"ryhma":"teho","tyyppi":"lasku","kysymys":"Kannettavan tietokoneen laturi: tyyppikilvessä lukee 230 V, 69 W. Laske laitteen sähkövirta.","vastaus":"0,30 A"},{"nro":6,"ryhma":"teho","tyyppi":"lasku","kysymys":"Auton tuuletin toimii 12 V:n jännitteellä, ja sen läpi kulkee 4,5 A:n sähkövirta. Laske laitteen teho.","vastaus":"54 W"},{"nro":7,"ryhma":"energia","tyyppi":"lasku","kysymys":"Kuivausrumpu, jonka teho on 2 500 W, on päällä 2 tuntia. Laske, montako kilowattituntia energiaa se käyttää.","vastaus":"5 kWh"},{"nro":8,"ryhma":"energia","tyyppi":"lasku","kysymys":"Vedenkeitin, jonka teho on 2 400 W, on päällä 5 minuuttia. Laske käytetty energia kilowattitunteina.","vastaus":"0,2 kWh"},{"nro":9,"ryhma":"energia","tyyppi":"lasku","kysymys":"Muunna 4,0 kWh jouleiksi ja megajouleiksi.","vastaus":"14 400 000 J = 14,4 MJ"},{"nro":10,"ryhma":"energia","tyyppi":"lasku","kysymys":"Sähköpatterin teho on 1,5 kW. Laske, kuinka monta tuntia se voi olla päällä, kun energiaa saa kulua 6 kWh.","vastaus":"4 h"},{"nro":11,"ryhma":"energia","tyyppi":"lasku","kysymys":"Lue väitteet.\n1. Teho kertoo, kuinka paljon energiaa laite käyttää aikayksikössä.\n2. Kilowattitunti on tehon yksikkö.\n3. 1 W = 1 V · A.\n4. 1 kWh on 3 600 J.\n5. Sähkölaskun energiamaksu perustuu sähkövirran suuruuteen.\n\nMontako väitteistä on totta?","vastaus":2},{"nro":12,"ryhma":"energia","tyyppi":"sanallinen","kysymys":"Selitä omin sanoin, mitä eroa on sähkölaitteen teholla ja sen käyttämällä energialla. Kumpaan sähkölaskun energiamaksu perustuu?","vastaus":"Malliesimerkki: Teho kertoo, kuinka nopeasti laite käyttää energiaa eli kuinka paljon energiaa se käyttää aikayksikössä (W, kW). Energia kertoo, kuinka paljon energiaa laite käyttää yhteensä tietyssä ajassa (E = P · t, kWh tai J). Energiamaksu perustuu käytettyyn energiaan eli kilowattitunteihin, ei laitteen tehoon: pienitehoinen laite, joka on päällä pitkään, voi käyttää enemmän energiaa kuin suuritehoinen laite, joka on päällä hetken."},{"nro":13,"ryhma":"energia","tyyppi":"lasku","kysymys":"Puhelimen laturi, jonka teho on 15 W, on päällä 20 minuuttia. Laske käytetty energia jouleina.","vastaus":"18 000 J"},{"nro":14,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Kaksi jääkaappia, keksityt mallit Huurre ja Kide: Huurre-jääkaapin teho on 150 W, ja sen kompressori käy keskimäärin 4 tuntia vuorokaudessa. Kide-jääkaapin teho on 100 W, ja sen kompressori käy keskimäärin 8 tuntia vuorokaudessa.\n\nLaske Huurre-jääkaapin vuodessa käyttämä sähköenergia kilowattitunteina.","vastaus":"219 kWh"},{"nro":15,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Laske tehtävän 14 Kide-jääkaapin vuodessa käyttämä sähköenergia kilowattitunteina.","vastaus":"292 kWh"},{"nro":16,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Laske, mitä tehtävän 14 jääkaappien käyttö maksaa vuodessa, kun sähkön hinta on 12 snt/kWh.","vastaus":"Huurre 26,28 €, Kide 35,04 €"},{"nro":17,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Montako euroa vuodessa säästää, kun valitsee tehtävän 14 jääkaapeista sen, jonka käyttö maksaa vähemmän?","vastaus":"8,76 € (Huurre)"},{"nro":18,"ryhma":"hinta","tyyppi":"sanallinen","kysymys":"Kumpi tehtävän 14 jääkaapeista on kestävämpi valinta? Perustele laskemiesi vuosienergioiden avulla ja selitä, miksi pelkkä tyyppikilven teho ei riitä vertailuun.","vastaus":"Malliesimerkki: Huurre-jääkaappi on kestävämpi, koska se käyttää vuodessa 219 kWh ja Kide 292 kWh eli 73 kWh enemmän. Kun energiaa kuluu vähemmän, sitä ei tarvitse tuottaa voimalaitoksissa, joten energiavaroja kuluu vähemmän ja ympäristöhaitat pienenevät. Huurre-jääkaapin teho on suurempi, mutta sen kompressori käy vähemmän tunteja, joten energia ratkaisee eikä teho: energia = teho · aika."},{"nro":19,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Sähkökiukaan teho on 7,5 kW, ja kiuas on päällä 2,0 tuntia. Laske, mitä saunan lämmitys maksaa, kun sähkön hinta on 15 snt/kWh.","vastaus":"15 kWh; 2,25 €"},{"nro":20,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Montako kilowattituntia sähköenergiaa saa 4,50 eurolla, kun hinta on 15 snt/kWh?","vastaus":"30 kWh"}]},{"id":"C","nimi":"Koe C","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin näkyviin kaava, sijoitus yksiköineen ja vastaus lukuarvona ja yksikkönä. Muunna teho kilowateiksi ja aika tunneiksi ennen kilowattituntien laskemista. Vastaus ilman yksikköä tai väärässä yksikössä on väärin. Kodin sähköverkon jännite on 230 V, ja vuodessa on 365 vuorokautta. Kun kysytään montako, vastaa luvulla.\nTehtävissä 12 ja 18 vastaa kokonaisin virkkein. Laitteet, luvut ja hinnat ovat keksittyjä.","tehtavat":[{"nro":1,"ryhma":"teho","tyyppi":"lasku","kysymys":"Muunna 1 250 W kilowateiksi.","vastaus":"1,25 kW"},{"nro":2,"ryhma":"teho","tyyppi":"lasku","kysymys":"Mittauksessa pienjännitelampun jännitteeksi saatiin 3,0 V ja sähkövirraksi 0,25 A. Laske lampun teho.","vastaus":"0,75 W"},{"nro":3,"ryhma":"teho","tyyppi":"lasku","kysymys":"Lämpöpuhallin: tyyppikilvessä lukee 230 V, 1 800 W. Laske laitteen sähkövirta.","vastaus":"7,8 A"},{"nro":4,"ryhma":"teho","tyyppi":"lasku","kysymys":"Silitysrauta: tyyppikilvessä lukee 230 V, 1 840 W. Laske laitteen sähkövirta.","vastaus":"8,0 A"},{"nro":5,"ryhma":"teho","tyyppi":"lasku","kysymys":"Pöytävalaisin: tyyppikilvessä lukee 230 V, 23 W. Laske laitteen sähkövirta.","vastaus":"0,10 A"},{"nro":6,"ryhma":"teho","tyyppi":"lasku","kysymys":"Kuorma-auton työvalo toimii 24 V:n jännitteellä, ja sen läpi kulkee 2,5 A:n sähkövirta. Laske laitteen teho.","vastaus":"60 W"},{"nro":7,"ryhma":"energia","tyyppi":"lasku","kysymys":"Ilmanlämmitin, jonka teho on 1 200 W, on päällä 5 tuntia. Laske, montako kilowattituntia energiaa se käyttää.","vastaus":"6 kWh"},{"nro":8,"ryhma":"energia","tyyppi":"lasku","kysymys":"Silitysrauta, jonka teho on 1 800 W, on päällä 20 minuuttia. Laske käytetty energia kilowattitunteina.","vastaus":"0,6 kWh"},{"nro":9,"ryhma":"energia","tyyppi":"lasku","kysymys":"Muunna 1,5 kWh jouleiksi ja megajouleiksi.","vastaus":"5 400 000 J = 5,4 MJ"},{"nro":10,"ryhma":"energia","tyyppi":"lasku","kysymys":"Sähkögrillin teho on 2,5 kW. Laske, kuinka monta tuntia se voi olla päällä, kun energiaa saa kulua 5 kWh.","vastaus":"2 h"},{"nro":11,"ryhma":"energia","tyyppi":"lasku","kysymys":"Lue väitteet.\n1. Energia lasketaan kertomalla teho käyttöajalla.\n2. 1 kWh on 3,6 MJ.\n3. Kilowatti on energian yksikkö.\n4. Pienitehoinen laite voi käyttää vuodessa enemmän energiaa kuin suuritehoinen laite.\n5. Jos teho kaksinkertaistuu ja käyttöaika puolittuu, energia kaksinkertaistuu.\n\nMontako väitteistä on totta?","vastaus":3},{"nro":12,"ryhma":"energia","tyyppi":"sanallinen","kysymys":"Selitä omin sanoin, mitä eroa on sähkölaitteen teholla ja sen käyttämällä energialla. Kumpaan sähkölaskun energiamaksu perustuu?","vastaus":"Malliesimerkki: Teho kertoo, kuinka nopeasti laite käyttää energiaa eli kuinka paljon energiaa se käyttää aikayksikössä (W, kW). Energia kertoo, kuinka paljon energiaa laite käyttää yhteensä tietyssä ajassa (E = P · t, kWh tai J). Energiamaksu perustuu käytettyyn energiaan eli kilowattitunteihin, ei laitteen tehoon: pienitehoinen laite, joka on päällä pitkään, voi käyttää enemmän energiaa kuin suuritehoinen laite, joka on päällä hetken."},{"nro":13,"ryhma":"energia","tyyppi":"lasku","kysymys":"Pöytätuuletin, jonka teho on 50 W, on päällä 3 minuuttia. Laske käytetty energia jouleina.","vastaus":"9 000 J"},{"nro":14,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Kaksi jääkaappia, keksityt mallit Napa ja Tunturi: Napa-jääkaapin teho on 160 W, ja sen kompressori käy keskimäärin 5 tuntia vuorokaudessa. Tunturi-jääkaapin teho on 100 W, ja sen kompressori käy keskimäärin 10 tuntia vuorokaudessa.\n\nLaske Napa-jääkaapin vuodessa käyttämä sähköenergia kilowattitunteina.","vastaus":"292 kWh"},{"nro":15,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Laske tehtävän 14 Tunturi-jääkaapin vuodessa käyttämä sähköenergia kilowattitunteina.","vastaus":"365 kWh"},{"nro":16,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Laske, mitä tehtävän 14 jääkaappien käyttö maksaa vuodessa, kun sähkön hinta on 20 snt/kWh.","vastaus":"Napa 58,40 €, Tunturi 73,00 €"},{"nro":17,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Montako euroa vuodessa säästää, kun valitsee tehtävän 14 jääkaapeista sen, jonka käyttö maksaa vähemmän?","vastaus":"14,60 € (Napa)"},{"nro":18,"ryhma":"hinta","tyyppi":"sanallinen","kysymys":"Kumpi tehtävän 14 jääkaapeista on kestävämpi valinta? Perustele laskemiesi vuosienergioiden avulla ja selitä, miksi pelkkä tyyppikilven teho ei riitä vertailuun.","vastaus":"Malliesimerkki: Napa-jääkaappi on kestävämpi, koska se käyttää vuodessa 292 kWh ja Tunturi 365 kWh eli 73 kWh enemmän. Kun energiaa kuluu vähemmän, sitä ei tarvitse tuottaa voimalaitoksissa, joten energiavaroja kuluu vähemmän ja ympäristöhaitat pienenevät. Napa-jääkaapin teho on suurempi, mutta sen kompressori käy vähemmän tunteja, joten energia ratkaisee eikä teho: energia = teho · aika."},{"nro":19,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Sähkökiukaan teho on 7,0 kW, ja kiuas on päällä 2,0 tuntia. Laske, mitä saunan lämmitys maksaa, kun sähkön hinta on 10 snt/kWh.","vastaus":"14 kWh; 1,40 €"},{"nro":20,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Montako kilowattituntia sähköenergiaa saa 2,00 eurolla, kun hinta on 8 snt/kWh?","vastaus":"25 kWh"}]},{"id":"D","nimi":"Koe D","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin näkyviin kaava, sijoitus yksiköineen ja vastaus lukuarvona ja yksikkönä. Muunna teho kilowateiksi ja aika tunneiksi ennen kilowattituntien laskemista. Vastaus ilman yksikköä tai väärässä yksikössä on väärin. Kodin sähköverkon jännite on 230 V, ja vuodessa on 365 vuorokautta. Kun kysytään montako, vastaa luvulla.\nTehtävissä 12 ja 18 vastaa kokonaisin virkkein. Laitteet, luvut ja hinnat ovat keksittyjä.","tehtavat":[{"nro":1,"ryhma":"teho","tyyppi":"lasku","kysymys":"Muunna 3 200 W kilowateiksi.","vastaus":"3,2 kW"},{"nro":2,"ryhma":"teho","tyyppi":"lasku","kysymys":"Mittauksessa pienjännitelampun jännitteeksi saatiin 6,0 V ja sähkövirraksi 0,35 A. Laske lampun teho.","vastaus":"2,1 W"},{"nro":3,"ryhma":"teho","tyyppi":"lasku","kysymys":"Vedenkeitin: tyyppikilvessä lukee 230 V, 2 200 W. Laske laitteen sähkövirta.","vastaus":"9,6 A"},{"nro":4,"ryhma":"teho","tyyppi":"lasku","kysymys":"Mikroaaltouuni: tyyppikilvessä lukee 230 V, 1 035 W. Laske laitteen sähkövirta.","vastaus":"4,5 A"},{"nro":5,"ryhma":"teho","tyyppi":"lasku","kysymys":"Tuuletin: tyyppikilvessä lukee 230 V, 46 W. Laske laitteen sähkövirta.","vastaus":"0,20 A"},{"nro":6,"ryhma":"teho","tyyppi":"lasku","kysymys":"Auton istuinlämmitin toimii 12 V:n jännitteellä, ja sen läpi kulkee 3,5 A:n sähkövirta. Laske laitteen teho.","vastaus":"42 W"},{"nro":7,"ryhma":"energia","tyyppi":"lasku","kysymys":"Lämmitin, jonka teho on 900 W, on päällä 6 tuntia. Laske, montako kilowattituntia energiaa se käyttää.","vastaus":"5,4 kWh"},{"nro":8,"ryhma":"energia","tyyppi":"lasku","kysymys":"Pölynimuri, jonka teho on 1 500 W, on päällä 12 minuuttia. Laske käytetty energia kilowattitunteina.","vastaus":"0,3 kWh"},{"nro":9,"ryhma":"energia","tyyppi":"lasku","kysymys":"Muunna 3,5 kWh jouleiksi ja megajouleiksi.","vastaus":"12 600 000 J = 12,6 MJ"},{"nro":10,"ryhma":"energia","tyyppi":"lasku","kysymys":"Ilmankuivaimen teho on 0,5 kW. Laske, kuinka monta tuntia se voi olla päällä, kun energiaa saa kulua 3 kWh.","vastaus":"6 h"},{"nro":11,"ryhma":"energia","tyyppi":"lasku","kysymys":"Lue väitteet.\n1. Joule on energian SI-yksikkö.\n2. Teho lasketaan jakamalla jännite sähkövirralla.\n3. 1 kWh on suurempi energia kuin 1 MJ.\n4. Kun laite on samalla teholla päällä kaksi kertaa kauemmin, se käyttää saman verran energiaa.\n5. Kilowattitunti tarkoittaa kilowattia tunnissa.\n\nMontako väitteistä on totta?","vastaus":2},{"nro":12,"ryhma":"energia","tyyppi":"sanallinen","kysymys":"Selitä omin sanoin, mitä eroa on sähkölaitteen teholla ja sen käyttämällä energialla. Kumpaan sähkölaskun energiamaksu perustuu?","vastaus":"Malliesimerkki: Teho kertoo, kuinka nopeasti laite käyttää energiaa eli kuinka paljon energiaa se käyttää aikayksikössä (W, kW). Energia kertoo, kuinka paljon energiaa laite käyttää yhteensä tietyssä ajassa (E = P · t, kWh tai J). Energiamaksu perustuu käytettyyn energiaan eli kilowattitunteihin, ei laitteen tehoon: pienitehoinen laite, joka on päällä pitkään, voi käyttää enemmän energiaa kuin suuritehoinen laite, joka on päällä hetken."},{"nro":13,"ryhma":"energia","tyyppi":"lasku","kysymys":"Kaiutin, jonka teho on 30 W, on päällä 5 minuuttia. Laske käytetty energia jouleina.","vastaus":"9 000 J"},{"nro":14,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Kaksi jääkaappia, keksityt mallit Kaamos ja Revontuli: Kaamos-jääkaapin teho on 200 W, ja sen kompressori käy keskimäärin 5 tuntia vuorokaudessa. Revontuli-jääkaapin teho on 120 W, ja sen kompressori käy keskimäärin 10 tuntia vuorokaudessa.\n\nLaske Kaamos-jääkaapin vuodessa käyttämä sähköenergia kilowattitunteina.","vastaus":"365 kWh"},{"nro":15,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Laske tehtävän 14 Revontuli-jääkaapin vuodessa käyttämä sähköenergia kilowattitunteina.","vastaus":"438 kWh"},{"nro":16,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Laske, mitä tehtävän 14 jääkaappien käyttö maksaa vuodessa, kun sähkön hinta on 10 snt/kWh.","vastaus":"Kaamos 36,50 €, Revontuli 43,80 €"},{"nro":17,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Montako euroa vuodessa säästää, kun valitsee tehtävän 14 jääkaapeista sen, jonka käyttö maksaa vähemmän?","vastaus":"7,30 € (Kaamos)"},{"nro":18,"ryhma":"hinta","tyyppi":"sanallinen","kysymys":"Kumpi tehtävän 14 jääkaapeista on kestävämpi valinta? Perustele laskemiesi vuosienergioiden avulla ja selitä, miksi pelkkä tyyppikilven teho ei riitä vertailuun.","vastaus":"Malliesimerkki: Kaamos-jääkaappi on kestävämpi, koska se käyttää vuodessa 365 kWh ja Revontuli 438 kWh eli 73 kWh enemmän. Kun energiaa kuluu vähemmän, sitä ei tarvitse tuottaa voimalaitoksissa, joten energiavaroja kuluu vähemmän ja ympäristöhaitat pienenevät. Kaamos-jääkaapin teho on suurempi, mutta sen kompressori käy vähemmän tunteja, joten energia ratkaisee eikä teho: energia = teho · aika."},{"nro":19,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Sähkökiukaan teho on 9,0 kW, ja kiuas on päällä 1,5 tuntia. Laske, mitä saunan lämmitys maksaa, kun sähkön hinta on 20 snt/kWh.","vastaus":"13,5 kWh; 2,70 €"},{"nro":20,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Montako kilowattituntia sähköenergiaa saa 5,00 eurolla, kun hinta on 20 snt/kWh?","vastaus":"25 kWh"}]},{"id":"E","nimi":"Koe E","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin näkyviin kaava, sijoitus yksiköineen ja vastaus lukuarvona ja yksikkönä. Muunna teho kilowateiksi ja aika tunneiksi ennen kilowattituntien laskemista. Vastaus ilman yksikköä tai väärässä yksikössä on väärin. Kodin sähköverkon jännite on 230 V, ja vuodessa on 365 vuorokautta. Kun kysytään montako, vastaa luvulla.\nTehtävissä 12 ja 18 vastaa kokonaisin virkkein. Laitteet, luvut ja hinnat ovat keksittyjä.","tehtavat":[{"nro":1,"ryhma":"teho","tyyppi":"lasku","kysymys":"Muunna 1 450 W kilowateiksi.","vastaus":"1,45 kW"},{"nro":2,"ryhma":"teho","tyyppi":"lasku","kysymys":"Mittauksessa pienjännitelampun jännitteeksi saatiin 4,0 V ja sähkövirraksi 0,45 A. Laske lampun teho.","vastaus":"1,8 W"},{"nro":3,"ryhma":"teho","tyyppi":"lasku","kysymys":"Pölynimuri: tyyppikilvessä lukee 230 V, 1 600 W. Laske laitteen sähkövirta.","vastaus":"7,0 A"},{"nro":4,"ryhma":"teho","tyyppi":"lasku","kysymys":"Sauvasekoitin: tyyppikilvessä lukee 230 V, 690 W. Laske laitteen sähkövirta.","vastaus":"3,0 A"},{"nro":5,"ryhma":"teho","tyyppi":"lasku","kysymys":"Televisio: tyyppikilvessä lukee 230 V, 92 W. Laske laitteen sähkövirta.","vastaus":"0,40 A"},{"nro":6,"ryhma":"teho","tyyppi":"lasku","kysymys":"Matkailuauton jääkaappi toimii 24 V:n jännitteellä, ja sen läpi kulkee 1,5 A:n sähkövirta. Laske laitteen teho.","vastaus":"36 W"},{"nro":7,"ryhma":"energia","tyyppi":"lasku","kysymys":"Lämmitin, jonka teho on 1 800 W, on päällä 2,5 tuntia. Laske, montako kilowattituntia energiaa se käyttää.","vastaus":"4,5 kWh"},{"nro":8,"ryhma":"energia","tyyppi":"lasku","kysymys":"Leivänpaahdin, jonka teho on 900 W, on päällä 40 minuuttia. Laske käytetty energia kilowattitunteina.","vastaus":"0,6 kWh"},{"nro":9,"ryhma":"energia","tyyppi":"lasku","kysymys":"Muunna 5,5 kWh jouleiksi ja megajouleiksi.","vastaus":"19 800 000 J = 19,8 MJ"},{"nro":10,"ryhma":"energia","tyyppi":"lasku","kysymys":"Öljylämpöpatterin teho on 1,2 kW. Laske, kuinka monta tuntia se voi olla päällä, kun energiaa saa kulua 3 kWh.","vastaus":"2,5 h"},{"nro":11,"ryhma":"energia","tyyppi":"lasku","kysymys":"Lue väitteet.\n1. Watti on tehon yksikkö.\n2. Energia lasketaan kaavalla E = P / t.\n3. 1 kWh = 1 000 W · 3 600 s.\n4. Sähkölaskun energiamaksu perustuu tyyppikilven tehoon.\n5. Kahden laitteen energiankulutusta verrataan laskemalla kummankin energia samalta ajalta.\n\nMontako väitteistä on totta?","vastaus":3},{"nro":12,"ryhma":"energia","tyyppi":"sanallinen","kysymys":"Selitä omin sanoin, mitä eroa on sähkölaitteen teholla ja sen käyttämällä energialla. Kumpaan sähkölaskun energiamaksu perustuu?","vastaus":"Malliesimerkki: Teho kertoo, kuinka nopeasti laite käyttää energiaa eli kuinka paljon energiaa se käyttää aikayksikössä (W, kW). Energia kertoo, kuinka paljon energiaa laite käyttää yhteensä tietyssä ajassa (E = P · t, kWh tai J). Energiamaksu perustuu käytettyyn energiaan eli kilowattitunteihin, ei laitteen tehoon: pienitehoinen laite, joka on päällä pitkään, voi käyttää enemmän energiaa kuin suuritehoinen laite, joka on päällä hetken."},{"nro":13,"ryhma":"energia","tyyppi":"lasku","kysymys":"LED-valonauha, jonka teho on 12 W, on päällä 15 minuuttia. Laske käytetty energia jouleina.","vastaus":"10 800 J"},{"nro":14,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Kaksi jääkaappia, keksityt mallit Routa ja Hanki: Routa-jääkaapin teho on 100 W, ja sen kompressori käy keskimäärin 6 tuntia vuorokaudessa. Hanki-jääkaapin teho on 80 W, ja sen kompressori käy keskimäärin 10 tuntia vuorokaudessa.\n\nLaske Routa-jääkaapin vuodessa käyttämä sähköenergia kilowattitunteina.","vastaus":"219 kWh"},{"nro":15,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Laske tehtävän 14 Hanki-jääkaapin vuodessa käyttämä sähköenergia kilowattitunteina.","vastaus":"292 kWh"},{"nro":16,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Laske, mitä tehtävän 14 jääkaappien käyttö maksaa vuodessa, kun sähkön hinta on 18 snt/kWh.","vastaus":"Routa 39,42 €, Hanki 52,56 €"},{"nro":17,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Montako euroa vuodessa säästää, kun valitsee tehtävän 14 jääkaapeista sen, jonka käyttö maksaa vähemmän?","vastaus":"13,14 € (Routa)"},{"nro":18,"ryhma":"hinta","tyyppi":"sanallinen","kysymys":"Kumpi tehtävän 14 jääkaapeista on kestävämpi valinta? Perustele laskemiesi vuosienergioiden avulla ja selitä, miksi pelkkä tyyppikilven teho ei riitä vertailuun.","vastaus":"Malliesimerkki: Routa-jääkaappi on kestävämpi, koska se käyttää vuodessa 219 kWh ja Hanki 292 kWh eli 73 kWh enemmän. Kun energiaa kuluu vähemmän, sitä ei tarvitse tuottaa voimalaitoksissa, joten energiavaroja kuluu vähemmän ja ympäristöhaitat pienenevät. Routa-jääkaapin teho on suurempi, mutta sen kompressori käy vähemmän tunteja, joten energia ratkaisee eikä teho: energia = teho · aika."},{"nro":19,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Sähkökiukaan teho on 6,5 kW, ja kiuas on päällä 2,0 tuntia. Laske, mitä saunan lämmitys maksaa, kun sähkön hinta on 15 snt/kWh.","vastaus":"13 kWh; 1,95 €"},{"nro":20,"ryhma":"hinta","tyyppi":"lasku","kysymys":"Montako kilowattituntia sähköenergiaa saa 3,60 eurolla, kun hinta on 18 snt/kWh?","vastaus":"20 kWh"}]}]};
+/* Kokeen osio-otsikot: ryhmanimet on kirjoitettu nimenomaan koetta varten
+   (esim. "Laske ilman sulkeita"), harjoitusryhmien nimet ovat oppilaan sivun
+   otsikoita ja toimivat varalla. Näyttötaidoilla kumpaakaan ei ole. */
+const RN = Object.assign(
+  Object.fromEntries((D.harjoitusryhmat||[]).map(r=>[r.id, r.nimi])),
+  D.ryhmanimet || {});
+
+document.getElementById("eyebrow").textContent = D.eyebrow + " · " + D.tavoite_id + " · opettajan sivu";
+document.getElementById("otsikko").textContent = D.otsikko;
+document.getElementById("johdanto").textContent =
+  D.kuvaus + " Tällä sivulla on tuntirunko, arviointikriteerit ja virheiden sanakirja" +
+  (D.kokeet && D.kokeet.length ? ", sekä " + D.kokeet.length + " tulostettavaa koetta vastausavaimineen."
+   : D.lukukokeet ? ", sekä " + D.lukukokeet.tekstit.length + " tulostettavaa lukutekstiä ja kirjauslomake."
+   : ". Tämä taito arvioidaan tekemällä, ei paperikokeella — koe-osiota ei siksi ole.") +
+  " Oppilas ei näe tätä sivua.";
+const ol=document.getElementById("oppilaslinkki");
+if(D.oppilas_url) ol.href=D.oppilas_url; else ol.remove();
+
+/* tuntirunko */
+(function(){ const k = String(D.tuntirunko.kesto); const m = k.match(/^(\d+)\s*·/);
+  const sanat = {2:"Kaksi",3:"Kolme",4:"Neljä",5:"Viisi"};
+  document.getElementById("kesto").textContent = m ? (sanat[m[1]] || m[1]) + " oppituntia, " + k + "." : "Yksi oppitunti, " + k + "."; })();
+
+const huomiot = (D.opettajalle && D.opettajalle.huomiot) || [];
+if(huomiot.length){
+  document.getElementById("opeHuomiot").innerHTML = huomiot.map(h=>`<li>${h}</li>`).join("");
+} else {
+  document.getElementById("huomiotlohko").style.display = "none";
+}
+document.getElementById("sanottava").textContent = D.tuntirunko.sanottava_aaneen;
+document.getElementById("vaiheet").innerHTML = D.tuntirunko.vaiheet.map(v=>
+  `<div class="vaihe"><span class="aika">${v.aika}</span>
+   <div><h4>${v.otsikko}</h4><p>${v.sisalto}</p></div></div>`).join("");
+document.getElementById("tarvikkeet").textContent = "Tarvikkeet: " + D.tuntirunko.tarvikkeet;
+
+/* kriteerit */
+document.getElementById("naytto").textContent = D.naytto;
+document.getElementById("osaakun").textContent = D.osaa_kun;
+document.getElementById("ops").textContent =
+  `Perusteiden tavoitteet ${D.ops.T.join(", ")} · sisältöalueet ${D.ops.S.join(", ")}`;
+
+/* virhesanakirja (kirjallisissa taidoissa) tai havainnointikriteerit (näyttötaidoissa) */
+if(D.havainnointikriteerit && D.havainnointikriteerit.length){
+  document.getElementById("virheotsikko").textContent = "Havainnointikriteerit";
+  document.getElementById("virheohje").textContent =
+    "Tätä taitoa ei arvioida paperikokeella vaan tekemällä. Nämä ovat kohdat, joita opettaja tarkkailee suorituksen aikana.";
+  document.getElementById("virheet").innerHTML = D.havainnointikriteerit.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+} else {
+  document.getElementById("virheet").innerHTML = D.virhesanakirja.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+}
+
+/* kokeet */
+const TUL = Object.assign(
+  {sarakkeita:2, sanalliset_sarakkeita:2, apuviivoja:1, sivuja:1, sivunvaihto_ennen:null}, D.tulostus||{});
+const VIIVAT = "<i></i>".repeat(Math.max(1, TUL.apuviivoja));
+
+function tehtava(t){
+  return `<div class="teht"><div class="rivi"><span class="nro">${t.nro}.</span><span class="kys">${t.kysymys}</span></div>
+    <span class="tila">${VIIVAT}</span></div>`;
+}
+/* Sanalliset tehtävät tarvitsevat leveämmän palstan kuin pelkät laskut, joten
+   ryhmän sisällä peräkkäiset samantyyppiset tehtävät kootaan omaksi ruudukokseen. */
+function ruudukot(tehtavat){
+  if(TUL.sanalliset_sarakkeita === TUL.sarakkeita)
+    return `<div class="tehtavat">${tehtavat.map(tehtava).join("")}</div>`;
+  const jonot=[];
+  tehtavat.forEach(t=>{
+    const san = t.tyyppi === "sanallinen";
+    const viim = jonot[jonot.length-1];
+    if(viim && viim.san === san) viim.lista.push(t);
+    else jonot.push({san, lista:[t]});
+  });
+  return jonot.map(j=>
+    `<div class="tehtavat${j.san?" sanalliset":""}">${j.lista.map(tehtava).join("")}</div>`).join("");
+}
+
+/* ---------- lukukokeet ----------
+   Ääneen lukemisen sujuvuuden seuranta. Jokaisesta tekstistä tulostuu kaksi
+   sivua: oppilaan kappale ilman merkintöjä ja opettajan kappale, jossa joka
+   kymmenennen sanan kohdalla on juokseva sanaluku. Näin opettaja voi merkitä
+   pysäytyskohdan eikä joudu laskemaan sanoja jälkikäteen.
+   Tämä osio EI päädy oppilaan sivulle: lukukokeet ei ole OPPILAAN_KENTAT-listalla. */
+const LK = D.lukukokeet;
+if(LK){
+  const sanoiksi = s => s.split(/\s+/).filter(Boolean);
+
+  function oppilaanKappale(teksti){
+    return `<div class="lukuteksti">${teksti}</div>`;
+  }
+  function opettajanKappale(teksti){
+    const sanat = sanoiksi(teksti);
+    return `<div class="lukuteksti ope">${sanat.map((s,i)=>
+      (i+1) % 10 === 0 ? `${s}<span class="sanamerkki">${i+1}</span>` : s).join(" ")}</div>`;
+  }
+
+  document.getElementById("lukukokeet").innerHTML = LK.tekstit.map(x=>{
+    const n = sanoiksi(x.teksti).length;
+    return `<section class="lukukoe" id="luku-${x.id}">
+      <div class="koe-head"><h3>${x.nimi}</h3>
+        <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${n} sanaa</span>
+        <button type="button" class="btn ghost tulosta-luku noprint" data-luku="${x.id}">Tulosta tämä</button></div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Oppilaan kappale · luettavaksi ääneen</div>
+        <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span></div>
+        ${oppilaanKappale(x.teksti)}
+      </div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Opettajan kappale · sanaluku joka kymmenennen sanan kohdalla</div>
+        <div class="kentat"><span>Nimi</span><span>Päivämäärä</span><span>Oikein luetut sanat ___ / ${n}</span></div>
+        ${opettajanKappale(x.teksti)}
+      </div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("lukuohjeet").innerHTML =
+    `<section class="blk"><h2>Näin mittaus tehdään</h2><ol>${
+      LK.ohje.map(o=>`<li>${o}</li>`).join("")}</ol></section>`;
+
+  const va = LK.viiteasteikko;
+  document.getElementById("kirjauslomake").innerHTML =
+    `<section class="blk"><h2>Kirjauslomake</h2>
+      <p class="ali">${LK.kirjaus_ohje}</p>
+      <table class="kirjaus"><thead><tr>
+        <th>Ajankohta</th><th>Päivämäärä</th><th>Teksti</th>
+        <th>Oikein luetut sanat</th><th>Sanaa minuutissa</th><th>Huomiot</th>
+      </tr></thead><tbody>${
+        ["Syksy","Talvi","Kevät"].map(a=>
+          `<tr><td>${a}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}
+      </tbody></table></section>` +
+    (va ? `<div class="viiteasteikko"><h4>${va.otsikko}</h4>${
+        va.selite.map(s=>`<p>${s}</p>`).join("")}
+      ${va.rivit && va.rivit.length ? `<table class="kirjaus"><thead><tr>${
+        va.sarakkeet.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${
+        va.rivit.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <p class="lahde">${va.lahde}</p></div>` : "");
+
+  document.getElementById("lukutoolbar").style.display = "";
+  document.getElementById("lukuohje").textContent =
+    `${LK.tekstit.length} lukutekstiä: kolme lukuvuoden mittauspisteisiin ja kaksi varalle. ` +
+    `Jokaisesta tulostuu oppilaan kappale ja opettajan kappale sanalukuineen. Lukuaika on ` +
+    `${LK.kesto_sekuntia} sekuntia, ja tulos on oikein luettujen sanojen määrä.`;
+
+  document.getElementById("tulostaLuku").addEventListener("click", ()=> tulosta(["vain-luku"]));
+  document.querySelectorAll(".tulosta-luku").forEach(b=> b.addEventListener("click", ()=>{
+    const el = document.getElementById("luku-" + b.dataset.luku);
+    el.classList.add("valittu");
+    tulosta(["vain-yksi"], ()=> el.classList.remove("valittu"));
+  }));
+}
+
+document.getElementById("kokeet").innerHTML = (D.kokeet||[]).map(k=>{
+  const ryhmat=[...new Set(k.tehtavat.map(t=>t.ryhma))];
+  return `<section class="koe" id="koe-${k.id}"
+      style="--sar:${TUL.sarakkeita}; --sar-san:${TUL.sanalliset_sarakkeita}">
+    <div class="koe-head"><h3>${k.nimi}</h3>
+      <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${k.tehtavat.length} tehtävää</span>
+      <button type="button" class="btn ghost tulosta noprint" data-koe="${k.id}">Tulosta tämä</button></div>
+    <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span><span>Pisteet ___ / ${k.tehtavat.length}</span></div>
+    ${k.johdanto ? `<div class="koejohdanto">${k.johdanto_otsikko ? `<h4>${k.johdanto_otsikko}</h4>` : ""}${
+        k.johdanto.split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("")}</div>` : ""}
+    ${ryhmat.map(r=>`<div class="osio${r===TUL.sivunvaihto_ennen?" sivunvaihto":""}">${RN[r]||r}</div>
+      ${ruudukot(k.tehtavat.filter(t=>t.ryhma===r))}`).join("")}
+  </section>`;
+}).join("");
+
+if(!D.kokeet || !D.kokeet.length){
+  document.getElementById("koetoolbar").style.display="none";
+  document.getElementById("koeohje").style.display="none";
+  document.getElementById("avaimet").style.display="none";
+} else {
+  document.getElementById("koeohje").textContent =
+    `Viisi keskenään samantasoista koetta, kussakin ${D.kokeet[0].tehtavat.length} tehtävää. Sama osiojakauma ja samat ` +
+    `sudenkuopat, eri luvut. Yksikään tehtävä ei toistu harjoituksista eikä toisesta kokeesta. ` +
+    (TUL.sivuja === 1
+      ? "Koe tulostuu yhdelle A4:lle niin, että tehtävän alle jää tilaa laskea kynällä."
+      : `Koe tulostuu ${TUL.sivuja} A4-sivulle, ja jokaisen tehtävän alla on ${TUL.apuviivoja} apuviivaa laskemista varten.`) +
+    ` Oletusraja: taito merkitään osatuksi, kun vähintään ${Math.ceil(0.8*D.kokeet[0].tehtavat.length)}/${D.kokeet[0].tehtavat.length} tehtävää on oikein ja opettajan huomioissa taidon mittariksi nimetyt tehtävät ovat oikein. Koulu voi muuttaa rajaa.`;
+}
+
+document.getElementById("avainlista").innerHTML = (D.kokeet||[]).map(k=>
+  `<div class="avain"><h3>Vastaukset · ${k.nimi}</h3><ol>${
+    k.tehtavat.map(t=>`<li><b>${t.nro}.</b> ${t.kasikirjoitus ? `<span class="kasik">Lue ääneen kahdesti: <i>${t.kasikirjoitus}</i></span><br>` : ""}${
+      /* Murtolukutaidoissa vastausavain on merkkijono ("5/7"): se tulostetaan
+         sellaisenaan, vain luvut muotoillaan suomalaisittain. */
+      typeof t.vastaus === "number" ? t.vastaus.toLocaleString("fi-FI",{maximumFractionDigits:10}) : t.vastaus
+    }</li>`).join("")}</ol></div>`).join("");
+
+/* tulostus */
+function tulosta(luokat, jalkeen){
+  luokat.forEach(l=>document.body.classList.add(l));
+  window.print();
+  setTimeout(()=>{luokat.forEach(l=>document.body.classList.remove(l)); if(jalkeen) jalkeen();},400);
+}
+document.querySelectorAll(".tulosta").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById("koe-"+b.dataset.koe);
+  el.classList.add("valittu");
+  tulosta(["vain-yksi"], ()=>el.classList.remove("valittu"));
+}));
+document.getElementById("tulostaKaikki").addEventListener("click",()=>window.print());
+document.getElementById("tulostaOhje").addEventListener("click",()=>tulosta(["tulosta-ohje"]));
+</script>

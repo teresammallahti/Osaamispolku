@@ -1,0 +1,619 @@
+<title>Vieraan lajin arvioija · opettajan sivu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#EFF2F5; --surface:#FFFFFF; --surface-2:#F7F9FB;
+  --grid:#DCE3EA; --line:#C9D3DC;
+  --ink:#15222C; --ink-2:#4E626F; --ink-3:#7E8F9B;
+  --core:#1B5A9E; --core-soft:#E4EDF6;
+  --strong:#1F6E5C; --strong-soft:#E1F0EB;
+  --chal:#9A6A16; --chal-soft:#F6EDDC;
+  --alert:#A33A2B; --alert-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(21,34,44,.06), 0 8px 24px -12px rgba(21,34,44,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+    --grid:#22303A; --line:#2E3E4A;
+    --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+    --core:#7FB2E4; --core-soft:#16303F;
+    --strong:#77CDB4; --strong-soft:#123028;
+    --chal:#E0B267; --chal-soft:#33270F;
+    --alert:#E8907F; --alert-soft:#3A1E19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+  --grid:#22303A; --line:#2E3E4A;
+  --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+  --core:#7FB2E4; --core-soft:#16303F;
+  --strong:#77CDB4; --strong-soft:#123028;
+  --chal:#E0B267; --chal-soft:#33270F;
+  --alert:#E8907F; --alert-soft:#3A1E19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; line-height:1.6;
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+.wrap{max-width:880px; margin:0 auto; padding:28px 20px 90px}
+h1,h2,h3{font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif; text-wrap:balance}
+
+header.top{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 5px}
+header.top h1{margin:0; font-size:29px; font-weight:700; letter-spacing:-.015em}
+header.top p{margin:6px 0 0; color:var(--ink-2); font-size:14.5px; max-width:68ch}
+.oppilaslinkki{display:inline-block; margin-top:13px; font-size:13.5px; padding:7px 14px; border-radius:7px;
+  border:1px solid var(--core); color:var(--core); text-decoration:none}
+.oppilaslinkki:hover{background:var(--core-soft)}
+
+section.blk{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:20px 24px; margin-top:16px; box-shadow:var(--shadow)}
+section.blk > h2{margin:0 0 4px; font-size:19px; font-weight:600}
+section.blk > .ali{margin:0 0 16px; color:var(--ink-2); font-size:13.5px}
+
+/* tuntirunko */
+.saatava{background:var(--core-soft); border-left:3px solid var(--core); border-radius:7px;
+  padding:13px 17px; margin-bottom:18px}
+.saatava .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--core); display:block; margin-bottom:3px}
+.saatava p{margin:0; font-size:15.5px; font-weight:500}
+.vaiheet{display:grid; gap:14px}
+.vaihe{display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:start}
+.vaihe .aika{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:4px 0; text-align:center}
+.vaihe h4{margin:0 0 2px; font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:600}
+.vaihe p{margin:0; font-size:14px; color:var(--ink-2)}
+.tarvikkeet{margin:16px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+/* kriteerit */
+.krit{display:grid; grid-template-columns:auto 1fr; gap:8px 18px; margin:0; font-size:14.5px}
+.krit dt{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.krit dd{margin:0}
+
+/* opettajan huomiot harjoituksista */
+.huomiot{margin:0; padding-left:19px; font-size:14.5px; color:var(--ink-2)}
+.huomiot li{margin-bottom:9px}
+.huomiot li:last-child{margin-bottom:0}
+
+/* virhesanakirja */
+.virhe{border:1px solid var(--line); border-left:3px solid var(--alert); border-radius:8px;
+  padding:14px 17px; margin-bottom:10px; background:var(--surface-2)}
+.virhe:last-child{margin-bottom:0}
+.virhe .otsa{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; margin-bottom:8px}
+.virhe .koodi{font-family:"IBM Plex Mono",monospace; font-size:15px; font-weight:500; color:var(--alert)}
+.virhe .missa{font-size:12px; color:var(--ink-3)}
+.virhe dl{display:grid; grid-template-columns:auto 1fr; gap:5px 16px; margin:0; font-size:14px}
+.virhe dt{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.virhe dd{margin:0; color:var(--ink-2)}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:26px 0 4px}
+.toolbar h2{margin:0 auto 0 0; font-size:19px; font-weight:600}
+.btn{font:inherit; font-size:13.5px; padding:8px 16px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--core); background:var(--core); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+
+/* koe */
+.koe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.koe-head{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline;
+  border-bottom:2px solid var(--ink); padding-bottom:10px}
+.koe-head h3{margin:0; font-size:20px; font-weight:700}
+.koe-head .taito{font-size:13.5px; color:var(--ink-2)}
+.koe-head .tulosta{margin-left:auto}
+.kasik{display:inline-block; font-size:13px; color:var(--ink-2); margin:2px 0 3px}
+.kasik i{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink)}
+.kentat{display:flex; flex-wrap:wrap; gap:22px; margin:14px 0 16px; font-size:13.5px; color:var(--ink-2)}
+.kentat span{border-bottom:1px solid var(--line); min-width:145px; padding-bottom:3px}
+.koejohdanto{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:12px 16px; margin:0 0 16px; background:var(--surface-2)}
+.koejohdanto h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.koejohdanto p{margin:0 0 8px; font-size:14.5px; line-height:1.6}
+.koejohdanto p:last-child{margin-bottom:0}
+/* lukukokeet: ääneen lukemisen sujuvuuden seuranta */
+.lukukoe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.lukukoe .koe-head{border-bottom:2px solid var(--ink)}
+.kappale-otsikko{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:18px 0 8px;
+  border-bottom:1px solid var(--line); padding-bottom:4px}
+.lukuteksti{font-size:16px; line-height:2.0; max-width:62ch; hyphens:none}
+.lukuteksti.ope{font-size:14.5px; line-height:2.2; max-width:66ch}
+.sanamerkki{font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--ink-3);
+  vertical-align:super; margin:0 2px 0 1px; user-select:none}
+.kirjaus{width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px}
+.kirjaus th{text-align:left; font-weight:600; font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--line); padding:6px 8px}
+.kirjaus td{border-bottom:1px solid var(--line); padding:14px 8px; color:var(--ink-3)}
+.viiteasteikko{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:14px 18px; margin-top:14px; background:var(--surface-2)}
+.viiteasteikko h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.viiteasteikko p{margin:0 0 8px; font-size:13.5px; line-height:1.6; color:var(--ink-2); max-width:72ch}
+.viiteasteikko .lahde{font-size:12px; color:var(--ink-3)}
+.osio{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px}
+.tehtavat{display:grid; grid-template-columns:repeat(var(--sar,2),1fr); gap:10px 24px}
+.tehtavat.sanalliset{grid-template-columns:repeat(var(--sar-san,2),1fr)}
+.teht{break-inside:avoid}
+.teht .rivi{display:flex; gap:8px; align-items:baseline; font-size:14.5px}
+/* Koetehtävään voi kuulua luettavaa aineistoa (esim. pieni taulukko), jonka
+   rivit on erotettu rivinvaihdoilla. Tulostettavassa kokeessa niiden on
+   säilyttävä riveinä, muuten taulukko valuu yhdeksi rivipötköksi. */
+.teht .kys{white-space:pre-line}
+.teht .nro{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); min-width:1.8em; text-align:right}
+.teht .tila{display:block; margin-left:26px; margin-top:4px}
+.teht .tila i{display:block; border-bottom:1px solid var(--line); height:15px}
+.teht .tila i + i{display:none}   /* ruudulla vain yksi viiva, tulosteessa kaikki */
+
+.avain{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px;
+  margin-top:12px; box-shadow:var(--shadow)}
+.avain h3{margin:0 0 12px; font-size:17px; font-weight:600}
+.avain ol{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:5px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:13.5px; font-variant-numeric:tabular-nums}
+.avain li{display:flex; gap:8px}
+.avain li b{color:var(--ink-3); font-weight:400; min-width:2em; text-align:right}
+
+@media (max-width:640px){
+  .wrap{padding:16px 13px 70px}
+  .tehtavat, .tehtavat.sanalliset{grid-template-columns:1fr}
+  .avain ol{grid-template-columns:repeat(2,1fr)}
+  .vaihe{grid-template-columns:1fr; gap:5px}
+  .vaihe .aika{justify-self:start; padding:3px 12px}
+}
+
+/* ---------------- TULOSTUS ---------------- */
+@media print{
+  @page{size:A4; margin:10mm}
+  body{background:#fff !important; background-image:none !important; color:#000;
+       font-size:11pt; line-height:1.35}
+  .wrap{max-width:none; padding:0}
+  .noprint, header.top{display:none !important}
+  section.blk, .koe, .avain{border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+
+  /* oletus: tulostetaan kokeet ja avaimet */
+  body:not(.tulosta-ohje) #ohjeet{display:none !important}
+  body.tulosta-ohje #kokeet, body.tulosta-ohje #avaimet{display:none !important}
+  body.vain-yksi .koe:not(.valittu){display:none !important}
+  body.vain-yksi #avaimet, body.vain-yksi #ohjeet{display:none !important}
+
+  /* Sivunvaihto tehdään ENNEN lohkoa, ei sen jälkeen: break-after jättää
+     viimeisen tekstin perään tyhjän sivun, ja yhtä koetta tulostettaessa
+     tyhjiä tuli yhtä monta kuin sivuja. Selain ohittaa break-before:n
+     ensimmäisen tulostuvan laatikon edellä, joten tyhjiä ei synny. */
+  .lukukoe{break-before:page; border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+  .lukukoe:first-of-type{break-before:auto}
+  .lukukoe .lukusivu + .lukusivu{break-before:page}
+  /* Oppilaan kappale mahtuu yhdelle A4:lle: kesken lukemista tuleva sivunvaihto
+     katkaisee mittauksen. Riviväli on silti väljä, koska rivilläpysyminen on osa
+     luettavuutta. Opettajan kappale on tiiviimpi, koska siihen vain merkitään. */
+  .lukuteksti{font-size:12.5pt; line-height:1.72; max-width:none}
+  .lukuteksti.ope{font-size:10.5pt; line-height:1.62; max-width:none}
+  .sanamerkki{font-size:8pt; color:#555}
+  body.vain-yksi .lukukoe:not(.valittu){display:none !important}
+  body.vain-yksi #kirjauslomake, body.vain-yksi #lukuohjeet{display:none !important}
+  /* vain-luku: pelkät lukutekstit ja kirjauslomake, ei tuntirunkoa */
+  body.vain-luku #ohjeet, body.vain-luku #kokeet, body.vain-luku #avaimet{display:none !important}
+  body.vain-luku section.blk:not(#lukuohjeet section.blk):not(#kirjauslomake section.blk){display:none !important}
+  .koe{break-after:page}
+  .koe:last-of-type{break-after:auto}
+  .avain{break-before:page}
+
+  .koe-head{border-bottom:1.2pt solid #000; padding-bottom:4pt}
+  .koe-head h3{font-size:15pt}
+  .koe-head .taito{font-size:9.5pt}
+  .kentat{margin:6pt 0 7pt; gap:16pt; font-size:9.5pt}
+  .kentat span{border-bottom:.5pt solid #000; color:#000; min-width:98pt; padding-bottom:2pt}
+  .koejohdanto{border:.5pt solid #666; border-left:1.5pt solid #000; border-radius:0; background:none;
+    padding:4mm 5mm; margin:0 0 4mm; break-inside:avoid}
+  .koejohdanto h4{font-size:10.5pt; margin:0 0 2mm}
+  .koejohdanto p{font-size:10.5pt; line-height:1.5; margin:0 0 2mm; color:#000}
+  .osio{color:#000; border-bottom:.5pt solid #aaa; margin:4pt 0 2pt; font-size:8pt; padding-bottom:1.5pt;
+        break-after:avoid}
+  .osio.sivunvaihto{break-before:page; margin-top:0}
+  .tehtavat{gap:0 6mm}
+  .teht{padding-bottom:4mm}
+  .teht .rivi{font-size:11pt}
+  .teht .nro{color:#000; font-size:9.5pt}
+  .teht .tila{margin-left:18pt; margin-top:1.5mm}
+  .teht .tila i, .teht .tila i + i{display:block; border-bottom:.4pt solid #c4c4c4; height:7.3mm}
+  .tehtavat.sanalliset .teht .tila i{height:11mm}
+
+  .avain h3{font-size:12.5pt; margin-bottom:8pt}
+  .avain ol{font-size:10.5pt; gap:4pt 16pt}
+
+  /* tuntirunko + virhesanakirja tulostettuna */
+  section.blk{break-inside:avoid; margin-bottom:10pt}
+  section.blk > h2{font-size:14pt; margin-bottom:6pt}
+  .saatava{background:#f2f2f2; border-left:2pt solid #000; padding:7pt 10pt; margin-bottom:10pt}
+  .saatava .lbl{color:#000}
+  .vaihe .aika{border:.5pt solid #999; color:#000}
+  .virhe{background:#fff; border:.5pt solid #999; border-left:2pt solid #000; margin-bottom:7pt; padding:8pt 11pt}
+  .virhe .koodi{color:#000}
+}
+/*VIS{*/
+:root{--rl:14px}
+/* visualisoinnit (vis.css) */
+figure.vis{margin:22px 0}
+.vis .ohje{margin:0 0 12px; font-size:14.5px; color:var(--ink-2)}
+.vis-kuva{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.vis-svg{display:block; max-width:100%; height:auto; margin:4px 0}
+.vis-teksti{margin:10px 0 0; font-size:14px; color:var(--ink-2); white-space:pre-line}
+.vis-svg .v-t{font:500 13px "IBM Plex Sans",system-ui,sans-serif; fill:var(--ink)}
+.vis-svg .v-t.pieni{font-size:11.5px; fill:var(--ink-2)}
+.vis-svg .v-t.vahva{font-weight:600; fill:var(--core)}
+.vis-svg .v-t.kello{font-size:11px; fill:var(--ink-2)}
+.vis-svg .v-t.hyppy{font-size:12.5px; fill:var(--strong); font-weight:600}
+.vis-svg .v-t.akseli{font-style:italic; fill:var(--ink-2)}
+.vis-svg .v-t.kayra.v1{fill:var(--core)} .vis-svg .v-t.kayra.v2{fill:var(--strong)} .vis-svg .v-t.kayra.v3{fill:var(--chal)}
+.vis-svg .v-akseli{stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-nuoli{fill:var(--ink-2)}
+.vis-svg .v-tikki{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-tikki.pieni{stroke:var(--ink-3); stroke-width:1}
+.vis-svg .v-apu{stroke:var(--grid); stroke-width:1}
+.vis-svg .v-merkki{fill:var(--core); stroke:var(--surface); stroke-width:2}
+.vis-svg .v-hyppy{fill:none; stroke:var(--strong); stroke-width:2}
+.vis-svg .v-hyppy-k{fill:var(--strong)}
+.vis-svg .v-sata rect,.vis-svg .v-kymppi rect,.vis-svg .v-ykkonen{fill:var(--core-soft); stroke:var(--core); stroke-width:1}
+.vis-svg .v-kymppi rect{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ykkonen{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-kehys{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-piste{fill:var(--core)}
+.vis-svg .v-piste.pois{fill:var(--core-soft); stroke:var(--core); stroke-dasharray:2 2}
+.vis-svg .v-rasti{stroke:var(--alert); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tyhja{fill:none; stroke:var(--line); stroke-width:1.2}
+.vis-svg .v-ruutu{fill:var(--surface); stroke:var(--line); stroke-width:1}
+.vis-svg .v-ruutu.v1,.vis-svg .v-osa.v1{fill:var(--core-soft); stroke:var(--core)}
+.vis-svg .v-ruutu.v2{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ruutu.v3{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-osa{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-osa.v1{fill:var(--core); fill-opacity:.35}
+.vis-svg .v-osa-jana{stroke:var(--core); stroke-width:6; stroke-linecap:round}
+.vis-svg .v-kello{fill:var(--surface); stroke:var(--ink); stroke-width:2.2}
+.vis-svg .v-viisari{stroke:var(--core); stroke-width:3; stroke-linecap:round}
+.vis-svg .v-viisari.tunti{stroke:var(--ink); stroke-width:5}
+.vis-svg .v-napa{fill:var(--ink)}
+.vis-svg .v-kayra{fill:none; stroke-width:2.4} .vis-svg .v-kayra.v1{stroke:var(--core)} .vis-svg .v-kayra.v2{stroke:var(--strong)} .vis-svg .v-kayra.v3{stroke:var(--chal)}
+.vis-svg .v-jana{stroke:var(--ink); stroke-width:2}
+.vis-svg .v-monikulmio{fill:var(--core); fill-opacity:.15; stroke:var(--core); stroke-width:2}
+.vis-svg .v-pylvas{fill:var(--core); fill-opacity:.75} .vis-svg .v-pylvas.v2{fill:var(--chal)}
+/* ruutulasku: ruutupaperi */
+.rl{--rl:32px}
+.rl-paperi{overflow-x:auto; padding:6px 2px 4px}
+.rl-ruudut{display:grid; width:max-content; background:var(--surface);
+  border-top:1px solid var(--grid); border-left:1px solid var(--grid)}
+.rl-r{width:var(--rl); height:var(--rl); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  display:grid; place-items:center; position:relative;
+  font:500 19px/1 "IBM Plex Mono",ui-monospace,monospace; color:var(--ink); font-variant-numeric:tabular-nums}
+.rl-r.pv0{background:color-mix(in srgb, var(--core-soft) 55%, transparent)}
+.rl-r.pv1{background:color-mix(in srgb, var(--strong-soft) 55%, transparent)}
+.rl-r.pv2{background:color-mix(in srgb, var(--chal-soft) 55%, transparent)}
+.rl-r.ots{font:600 11px/1 "IBM Plex Mono",monospace; color:var(--ink-3)}
+.rl-r.merkki{font-weight:600; color:var(--ink-2)}
+.rl-r.viiva{border-bottom:2.5px solid var(--ink)}
+.rl-r.muisti,.rl-r.laina{font-size:12.5px; color:var(--alert); place-items:end center; padding-bottom:3px}
+.rl-r.laina{color:var(--chal); font-weight:600}
+.rl-r.vanha{color:var(--ink-3); text-decoration:line-through}
+.rl-r.yli{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:2px}
+.rl-r.nolla{color:var(--chal); font-weight:600}
+.rl-r.taytto{color:var(--ink-3)}
+.rl-r.osam{color:var(--core); font-weight:600}
+.rl-r.pudotus{color:var(--strong); font-weight:600}
+.rl-r.jakaja{font-weight:600}
+.rl-r.kulma-y{border-top:2.5px solid var(--ink)}
+.rl-r.kulma-v{border-right:2.5px solid var(--ink)}
+.rl-r.pilkku::after{content:","; position:absolute; right:-4px; bottom:2px; font-size:19px; color:var(--ink)}
+.rl-r.nyt{outline:2.5px solid var(--core); outline-offset:-3px; border-radius:3px; background:var(--core-soft)}
+.rl-selite{min-height:3.2em; margin:10px 0 8px; font-size:15px}
+.rl-ohjaus{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rl-laskuri{font:500 12.5px "IBM Plex Mono",monospace; color:var(--ink-3); padding:0 6px}
+@media (max-width:520px){ .rl{--rl:27px} .rl-r{font-size:16px} }
+@media print{ .rl-ohjaus{display:none} .rl-r.nyt{outline:none; background:none} }
+/* kartat (tee_kartta.js) */
+.vis-svg .v-meri{fill:color-mix(in srgb, var(--core-soft) 70%, var(--surface))}
+.vis-svg .v-maa{fill:var(--surface-2); stroke:var(--ink-3); stroke-width:.6}
+.vis-svg .v-maa.v1{fill:var(--core); fill-opacity:.45; stroke:var(--core)}
+.vis-svg .v-maa.v2{fill:var(--strong); fill-opacity:.45; stroke:var(--strong)}
+.vis-svg .v-maa.v3{fill:var(--chal); fill-opacity:.5; stroke:var(--chal)}
+.vis-svg .v-t.meri{fill:var(--core); font-style:italic}
+/* nuotit */
+.vis-svg .v-viivasto{stroke:var(--ink-2); stroke-width:1.2}
+.vis-svg .v-nuotti{fill:var(--ink); stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-nuotti.tyhja{fill:var(--surface)}
+.vis-svg .v-varsi{stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-palkki{fill:var(--ink)}
+.vis-svg .v-tahtiviiva{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-avain{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tauko{fill:var(--ink); stroke:var(--ink); stroke-width:1.5}
+/*}VIS*/
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="otsikko"></h1>
+    <p id="johdanto"></p>
+    <a class="oppilaslinkki" id="oppilaslinkki" target="_blank" rel="noopener">Katso oppilaan sivu →</a>
+  </header>
+
+  <div id="ohjeet">
+    <section class="blk">
+      <h2>Tuntirunko</h2>
+      <p class="ali" id="kesto"></p>
+      <div class="saatava">
+        <span class="lbl">Yksi asia, joka pitää sanoa ääneen</span>
+        <p id="sanottava"></p>
+      </div>
+      <div class="vaiheet" id="vaiheet"></div>
+      <p class="tarvikkeet" id="tarvikkeet"></p>
+    </section>
+
+    <section class="blk" id="huomiotlohko">
+      <h2>Mitä kannattaa katsoa harjoituksista</h2>
+      <p class="ali">Nämä kohdat erottavat ymmärtämisen ulkoa osaamisesta. Kierrä ja katso juuri ne.</p>
+      <ul class="huomiot" id="opeHuomiot"></ul>
+    </section>
+
+    <section class="blk">
+      <h2>Milloin taito on osattu</h2>
+      <p class="ali">Nämä ovat osaamistavoitteen omat kriteerit. Koe on niiden todentamista varten, ei niiden korvike.</p>
+      <dl class="krit">
+        <dt>Näyttö</dt><dd id="naytto"></dd>
+        <dt>Osaa kun</dt><dd id="osaakun"></dd>
+        <dt>OPS</dt><dd id="ops"></dd>
+      </dl>
+    </section>
+
+    <section class="blk">
+      <h2 id="virheotsikko">Virheiden sanakirja</h2>
+      <p class="ali" id="virheohje">Yleisimmät väärät vastaukset ja se, mitä kukin niistä kertoo. Väärä vastaus on diagnoosi, ei pelkkä virhe.</p>
+      <div id="virheet"></div>
+    </section>
+  </div>
+
+  <div class="toolbar noprint" id="koetoolbar">
+    <h2>Kokeet</h2>
+    <button type="button" class="btn ghost" id="tulostaOhje">Tulosta tuntirunko ja virheet</button>
+    <button type="button" class="btn" id="tulostaKaikki">Tulosta kaikki kokeet + vastaukset</button>
+  </div>
+  <p class="ali noprint" id="koeohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:70ch"></p>
+
+  <div class="toolbar noprint" id="lukutoolbar" style="display:none">
+    <h2>Lukukokeet</h2>
+    <button type="button" class="btn" id="tulostaLuku">Tulosta kaikki lukukokeet</button>
+  </div>
+  <p class="ali noprint" id="lukuohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:74ch"></p>
+  <div id="lukuohjeet"></div>
+  <div id="lukukokeet"></div>
+  <div id="kirjauslomake"></div>
+
+  <div id="kokeet"></div>
+
+  <div id="avaimet">
+    <div class="toolbar noprint"><h2>Vastausavaimet</h2></div>
+    <div id="avainlista"></div>
+  </div>
+
+</div>
+
+<script>
+const D = {"tavoite_id":"AI9-LUK-04","oppiaine":"AI","vuosiluokka":9,"taitoalue":"LUK","jakso":"J5","taso":"haaste","otsikko":"Vieraan lajin arvioija","kuvaus":"Osaan tulkita ja arvioida minulle uudenlaista tekstilajia edustavaa tekstiä.","versio":"0.1","paivitetty":"2026-11-22","ops":{"T":["T6"],"S":["S2"]},"eyebrow":"Äidinkieli ja kirjallisuus · 9. luokka","ikoni":"lukeminen","naytto":"Kirjoitustehtävä: Valitsen opettajan aineistosta tekstin lajista, jota en ole aiemmin lukenut (esimerkiksi tieteellisen artikkelin tiivistelmä, lakiteksti, kuunnelma, pelin kerronta tai vuorovaikutteinen datajuttu). Kirjoitan noin sivun tekstin, jossa kuvaan lajin piirteet, tulkitsen tekstin ja arvioin, miten hyvin se palvelee tarkoitustaan ja kohderyhmäänsä.","osaa_kun":"Kuvaan lajin piirteet tekstikohtien avulla ja vertaan sitä tuttuun lajiin. Arvioni perustuu tekstin tarkoitukseen ja kohderyhmään, ei mieltymykseeni.","teksti":[{"tyyppi":"johdanto","sisalto":"Etsit tietoa esitelmää varten ja löydät tutkimuksen. Sen alussa on tiivistelmä: kahdeksan tiivistä virkettä, lyhenne <i>n = 212</i> ja ilmaus <i>tilastollisesti merkitsevä</i>. Ensimmäinen ajatus voi olla, että teksti on kuiva ja huonosti kirjoitettu. Mutta onko se huono, vai onko se laji, jonka säännöt eivät ole vielä tuttuja? Seitsemännellä luokalla kuvasit uuden tekstilajin piirteitä kahden esimerkin avulla. Nyt luet yhden tekstin lajista, jota et ole ennen lukenut, ja teet kolme asiaa: kuvaat lajin piirteet, tulkitset tekstin ja arvioit, miten hyvin se palvelee tarkoitustaan ja lukijoitaan. Arvio on vaativa taito, koska se pitää erottaa omasta mausta."},{"tyyppi":"kappale","otsikko":"Kolme tehtävää yhdessä tekstissä","sisalto":"<b>Kuvaaminen</b> kertoo, millainen teksti on: miten se rakentuu, millaista kieli on ja mitä keinoja siinä käytetään. Jokaisen piirteen kohdalla osoitat tekstikohdan, esimerkiksi lainaamalla muutaman sanan tai kertomalla, missä virkkeessä piirre näkyy. Kun vertaat lajia tuttuun lajiin, uudesta lajista näkyy, mikä siinä on omaa.\n\n<b>Tulkitseminen</b> kertoo, mitä teksti tarkoittaa ja mihin se pyrkii. Tulkinta ei toista tekstin sisältöä, vaan selittää, miksi teksti sanoo asiansa juuri näin ja mitä se odottaa lukijalta. Esimerkiksi varovainen sana <i>viittaa</i> ei ole sattumaa: kirjoittaja ei väitä enempää kuin aineisto näyttää.\n\n<b>Arvioiminen</b> kertoo, miten hyvin teksti toimii. Mittapuuna ei ole se, pidätkö tekstistä, vaan sen oma tarkoitus ja kohderyhmä."},{"tyyppi":"kuva","otsikko":"Kuvaa, tulkitse, arvioi","svg":"<svg viewBox=\"0 0 620 230\" role=\"img\" aria-label=\"Kolme vaihetta: kuvaa lajin piirteet tekstikohdin ja vertaa tuttuun lajiin, tulkitse mitä teksti tarkoittaa ja mihin se pyrkii, arvioi tarkoituksen ja kohderyhmän avulla. Mittapuu on tarkoitus ja kohderyhmä, ei oma mieltymys.\"><rect class=\"v-osa\" x=\"10\" y=\"14\" width=\"190\" height=\"140\" rx=\"6\"/><text class=\"v-t vahva\" x=\"105\" y=\"40\" text-anchor=\"middle\" style=\"font-size:14px\">1 KUVAA</text><text class=\"v-t\" x=\"105\" y=\"68\" text-anchor=\"middle\" style=\"font-size:12px\">lajin piirteet</text><text class=\"v-t\" x=\"105\" y=\"88\" text-anchor=\"middle\" style=\"font-size:12px\">jokaiseen tekstikohta</text><text class=\"v-t\" x=\"105\" y=\"108\" text-anchor=\"middle\" style=\"font-size:12px\">vertaa tuttuun lajiin:</text><text class=\"v-t\" x=\"105\" y=\"128\" text-anchor=\"middle\" style=\"font-size:12px\">yhtäläisyys ja ero</text><rect class=\"v-osa\" x=\"215\" y=\"14\" width=\"190\" height=\"140\" rx=\"6\"/><text class=\"v-t vahva\" x=\"310\" y=\"40\" text-anchor=\"middle\" style=\"font-size:14px\">2 TULKITSE</text><text class=\"v-t\" x=\"310\" y=\"68\" text-anchor=\"middle\" style=\"font-size:12px\">mitä teksti tarkoittaa</text><text class=\"v-t\" x=\"310\" y=\"88\" text-anchor=\"middle\" style=\"font-size:12px\">mihin se pyrkii</text><text class=\"v-t\" x=\"310\" y=\"108\" text-anchor=\"middle\" style=\"font-size:12px\">mitä se odottaa</text><text class=\"v-t\" x=\"310\" y=\"128\" text-anchor=\"middle\" style=\"font-size:12px\">lukijalta</text><rect class=\"v-osa v1\" x=\"420\" y=\"14\" width=\"190\" height=\"140\" rx=\"6\"/><text class=\"v-t vahva\" x=\"515\" y=\"40\" text-anchor=\"middle\" style=\"font-size:14px\">3 ARVIOI</text><text class=\"v-t\" x=\"515\" y=\"68\" text-anchor=\"middle\" style=\"font-size:12px\">tarkoitus ja kohderyhmä</text><text class=\"v-t\" x=\"515\" y=\"88\" text-anchor=\"middle\" style=\"font-size:12px\">palveleeko piirre heitä?</text><text class=\"v-t\" x=\"515\" y=\"108\" text-anchor=\"middle\" style=\"font-size:12px\">ketä se haittaa?</text><text class=\"v-t\" x=\"515\" y=\"128\" text-anchor=\"middle\" style=\"font-size:12px\">kokonaisarvio</text><line class=\"v-akseli\" x1=\"201\" y1=\"84\" x2=\"216\" y2=\"84\"/><polygon class=\"v-merkki\" points=\"215,79 223,84 215,89\"/><line class=\"v-akseli\" x1=\"406\" y1=\"84\" x2=\"421\" y2=\"84\"/><polygon class=\"v-merkki\" points=\"420,79 428,84 420,89\"/><rect class=\"v-osa\" x=\"10\" y=\"172\" width=\"600\" height=\"46\" rx=\"6\"/><text class=\"v-t vahva\" x=\"310\" y=\"192\" text-anchor=\"middle\" style=\"font-size:12px\">Mittapuu: tekstin oma tarkoitus ja kohderyhmä</text><text class=\"v-t\" x=\"310\" y=\"209\" text-anchor=\"middle\" style=\"font-size:12px\">ei oma mieltymys eikä tutun lajin säännöt</text></svg>","teksti":"Kolme vaihetta etenevät järjestyksessä: arvio rakentuu kuvauksen ja tulkinnan varaan."},{"tyyppi":"kappale","otsikko":"Arvio ei ole maku","sisalto":"<i>Teksti oli tylsä ja vaikea.</i> Tämä kertoo lukijasta, ei tekstistä. Arvio alkaa kysymyksistä: mitä varten teksti on tehty, ja kuka sitä lukee? Kun tiedät sen, voit kysyä jokaisesta piirteestä, palveleeko se juuri tätä lukijaa ja tätä tarkoitusta.\n\nSama piirre voi olla hyvä yhdessä lajissa ja huono toisessa. Lakitekstin pitkät ja tarkat virkkeet tuntuvat raskailta, mutta niiden tehtävä on, ettei pykälää voi tulkita kahdella tavalla. Pelin dialogin lyhyet repliikit olisivat romaanissa töksähteleviä, mutta pelissä pelaaja lukee ne kesken toiminnan. Siksi arvio on usein ehdollinen: <i>tutkijalukijalle termit ovat tarkkoja, mutta koululaiselle, joka löytää tekstin hakukoneella, ne ovat este.</i> Hyvä arvio kertoo, kenen näkökulmasta se on tehty.\n\nArvio voi myös olla kriittinen. Jos tekstistä puuttuu jotain, mitä sen oma lukija tarvitsee, se on puute lajin omilla ehdoilla, ei makuasia."},{"tyyppi":"taulukko","otsikko":"Arvioinnin kysymykset","otsikkorivi":["Kysymys","Mitä etsit tekstistä"],"rivit":[["Mikä on tekstin tarkoitus?","Mitä teksti yrittää saada aikaan: kertoa, ohjata, velvoittaa, viihdyttää, vakuuttaa? Missä kohdassa se näkyy?"],["Kuka on kohderyhmä?","Mitä teksti olettaa lukijan tietävän? Mitä se selittää, ja mitä se jättää selittämättä?"],["Mikä piirre palvelee tarkoitusta?","Rakenne, sanasto, virkkeet tai keinot, jotka auttavat juuri tätä lukijaa"],["Mikä piirre haittaa, ja ketä?","Kohta, jossa oma lukija jää vaille jotain tai jossa teksti ei toimi toiselle lukijalle"],["Mikä on kokonaisarvio?","Johtopäätös, joka kokoaa edelliset: kenelle ja mihin teksti toimii hyvin, ja missä se jää vajaaksi"]]},{"tyyppi":"kappale","otsikko":"Esimerkki: tieteellisen artikkelin tiivistelmä","sisalto":"Tämä tiivistelmä on kirjoitettu tätä materiaalia varten. Tutkimus, sen tekijät ja tulokset ovat keksittyjä eivätkä kerro todellisista nuorista.\n\n<b>Äänikirjan kuuntelu ja asiatekstin ymmärtäminen yläkoulussa</b>\n\n<b>Tiivistelmä</b>\n[1] Äänikirjojen käyttö on lisääntynyt nuorten keskuudessa, mutta on epäselvää, ymmärretäänkö kuunneltu asiateksti yhtä hyvin kuin luettu. [2] Tutkimuksessa verrattiin luetun ja kuunnellun asiatekstin ymmärtämistä 8. luokan oppilailla (n = 212) kolmessa koulussa. [3] Oppilaat jaettiin satunnaisesti kahteen ryhmään, joista toinen luki ja toinen kuunteli saman tekstin. [4] Ymmärtämistä mitattiin 20 kysymyksen tehtävällä. [5] Ryhmien välillä ei ollut tilastollisesti merkitsevää eroa kysymyksissä, jotka koskivat suoraan tekstissä kerrottua tietoa. [6] Päättelyä vaativissa kysymyksissä lukeneet onnistuivat paremmin kuin kuunnelleet. [7] Tulos viittaa siihen, että tekstin eri kohtien yhdistäminen on vaikeampaa kuunneltaessa, koska aiempaan kohtaan ei voi palata yhtä helposti. [8] Tulosten yleistettävyyttä rajoittaa se, että tutkimuksessa käytettiin vain yhtä tekstiä.\n\n<b>Avainsanat:</b> äänikirjat, luetun ymmärtäminen, kuullun ymmärtäminen, yläkoulu"},{"tyyppi":"taulukko","otsikko":"Vertailu tuttuun lajiin: tiivistelmä ja uutinen","otsikkorivi":["","Tieteellisen artikkelin tiivistelmä","Uutinen"],"rivit":[["Tarkoitus","auttaa lukijaa päättämään, kannattaako koko artikkeli lukea, ja kertoa tutkimuksen ydin","kertoa uusi tapahtuma tai tieto laajalle yleisölle"],["Lukija","tutkijat, opettajat ja muut alan tuntijat","kuka tahansa"],["Rakenne","tausta → tavoite → menetelmä → tulokset → johtopäätös ja rajoitus (virkkeet 1–8)","tärkein asia ensin, tausta lopussa"],["Kieli","termit ilman selityksiä (<i>tilastollisesti merkitsevä</i>, <i>n = 212</i>), varovaiset sanat (<i>viittaa siihen</i>)","yleiskieli, termit selitetään, usein haastateltavan lainaus"],["Yhteistä","lyhyt, asiallinen, ei kirjoittajan tunteita","lyhyt, asiallinen, ei kirjoittajan tunteita"]]},{"tyyppi":"kappale","otsikko":"Esimerkin kuvaus, tulkinta ja arvio","sisalto":"<b>Kuvaus ja vertailu.</b> Tiivistelmä etenee kiinteässä järjestyksessä: virke 1 kertoo taustan ja ongelman, virkkeet 2–4 menetelmän, virkkeet 5–6 tulokset ja virkkeet 7–8 johtopäätöksen ja rajoituksen. Uutinen aloittaisi tuloksesta (<i>Lukeminen voittaa kuuntelemisen päättelyssä</i>), mutta tiivistelmä kertoo ensin, miten tulokseen päästiin. Ero johtuu lukijasta: tutkija haluaa arvioida, onko menetelmä luotettava, ennen kuin hän uskoo tulokseen.\n\n<b>Tulkinta.</b> Virkkeessä 7 kirjoittajat eivät väitä, että kuunteleminen heikentää ymmärtämistä, vaan että tulos <i>viittaa siihen</i>. Virke 8 kertoo itse tutkimuksen rajoituksen. Teksti siis rakentaa luotettavuuttaan myöntämällä, mitä se ei tiedä.\n\n<b>Arvio.</b> Tutkijalukijalle tiivistelmä toimii: menetelmä, aineiston koko ja rajoitus ovat mukana kahdeksassa virkkeessä. Yksi puute on kuitenkin lajin omilla ehdoilla: tiivistelmä ei kerro, kuinka suuri ero päättelykysymyksissä oli, joten lukija ei voi arvioida tuloksen merkitystä lukematta koko artikkelia. Yläkoululaiselle, joka löytää tekstin hakukoneella, termit ovat este, mutta tiivistelmää ei ole kirjoitettu hänelle."},{"tyyppi":"saanto","otsikko":"Näin kirjoitat arvioivan tekstin","askeleet":["Lue teksti kahdesti. Ensimmäisellä kerralla selvitä, mistä se kertoo, toisella merkitse piirteitä.","Nimeä vähintään kolme lajin piirrettä (rakenne, kieli, keinot) ja kirjoita jokaiseen tekstikohta.","Valitse tuttu laji, joka muistuttaa tätä. Kerro yksi yhtäläisyys ja yksi ero, ja selitä ero tarkoituksella, lukijalla tai välineellä.","Tulkitse: mitä teksti tarkoittaa, mihin se pyrkii ja miksi se sanoo asiansa näin?","Nimeä tarkoitus ja kohderyhmä ja perustele ne tekstistä.","Arvioi vähintään yksi piirre, joka palvelee tarkoitusta, ja yksi kohta, jossa teksti jää vajaaksi tai ei toimi jollekulle. Kerro, kenen näkökulmasta arvioit.","Kokoa lopuksi kokonaisarvio yhteen tai kahteen virkkeeseen."]},{"tyyppi":"ansa","otsikko":"Ansa 1: mieltymys arvion paikalla","sisalto":"<i>Kuunnelma oli kiinnostava, mutta lakiteksti oli todella tylsä.</i> Kumpikaan virke ei kerro, miten teksti toimii. Korvaa tunne kysymyksellä: miksi teksti on tällainen, ja palveleeko se lukijaansa? Lakitekstin tehtävä ei ole viihdyttää, joten tylsyys ei ole sen puute."},{"tyyppi":"ansa","otsikko":"Ansa 2: tutun lajin säännöt vieraalle lajille","sisalto":"<i>Tiivistelmä on huonosti kirjoitettu, koska se ei ala tärkeimmästä asiasta.</i> Tämä on uutisen sääntö, ei tiivistelmän. Kun arvioit vierasta lajia tutun lajin mittapuulla, tulos on aina sama: vieras laji häviää. Vertaa lajeja kuvatessasi, mutta arvioi tekstiä sen oman tarkoituksen avulla."},{"tyyppi":"ansa","otsikko":"Ansa 3: referointi tulkinnan paikalla","sisalto":"<i>Tekstissä kerrotaan, että lukeneet onnistuivat paremmin päättelykysymyksissä.</i> Virke toistaa sisällön, mutta ei tulkitse sitä. Tulkinta kysyy, miksi teksti sanoo näin ja mitä se tarkoittaa: <i>kirjoittajat esittävät syyn varovasti, koska tutkimus ei mitannut sitä suoraan.</i>"},{"tyyppi":"ansa","otsikko":"Ansa 4: piirre ilman tekstikohtaa","sisalto":"<i>Tekstissä on paljon vaikeita sanoja.</i> Lukija ei tiedä, mitä sanoja tarkoitat tai mitä ne kertovat lajista. Kirjoita näkyviin esimerkki ja mitä se kertoo: <i>termit kuten </i>tilastollisesti merkitsevä<i> jäävät selittämättä, koska laji olettaa lukijan tuntevan ne.</i>"},{"tyyppi":"muistilappu","otsikko":"Muista nämä","kohdat":["Kolme tehtävää: kuvaa, tulkitse, arvioi.","Vähintään kolme piirrettä, jokaiseen tekstikohta.","Vertailu tuttuun lajiin: yhtäläisyys ja ero, ero selitetään tarkoituksella, lukijalla tai välineellä.","Tulkinta kertoo, mitä teksti tarkoittaa ja mihin se pyrkii, eikä vain toista sisältöä.","Arvion mittapuu on tarkoitus ja kohderyhmä, ei maku eikä tutun lajin säännöt.","Kerro, kenen näkökulmasta arvioit. Kokonaisarvio lopuksi."]}],"kokeet":[],"havainnointikriteerit":[{"virhe":"Lajin piirteitä nimetään (”paljon termejä”, ”lyhyitä virkkeitä”), mutta tekstikohtia ei ole, tai piirteiksi luetellaan tekstin sisältöä (mistä teksti kertoo).","tehtava":"Lajin piirteet ja tekstikohdat","mita_kertoo":"Oppilas huomaa lajin erityisyyden mutta ei vielä osoita sitä tekstistä tai ei erota sisältöä lajin piirteestä. Kartan kriteeri edellyttää, että piirteet kuvataan tekstikohtien avulla.","mita_tehda":"Pyydä alleviivaamaan tekstistä kohta jokaiseen nimettyyn piirteeseen ja lisäämään se arvioon lainauksena tai kohdan osoituksena. Kysy sisältöä luettelevasta kohdasta: löytyisikö tämä myös saman lajin tekstistä, joka kertoo eri aiheesta?"},{"virhe":"Vertailu tuttuun lajiin puuttuu, tai se nimeää vain yhtäläisyyden tai eron ilman selitystä.","tehtava":"Vertailu tuttuun lajiin","mita_kertoo":"Oppilas kuvaa uutta lajia irrallaan eikä vielä käytä tuttua lajia apuna. Kartan kriteerin mukaan laji kuvataan vertaamalla sitä tuttuun lajiin, ja ero selittyy tarkoituksella, lukijalla tai välineellä.","mita_tehda":"Kysy: mikä tuttu laji muistuttaa tätä? Pyydä kirjoittamaan yksi yhtäläisyys ja yksi ero ja täydentämään eroon ”koska…”. Kertaa AI7-LUK-04:n vertailukaavio tarvittaessa."},{"virhe":"Teksti toistaa tai tiivistää luetun sisällön, mutta ei kerro, mitä teksti tarkoittaa, mihin se pyrkii tai miksi se sanoo asiansa niin kuin sanoo.","tehtava":"Tulkinta","mita_kertoo":"Oppilas ymmärtää tekstin sisällön mutta ei vielä erota referointia tulkinnasta. Näyttö edellyttää, että teksti tulkitaan.","mita_tehda":"Valitse yksi referoiva virke ja kysy: miksi teksti sanoo tämän juuri näin? Mitä se odottaa lukijalta? Pyydä kirjoittamaan vastaus virkkeen perään."},{"virhe":"Arvio perustuu omaan mieltymykseen (”tylsä”, ”kiinnostava”, ”vaikea”), tai se ei nimeä tekstin tarkoitusta ja kohderyhmää.","tehtava":"Arvion mittapuu","mita_kertoo":"Oppilas arvioi lukukokemustaan eikä tekstiä. Kartan kriteerin mukaan arvio perustuu tekstin tarkoitukseen ja kohderyhmään eikä mieltymykseen.","mita_tehda":"Pyydä vastaamaan ensin kahteen kysymykseen: mitä varten teksti on tehty, ja kuka sitä lukee? Pyydä sitten kirjoittamaan arvio uudelleen niin, että se alkaa ”Tälle lukijalle…” tai ”Tähän tarkoitukseen…”."},{"virhe":"Tarkoitus tai kohderyhmä on tunnistettu väärin, tai tekstiä arvioidaan tutun lajin säännöillä (esimerkiksi lakitekstiä viihdyttävyydellä tai tiivistelmää uutisen rakenteella).","tehtava":"Tarkoituksen ja kohderyhmän tunnistaminen","mita_kertoo":"Oppilas tekee arvion oikein rakennetusti, mutta väärästä lähtökohdasta. Kun tarkoitus on tunnistettu väärin, myös arvio piirteiden toimivuudesta kääntyy väärin.","mita_tehda":"Kysy, mistä tekstin kohdasta oppilas päätteli kohderyhmän. Etsikää yhdessä vihjeet: mitä teksti selittää ja mitä se olettaa lukijan tietävän? Pyydä korjaamaan arvio tunnistetun kohderyhmän mukaan."},{"virhe":"Arvioiva teksti on hajanainen: kuvaus, tulkinta ja arvio sekoittuvat ilman jäsennystä, kokonaisarvio puuttuu, tai oppilas valitsi lajin, jota on jo lukenut.","tehtava":"Tekstin rakenne ja lajin valinta","mita_kertoo":"Oppilas tekee osat, mutta ei vielä kokoa niitä perustelluksi kokonaisuudeksi, tai tehtävä ei mittaa vieraan lajin kohtaamista. Kartan näytön mukaan teksti on noin sivun pituinen ja käsittelee lajin, jota oppilas ei ole aiemmin lukenut.","mita_tehda":"Pyydä merkitsemään marginaaliin K, T ja A sen mukaan, onko kappale kuvausta, tulkintaa vai arviota, ja järjestämään kappaleet. Pyydä lisäämään loppuun kokonaisarvio. Jos laji oli tuttu, oppilas tekee näytön toisella opettajan aineiston tekstillä."}],"tuntirunko":{"kesto":"2 · 45 min","sanottava_aaneen":"Vieras laji ei ole huono siksi, että se on vieras. Kuvaa, tulkitse ja arvioi, ja arvion mittapuu on tekstin oma tarkoitus ja lukija.","vaiheet":[{"aika":"10 min","otsikko":"1. tunti · Aloitus","sisalto":"Kysy, millaisia tekstilajeja oppilaat ovat kohdanneet ensimmäistä kertaa ja miltä ne tuntuivat. Kytke AI7-LUK-04:ään (uuden lajin tutkiminen). Esittele kolme vaihetta kuvan avulla."},{"aika":"20 min","otsikko":"1. tunti · Esimerkki","sisalto":"Lukekaa tieteellisen artikkelin tiivistelmä. Oppilaat merkitsevät virkkeisiin rakenteen osat. Käykää läpi vertailutaulukko uutiseen ja esimerkin kuvaus, tulkinta ja arvio. Kysy, kenen näkökulmasta arvio on tehty."},{"aika":"15 min","otsikko":"1. tunti · Harjoitus","sisalto":"Oppilaat kirjoittavat yhden arvioivan virkkeen tiivistelmästä ja parit tarkistavat sen ansojen 1–2 avulla: perustuuko arvio tarkoitukseen ja lukijaan vai makuun tai uutisen sääntöihin?"},{"aika":"5 min","otsikko":"2. tunti · Valinta","sisalto":"Jaa aineisto (huomiot). Oppilas valitsee tekstin lajista, jota ei ole aiemmin lukenut."},{"aika":"40 min","otsikko":"2. tunti · Näyttö","sisalto":"Oppilaat lukevat valitsemansa tekstin kahdesti ja kirjoittavat noin sivun arvioivan tekstin: piirteet tekstikohtineen, vertailu tuttuun lajiin, tulkinta ja arvio. Kerää tekstit ja aineisto. Näyttö arvioidaan kuuden havainnointikriteerin mukaan."}],"tarvikkeet":"Tulostettu aineisto (kuunnelma, peli ja käyttösäännöt; huomiot) tai muu vieraan lajin aineisto, paperia tai koulun laitteet."},"opettajalle":{"kesto":"2 · 45 min","huomiot":["Muoto: havainnointitaito. Kartan näyttö on kirjoitustehtävä (noin sivun arvioiva teksti), jota ei voi tarkistaa yksikäsitteisesti eikä rinnakkaistaa viideksi koeversioksi. Siksi kokeet: [] ja kuusi havainnointikriteeriä. Teksti kirjoitetaan koulussa valvotusti käsin tai koulun laitteella; aineistoa saa käyttää kirjoittaessa.","Mittari: taito merkitään, kun 1) teksti nimeää vähintään kolme lajin piirrettä ja jokaiseen on tekstikohta (lainaus tai kohdan osoitus), 2) vertailussa tuttuun lajiin on vähintään yksi yhtäläisyys ja yksi ero, ja ero selitetään tarkoituksella, kohderyhmällä tai välineellä, 3) tekstissä on vähintään yksi tulkinta, joka selittää, mitä teksti tarkoittaa tai mihin se pyrkii, eikä vain toista sisältöä, ja 4) arvio nimeää tarkoituksen ja kohderyhmän ja arvioi vähintään kahta piirrettä niiden avulla (palvelee tai haittaa ketä); pelkkä mieltymys ei riitä. Luvut ovat tämän materiaalin tulkinta, koska kartan kriteeri ei anna lukuja (avoin asia).","Mikä kelpaa: arvio saa olla myönteinen, kielteinen tai ehdollinen, kunhan se perustuu tarkoitukseen ja kohderyhmään. Oman lukukokemuksen saa mainita, kun se erotetaan arviosta (”Minusta teksti oli raskas, mutta sen lukijalle…”). Tuttu vertailulaji on oppilaan valinta. Lajin nimen ei tarvitse olla täsmälleen oikea termi, jos piirteet on kuvattu oikein. Pituus noin sivu käsin kirjoitettuna (noin 250–400 sanaa). Oikeinkirjoitusta ei arvioida tässä taidossa.","Lajin valinta: oppilas valitsee aineistosta lajin, jota ei ole aiemmin lukenut. Opettaja kysyy vain, onko laji ennestään luettu; muuta oppilaan lukemisesta tai vapaa-ajasta ei kysytä. Jos kaikki tarjotut lajit ovat oppilaalle tuttuja, opettaja antaa muun lajin (esimerkiksi tieteellisen artikkelin tiivistelmä, vuorovaikutteinen datajuttu koulun laitteella tai sanakirja-artikkeli). Opetustekstin tieteellisen artikkelin tiivistelmää ei käytetä näytössä.","<b>Aineisto 1: kuunnelman käsikirjoitus, katkelma ”Majakan yö” (kirjoitettu tätä materiaalia varten)</b><br><br>KOHTAUS 3. MAJAKAN YLÄKERTA. YÖ.<br>(Tuuli ulvoo. Ikkunaa vasten iskee aalto. Rautaportaita nousevat askeleet, raskaat ja hitaat.)<br>ELSA: (hengästyneenä) Isä? Isä, oletko täällä ylhäällä?<br>AARNE: (kaukaa, tuulen läpi) Lyhdyn luona! Varo kolmatta askelmaa, se on liukas.<br>(Askeleet pysähtyvät. Metallinen kolahdus. Lyhdyn koneisto surisee tasaisesti.)<br>ELSA: Valo pyörii yhä. Luulin, että sähköt menivät.<br>AARNE: Menivät. Minä käännän sitä käsin, tasaisesti, niin kuin isäni opetti.<br>(Surina hidastuu ja nopeutuu kahdesti, kuin joku hengittäisi.)<br>ELSA: Sinun kätesi tärisevät.<br>AARNE: Ulkona on vene. Näin sen lyhdyn välähdyksessä. Jos valo sammuu nyt, se ajaa karille.<br>(Hiljaisuus. Vain tuuli.)<br>ELSA: Anna minä. Sinä lasket kierrokset ääneen.<br>AARNE: (hetken päästä, hiljaa) Yksi… kaksi… kolme…<br>(Laskeminen jatkuu taustalla ja hukkuu vähitellen tuuleen. Musiikki: yksi sello, matala sävel, joka nousee.)<br>KERTOJA: Sinä yönä majakan valo ei sammunut kertaakaan. Aamulla rannassa oli vene, ja veneessä kaksi kalastajaa, jotka eivät koskaan saaneet tietää, kuka valoa oli kääntänyt.<br><br><i>Opettajalle: lajin keskeiset piirteet, joita kuvaukselta voi odottaa:</i> kaikki välitetään äänellä (tehosteet, musiikki, hiljaisuus); repliikit kertovat paikan ja tilanteen (”Lyhdyn luona!”, ”Sinun kätesi tärisevät”), koska kuulija ei näe; sulkeissa olevat ohjeet ovat äänitehosteita ja näyttelijän ohjeita, eivät kuulijalle luettavaa tekstiä; kertoja sitoo tapahtumat ja hyppää aikaan; vertailukohdaksi sopii näytelmä tai elokuvan käsikirjoitus (molemmissa repliikit ja ohjeet, mutta näytelmässä näyttämö näkyy).","<b>Aineisto 2: pelin haarautuva kerronta, katkelma keksitystä seikkailupelistä ”Sumulaakso” (kirjoitettu tätä materiaalia varten)</b><br><br>[PAIKKA: Laakson silta. Sumu peittää joen.]<br>Siltavahti Ruusa nojaa kaiteeseen. Kun lähestyt, hän nostaa lyhtynsä.<br>RUUSA: Taas joku, joka luulee pääsevänsä yli ilman tietullia. Mitä sinulla on tarjota?<br>&gt; [1] ”Minulla on kolme hopeakolikkoa.” (Vaatii: 3 kolikkoa)<br>&gt; [2] ”Kuulin, että kadotit sormuksesi joen rantaan.”<br>&gt; [3] ”En mitään. Menen yli joka tapauksessa.”<br><br>[Jos 1] RUUSA: Hopeaa. Hyvä on. Kulje, mutta älä katso jokeen. → Siirryt: Pohjoinen ranta. Kolikot: −3.<br>[Jos 2] RUUSA: (hiljaa) Mistä sinä sen tiedät? … Jos löydät sen, silta on sinun aina. → Uusi tehtävä: <i>Ruusan sormus</i>. Tehtävälokiin: ”Etsi sormus joen rannasta ennen pimeää.”<br>[Jos 3] RUUSA: Kokeile vain. → Taistelu alkaa. Jos häviät: palaat sillan alkuun. Ruusan luottamus: −1.<br><br>[TEHTÄVÄLOKI] Ruusan sormus. Siltavahti Ruusa kadotti sormuksensa joen rantaan. Hänen mukaansa sumu nousee joesta aina, kun joku katsoo veteen.<br><br><i>Opettajalle: lajin keskeiset piirteet:</i> pelaaja valitsee, ja valinta muuttaa tarinaa (haarautuminen, seuraukset ”→”); kerronta toisessa persoonassa (”Kun lähestyt”); lyhyet repliikit, koska ne luetaan kesken pelaamisen; tarinan rinnalla pelimekaniikka (kolikot, luottamus, tehtäväloki), joka kertoo pelaajalle tavoitteen; vihjeet tulevasta (sumu, ”älä katso jokeen”). Vertailukohdaksi sopii novelli tai näytelmä (dialogi, mutta yksi kulku).","<b>Aineisto 3: säädösteksti, keksityt ”Harjulahden kaupunginkirjaston käyttösäännöt” (kirjoitettu tätä materiaalia varten säädöskielen mallin mukaan; ei voimassa oleva säädös)</b><br><br><b>1 § Soveltamisala</b><br>Näitä sääntöjä sovelletaan Harjulahden kaupunginkirjaston kaikissa toimipisteissä sekä kirjaston verkkopalveluissa.<br><br><b>2 § Kirjastokortti</b><br>Kirjastokortin saa henkilö, jolla on Suomessa vakinainen osoite. Alle 15-vuotias saa kirjastokortin huoltajan kirjallisella suostumuksella. Kortinhaltija vastaa kortillaan lainatusta aineistosta, jollei 5 §:stä muuta johdu.<br><br><b>3 § Laina-aika</b><br>Laina-aika on 28 vuorokautta. Lainan voi uusia enintään viisi kertaa, jollei aineistoon ole varausta. Pikalainan laina-aika on 7 vuorokautta, eikä sitä voi uusia.<br><br><b>4 § Myöhästymismaksu</b><br>Aikuisten aineistosta peritään myöhästymismaksu kirjaston hinnaston mukaisesti. Lasten- ja nuortenaineistosta myöhästymismaksua ei peritä.<br><br><b>5 § Kadonnut tai vahingoittunut aineisto</b><br>Kadonneesta tai korjauskelvottomaksi vahingoittuneesta aineistosta kortinhaltija on velvollinen suorittamaan korvauksen. Jos kortinhaltija on alle 15-vuotias, korvausvelvollisuus on kortin hankkimiseen suostumuksen antaneella huoltajalla.<br><br><i>Opettajalle: lajin keskeiset piirteet:</i> pykälät ja otsikot (§), joiden avulla kohtaan voi viitata; passiivi ja yleinen subjekti (”peritään”, ”henkilö, jolla on”), koska sääntö koskee kaikkia; täsmälliset luvut ja ehdot (”enintään viisi kertaa, jollei…”); ristiviittaus (”jollei 5 §:stä muuta johdu”); ei esimerkkejä eikä perusteluja. Vertailukohdaksi sopii ohje tai tiedote (molemmat ohjaavat toimintaa, mutta ohje puhuttelee lukijaa ja selittää). Arvioon sopii kysymys, palveleeko teksti sekä kirjastoa (yksiselitteisyys) että kirjaston käyttäjää (ymmärrettävyys).","Aidot tekstit: aineistoon voi lisätä aitoja tekstejä vain, jos niiden käyttöön on oikeus. Suomen lait ja asetukset eivät ole tekijänoikeuden suojaamia (tekijänoikeuslaki 9 §), joten esimerkiksi lakipykälän voi tulostaa Finlexistä (https://www.finlex.fi). Muiden tekstien, kuten aitojen tieteellisten tiivistelmien, kuunnelmien tai pelien, käyttö koulun lisenssien ja sitaattioikeuden rajoissa.","Rajaus: AI7-LUK-04 (vahvistava) kuvasi uuden lajin piirteet kahdesta esimerkistä ja vertasi tuttuun lajiin. AI9-LUK-02 (ydin) nimeää tekstilajit ja tarkoitusperät aineistopaketista. Tässä haastetaidossa uutta on vieraan lajin yksittäisen tekstin tulkinta ja arvio tarkoituksen ja kohderyhmän mittapuulla. Haastetaito jaksossa J5, joten se ei vaikuta siirtymiseen.","Läpäisy ei riipu luokkatovereista: harjoitustunnin parityö ei kuulu näyttöön. Jos oppilaalla on lukemisen tai kirjoittamisen tukitarve, noudatetaan hänen tukisuunnitelmaansa (esimerkiksi lisäaika, koulun laite, kuunnelman katkelma luettuna ääneen tai jäsennyspohja, jossa ovat otsikot Kuvaus, Tulkinta ja Arvio).","Tarkistettavat asiatiedot: tieteellisen artikkelin tiivistelmän tyypillinen rakenne (tausta, tavoite, menetelmä, tulokset, johtopäätökset, avainsanat) ja merkintä n (otoskoko); säädöstekstin piirteiden yleiskuvaus; tekijänoikeuslain 9 § (lait, asetukset ja viranomaisten päätökset eivät ole tekijänoikeuden suojaamia). Opetustekstin tutkimus on keksitty, eivätkä sen tulokset ole todellisia. Aineiston kuunnelma, peli ja käyttösäännöt on kirjoitettu tätä materiaalia varten; Harjulahti on keksitty kaupunki."]},"huoltajalle":{"mista_on_kyse":"Nuori lukee tekstin lajista, jota hän ei ole ennen lukenut (esimerkiksi tieteellisen artikkelin tiivistelmä, lakiteksti, kuunnelman käsikirjoitus tai pelin kerronta). Hän kirjoittaa noin sivun tekstin, jossa hän kuvaa lajin piirteet tekstikohtien avulla, vertaa lajia tuttuun lajiin, tulkitsee tekstin ja arvioi, miten hyvin se palvelee tarkoitustaan ja lukijoitaan. Taito on haastetaito, eli se ei vaikuta luokalta siirtymiseen.","kotona":["Kun vastaan tulee vieras teksti, kuten sopimusehdot, käyttöohje tai tutkimusuutinen, kysykää yhdessä: kenelle tämä on kirjoitettu, ja miksi se on kirjoitettu juuri näin?","Jos nuori sanoo jonkin tekstin olevan tylsä tai vaikea, kysy jatkoksi: olisiko se parempi lukijalleen, jos se olisi toisenlainen?","Vertailkaa kahta saman asian kertovaa tekstiä eri lajeista, esimerkiksi uutista ja mainosta, ja pohtikaa, mistä erot johtuvat."],"milloin_huolestua":"Haastetaitoa ei tarvitse osata siirtyäkseen. Jos nuori kuitenkin kertoo, että lukeminen on hänelle jatkuvasti raskasta tai vieraat tekstit tuntuvat mahdottomilta ymmärtää, kerro siitä opettajalle."},"ulkoiset":{},"valmis_teksti":"Osaat kohdata vieraan tekstilajin: kuvaat sen piirteet tekstikohdin, tulkitset tekstin ja arvioit sitä sen oman tarkoituksen ja lukijan mittapuulla. Taito on nyt näytetty."};
+/* Kokeen osio-otsikot: ryhmanimet on kirjoitettu nimenomaan koetta varten
+   (esim. "Laske ilman sulkeita"), harjoitusryhmien nimet ovat oppilaan sivun
+   otsikoita ja toimivat varalla. Näyttötaidoilla kumpaakaan ei ole. */
+const RN = Object.assign(
+  Object.fromEntries((D.harjoitusryhmat||[]).map(r=>[r.id, r.nimi])),
+  D.ryhmanimet || {});
+
+document.getElementById("eyebrow").textContent = D.eyebrow + " · " + D.tavoite_id + " · opettajan sivu";
+document.getElementById("otsikko").textContent = D.otsikko;
+document.getElementById("johdanto").textContent =
+  D.kuvaus + " Tällä sivulla on tuntirunko, arviointikriteerit ja virheiden sanakirja" +
+  (D.kokeet && D.kokeet.length ? ", sekä " + D.kokeet.length + " tulostettavaa koetta vastausavaimineen."
+   : D.lukukokeet ? ", sekä " + D.lukukokeet.tekstit.length + " tulostettavaa lukutekstiä ja kirjauslomake."
+   : ". Tämä taito arvioidaan tekemällä, ei paperikokeella — koe-osiota ei siksi ole.") +
+  " Oppilas ei näe tätä sivua.";
+const ol=document.getElementById("oppilaslinkki");
+if(D.oppilas_url) ol.href=D.oppilas_url; else ol.remove();
+
+/* tuntirunko */
+(function(){ const k = String(D.tuntirunko.kesto); const m = k.match(/^(\d+)\s*·/);
+  const sanat = {2:"Kaksi",3:"Kolme",4:"Neljä",5:"Viisi"};
+  document.getElementById("kesto").textContent = m ? (sanat[m[1]] || m[1]) + " oppituntia, " + k + "." : "Yksi oppitunti, " + k + "."; })();
+
+const huomiot = (D.opettajalle && D.opettajalle.huomiot) || [];
+if(huomiot.length){
+  document.getElementById("opeHuomiot").innerHTML = huomiot.map(h=>`<li>${h}</li>`).join("");
+} else {
+  document.getElementById("huomiotlohko").style.display = "none";
+}
+document.getElementById("sanottava").textContent = D.tuntirunko.sanottava_aaneen;
+document.getElementById("vaiheet").innerHTML = D.tuntirunko.vaiheet.map(v=>
+  `<div class="vaihe"><span class="aika">${v.aika}</span>
+   <div><h4>${v.otsikko}</h4><p>${v.sisalto}</p></div></div>`).join("");
+document.getElementById("tarvikkeet").textContent = "Tarvikkeet: " + D.tuntirunko.tarvikkeet;
+
+/* kriteerit */
+document.getElementById("naytto").textContent = D.naytto;
+document.getElementById("osaakun").textContent = D.osaa_kun;
+document.getElementById("ops").textContent =
+  `Perusteiden tavoitteet ${D.ops.T.join(", ")} · sisältöalueet ${D.ops.S.join(", ")}`;
+
+/* virhesanakirja (kirjallisissa taidoissa) tai havainnointikriteerit (näyttötaidoissa) */
+if(D.havainnointikriteerit && D.havainnointikriteerit.length){
+  document.getElementById("virheotsikko").textContent = "Havainnointikriteerit";
+  document.getElementById("virheohje").textContent =
+    "Tätä taitoa ei arvioida paperikokeella vaan tekemällä. Nämä ovat kohdat, joita opettaja tarkkailee suorituksen aikana.";
+  document.getElementById("virheet").innerHTML = D.havainnointikriteerit.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+} else {
+  document.getElementById("virheet").innerHTML = D.virhesanakirja.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+}
+
+/* kokeet */
+const TUL = Object.assign(
+  {sarakkeita:2, sanalliset_sarakkeita:2, apuviivoja:1, sivuja:1, sivunvaihto_ennen:null}, D.tulostus||{});
+const VIIVAT = "<i></i>".repeat(Math.max(1, TUL.apuviivoja));
+
+function tehtava(t){
+  return `<div class="teht"><div class="rivi"><span class="nro">${t.nro}.</span><span class="kys">${t.kysymys}</span></div>
+    <span class="tila">${VIIVAT}</span></div>`;
+}
+/* Sanalliset tehtävät tarvitsevat leveämmän palstan kuin pelkät laskut, joten
+   ryhmän sisällä peräkkäiset samantyyppiset tehtävät kootaan omaksi ruudukokseen. */
+function ruudukot(tehtavat){
+  if(TUL.sanalliset_sarakkeita === TUL.sarakkeita)
+    return `<div class="tehtavat">${tehtavat.map(tehtava).join("")}</div>`;
+  const jonot=[];
+  tehtavat.forEach(t=>{
+    const san = t.tyyppi === "sanallinen";
+    const viim = jonot[jonot.length-1];
+    if(viim && viim.san === san) viim.lista.push(t);
+    else jonot.push({san, lista:[t]});
+  });
+  return jonot.map(j=>
+    `<div class="tehtavat${j.san?" sanalliset":""}">${j.lista.map(tehtava).join("")}</div>`).join("");
+}
+
+/* ---------- lukukokeet ----------
+   Ääneen lukemisen sujuvuuden seuranta. Jokaisesta tekstistä tulostuu kaksi
+   sivua: oppilaan kappale ilman merkintöjä ja opettajan kappale, jossa joka
+   kymmenennen sanan kohdalla on juokseva sanaluku. Näin opettaja voi merkitä
+   pysäytyskohdan eikä joudu laskemaan sanoja jälkikäteen.
+   Tämä osio EI päädy oppilaan sivulle: lukukokeet ei ole OPPILAAN_KENTAT-listalla. */
+const LK = D.lukukokeet;
+if(LK){
+  const sanoiksi = s => s.split(/\s+/).filter(Boolean);
+
+  function oppilaanKappale(teksti){
+    return `<div class="lukuteksti">${teksti}</div>`;
+  }
+  function opettajanKappale(teksti){
+    const sanat = sanoiksi(teksti);
+    return `<div class="lukuteksti ope">${sanat.map((s,i)=>
+      (i+1) % 10 === 0 ? `${s}<span class="sanamerkki">${i+1}</span>` : s).join(" ")}</div>`;
+  }
+
+  document.getElementById("lukukokeet").innerHTML = LK.tekstit.map(x=>{
+    const n = sanoiksi(x.teksti).length;
+    return `<section class="lukukoe" id="luku-${x.id}">
+      <div class="koe-head"><h3>${x.nimi}</h3>
+        <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${n} sanaa</span>
+        <button type="button" class="btn ghost tulosta-luku noprint" data-luku="${x.id}">Tulosta tämä</button></div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Oppilaan kappale · luettavaksi ääneen</div>
+        <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span></div>
+        ${oppilaanKappale(x.teksti)}
+      </div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Opettajan kappale · sanaluku joka kymmenennen sanan kohdalla</div>
+        <div class="kentat"><span>Nimi</span><span>Päivämäärä</span><span>Oikein luetut sanat ___ / ${n}</span></div>
+        ${opettajanKappale(x.teksti)}
+      </div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("lukuohjeet").innerHTML =
+    `<section class="blk"><h2>Näin mittaus tehdään</h2><ol>${
+      LK.ohje.map(o=>`<li>${o}</li>`).join("")}</ol></section>`;
+
+  const va = LK.viiteasteikko;
+  document.getElementById("kirjauslomake").innerHTML =
+    `<section class="blk"><h2>Kirjauslomake</h2>
+      <p class="ali">${LK.kirjaus_ohje}</p>
+      <table class="kirjaus"><thead><tr>
+        <th>Ajankohta</th><th>Päivämäärä</th><th>Teksti</th>
+        <th>Oikein luetut sanat</th><th>Sanaa minuutissa</th><th>Huomiot</th>
+      </tr></thead><tbody>${
+        ["Syksy","Talvi","Kevät"].map(a=>
+          `<tr><td>${a}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}
+      </tbody></table></section>` +
+    (va ? `<div class="viiteasteikko"><h4>${va.otsikko}</h4>${
+        va.selite.map(s=>`<p>${s}</p>`).join("")}
+      ${va.rivit && va.rivit.length ? `<table class="kirjaus"><thead><tr>${
+        va.sarakkeet.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${
+        va.rivit.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <p class="lahde">${va.lahde}</p></div>` : "");
+
+  document.getElementById("lukutoolbar").style.display = "";
+  document.getElementById("lukuohje").textContent =
+    `${LK.tekstit.length} lukutekstiä: kolme lukuvuoden mittauspisteisiin ja kaksi varalle. ` +
+    `Jokaisesta tulostuu oppilaan kappale ja opettajan kappale sanalukuineen. Lukuaika on ` +
+    `${LK.kesto_sekuntia} sekuntia, ja tulos on oikein luettujen sanojen määrä.`;
+
+  document.getElementById("tulostaLuku").addEventListener("click", ()=> tulosta(["vain-luku"]));
+  document.querySelectorAll(".tulosta-luku").forEach(b=> b.addEventListener("click", ()=>{
+    const el = document.getElementById("luku-" + b.dataset.luku);
+    el.classList.add("valittu");
+    tulosta(["vain-yksi"], ()=> el.classList.remove("valittu"));
+  }));
+}
+
+document.getElementById("kokeet").innerHTML = (D.kokeet||[]).map(k=>{
+  const ryhmat=[...new Set(k.tehtavat.map(t=>t.ryhma))];
+  return `<section class="koe" id="koe-${k.id}"
+      style="--sar:${TUL.sarakkeita}; --sar-san:${TUL.sanalliset_sarakkeita}">
+    <div class="koe-head"><h3>${k.nimi}</h3>
+      <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${k.tehtavat.length} tehtävää</span>
+      <button type="button" class="btn ghost tulosta noprint" data-koe="${k.id}">Tulosta tämä</button></div>
+    <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span><span>Pisteet ___ / ${k.tehtavat.length}</span></div>
+    ${k.johdanto ? `<div class="koejohdanto">${k.johdanto_otsikko ? `<h4>${k.johdanto_otsikko}</h4>` : ""}${
+        k.johdanto.split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("")}</div>` : ""}
+    ${ryhmat.map(r=>`<div class="osio${r===TUL.sivunvaihto_ennen?" sivunvaihto":""}">${RN[r]||r}</div>
+      ${ruudukot(k.tehtavat.filter(t=>t.ryhma===r))}`).join("")}
+  </section>`;
+}).join("");
+
+if(!D.kokeet || !D.kokeet.length){
+  document.getElementById("koetoolbar").style.display="none";
+  document.getElementById("koeohje").style.display="none";
+  document.getElementById("avaimet").style.display="none";
+} else {
+  document.getElementById("koeohje").textContent =
+    `Viisi keskenään samantasoista koetta, kussakin ${D.kokeet[0].tehtavat.length} tehtävää. Sama osiojakauma ja samat ` +
+    `sudenkuopat, eri luvut. Yksikään tehtävä ei toistu harjoituksista eikä toisesta kokeesta. ` +
+    (TUL.sivuja === 1
+      ? "Koe tulostuu yhdelle A4:lle niin, että tehtävän alle jää tilaa laskea kynällä."
+      : `Koe tulostuu ${TUL.sivuja} A4-sivulle, ja jokaisen tehtävän alla on ${TUL.apuviivoja} apuviivaa laskemista varten.`) +
+    ` Oletusraja: taito merkitään osatuksi, kun vähintään ${Math.ceil(0.8*D.kokeet[0].tehtavat.length)}/${D.kokeet[0].tehtavat.length} tehtävää on oikein ja opettajan huomioissa taidon mittariksi nimetyt tehtävät ovat oikein. Koulu voi muuttaa rajaa.`;
+}
+
+document.getElementById("avainlista").innerHTML = (D.kokeet||[]).map(k=>
+  `<div class="avain"><h3>Vastaukset · ${k.nimi}</h3><ol>${
+    k.tehtavat.map(t=>`<li><b>${t.nro}.</b> ${t.kasikirjoitus ? `<span class="kasik">Lue ääneen kahdesti: <i>${t.kasikirjoitus}</i></span><br>` : ""}${
+      /* Murtolukutaidoissa vastausavain on merkkijono ("5/7"): se tulostetaan
+         sellaisenaan, vain luvut muotoillaan suomalaisittain. */
+      typeof t.vastaus === "number" ? t.vastaus.toLocaleString("fi-FI",{maximumFractionDigits:10}) : t.vastaus
+    }</li>`).join("")}</ol></div>`).join("");
+
+/* tulostus */
+function tulosta(luokat, jalkeen){
+  luokat.forEach(l=>document.body.classList.add(l));
+  window.print();
+  setTimeout(()=>{luokat.forEach(l=>document.body.classList.remove(l)); if(jalkeen) jalkeen();},400);
+}
+document.querySelectorAll(".tulosta").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById("koe-"+b.dataset.koe);
+  el.classList.add("valittu");
+  tulosta(["vain-yksi"], ()=>el.classList.remove("valittu"));
+}));
+document.getElementById("tulostaKaikki").addEventListener("click",()=>window.print());
+document.getElementById("tulostaOhje").addEventListener("click",()=>tulosta(["tulosta-ohje"]));
+</script>

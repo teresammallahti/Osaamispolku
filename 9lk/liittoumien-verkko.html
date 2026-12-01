@@ -1,0 +1,2019 @@
+<meta charset="utf-8">
+<title>Liittoumien verkko</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#EFF2F5; --surface:#FFFFFF; --surface-2:#F7F9FB;
+  --grid:#DCE3EA; --line:#C9D3DC;
+  --ink:#15222C; --ink-2:#4E626F; --ink-3:#7E8F9B;
+  --core:#1B5A9E; --core-soft:#E4EDF6;
+  --strong:#1F6E5C; --strong-soft:#E1F0EB;
+  --chal:#9A6A16; --chal-soft:#F6EDDC;
+  --alert:#A33A2B; --alert-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(21,34,44,.06), 0 8px 24px -12px rgba(21,34,44,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+    --grid:#22303A; --line:#2E3E4A;
+    --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+    --core:#7FB2E4; --core-soft:#16303F;
+    --strong:#77CDB4; --strong-soft:#123028;
+    --chal:#E0B267; --chal-soft:#33270F;
+    --alert:#E8907F; --alert-soft:#3A1E19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+  --grid:#22303A; --line:#2E3E4A;
+  --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+  --core:#7FB2E4; --core-soft:#16303F;
+  --strong:#77CDB4; --strong-soft:#123028;
+  --chal:#E0B267; --chal-soft:#33270F;
+  --alert:#E8907F; --alert-soft:#3A1E19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.62;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size:26px 26px;
+}
+.wrap{max-width:760px; margin:0 auto; padding:28px 20px 90px}
+h1,h2,h3,h4{font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif; text-wrap:balance}
+
+/* header */
+header.top{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px; display:flex; gap:18px; align-items:flex-start}
+.badge{flex:0 0 auto; width:54px; height:54px; border-radius:9px; display:grid; place-items:center;
+  background:var(--core-soft); border:1px solid var(--core); color:var(--core)}
+.badge svg{width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 5px}
+header.top h1{margin:0; font-size:30px; font-weight:700; letter-spacing:-.015em}
+header.top p{margin:5px 0 0; color:var(--ink-2); font-size:15px}
+.tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:11px}
+.tag{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.05em; padding:2px 7px;
+  border-radius:4px; background:var(--surface-2); border:1px solid var(--line); color:var(--ink-3)}
+.tag.core{background:var(--core-soft); border-color:var(--core); color:var(--core)}
+
+/* teksti */
+article{margin-top:26px}
+article h2{font-size:21px; font-weight:600; margin:32px 0 10px; letter-spacing:-.01em}
+article p{margin:0 0 14px; max-width:64ch}
+.lead{font-size:17.5px; color:var(--ink); border-left:3px solid var(--core); padding-left:16px; margin:0 0 8px}
+
+.box{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:18px 22px; box-shadow:var(--shadow); margin:22px 0}
+.box h3{margin:0 0 12px; font-size:16.5px; font-weight:600}
+.box.warn{border-left:3px solid var(--alert)}
+.box.note{border-left:3px solid var(--chal)}
+
+ol.steps{margin:0; padding-left:0; list-style:none; counter-reset:s; display:grid; gap:12px}
+ol.steps li{counter-increment:s; display:grid; grid-template-columns:auto 1fr; gap:13px; align-items:start}
+ol.steps li::before{content:counter(s); font-family:"Familjen Grotesk",sans-serif; font-weight:700; font-size:14px;
+  width:26px; height:26px; border-radius:50%; background:var(--core); color:#fff; display:grid; place-items:center; margin-top:2px}
+
+ul.notes{margin:0; padding-left:19px}
+ul.notes li{margin-bottom:7px}
+ul.notes li:last-child{margin-bottom:0}
+
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:460px}
+th,td{text-align:left; padding:9px 13px; border-bottom:1px solid var(--line)}
+th{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:400; background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td b{color:var(--core); font-weight:600}
+td:last-child{font-variant-numeric:tabular-nums; font-weight:600}
+
+/* lukusuora */
+.nl svg{width:100%; height:118px; display:block}
+.nl .rail{stroke:var(--line); stroke-width:2}
+.nl .tick{stroke:var(--line); stroke-width:1.5}
+.nl .stop{fill:var(--ink-3); font-family:"IBM Plex Mono",monospace; font-size:11px}
+.nl .stop.near{fill:var(--core); font-weight:600}
+.nl .dot{fill:var(--chal)}
+.nl .val{fill:var(--ink); font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:700}
+.nl .halfway{stroke:var(--chal); stroke-dasharray:3 3; stroke-width:1.5}
+.nl-controls{display:flex; align-items:center; gap:14px; margin-top:6px}
+.nl-controls input{flex:1; accent-color:var(--core)}
+.nl-out{font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:600; min-width:12.5em; text-align:right}
+
+/* paikka-arvotaulu */
+.box .ohje{margin:0 0 14px; font-size:14.5px; color:var(--ink-2)}
+.nt-valinta{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px}
+.nt-valinta button{font:inherit; font-size:12.5px; font-family:"IBM Plex Mono",monospace; padding:5px 11px;
+  border-radius:6px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2); cursor:pointer}
+.nt-valinta button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.nt-valinta button:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+.nt-taulu{display:flex; flex-direction:column; gap:4px; align-items:flex-start; overflow-x:auto; padding-bottom:4px}
+.nt-rivi{display:flex; gap:6px; align-items:center}
+.nt-rivi .otsa{font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-3); width:52px; text-align:center}
+.nt-ruutu{width:52px; height:52px; display:grid; place-items:center; border:1.5px solid var(--line);
+  border-radius:7px; background:var(--surface-2); font-family:"IBM Plex Mono",monospace; font-size:24px}
+.nt-ruutu.kohta{border-color:var(--core); background:var(--core-soft); color:var(--core); font-weight:500}
+.nt-ruutu.ratkaiseva{border-color:var(--chal); background:var(--chal-soft); color:var(--chal); font-weight:500}
+.nt-ruutu.nolla{color:var(--ink-3)}
+.nt-rivi .nimi{font-size:12.5px; color:var(--ink-3); margin-left:12px; white-space:nowrap}
+.nt-nuoli{font-size:17px; color:var(--chal); margin-left:6px}
+.nt-selite{margin:14px 0 0; font-size:14.5px}
+.nt-selite b{color:var(--core)}
+
+/* vahvuusportaat */
+.vp-tasot{display:grid; gap:9px; margin-bottom:18px}
+.vp-taso{display:flex; gap:11px; align-items:flex-start; font-size:13.5px}
+.vp-taso .vp-pallo{width:13px; height:13px; border-radius:4px; margin-top:5px; flex:0 0 auto}
+.vp-taso[data-taso="sulkeet"] .vp-pallo{background:var(--core)}
+.vp-taso[data-taso="kertojako"] .vp-pallo{background:var(--strong)}
+.vp-taso[data-taso="yhteenvahennys"] .vp-pallo{background:var(--chal)}
+.vp-taso strong{display:block; font-family:"Familjen Grotesk",sans-serif; font-weight:600; font-size:14.5px}
+.vp-taso span{color:var(--ink-2)}
+.vp-lauseke{display:flex; flex-wrap:wrap; gap:7px; align-items:flex-end; font-family:"IBM Plex Mono",monospace;
+  font-size:25px; padding:10px 2px; min-height:64px}
+.vp-lauseke .t{padding:2px 3px}
+.vp-lauseke .op{position:relative; padding:2px 9px; border-radius:6px; font-weight:500}
+.vp-lauseke .op[data-taso="sulkeet"]{background:var(--core-soft); color:var(--core)}
+.vp-lauseke .op[data-taso="kertojako"]{background:var(--strong-soft); color:var(--strong)}
+.vp-lauseke .op[data-taso="yhteenvahennys"]{background:var(--chal-soft); color:var(--chal)}
+.vp-lauseke .op i{position:absolute; top:-9px; right:-6px; font-style:normal; font-family:"Familjen Grotesk",sans-serif;
+  font-size:11px; font-weight:700; width:18px; height:18px; border-radius:50%; display:grid; place-items:center;
+  background:currentColor}
+.vp-lauseke .op i span{color:var(--surface)}
+.vp-rivi{display:flex; align-items:center; gap:16px; margin-top:8px}
+.vp-vastaus{font-family:"Familjen Grotesk",sans-serif; font-size:16px; font-weight:600; color:var(--strong)}
+
+/* laskujärjestys-widget */
+.lj-exp{display:flex; flex-wrap:wrap; gap:7px; align-items:center; font-family:"IBM Plex Mono",monospace;
+  font-size:23px; padding:14px 4px; min-height:62px}
+.lj-exp .tok{padding:2px 4px; color:var(--ink)}
+.lj-exp button.op{font-family:"IBM Plex Mono",monospace; font-size:23px; padding:3px 12px; border-radius:7px;
+  border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink); line-height:1.2}
+.lj-exp button.op:hover{border-color:var(--core); color:var(--core)}
+.lj-exp button.op:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+.lj-exp .valmis{font-family:"Familjen Grotesk",sans-serif; font-size:23px; font-weight:700; color:var(--strong)}
+.lj-fb{font-size:14.5px; min-height:1.5em; color:var(--ink-2)}
+.lj-fb.no{color:var(--alert)}
+.lj-fb.ok{color:var(--strong)}
+.lj-row{display:flex; align-items:center; gap:14px; margin-top:10px}
+.lj-step{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3)}
+
+/* rivinvaihdot tekstilohkoissa: pistekuvat ja aineistorivit (17.10.2026) */
+article p, article li{white-space:pre-line}
+/* toiminnalliset apuvälineet (murtokuvio, jakoleikki, kestokello) */
+.tw [hidden]{display:none !important}
+.tw .ohje{margin:0 0 14px; font-size:14.5px; color:var(--ink-2)}
+.tw-tilat{display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; margin:0 0 14px}
+.tw-tilat button{font-size:13.5px; padding:7px 15px; border:0; background:var(--surface-2); color:var(--ink-2)}
+.tw-tilat button + button{border-left:1px solid var(--line)}
+.tw-tilat button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+.tw-tehtava{margin:0 0 14px; padding:11px 14px; border-radius:8px; background:var(--core-soft);
+  border-left:3px solid var(--core); font-size:15.5px; line-height:1.55}
+.tw-tehtava small{display:block; margin-top:4px; font-size:13px; color:var(--ink-2)}
+.tw-ohjaus{display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; margin-bottom:12px}
+.tw-ryhma{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.tw-lbl{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
+.tw-valinta{font-size:13.5px; padding:6px 13px; border-radius:7px; border:1px solid var(--line);
+  background:var(--surface-2); color:var(--ink-2)}
+.tw-valinta[aria-pressed="true"]{background:var(--core); border-color:var(--core); color:var(--paper)}
+.tw-askel{display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface-2)}
+.tw-askel button{width:42px; height:42px; border:0; background:transparent; color:var(--ink); font-size:21px; line-height:1}
+.tw-askel output{min-width:2.4em; text-align:center; font-family:"Familjen Grotesk",sans-serif; font-weight:700;
+  font-size:19px; font-variant-numeric:tabular-nums; border-left:1px solid var(--line); border-right:1px solid var(--line); line-height:42px}
+.tw-rivi{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.tw-rivi label{font-size:14.5px; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.tw input[type=text]{font:inherit; font-family:"IBM Plex Mono",monospace; font-size:16px; width:6.5em; padding:7px 10px;
+  border:1px solid var(--line); border-radius:7px; background:var(--surface-2); color:var(--ink); text-align:right}
+.tw .btn{color:var(--paper)}
+.tw .btn.ghost{color:var(--ink-2)}
+.tw button:disabled{opacity:.42; cursor:default}
+.tw button:focus-visible, .tw input:focus-visible, .tw [tabindex]:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+.tw-palaute{margin:12px 0 0; font-size:14.5px; line-height:1.5}
+.tw-palaute:empty{display:none}
+.tw-palaute.ok, .tw-palaute.no, .tw-palaute.hint{padding:10px 13px; border-radius:8px}
+.tw-palaute.ok{background:var(--strong-soft); color:var(--strong)}
+.tw-palaute.no{background:var(--alert-soft); color:var(--alert)}
+.tw-palaute.hint{background:var(--chal-soft); color:var(--chal)}
+.mf{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.08;
+  font-family:"Familjen Grotesk",sans-serif; font-weight:700; margin:0 2px; font-size:.95em}
+.mf span:first-child{border-bottom:1.5px solid currentColor; padding:0 3px}
+
+/* murtokuvio */
+.mk-runko{display:grid; grid-template-columns:minmax(0,250px) 1fr; gap:24px; align-items:center}
+.mk-kuva svg{width:100%; max-width:250px; display:block; touch-action:manipulation}
+.mk-osa{fill:var(--surface-2); stroke:var(--ink-2); stroke-width:1.6; cursor:pointer; transition:fill .12s ease}
+.mk-osa:hover{fill:var(--core-soft)}
+.mk-osa.on{fill:var(--core)}
+.mk-osa.on:hover{fill:var(--core)}
+.mk-osa.lukittu{cursor:default}
+.mk-osa.lukittu:hover{fill:var(--surface-2)}
+.mk-osa.lukittu.on:hover{fill:var(--core)}
+.mk-osa:focus-visible{outline:none; stroke:var(--chal); stroke-width:4}
+.mk-luku{display:flex; align-items:center; gap:18px}
+.mk-mv{display:flex; flex-direction:column; align-items:center; font-family:"Familjen Grotesk",sans-serif;
+  font-weight:700; font-size:46px; line-height:1; min-width:72px}
+.mk-mv .mk-os{color:var(--core)}
+.mk-mv .mk-viiva{width:70px; height:4px; background:var(--ink); border-radius:2px; margin:7px 0}
+.mk-mv input[type=text]{width:2.1em; font-size:30px; text-align:center; padding:4px 2px; font-family:"Familjen Grotesk",sans-serif; font-weight:700}
+.mk-mv.mk-piilo{color:var(--ink-3)}
+.mk-mv.mk-piilo .mk-os{color:var(--ink-3)}
+.mk-sel{display:grid; gap:22px; font-size:13.5px; color:var(--ink-2); line-height:1.35}
+.mk-sel b{color:var(--ink); font-size:15px}
+.mk-sanoin{margin:14px 0 0; font-size:15px}
+.mk-sanoin:empty{display:none}
+
+/* jakoleikki */
+.jl-jono{margin-top:4px}
+.jl-pisteet{display:flex; flex-wrap:wrap; gap:5px; min-height:22px; margin:7px 0 2px}
+.jl-p{width:17px; height:17px; border-radius:50%; background:var(--chal)}
+.jl-tyhja{font-size:13.5px; color:var(--ink-3)}
+.jl-autot{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; min-height:10px}
+.jl-auto{border:1.5px solid var(--core); border-radius:10px; padding:6px 9px 9px; background:var(--core-soft)}
+.jl-auto.vajaa{border-style:dashed; border-color:var(--chal); background:var(--chal-soft)}
+.jl-auto .nimi{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--ink-2); display:block; margin-bottom:5px; white-space:nowrap}
+.jl-paikat{display:grid; gap:4px; justify-content:start}
+.jl-paikka{width:17px; height:17px; border-radius:50%; border:1.5px dashed var(--ink-3)}
+.jl-paikka.on{background:var(--core); border:0}
+.jl-auto.vajaa .jl-paikka.on{background:var(--chal)}
+.jl-yv{margin:14px 0 0; font-size:15px}
+.jl-yv:empty{display:none}
+.jl-lasku{display:block; font-family:"Familjen Grotesk",sans-serif; font-weight:700; font-size:20px}
+.jl-tark{display:block; font-size:13.5px; color:var(--ink-2); margin-top:2px}
+.jl-tulkinnat{margin:10px 0 0; padding-left:19px; font-size:14.5px}
+.jl-tulkinnat li{margin-bottom:4px}
+.jl-tulkinnat b{color:var(--core)}
+
+/* kestokello */
+.kk-runko{display:grid; grid-template-columns:minmax(0,240px) 1fr; gap:24px; align-items:center}
+.kk svg.kk-kello{width:100%; max-width:240px; display:block; touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none}
+.kk svg.kk-kello:active{cursor:grabbing}
+.kk-kehys{fill:var(--surface-2); stroke:var(--ink-2); stroke-width:2}
+.kk-viiva{stroke:var(--ink-3); stroke-width:1.2}
+.kk-viiva.iso{stroke:var(--ink); stroke-width:2.6}
+.kk-nro{fill:var(--ink); font-family:"Familjen Grotesk",sans-serif; font-weight:600; font-size:17px}
+.kk-tunti{stroke:var(--ink); stroke-width:7; stroke-linecap:round}
+.kk-min{stroke:var(--core); stroke-width:4.5; stroke-linecap:round}
+.kk-kahva{fill:var(--core-soft); stroke:var(--core); stroke-width:2.2}
+.kk-keski{fill:var(--ink)}
+.kk-digi{font-family:"IBM Plex Mono",monospace; font-size:42px; font-weight:500; line-height:1.1; font-variant-numeric:tabular-nums}
+.kk-digi .mm{color:var(--core); border-radius:6px; padding:0 2px; transition:background .3s ease}
+.kk-digi .mm.flash{background:var(--chal-soft); color:var(--chal)}
+.kk-digi small{display:block; font-family:"IBM Plex Sans",sans-serif; font-size:12.5px; color:var(--ink-3); letter-spacing:.02em}
+.kk-viesti{margin:10px 0 0; min-height:2.6em; font-size:14px; color:var(--chal); line-height:1.4}
+.kk-palat{display:flex; height:36px; border-radius:7px; overflow:hidden; border:1px solid var(--line);
+  background:var(--surface-2); margin-top:18px}
+.kk-pala{display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--paper);
+  white-space:nowrap; overflow:hidden; min-width:0}
+.kk-pala.alku{background:var(--chal)}
+.kk-pala.tunti{background:var(--core)}
+.kk-pala.loppu{background:var(--strong)}
+.kk-pala + .kk-pala{border-left:2px solid var(--surface)}
+.kk-selitys{margin:9px 0 0; font-size:14px; color:var(--ink-2)}
+.kk-selitys b{color:var(--ink)}
+.kk-selitys span{white-space:nowrap}
+.kk-yht{margin:4px 0 0; font-size:15px}
+.kk-yht:empty{display:none}
+
+@media (max-width:560px){
+  .mk-runko, .kk-runko{grid-template-columns:1fr; gap:14px}
+  .mk-kuva svg, .kk svg.kk-kello{margin:0 auto; max-width:230px}
+  .mk-luku{justify-content:center}
+  .kk-puoli{text-align:center}
+  .kk-puoli .tw-rivi{justify-content:center}
+}
+
+/*VIS{*/
+/* visualisoinnit (vis.css) */
+figure.vis{margin:22px 0}
+.vis .ohje{margin:0 0 12px; font-size:14.5px; color:var(--ink-2)}
+.vis-kuva{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.vis-svg{display:block; max-width:100%; height:auto; margin:4px 0}
+.vis-teksti{margin:10px 0 0; font-size:14px; color:var(--ink-2); white-space:pre-line}
+.vis-svg .v-t{font:500 13px "IBM Plex Sans",system-ui,sans-serif; fill:var(--ink)}
+.vis-svg .v-t.pieni{font-size:11.5px; fill:var(--ink-2)}
+.vis-svg .v-t.vahva{font-weight:600; fill:var(--core)}
+.vis-svg .v-t.kello{font-size:11px; fill:var(--ink-2)}
+.vis-svg .v-t.hyppy{font-size:12.5px; fill:var(--strong); font-weight:600}
+.vis-svg .v-t.akseli{font-style:italic; fill:var(--ink-2)}
+.vis-svg .v-t.kayra.v1{fill:var(--core)} .vis-svg .v-t.kayra.v2{fill:var(--strong)} .vis-svg .v-t.kayra.v3{fill:var(--chal)}
+.vis-svg .v-akseli{stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-nuoli{fill:var(--ink-2)}
+.vis-svg .v-tikki{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-tikki.pieni{stroke:var(--ink-3); stroke-width:1}
+.vis-svg .v-apu{stroke:var(--grid); stroke-width:1}
+.vis-svg .v-merkki{fill:var(--core); stroke:var(--surface); stroke-width:2}
+.vis-svg .v-hyppy{fill:none; stroke:var(--strong); stroke-width:2}
+.vis-svg .v-hyppy-k{fill:var(--strong)}
+.vis-svg .v-sata rect,.vis-svg .v-kymppi rect,.vis-svg .v-ykkonen{fill:var(--core-soft); stroke:var(--core); stroke-width:1}
+.vis-svg .v-kymppi rect{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ykkonen{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-kehys{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-piste{fill:var(--core)}
+.vis-svg .v-piste.pois{fill:var(--core-soft); stroke:var(--core); stroke-dasharray:2 2}
+.vis-svg .v-rasti{stroke:var(--alert); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tyhja{fill:none; stroke:var(--line); stroke-width:1.2}
+.vis-svg .v-ruutu{fill:var(--surface); stroke:var(--line); stroke-width:1}
+.vis-svg .v-ruutu.v1,.vis-svg .v-osa.v1{fill:var(--core-soft); stroke:var(--core)}
+.vis-svg .v-ruutu.v2{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ruutu.v3{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-osa{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-osa.v1{fill:var(--core); fill-opacity:.35}
+.vis-svg .v-osa-jana{stroke:var(--core); stroke-width:6; stroke-linecap:round}
+.vis-svg .v-kello{fill:var(--surface); stroke:var(--ink); stroke-width:2.2}
+.vis-svg .v-viisari{stroke:var(--core); stroke-width:3; stroke-linecap:round}
+.vis-svg .v-viisari.tunti{stroke:var(--ink); stroke-width:5}
+.vis-svg .v-napa{fill:var(--ink)}
+.vis-svg .v-kayra{fill:none; stroke-width:2.4} .vis-svg .v-kayra.v1{stroke:var(--core)} .vis-svg .v-kayra.v2{stroke:var(--strong)} .vis-svg .v-kayra.v3{stroke:var(--chal)}
+.vis-svg .v-jana{stroke:var(--ink); stroke-width:2}
+.vis-svg .v-monikulmio{fill:var(--core); fill-opacity:.15; stroke:var(--core); stroke-width:2}
+.vis-svg .v-pylvas{fill:var(--core); fill-opacity:.75} .vis-svg .v-pylvas.v2{fill:var(--chal)}
+/* ruutulasku: ruutupaperi */
+.rl{--rl:32px}
+.rl-paperi{overflow-x:auto; padding:6px 2px 4px}
+.rl-ruudut{display:grid; width:max-content; background:var(--surface);
+  border-top:1px solid var(--grid); border-left:1px solid var(--grid)}
+.rl-r{width:var(--rl); height:var(--rl); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  display:grid; place-items:center; position:relative;
+  font:500 19px/1 "IBM Plex Mono",ui-monospace,monospace; color:var(--ink); font-variant-numeric:tabular-nums}
+.rl-r.pv0{background:color-mix(in srgb, var(--core-soft) 55%, transparent)}
+.rl-r.pv1{background:color-mix(in srgb, var(--strong-soft) 55%, transparent)}
+.rl-r.pv2{background:color-mix(in srgb, var(--chal-soft) 55%, transparent)}
+.rl-r.ots{font:600 11px/1 "IBM Plex Mono",monospace; color:var(--ink-3)}
+.rl-r.merkki{font-weight:600; color:var(--ink-2)}
+.rl-r.viiva{border-bottom:2.5px solid var(--ink)}
+.rl-r.muisti,.rl-r.laina{font-size:12.5px; color:var(--alert); place-items:end center; padding-bottom:3px}
+.rl-r.laina{color:var(--chal); font-weight:600}
+.rl-r.vanha{color:var(--ink-3); text-decoration:line-through}
+.rl-r.yli{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:2px}
+.rl-r.nolla{color:var(--chal); font-weight:600}
+.rl-r.taytto{color:var(--ink-3)}
+.rl-r.osam{color:var(--core); font-weight:600}
+.rl-r.pudotus{color:var(--strong); font-weight:600}
+.rl-r.jakaja{font-weight:600}
+.rl-r.kulma-y{border-top:2.5px solid var(--ink)}
+.rl-r.kulma-v{border-right:2.5px solid var(--ink)}
+.rl-r.pilkku::after{content:","; position:absolute; right:-4px; bottom:2px; font-size:19px; color:var(--ink)}
+.rl-r.nyt{outline:2.5px solid var(--core); outline-offset:-3px; border-radius:3px; background:var(--core-soft)}
+.rl-selite{min-height:3.2em; margin:10px 0 8px; font-size:15px}
+.rl-ohjaus{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rl-laskuri{font:500 12.5px "IBM Plex Mono",monospace; color:var(--ink-3); padding:0 6px}
+@media (max-width:520px){ .rl{--rl:27px} .rl-r{font-size:16px} }
+@media print{ .rl-ohjaus{display:none} .rl-r.nyt{outline:none; background:none} }
+/* kartat (tee_kartta.js) */
+.vis-svg .v-meri{fill:color-mix(in srgb, var(--core-soft) 70%, var(--surface))}
+.vis-svg .v-maa{fill:var(--surface-2); stroke:var(--ink-3); stroke-width:.6}
+.vis-svg .v-maa.v1{fill:var(--core); fill-opacity:.45; stroke:var(--core)}
+.vis-svg .v-maa.v2{fill:var(--strong); fill-opacity:.45; stroke:var(--strong)}
+.vis-svg .v-maa.v3{fill:var(--chal); fill-opacity:.5; stroke:var(--chal)}
+.vis-svg .v-t.meri{fill:var(--core); font-style:italic}
+/* nuotit */
+.vis-svg .v-viivasto{stroke:var(--ink-2); stroke-width:1.2}
+.vis-svg .v-nuotti{fill:var(--ink); stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-nuotti.tyhja{fill:var(--surface)}
+.vis-svg .v-varsi{stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-palkki{fill:var(--ink)}
+.vis-svg .v-tahtiviiva{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-avain{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tauko{fill:var(--ink); stroke:var(--ink); stroke-width:1.5}
+/*}VIS*/
+/* harjoitukset */
+.progress{position:sticky; top:0; z-index:5; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--r); padding:12px 18px; box-shadow:var(--shadow); display:flex; align-items:center;
+  gap:14px; margin:34px 0 18px}
+.progress .lbl{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); white-space:nowrap}
+.progress .meter{flex:1; height:7px; border-radius:4px; background:var(--surface-2); border:1px solid var(--line); overflow:hidden}
+.progress .meter i{display:block; height:100%; background:var(--core); transition:width .25s ease}
+.progress .cnt{font-family:"Familjen Grotesk",sans-serif; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap}
+
+.grp{margin-top:26px}
+.grp-head{display:flex; align-items:baseline; gap:10px; border-bottom:1.5px solid var(--ink); padding-bottom:7px; margin-bottom:14px}
+.grp-head h3{margin:0; font-size:17px; font-weight:600}
+.grp-head span{font-size:12.5px; color:var(--ink-2)}
+
+.ex{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:14px 16px; margin-bottom:10px}
+.ex[data-tila="oikein"]{border-color:var(--strong); box-shadow:inset 3px 0 0 var(--strong)}
+.ex[data-tila="vaarin"]{border-color:var(--alert); box-shadow:inset 3px 0 0 var(--alert)}
+.ex .q{display:flex; gap:11px; align-items:baseline; flex-wrap:wrap}
+.ex .num{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ink-3); min-width:2.4em}
+.ex .txt{flex:1; min-width:190px; font-size:15.5px}
+.ex .txt .aineisto{display:block; margin-bottom:9px; padding-left:12px;
+  border-left:2px solid var(--line); color:var(--ink-2); line-height:1.6;
+  /* Aineisto voi olla pieni taulukko, jonka rivit on erotettu rivinvaihdoilla.
+     Ilman pre-lineä ne valuisivat yhdeksi kappaleeksi ja taulukko katoaisi. */
+  white-space:pre-line}
+.ex .txt .kysymysrivi{display:block; font-weight:600}
+.ex .row{display:flex; gap:8px; align-items:center; margin-top:11px; flex-wrap:wrap}
+.ex input[type=text]{font:inherit; font-family:"IBM Plex Mono",monospace; font-size:15px; width:8.5em;
+  padding:7px 11px; border:1px solid var(--line); border-radius:7px; background:var(--surface-2);
+  color:var(--ink); text-align:right}
+.ex input:focus-visible{outline:2px solid var(--core); outline-offset:1px}
+button{font:inherit; cursor:pointer}
+.btn{font-size:13.5px; padding:7px 15px; border-radius:7px; border:1px solid var(--core);
+  background:var(--core); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+.btn.mv-valinta{text-align:left}
+/* kuuntelutehtävä: selaimen puhesynteesi lukee englanninkielisen tekstin */
+.kuuntele{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:2px 0 10px}
+.kuuntele .btn{display:inline-flex; gap:7px; align-items:center}
+.kuuntele svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.kuuntele .varateksti{flex-basis:100%; font-size:14px; color:var(--ink-2); background:var(--surface-2);
+  border-radius:7px; padding:8px 12px; margin:0}
+.btn.mv-valinta:disabled{cursor:default; opacity:.65}
+.btn.mv-oikein{background:var(--strong-soft); border-color:var(--strong); color:var(--strong); opacity:1}
+.btn.mv-vaarin{background:var(--alert-soft); border-color:var(--alert); color:var(--alert); opacity:1}
+.row.mv{gap:8px 10px}
+.fb{margin-top:11px; font-size:14.5px; padding:10px 13px; border-radius:8px; line-height:1.5}
+.fb.ok{background:var(--strong-soft); color:var(--strong)}
+.fb.no{background:var(--alert-soft); color:var(--alert)}
+.fb.hint{background:var(--chal-soft); color:var(--chal)}
+
+.done{background:var(--strong-soft); border:1px solid var(--strong); color:var(--strong);
+  border-radius:var(--r); padding:16px 20px; margin-top:20px; font-size:15.5px}
+.done h3{margin:0 0 4px; font-size:17px; color:var(--strong)}
+
+details.teacher{margin-top:34px; background:var(--surface); border:1px solid var(--line);
+  border-left:3px solid var(--chal); border-radius:var(--r); padding:15px 20px; box-shadow:var(--shadow)}
+details.teacher summary{cursor:pointer; font-family:"Familjen Grotesk",sans-serif; font-weight:600; font-size:15px}
+details.teacher summary:focus-visible{outline:2px solid var(--core); outline-offset:3px}
+details.teacher ul{margin:12px 0 0; padding-left:19px; color:var(--ink-2); font-size:14.5px}
+details.teacher li{margin-bottom:8px}
+details.teacher p{margin:12px 0 0; color:var(--ink-2); font-size:14.5px}
+
+.back{display:inline-block; margin-top:30px; font-size:13.5px; color:var(--ink-2)}
+.back a{color:var(--core)}
+
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+@media (max-width:560px){
+  .wrap{padding:16px 13px 70px}
+  header.top h1{font-size:25px}
+  .progress{flex-wrap:wrap}
+}
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true" id="ikoni"></svg></span>
+    <div>
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="otsikko"></h1>
+      <p id="kuvaus"></p>
+      <div class="tags" id="tags"></div>
+    </div>
+  </header>
+
+  <article id="teksti"></article>
+
+  <div class="progress" aria-live="polite">
+    <span class="lbl">Harjoitukset</span>
+    <span class="meter"><i id="pbar" style="width:0%"></i></span>
+    <span class="cnt" id="pcnt">0 / 20</span>
+  </div>
+
+  <div id="harjoitukset"></div>
+  <div id="valmis"></div>
+
+  <p class="back" id="back"></p>
+
+</div>
+
+<script>
+const D = {"tavoite_id":"GE9-IHM-05","oppiaine":"GE","vuosiluokka":9,"taso":"vahvistava","otsikko":"Liittoumien verkko","kuvaus":"Osaan paikantaa kartalle keskeisten kansainvälisten liittoumien ja yhteistyöjärjestöjen jäsenvaltiot ja selittää maantieteellisiä syitä valtioiden yhteistyölle.","versio":"0.1","paivitetty":"2026-11-22","ops":{"T":["T3","T13","T1"],"S":["S5","S2"]},"eyebrow":"Maantieto · 9. luokka","ikoni":"maapallo","teksti":[{"tyyppi":"johdanto","sisalto":"Laiva Helsingistä Tallinnaan ylittää Suomenlahden parissa tunnissa. Molemmissa satamissa maksetaan euroilla, ja Suomi ja Viro kuuluvat samoihin puolustus- ja talousliittoumiin. Kun matka jatkuu Tukholmaan, kahvi maksetaan kruunuilla, vaikka Ruotsi on Euroopan unionin jäsen. Norjassa taas ei olla EU:ssa lainkaan, mutta Norja tekee Suomen kanssa tiivistä yhteistyötä Pohjoismaiden neuvostossa ja arktisella alueella. Valtioiden yhteistyö muodostaa verkon, jossa sama maa voi kuulua yhteen järjestöön ja olla toisen ulkopuolella. Tässä taidossa opit paikantamaan keskeisten liittoumien jäsenvaltiot kartalle ja selittämään, miksi juuri nämä valtiot tekevät yhteistyötä."},{"tyyppi":"kappale","otsikko":"Liittouma, yhteistyöjärjestö ja jäsenvaltio","sisalto":"Liittouma on valtioiden sopimukseen perustuva yhteenliittymä, jonka jäsenet sitoutuvat yhteisiin sääntöihin ja tavoitteisiin, esimerkiksi yhteiseen puolustukseen tai yhteisiin markkinoihin. Yhteistyöjärjestö on löyhempi: siinä valtiot neuvottelevat, sopivat yhteisistä hankkeista ja antavat suosituksia, mutta jäsenten ei tarvitse noudattaa yhteisiä lakeja. Jäsenvaltio on valtio, joka on liittynyt järjestöön. Jäsenyys voi muuttua: valtio voi liittyä myöhemmin, ja jäsenyys voidaan myös keskeyttää tai valtio voi erota. Siksi jäsenluettelossa ja kartassa on aina oltava vuosi. Liittoumilla ja järjestöillä on eri tarkoituksia, ja ne voi jakaa karkeasti neljään ryhmään: talous ja yhteiset markkinat, puolustus, ympäristö sekä alueen kehittäminen ja ihmisten välinen yhteistyö."},{"tyyppi":"taulukko","otsikko":"Kuusi liittoumaa ja yhteistyöjärjestöä (tilanne 2026)","otsikkorivi":["Nimi","Perustettu","Jäseniä","Pääasiallinen tarkoitus","Suomi jäsen"],"rivit":[["Euroopan unioni (EU)","1993 (edeltäjät 1950-luvulta)","27 valtiota","talous ja yhteiset markkinat, yhteinen lainsäädäntö monella alalla","vuodesta 1995"],["Euroalue","1999 (setelit ja kolikot 2002)","21 EU-maata","yhteinen raha euro ja yhteinen rahapolitiikka","vuodesta 1999"],["Pohjoismaiden neuvosto","1952","5 valtiota ja 3 itsehallintoaluetta","pohjoismaiden yhteistyö: liikkuvuus, koulutus, kulttuuri, ympäristö","vuodesta 1955"],["Pohjois-Atlantin liitto (Nato)","1949","32 valtiota","puolustus: jäsenet sitoutuvat puolustamaan toisiaan","vuodesta 2023"],["Arktinen neuvosto","1996","8 valtiota ja 6 alkuperäiskansojen järjestöä","ympäristö ja kestävä kehitys arktisella alueella (ei sotilaallisia kysymyksiä)","perustajajäsen 1996"],["Itämeren valtioiden neuvosto","1992","10 valtiota ja EU","Itämeren alueen kehittäminen, ympäristö ja turvallinen arki","perustajajäsen 1992"]]},{"tyyppi":"kappale","otsikko":"Kuka kuuluu mihin?","sisalto":"Pohjoismaiden neuvoston jäsenvaltiot ovat Suomi, Ruotsi, Norja, Tanska ja Islanti, ja mukana ovat myös itsehallintoalueet Ahvenanmaa, Färsaaret ja Grönlanti. Arktisen neuvoston jäsenvaltiot ovat ne kahdeksan valtiota, joiden alue ulottuu pohjoiselle napapiirille tai sen pohjoispuolelle: Suomi, Ruotsi, Norja, Tanska (Grönlannin kautta), Islanti, Venäjä, Kanada ja Yhdysvallat. Itämeren valtioiden neuvostossa ovat Itämeren rantavaltiot Suomi, Ruotsi, Tanska, Saksa, Puola, Liettua, Latvia ja Viro sekä Norja, Islanti ja Euroopan unioni. Venäjän jäsenyys keskeytettiin keväällä 2022 Venäjän hyökättyä Ukrainaan, ja Venäjä ilmoitti eroavansa järjestöstä. Myös Arktisen neuvoston työ keskeytyi 2022, ja sen jälkeen se on jatkunut rajoitetusti; Venäjä on yhä neuvoston jäsen. Nämä esimerkit osoittavat, että kartta ja jäsenluettelo kuvaavat aina tietyn hetken tilannetta."},{"tyyppi":"kuva","otsikko":"Itämeren valtioiden neuvoston jäsenvaltiot","svg":"<svg viewBox=\"0 0 600 400\" role=\"img\" aria-label=\"Itämeren valtioiden neuvoston jäsenvaltiot\"><rect class=\"v-meri\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/><path class=\"v-maa\" d=\"M223,355L223,356L221,356L221,355Z\"/><path class=\"v-maa\" d=\"M219,351L218,352L217,351Z\"/><path class=\"v-maa\" d=\"M211,280L209,282L208,281L209,279L211,277L212,277L212,279Z\"/><path class=\"v-maa\" d=\"M221,320L220,320L218,321L215,322L212,322L211,320L209,318L207,318L208,317L207,317L206,316L204,316L201,317L199,315L199,313L198,313L200,311L202,311L207,309L209,308L211,305L210,304L211,302L211,300L211,299L209,299L206,300L206,299L208,297L209,296L211,295L214,294L216,294L219,294L220,295L220,293L221,293L222,295L223,295L222,294L221,292L221,291L223,289L222,288L222,286L223,285L224,282L221,283L220,281L219,277L219,276L220,273L222,271L224,271L221,270L218,271L216,272L215,272L213,271L211,272L209,270L208,272L206,270L206,268L207,268L209,266L212,261L212,259L210,258L211,255L212,254L214,255L212,253L212,251L211,253L210,253L208,255L208,253L209,251L211,250L208,252L207,253L207,255L204,261L203,262L203,261L204,257L206,255L205,255L205,252L207,249L208,245L211,242L206,245L205,244L204,242L203,241L205,241L207,240L206,239L207,238L208,237L209,235L208,233L207,232L208,231L209,230L209,230L208,228L210,225L214,226L212,223L213,220L216,221L215,219L216,217L217,216L218,217L220,217L221,218L222,217L228,217L230,217L231,217L230,220L229,222L228,223L225,225L223,226L222,228L223,228L221,230L221,231L223,231L227,230L229,231L231,231L236,232L237,232L238,233L239,235L237,238L236,241L234,244L232,246L231,248L229,249L227,249L226,250L228,250L230,251L229,253L227,253L225,254L224,255L221,254L222,255L226,256L228,255L230,256L233,258L235,262L237,263L237,264L238,271L238,275L239,277L243,280L246,283L248,286L247,287L247,289L249,293L247,293L246,291L244,292L245,292L249,295L250,297L250,300L250,301L247,304L249,305L250,305L252,303L256,304L259,305L261,307L262,308L262,311L260,317L258,318L257,318L257,320L255,321L254,320L252,321L254,322L253,324L251,324L251,326L253,327L256,327L258,327L258,330L254,332L253,333L252,333L247,335L246,335L242,334L240,334L237,334L231,332L232,333L230,334L227,334L225,334L226,335L225,335L222,334L220,335L218,333L216,333L212,333L211,334L210,338L209,339L208,339L205,336L199,336L196,338L195,339L194,340L192,338L190,339L190,337L191,336L193,336L196,335L197,333L202,330L203,327L205,326L206,324L210,324L212,324L214,325L216,325L217,325L219,323L222,320L223,318ZM211,293L212,293L212,294L209,296L208,293L208,292L210,292ZM236,209L235,209L236,208L237,208ZM249,192L249,190L249,189L249,190ZM247,191L248,193L249,193L247,199L246,201L246,200L247,197L247,196L246,196L245,195L244,195L247,194L246,192L246,192L247,190L248,190ZM252,188L251,189L250,189L251,188ZM231,215L230,215L229,213L230,213ZM232,216L232,215L233,215ZM232,212L234,213L233,214L232,213L231,213L230,212L230,212L230,210L231,210L232,211ZM235,210L234,210L234,209L233,208L233,207ZM199,243L199,241L200,242ZM208,261L206,260L206,258L207,257L208,258L208,259ZM205,247L202,247L200,247L202,246L202,245L201,243L202,243L203,242L204,244L205,245ZM201,253L201,256L201,257L199,257L199,256L199,255L197,255L198,254ZM202,255L201,254L202,253L203,252L203,251L205,251ZM207,218L205,220L203,221L204,221L204,222L202,223L199,225L199,224L201,223L199,221L200,221L199,220L200,219L200,218L201,219L202,219L202,218L207,215ZM202,238L201,237L202,236ZM205,230L205,233L206,234L208,234L208,235L205,237L205,237L205,234L203,234L202,232L200,231L200,230L201,230L201,228L203,228L204,227L205,228ZM197,226L198,227L197,228L196,228L195,227L195,226ZM195,234L194,234L194,232L195,230L196,230ZM194,236L194,236L194,236ZM195,279L194,279L192,279L192,277L191,277L190,274L189,273L188,274L188,275L186,277L184,276L182,275L182,274L180,271L181,270L184,270L184,269L183,268L183,267L184,268L186,267L187,266L188,264L190,263L191,264L192,262L194,262L196,262L199,263L200,264L200,266L201,268L202,269L201,270L200,271L202,272L203,274L203,275L201,273L201,276L202,276L201,277L199,278L198,280L197,280ZM234,335L233,336L232,336L230,335L230,334L232,334Z\"/><path class=\"v-maa\" d=\"M600,329L599,330L597,331L595,333L593,338L593,341L592,343L591,343L592,340L592,339L591,338L590,341L589,343L590,346L593,348L597,351L599,352L600,352L600,359L600,359L600,359L600,361L598,361L596,362L594,365L593,368L592,370L591,372L588,372L585,371L585,369L585,366L583,363L581,363L579,363L575,362L574,363L573,364L571,363L573,359L575,356L577,355L579,351L578,349L578,349L576,351L573,350L571,352L570,352L567,354L562,353L560,354L559,353L561,352L561,351L558,352L556,351L561,350L564,349L565,346L563,348L561,348L559,347L557,344L555,342L554,341L557,345L558,349L557,349L555,350L554,348L554,351L551,352L548,354L549,357L548,361L546,366L543,369L542,369L541,370L544,375L544,376L543,375L541,375L539,376L536,378L535,379L535,380L532,380L530,380L529,378L529,377L531,377L530,374L532,371L532,370L533,368L533,366L532,364L531,362L533,360L533,360L534,362L534,360L536,360L538,360L538,359L540,360L542,359L543,358L540,357L539,355L538,353L534,353L533,350L533,349L528,347L527,346L527,343L526,341L525,340L524,341L523,340L521,339L519,339L518,340L517,340L516,339L514,339L511,338L508,338L506,340L502,341L500,344L498,345L498,347L497,349L491,352L488,354L488,355L486,356L482,354L481,354L479,356L473,356L471,356L468,356L467,357L466,358L464,356L462,356L462,355L460,355L458,353L457,353L457,351L458,349L458,346L459,343L461,343L462,342L460,341L460,339L458,336L460,330L463,325L465,321L467,320L468,318L467,317L466,315L466,314L465,313L463,310L461,308L461,307L459,306L459,304L460,304L462,304L463,302L465,299L469,297L472,295L478,294L483,294L486,294L489,293L491,295L494,294L495,294L496,295L496,293L498,293L499,292L503,292L505,293L505,291L507,289L507,289L510,292L512,290L517,288L519,288L519,289L521,290L522,288L519,285L519,282L521,277L522,277L523,277L524,275L527,274L529,274L530,274L531,272L531,270L532,269L535,269L536,268L537,266L542,264L544,265L546,266L547,268L551,269L551,270L549,272L551,273L552,275L553,276L553,277L555,276L557,276L560,274L562,276L563,276L565,279L566,279L567,282L571,284L572,281L574,281L576,282L578,281L579,282L580,280L583,278L584,276L585,276L587,276L589,278L593,279L594,278L594,277L597,277L598,276L600,277L600,329ZM562,354L563,354L559,355L557,355L556,354L558,355Z\"/><path class=\"v-maa\" d=\"M335,400L335,400L334,400L301,400L301,400L302,399L304,397L305,394L306,393L310,388L309,387L311,386L312,387L314,386L315,385L316,384L317,384L321,384L322,384L324,384L326,383L324,382L325,381L326,381L329,383L332,382L335,384L335,384L336,385L336,388L335,391L336,391L339,392L339,393L341,394L342,394L344,392L345,394L345,397L345,398L344,398L343,397L342,398L341,400L342,400L335,400Z\"/><path class=\"v-maa v1\" d=\"M401,224L401,225L400,226L400,229L401,230L400,231L400,233L399,234L398,236L398,237L397,238L397,236L395,233L396,232L395,229L396,226L397,225L399,224L399,224L400,223ZM385,250L385,250L384,249L384,246L385,241L385,241L387,234L388,234L386,239L386,241L386,242ZM341,214L341,216L343,216L343,214L343,210L342,206L343,205L344,202L345,201L346,200L347,198L347,195L348,193L347,192L345,187L345,185L346,184L347,184L348,182L348,180L346,177L343,175L343,168L343,166L341,162L341,160L341,157L341,156L340,152L341,149L340,147L341,146L343,142L345,140L347,140L351,140L352,137L352,134L351,133L348,132L351,126L352,121L352,116L352,113L351,108L354,108L356,106L356,105L356,102L356,101L358,98L360,93L360,92L359,90L358,88L358,87L359,86L360,85L360,81L362,78L363,77L366,79L367,75L366,71L366,70L367,69L370,70L371,70L376,71L376,71L378,69L376,68L377,67L377,64L377,62L375,61L378,60L379,60L380,61L381,62L383,64L387,66L391,67L394,68L395,70L395,70L397,71L398,72L397,73L398,76L398,77L399,79L400,79L401,81L400,82L401,83L401,84L404,87L404,88L404,89L404,91L404,93L404,94L405,97L406,97L408,99L409,102L407,103L406,102L406,103L404,104L403,104L402,104L400,103L399,104L399,104L398,104L398,106L398,108L397,108L398,109L397,109L397,111L395,111L395,112L396,113L396,114L395,113L396,115L395,117L395,120L394,121L396,122L397,124L398,125L398,126L396,130L395,135L393,136L392,138L390,140L390,142L388,142L388,143L387,142L387,144L386,146L384,146L385,147L383,147L383,149L382,150L383,150L383,152L382,153L381,154L381,153L379,153L380,155L380,156L381,157L380,158L378,159L377,159L377,160L378,161L379,162L379,163L378,168L379,170L378,170L378,171L377,172L378,175L379,176L379,181L380,183L380,185L381,186L383,185L384,187L386,186L386,187L388,189L389,189L391,190L391,191L393,192L394,194L395,195L395,196L394,198L393,200L391,202L389,203L390,204L393,202L394,203L392,204L392,206L392,207L391,208L389,209L386,211L386,213L383,215L378,216L378,216L382,216L383,217L381,218L383,222L382,222L383,226L382,226L382,228L383,230L383,232L383,233L383,236L383,238L383,244L382,247L381,251L380,253L378,252L376,253L374,253L371,254L371,254L371,255L370,255L369,257L367,259L368,260L369,263L368,265L365,265L361,267L357,266L358,265L358,262L357,260L356,259L354,256L353,254L355,254L355,254L354,251L355,251L356,250L355,249L354,248L353,246L351,245L349,240L348,237L347,238L346,234L345,233L344,230L343,229L342,228L342,225L340,224L340,223L339,217L339,215L339,214ZM402,222L402,223L401,223L401,222L403,222ZM393,208L393,208L393,208ZM393,201L393,200L394,200Z\"/><path class=\"v-maa\" d=\"M459,343L458,346L458,349L457,351L457,353L454,355L451,353L450,353L447,354L445,354L441,355L440,359L437,362L434,361L432,363L431,364L427,365L426,366L426,370L421,371L417,372L415,371L412,369L410,369L408,367L406,364L407,361L407,358L408,357L411,357L414,355L415,353L417,352L417,349L418,348L420,345L422,344L423,344L424,346L426,345L426,344L428,342L430,344L432,345L432,347L433,346L435,347L435,345L437,343L440,343L441,343L443,343L444,341L445,341L449,340L452,341L453,342Z\"/><path class=\"v-maa\" d=\"M376,400L376,400L377,398L379,397L379,396L383,396L387,396L390,395L390,393L392,393L394,392L396,392L398,391L399,390L401,390L401,389L402,388L404,387L406,390L407,392L407,392L405,392L405,393L405,394L403,395L403,396L399,398L399,399L400,400L376,400Z\"/><path class=\"v-maa\" d=\"M434,400L433,398L433,396L435,395L436,395L438,394L439,392L445,391L446,391L448,393L450,394L452,395L453,395L454,399L455,400L434,400Z\"/><path class=\"v-maa\" d=\"M600,277L598,276L597,277L594,277L594,278L593,279L589,278L587,276L585,276L584,276L583,278L580,280L579,282L578,281L576,282L574,281L572,281L571,284L567,282L566,279L565,279L563,276L562,276L560,274L557,276L555,276L553,277L553,276L552,275L551,273L549,272L551,270L551,269L547,268L546,266L544,265L542,264L537,266L536,268L535,269L532,269L531,270L531,272L530,274L529,274L527,274L524,272L523,269L522,268L522,265L518,263L518,260L521,259L522,260L525,259L527,257L527,256L528,254L527,253L525,252L524,250L522,250L518,251L517,248L517,247L513,247L510,244L509,244L509,242L508,241L505,240L505,239L505,236L504,235L503,234L503,232L502,229L499,229L497,228L495,228L493,228L490,232L489,231L488,229L485,228L483,230L481,229L479,230L478,229L477,227L475,224L474,223L472,220L470,221L470,216L470,215L469,214L467,213L466,212L465,212L465,210L465,208L467,207L463,201L462,199L460,195L460,193L461,190L461,186L462,184L461,183L461,182L460,180L460,179L462,180L463,179L463,177L465,177L466,176L466,173L470,173L474,173L474,171L472,171L471,170L469,169L467,170L465,171L462,170L461,169L459,167L460,168L460,166L459,165L457,168L455,169L457,163L458,161L458,160L461,155L462,153L462,151L464,143L465,141L466,137L467,133L467,128L467,127L465,126L463,124L462,123L457,122L454,120L453,120L454,118L455,115L454,112L453,111L451,111L449,108L449,107L448,105L447,105L445,103L444,102L445,101L445,100L444,100L443,98L443,96L443,95L442,94L444,93L443,91L441,87L438,85L436,82L432,78L432,77L433,71L433,67L433,65L432,64L429,62L428,61L424,60L421,56L421,56L421,52L420,51L419,51L419,51L421,48L422,46L422,43L424,41L424,40L424,37L427,38L428,37L428,36L426,34L427,34L430,34L431,33L431,32L432,31L431,29L433,30L434,30L437,30L437,30L438,32L437,33L433,33L433,34L435,34L435,35L437,34L439,34L439,35L441,34L441,34L442,38L442,39L443,38L443,35L445,34L449,33L450,33L451,32L454,32L459,32L466,34L471,36L472,37L473,37L474,36L480,37L481,37L480,36L481,36L482,37L484,37L485,38L486,39L489,38L492,42L492,42L493,44L495,44L495,45L497,48L497,49L496,56L495,59L492,64L489,66L488,67L485,68L483,68L481,68L477,68L475,69L470,70L469,70L465,69L463,71L463,70L463,69L461,69L459,70L457,70L457,70L454,70L453,69L452,68L452,67L449,67L446,68L448,68L450,69L450,70L452,71L454,72L456,72L457,74L460,74L460,75L459,76L460,76L463,76L466,77L468,78L469,79L470,80L470,84L470,86L473,89L475,91L476,93L477,94L477,95L478,97L479,98L481,98L482,98L483,97L484,97L487,98L490,100L494,99L497,99L498,98L499,96L500,95L497,91L495,91L494,92L492,92L491,92L488,90L486,89L485,88L485,87L485,87L486,86L485,83L487,82L489,82L493,84L494,84L496,83L497,83L500,83L504,83L505,83L505,81L506,79L508,78L505,76L504,75L500,72L499,71L498,69L500,66L500,62L502,60L503,57L504,55L504,51L504,50L506,50L507,50L510,48L513,49L514,49L514,51L515,50L515,50L518,51L517,49L516,48L515,45L514,41L513,40L511,37L510,36L509,36L507,37L506,36L505,33L504,30L503,25L501,23L500,21L494,20L493,19L494,19L497,19L498,19L502,15L504,15L506,14L509,16L514,18L515,20L513,22L511,24L510,30L511,31L513,31L516,31L518,33L520,34L522,33L523,33L527,28L527,27L527,26L525,23L524,20L523,19L524,17L526,15L527,15L527,14L524,13L524,12L526,12L527,11L528,6L529,4L530,0L600,0ZM479,86L480,87L480,89L478,87L479,86ZM505,46L504,47L503,46L504,46ZM519,0L519,0L517,3L515,2L513,1L512,0L519,0ZM424,257L422,262L424,263L427,262L426,257L427,257L429,257L432,258L434,258L438,257L438,259L441,260L440,263L441,265L442,267L437,268L420,271L415,272L416,270L417,267L417,264L418,263L420,263L421,262L423,257Z\"/><path class=\"v-maa\" d=\"M455,400L454,399L453,395L452,395L450,394L448,393L446,391L449,390L450,390L452,387L454,387L455,384L455,383L455,381L457,380L456,378L457,375L457,374L458,373L458,370L459,368L459,367L461,363L465,361L466,358L467,357L468,356L471,356L473,356L479,356L481,354L482,354L486,356L488,355L488,354L491,352L497,349L498,347L498,345L500,344L502,343L504,344L507,346L510,350L511,351L514,354L516,355L517,356L520,357L523,362L524,364L524,369L525,371L527,376L527,377L529,378L529,378L530,380L532,380L535,380L535,379L536,378L539,376L541,375L543,375L544,376L545,380L545,382L540,385L540,383L540,382L539,382L538,384L539,385L539,387L539,389L540,390L539,393L540,398L541,400L455,400Z\"/><path class=\"v-maa v1\" d=\"M459,306L461,307L461,308L463,310L465,313L466,314L466,315L467,317L468,318L467,320L465,321L463,325L460,330L458,336L460,339L460,341L462,342L461,343L459,343L453,342L452,341L449,340L445,341L444,341L443,343L441,343L440,343L437,343L435,345L435,347L433,346L432,347L432,345L430,344L428,342L426,344L426,345L424,346L423,344L422,344L422,343L419,341L419,339L416,339L413,338L412,339L409,337L410,336L410,335L407,336L404,334L402,334L403,337L401,339L400,339L397,336L396,335L397,333L396,332L393,333L393,332L390,331L387,331L386,329L383,328L383,330L382,331L383,327L383,325L381,322L380,321L380,320L378,317L379,316L379,313L378,311L377,309L377,307L376,305L373,303L372,302L372,301L374,298L374,296L372,292L372,289L374,290L374,288L371,287L371,286L372,286L375,285L380,282L385,280L387,279L389,275L392,274L395,271L400,269L403,268L407,270L408,270L405,269L407,273L410,274L414,273L415,272L420,271L437,268L442,267L442,266L444,267L447,268L449,269L449,271L452,276L454,280L456,283L457,287L457,289L454,292L453,295L453,296L456,297L458,298L459,301L458,303L458,304Z\"/><path class=\"v-maa v1\" d=\"M378,60L375,61L377,62L377,64L377,67L376,68L378,69L376,71L376,71L371,70L370,70L367,69L366,70L366,71L367,75L366,79L363,77L362,78L360,81L360,85L359,86L358,87L358,88L359,90L360,92L360,93L358,98L356,101L356,102L356,105L356,106L354,108L351,108L352,113L352,116L352,121L351,126L348,132L351,133L352,134L352,137L351,140L347,140L345,140L343,142L341,146L340,147L341,149L340,152L341,156L341,157L341,160L341,162L343,166L343,168L343,175L346,177L348,180L348,182L347,184L346,184L345,185L345,187L347,192L348,193L347,195L347,198L346,200L345,201L344,202L343,205L342,206L343,210L343,214L343,216L341,216L341,214L340,213L336,213L335,210L334,204L334,205L334,207L333,208L333,210L333,211L332,215L331,215L329,216L329,215L327,214L327,214L328,216L327,217L325,218L326,219L324,221L322,222L319,226L317,229L316,229L315,230L311,231L309,230L308,231L307,230L307,229L306,229L306,230L304,229L305,228L305,227L303,227L300,226L300,225L298,224L297,222L296,221L297,217L297,216L299,217L301,218L303,217L302,216L301,217L299,216L300,214L300,212L302,209L302,209L299,211L297,212L295,214L294,214L293,213L294,210L295,207L296,206L298,207L299,206L300,206L302,204L299,205L298,204L300,201L301,200L301,198L303,197L304,196L304,197L304,200L305,197L306,195L307,194L306,195L303,196L301,197L299,200L299,201L298,202L296,204L294,206L293,207L294,204L294,202L294,201L296,201L298,200L298,200L296,200L295,199L294,197L294,195L294,195L297,193L297,192L296,193L295,194L293,192L293,189L293,187L294,186L295,187L296,186L300,186L303,186L304,185L306,185L307,186L308,188L307,186L311,185L311,184L310,184L309,183L310,181L309,182L309,185L307,185L305,184L304,183L303,185L303,185L301,185L297,185L296,186L295,186L294,184L293,184L293,181L295,180L294,179L294,178L293,177L292,175L293,174L294,174L296,174L300,176L303,175L305,174L305,174L303,175L301,175L296,173L294,173L294,172L294,170L295,170L296,170L297,168L298,167L299,166L301,167L304,167L305,166L301,167L301,166L302,164L305,163L309,164L310,164L311,164L310,163L310,163L312,162L314,162L314,161L309,162L308,161L305,162L305,161L307,158L309,157L310,156L312,156L314,156L315,158L318,160L317,159L314,155L315,153L317,153L317,151L316,151L316,150L317,149L319,148L321,149L320,150L321,151L322,149L324,148L326,150L326,151L329,150L330,150L331,150L331,149L331,148L332,146L333,146L335,145L334,144L334,143L335,142L334,141L332,143L333,144L332,145L328,149L327,150L326,149L325,147L323,147L324,146L325,144L326,141L327,140L329,136L331,135L331,133L333,132L335,131L335,130L333,131L333,128L334,127L338,124L339,125L340,125L342,123L343,121L340,124L339,124L339,123L338,123L338,121L339,117L340,114L340,113L341,112L342,112L342,111L341,110L344,108L346,108L348,106L347,106L344,108L342,108L342,105L342,103L342,103L342,102L343,101L344,101L345,99L346,99L345,98L345,98L346,97L347,94L348,93L349,94L350,93L354,92L354,91L351,91L349,92L348,91L350,88L351,87L352,87L353,88L354,88L355,90L355,88L355,87L354,87L353,87L352,85L353,84L352,84L351,85L350,85L349,83L351,81L352,81L353,81L354,81L354,80L352,80L352,79L353,78L355,77L355,76L356,77L356,79L357,81L358,81L357,79L358,78L357,77L356,75L357,74L358,73L360,74L361,73L363,72L362,71L361,72L358,72L357,71L358,70L359,69L360,69L361,67L362,65L362,64L362,62L364,61L364,58L364,57L364,56L366,57L367,58L368,57L366,56L366,55L367,55L368,54L368,52L368,51L371,50L371,50L372,55L372,54L372,51L372,48L373,47L374,48L374,53L374,56L375,55L375,53L377,53L376,51L375,48L375,47L377,47L378,47L378,45L379,45L380,46L382,47L382,47L381,44L380,43L379,43L378,42L378,42L378,41L380,41L381,40L382,39L382,40L383,39L384,38L385,39L386,41L388,43L389,42L388,41L388,39L388,36L389,35L390,35L390,32L391,31L390,30L390,29L391,26L391,26L394,28L395,26L397,27L397,28L396,32L396,33L396,35L396,37L396,39L397,38L398,36L397,35L399,30L399,27L400,25L401,24L401,25L401,27L401,28L402,29L403,32L404,30L404,26L404,25L405,25L404,24L403,23L404,21L405,21L407,21L408,21L409,23L409,24L408,25L408,26L409,25L409,26L410,27L411,31L411,32L411,29L411,28L411,26L411,24L411,22L412,22L414,23L416,23L417,24L418,22L419,23L419,24L421,24L423,25L424,27L422,29L422,30L420,31L414,32L415,33L419,33L420,34L420,36L421,36L423,36L423,34L424,34L425,35L424,34L426,34L428,36L428,37L427,38L424,37L424,40L424,41L422,43L422,46L421,48L420,47L420,46L420,42L420,41L419,38L417,38L414,38L412,36L410,35L409,36L408,38L407,38L405,39L404,39L404,41L403,44L404,48L404,50L405,54L404,55L403,56L403,58L403,60L402,61L401,60L398,60L396,59L396,59L395,61L393,62L392,63L392,62L388,62L387,61L382,55L380,56L380,57L380,59L380,59L379,59L378,59ZM293,186L291,186L292,185L292,184ZM293,197L293,199L293,199L292,198L292,196L293,195ZM422,35L421,36L421,34L422,34ZM336,118L335,118L335,117L337,117ZM316,148L315,147L318,146L318,146L318,147ZM314,153L312,153L312,152L314,151L314,151ZM386,30L386,31L385,34L384,35L383,35L383,36L382,36L380,36L379,35L381,34L381,33L382,33L383,32L384,33L385,31L385,30ZM395,23L396,23L398,24L396,25L395,26L395,25L394,25ZM388,34L388,35L388,36L386,39L386,37L385,37L385,37L385,35L386,35L387,33ZM389,33L389,34L388,33L387,32L388,31L389,32ZM343,77L345,77L344,78L344,79L343,80L342,80L341,81L340,82L340,80L340,79L341,79L342,78ZM339,84L338,85L339,82L340,81L340,82ZM349,66L351,69L351,70L350,71L348,72L347,71L346,71L345,70L346,69L348,69L348,67L349,67L348,66ZM370,43L371,44L372,45L370,46L369,43ZM375,44L375,45L374,45L373,44L374,42L375,43ZM368,46L368,47L369,46L370,47L369,48L369,50L368,50L367,53L367,54L364,55L363,55L363,54L364,54L364,52L366,51L365,49L366,47L367,47L366,45L367,44ZM339,113L339,113L339,112L341,112ZM339,111L338,111L339,109L340,109L339,111ZM333,129L330,130L330,129L330,128L331,128L332,128ZM360,55L361,56L362,55L363,56L363,57L363,58L363,60L361,61L361,61L360,64L358,63L358,63L358,62L358,59L358,58L360,58L360,57L359,57L360,56ZM353,72L354,70L355,70L355,67L356,66L357,67L357,69L357,70L356,72L354,74L354,74L353,75L352,76L351,75L350,76L349,76L348,78L346,78L346,77L347,75L350,74L351,71L351,68L351,67L351,67L351,65L352,63L352,61L353,60L354,62L353,63L352,65L353,66L354,69ZM226,33L226,33L227,32L229,31L230,29L232,29L232,31L230,32L228,32Z\"/><path class=\"v-maa\" d=\"M300,338L297,337L297,336L298,335L298,332L296,331L295,330L294,330L292,329L291,327L289,328L289,327L287,328L286,327L285,327L285,328L284,328L282,327L280,328L278,327L277,326L278,325L281,325L283,327L284,327L282,325L283,325L281,322L283,319L284,318L286,314L287,313L288,307L289,305L290,306L292,305L294,303L296,301L299,299L301,299L307,298L308,300L311,300L311,304L310,306L309,310L307,310L306,311L307,312L309,313L309,314L309,316L307,318L307,319L307,320L303,322L301,321L300,322L300,323L302,327L302,328L301,331L301,332L299,333L299,334L300,335ZM284,328L283,329L281,331L278,329L277,330L276,329L276,328L278,328L281,328L282,328L283,328ZM303,297L303,297L303,297ZM299,298L299,298L299,298ZM292,300L291,301L291,300ZM294,299L293,299L296,298ZM290,303L289,304L289,303L290,302ZM281,323L282,324L281,324L279,323ZM306,296L306,296L306,296Z\"/><path class=\"v-maa\" d=\"M500,344L502,341L506,340L508,338L511,338L514,339L516,339L517,340L518,340L519,339L521,339L523,340L524,341L525,340L526,341L527,343L527,346L528,347L533,349L533,350L534,353L538,353L539,355L540,357L543,358L542,359L540,360L538,359L538,360L536,360L534,360L534,362L533,360L533,360L531,362L532,364L533,366L533,368L532,370L532,371L530,374L531,377L529,377L529,378L527,377L527,376L525,371L524,369L524,364L523,362L520,357L517,356L516,355L514,354L511,351L510,350L507,346L504,344L502,343Z\"/><path class=\"v-maa\" d=\"M301,347L301,349L303,351L305,352L305,353L304,354L303,357L302,356L300,357L298,355L299,354L297,351L298,350L299,347L300,346Z\"/><path class=\"v-maa v1\" d=\"M424,257L423,257L424,256L424,252L424,254ZM442,267L441,265L440,263L441,260L438,259L438,257L434,258L432,258L429,257L427,257L426,257L426,256L426,254L423,250L422,246L424,244L426,241L429,239L433,239L435,238L437,238L438,238L443,237L446,237L449,236L450,234L451,233L453,236L458,236L462,237L465,239L468,240L468,242L468,245L471,245L470,247L467,248L467,250L465,252L465,255L465,257L465,261L466,261L467,263L466,264L464,262L462,264L462,265L460,266L460,268L459,268L456,270L455,270L452,271L449,271L449,269L447,268L444,267L442,266Z\"/><path class=\"v-maa\" d=\"M336,391L335,391L336,388L337,391Z\"/><path class=\"v-maa v1\" d=\"M468,240L465,239L462,237L458,236L453,236L451,233L450,234L449,236L446,237L443,237L438,238L437,238L435,238L433,239L429,239L426,241L424,244L422,246L421,243L420,238L420,235L421,232L421,227L422,223L424,222L428,220L429,221L433,223L434,224L436,227L439,228L441,227L443,224L444,222L442,217L441,215L441,214L446,210L447,210L447,209L452,211L454,211L454,211L457,213L459,214L462,212L464,212L465,212L466,212L467,213L469,214L470,215L470,216L470,221L472,220L474,223L475,224L477,227L478,229L476,231L475,234L475,235L470,236L470,237L469,239Z\"/><path class=\"v-maa\" d=\"M334,400L335,400L335,400L334,400ZM342,400L341,400L342,398L343,397L344,398L345,398L345,397L345,394L348,394L348,394L350,395L351,394L352,392L353,391L356,391L359,391L362,389L362,391L365,394L373,396L377,395L379,396L379,397L377,398L376,400L376,400L342,400Z\"/><path class=\"v-maa\" d=\"M163,275L163,274L161,273L162,273L163,274ZM190,263L188,264L187,266L186,267L184,268L183,267L183,268L184,269L184,270L181,270L180,271L182,274L182,275L184,276L186,277L188,275L188,274L189,273L190,274L191,277L192,277L192,279L194,279L195,279L196,280L194,280L194,286L195,287L194,291L194,294L194,296L193,298L191,301L190,303L189,304L190,306L187,306L186,305L184,306L184,304L183,306L179,306L177,307L175,307L174,308L172,309L171,307L170,309L168,310L166,310L166,311L161,311L160,310L157,310L156,310L158,308L159,308L159,308L154,308L155,307L158,305L160,305L155,305L153,304L153,303L155,302L157,301L157,300L153,299L154,298L156,298L158,299L159,299L159,297L162,295L167,295L169,295L168,293L166,295L164,295L163,294L160,294L159,294L163,292L165,291L164,290L166,288L169,288L170,287L168,286L165,286L164,284L162,284L163,283L161,282L161,281L161,280L164,280L163,279L163,278L166,277L166,276L165,276L164,276L165,273L164,273L164,271L163,271L164,270L166,270L167,270L170,271L171,272L173,271L176,273L176,271L177,271L180,270L181,268L178,268L176,266L177,265L180,264L180,262L181,260L184,260L186,261L186,260L187,260L187,262L186,264L188,263L188,261L188,260L190,260L189,259L190,259L192,261Z\"/><path class=\"v-maa v1\" d=\"M173,90L174,90L176,90L178,89L179,90L177,90L175,92L176,93L177,94L177,94L177,96L175,98L176,98L178,98L178,100L177,101L179,101L180,102L180,103L181,103L181,105L180,105L180,107L179,108L180,109L179,110L178,110L177,112L176,113L175,114L173,113L173,114L172,114L173,115L172,116L171,117L168,118L166,118L165,118L160,119L157,121L156,121L149,120L148,120L147,121L147,122L145,123L144,122L144,123L141,123L138,121L135,118L132,117L131,114L132,113L131,114L130,112L130,112L128,109L127,110L121,108L119,107L120,104L120,103L121,105L124,105L126,104L128,102L129,103L129,102L126,102L126,102L127,101L127,100L127,100L130,99L130,98L128,99L127,99L126,97L127,96L126,94L125,94L121,92L119,92L118,91L118,89L119,89L120,90L122,90L123,90L123,90L125,90L127,91L131,92L132,92L132,91L131,91L129,90L129,89L131,88L133,88L134,87L133,86L131,86L131,85L130,84L129,83L128,83L127,83L124,82L122,82L120,81L119,80L121,79L122,79L123,81L122,79L123,78L123,77L124,78L125,80L127,79L125,78L125,77L126,76L127,77L126,75L127,74L128,75L128,74L129,73L129,73L131,75L130,77L131,78L132,77L133,78L132,80L133,79L134,77L132,75L132,74L133,74L135,75L134,73L132,72L134,71L136,72L137,75L138,76L139,79L139,80L138,81L139,83L138,84L137,85L136,84L137,87L136,88L137,89L137,91L139,88L141,87L141,87L142,89L143,87L145,83L146,82L147,83L147,85L148,88L149,88L150,85L151,84L152,84L154,84L155,84L156,88L156,89L156,92L157,90L157,86L157,85L160,86L161,90L164,87L165,89L168,89L169,88L169,85L169,85L171,84L172,85L173,88L173,89Z\"/><path class=\"v-maa\" d=\"M422,400L420,399L418,399L416,397L412,395L410,393L407,392L406,390L404,387L402,388L404,386L406,385L406,383L405,382L405,381L405,379L406,378L407,377L406,376L404,375L405,374L407,374L410,374L409,372L410,369L412,369L415,371L417,372L421,371L426,370L426,366L427,365L431,364L432,363L434,361L437,362L440,359L441,355L445,354L447,354L450,353L451,353L454,355L457,353L457,353L458,353L460,355L462,355L462,356L464,356L466,358L465,361L461,363L459,367L459,368L458,370L458,373L457,374L457,375L456,378L457,380L455,381L455,383L455,384L454,387L452,387L450,390L449,390L446,391L445,391L439,392L438,394L436,395L435,395L433,396L431,397L430,399L429,400L427,400L422,400Z\"/><path class=\"v-maa v1\" d=\"M335,384L332,382L329,383L326,381L325,381L324,382L326,383L324,384L322,384L321,384L317,384L316,384L315,383L316,379L316,377L317,374L318,369L321,365L321,364L319,363L316,362L314,361L312,362L310,362L309,360L307,361L304,357L303,357L304,354L305,353L305,352L303,351L301,349L301,347L302,345L303,344L303,342L302,341L302,340L300,338L300,335L299,334L299,333L301,332L301,331L302,328L302,327L300,323L300,322L301,321L303,322L307,320L307,319L307,318L309,316L309,314L309,313L307,312L306,311L307,310L309,310L310,306L311,304L311,300L309,299L310,296L311,294L314,294L317,294L319,296L318,297L320,298L320,295L322,297L322,296L322,293L323,291L325,292L328,291L329,292L331,295L332,295L329,291L326,290L325,289L325,285L324,285L323,285L323,284L325,282L325,281L323,278L323,276L324,276L328,277L331,276L332,277L333,277L334,279L334,280L333,282L335,282L336,283L337,282L340,284L343,283L343,284L343,286L341,287L342,288L344,288L347,289L349,286L350,286L352,285L356,280L360,281L361,282L364,284L366,284L367,286L368,288L369,289L372,289L372,292L374,296L374,298L372,301L372,302L373,303L376,305L377,307L377,309L378,311L379,313L379,316L378,317L380,320L380,321L381,322L383,325L383,327L382,331L381,331L380,331L380,330L379,329L377,329L376,329L378,331L373,333L370,335L370,336L368,337L367,338L366,338L365,339L363,339L361,341L359,343L358,341L357,342L359,345L361,346L362,347L361,350L362,351L364,354L366,355L367,355L369,357L371,359L372,360L373,360L376,363L376,365L375,366L373,366L373,368L372,369L370,371L367,372L367,374L369,376L369,379L370,380L370,382L368,381L368,380L367,380L365,381L362,380L362,381L357,382L354,384L353,385L350,385L349,384L347,383L344,384L344,385L343,387L342,388L342,386L341,386L340,385L338,384ZM366,280L366,282L365,281L364,281L363,283L361,282L361,281L361,279L361,277L363,276L363,277L365,278L364,279ZM371,286L371,287L368,288L368,286L367,285L367,284ZM345,282L344,282L343,281L343,280L345,281ZM319,278L319,276L320,274L320,276L322,276L320,277ZM322,279L321,279L321,278Z\"/><path class=\"v-maa\" d=\"M227,400L227,399L224,399L220,396L219,393L218,391L218,389L219,388L217,386L218,384L220,385L222,385L220,384L216,384L215,383L214,382L216,381L214,380L212,380L213,379L211,378L209,377L206,376L205,375L202,373L200,373L198,373L197,371L195,369L195,369L198,368L198,368L197,367L196,366L199,366L199,365L197,365L195,365L195,363L195,362L197,361L202,360L205,361L208,360L210,360L212,361L215,365L218,364L221,364L222,365L223,363L224,364L228,365L227,364L226,362L227,356L226,355L225,350L225,349L228,350L230,349L231,350L231,352L231,354L233,354L235,355L237,355L241,356L244,355L246,355L244,353L244,353L245,351L249,349L252,348L255,347L257,346L258,344L258,343L259,336L260,334L262,333L267,332L268,332L269,336L271,337L273,337L274,338L274,340L278,342L278,343L279,343L282,344L283,345L282,346L283,347L282,349L285,349L287,348L288,347L289,347L289,349L289,352L291,352L293,353L295,356L298,355L300,357L302,356L303,357L304,357L307,361L309,360L310,362L312,362L314,361L316,362L319,363L321,364L321,365L318,369L317,374L316,377L316,379L315,383L316,384L316,384L315,385L314,386L312,387L311,386L309,387L310,388L306,393L305,394L304,397L302,399L301,400L227,400Z\"/><path class=\"v-maa\" d=\"M401,186L401,186L403,187L403,188L402,189L402,190L400,190L399,189L399,188L400,188L400,187L399,187L400,186ZM399,189L398,190L398,189ZM406,190L406,190L405,190Z\"/><path class=\"v-maa v1\" d=\"M409,102L408,99L406,97L405,97L404,94L404,93L404,91L404,89L404,88L404,87L401,84L401,83L400,82L401,81L400,79L399,79L398,77L398,76L397,73L398,72L397,71L395,70L395,70L394,68L391,67L387,66L383,64L381,62L380,61L379,60L378,60L378,59L379,59L380,59L380,59L380,57L380,56L382,55L387,61L388,62L392,62L392,63L393,62L395,61L396,59L396,59L398,60L401,60L402,61L403,60L403,58L403,56L404,55L405,54L404,50L404,48L403,44L404,41L404,39L405,39L407,38L408,38L409,36L410,35L412,36L414,38L417,38L419,38L420,41L420,42L420,46L420,47L421,48L419,51L419,51L420,51L421,52L421,56L421,56L424,60L428,61L429,62L432,64L433,65L433,67L433,71L432,77L432,78L436,82L438,85L441,87L443,91L444,93L442,94L443,95L443,96L443,98L444,100L445,100L445,101L444,102L445,103L447,105L448,105L449,107L449,108L451,111L453,111L454,112L455,115L454,118L453,120L454,120L457,122L462,123L463,124L465,126L467,127L467,128L467,133L466,137L465,141L464,143L462,151L462,153L461,155L458,160L458,161L457,163L455,169L453,171L451,170L450,171L449,172L448,173L446,174L446,173L446,171L446,171L446,173L445,174L444,174L442,174L443,175L442,177L441,177L440,178L438,179L438,180L434,182L433,183L433,183L429,186L427,186L425,188L424,189L425,186L425,186L423,185L422,184L422,186L421,187L419,187L419,184L419,184L419,183L419,182L417,182L413,181L413,180L412,181L410,181L408,175L408,174L409,172L408,171L407,167L408,166L405,162L404,161L404,157L404,156L402,155L401,152L401,150L403,147L402,146L404,145L402,143L404,142L405,142L406,142L407,140L406,139L407,138L407,136L407,135L408,134L409,132L411,131L412,128L412,128L412,126L413,124L414,122L415,120L415,115L417,114L419,113L419,112L419,111L418,109L417,104L416,104L414,103L413,103L412,102L411,100L410,102ZM415,183L414,183L413,182ZM400,143L401,143L401,144L399,143ZM416,183L417,182L418,183L417,184L418,185L417,185L416,184ZM411,182L411,182L410,182L409,181ZM415,186L414,187L414,186L415,186ZM413,187L412,187L413,186ZM416,112L415,113L415,113L414,112L415,111L417,111Z\"/><path class=\"v-maa v1\" d=\"M465,212L464,212L462,212L459,214L457,213L454,211L454,211L452,211L447,209L447,210L446,210L441,214L441,210L441,207L439,207L439,208L438,209L435,208L434,206L433,206L432,204L433,202L432,203L430,201L431,200L430,197L432,195L434,194L433,193L434,193L435,191L437,191L439,190L443,188L443,188L443,187L445,186L450,186L451,185L454,186L456,185L460,184L461,183L462,184L461,186L461,190L460,193L460,195L462,199L463,201L467,207L465,208L465,210ZM425,207L428,206L431,207L431,208L430,208L428,212L425,213L424,214L424,217L423,218L423,217L424,214L421,213L422,211L420,210L422,210L423,209L423,208ZM427,203L427,204L426,204L425,205L425,206L423,204L421,204L420,203L423,202L424,200L424,200L425,201L426,201L428,203ZM431,206L431,207L429,206L429,205L431,205Z\"/><path class=\"v-maa\" d=\"M170,0L171,0L170,1L167,3L166,6L167,4L169,4L170,5L169,9L167,13L166,14L165,17L165,18L164,19L163,19L162,18L161,17L163,12L162,12L160,17L159,17L156,16L155,13L155,12L155,9L155,7L156,5L156,4L156,2L155,0L170,0ZM151,0L150,0L148,1L145,1L142,0L151,0ZM138,0L137,2L136,2L134,2L131,2L131,3L133,3L135,6L137,7L141,8L142,8L142,9L141,10L138,9L137,10L135,10L134,12L135,13L138,11L139,11L141,12L142,12L146,12L149,15L151,18L153,19L155,21L159,22L160,23L159,24L158,24L154,24L154,25L153,25L151,25L150,24L149,26L149,26L148,26L147,25L146,27L142,28L140,28L140,29L139,30L137,30L135,31L132,32L130,32L128,32L122,31L119,30L114,30L113,30L111,28L110,28L109,29L108,28L106,26L106,28L104,28L102,26L101,24L101,21L100,19L100,22L98,22L98,25L98,26L95,26L90,27L88,29L86,29L86,30L84,31L81,33L78,35L76,36L76,35L73,37L69,38L68,37L67,35L67,33L67,35L66,37L62,38L59,38L60,37L60,36L58,38L57,38L56,37L56,36L55,36L54,36L53,37L51,36L50,36L50,35L50,34L53,33L54,32L59,29L57,27L56,26L56,28L54,29L51,31L51,29L50,30L50,32L49,33L46,33L44,31L39,29L38,28L38,28L39,32L38,33L35,33L33,33L32,31L31,30L30,29L28,32L30,33L30,35L29,37L29,38L28,40L26,40L24,40L24,40L23,41L22,40L22,38L20,36L21,41L22,41L23,42L21,44L20,47L17,47L17,48L15,47L14,49L13,49L12,50L9,51L7,49L6,46L6,48L7,51L3,53L2,52L1,50L0,50L0,0ZM0,53L0,53L0,54L0,53ZM141,0L141,1L143,2L144,3L146,3L149,2L150,2L150,5L150,5L149,6L149,6L149,8L148,8L146,8L144,9L143,9L143,8L142,7L140,6L136,5L136,4L137,3L138,3L139,2L140,0L141,0ZM53,40L53,39L54,37L55,37L55,38Z\"/><path class=\"v-maa\" d=\"M213,167L212,168L212,167L211,166L213,166ZM211,172L210,171L210,169L211,170ZM210,162L211,163L209,163L209,162L208,161ZM214,161L213,163L212,162L212,163L213,165L212,165L211,163L211,160L212,160ZM216,161L215,162L214,161L215,159Z\"/><path class=\"v-maa v1\" d=\"M354,261L354,262L352,264L352,266L353,267L353,268L353,269L351,270L351,276L350,276L348,274L347,270L344,270L343,269L343,267L342,265L341,264L341,263L344,262L345,260L345,260L346,259L347,260L347,262L348,263L349,260L348,259L351,256L352,256L354,257L353,259ZM332,277L331,276L328,277L324,276L323,276L322,274L322,273L322,272L322,269L318,266L318,260L317,258L317,251L318,251L321,252L322,253L322,251L323,249L325,248L326,250L326,245L325,245L324,245L322,249L320,250L318,249L318,248L319,246L321,244L322,244L323,243L326,243L328,242L330,238L331,236L333,236L335,234L336,234L335,235L335,236L336,238L336,241L334,245L334,250L336,252L339,251L340,253L339,255L339,256L337,256L336,255L335,256L334,261L333,261L332,262L333,263L332,264L330,267L331,270L329,274L331,274L331,275ZM338,265L340,269L340,272L339,273L337,273L333,272L332,269L332,267L335,265L337,266ZM345,275L347,276L348,276L349,278L346,279L343,277L343,274L344,274ZM340,277L339,276L341,273L341,271L341,273ZM355,273L353,273L352,274L352,273L353,272ZM355,264L354,264L354,264L354,263ZM338,276L337,276L336,275ZM334,276L332,276L332,273L334,274ZM338,262L337,262L337,259L338,261ZM340,241L339,241L339,240L341,240ZM376,270L374,270L373,269L373,266L376,268Z\"/><path class=\"v-maa\" d=\"M422,344L420,345L418,348L417,349L417,352L415,353L414,355L411,357L408,357L407,358L407,361L406,359L402,359L401,360L398,360L395,359L394,359L390,358L389,358L388,358L387,358L387,361L386,361L385,363L385,364L383,364L382,365L379,365L378,363L376,363L373,360L372,360L371,359L369,357L367,355L366,355L364,354L362,351L361,350L362,347L361,346L359,345L357,342L358,341L359,343L361,341L363,339L365,339L366,338L367,338L368,337L370,336L370,335L373,333L378,331L376,329L377,329L379,329L380,330L380,331L381,331L382,331L383,330L383,328L386,329L387,331L390,331L393,332L393,333L396,332L397,333L396,335L397,336L400,339L401,339L403,337L402,334L404,334L407,336L410,335L410,336L409,337L412,339L413,338L416,339L419,339L419,341L422,343Z\"/><path class=\"v-maa\" d=\"M400,400L399,399L399,398L403,396L403,395L405,394L405,393L405,392L407,392L410,393L412,395L416,397L418,399L420,399L422,400L400,400ZM427,400L429,400L430,399L431,397L433,396L433,398L434,400L427,400Z\"/><path class=\"v-maa\" d=\"M284,328L285,328L285,327L286,327L287,328L289,327L289,328L291,327L292,329L294,330L295,330L296,331L298,332L298,335L297,336L297,337L300,338L302,340L302,341L303,342L303,344L302,345L301,347L300,346L299,347L298,350L297,351L299,354L298,355L295,356L293,353L291,352L289,352L289,349L289,347L288,347L287,348L285,349L282,349L283,347L282,346L283,345L282,344L279,343L278,343L278,342L274,340L274,338L273,337L271,337L269,336L268,332L272,329L276,328L276,329L277,330L278,329L281,331L283,329Z\"/><path class=\"v-maa\" d=\"M527,274L524,275L523,277L522,277L521,277L519,282L519,285L522,288L521,290L519,289L519,288L517,288L512,290L510,292L507,289L507,289L505,291L505,293L503,292L499,292L498,293L496,293L496,295L495,294L494,294L491,295L489,293L486,294L483,294L478,294L472,295L469,297L465,299L463,302L462,304L460,304L459,304L459,306L458,304L458,303L459,301L458,298L456,297L453,296L453,295L454,292L457,289L457,287L456,283L454,280L452,276L449,271L452,271L455,270L456,270L459,268L460,268L460,266L462,265L462,264L464,262L466,264L467,263L466,261L465,261L465,257L465,255L465,252L467,250L467,248L470,247L471,245L468,245L468,242L468,240L469,239L470,237L470,236L475,235L475,234L476,231L478,229L479,230L481,229L483,230L485,228L488,229L489,231L490,232L493,228L495,228L497,228L499,229L502,229L503,232L503,234L504,235L505,236L505,239L505,240L508,241L509,242L509,244L510,244L513,247L517,247L517,248L518,251L522,250L524,250L525,252L527,253L528,254L527,256L527,257L525,259L522,260L521,259L518,260L518,263L522,265L522,268L523,269L524,272Z\"/><path class=\"v-maa\" d=\"M336,388L336,385L335,384L338,384L340,385L341,386L342,386L342,388L343,387L344,385L344,384L347,383L349,384L350,385L353,385L354,384L357,382L362,381L362,380L365,381L367,380L368,380L368,381L370,382L370,380L369,379L369,376L367,374L367,372L370,371L372,369L373,368L373,366L375,366L376,365L376,363L378,363L379,365L382,365L383,364L385,364L385,363L386,361L387,361L387,358L388,358L389,358L390,358L394,359L395,359L398,360L401,360L402,359L406,359L407,361L406,364L408,367L410,369L409,372L410,374L407,374L405,374L404,375L406,376L407,377L406,378L405,379L405,381L405,382L406,383L406,385L404,386L402,388L401,389L401,390L399,390L398,391L396,392L394,392L392,393L390,393L390,395L387,396L383,396L379,396L377,395L373,396L365,394L362,391L362,389L359,391L356,391L353,391L352,392L351,394L350,395L348,394L348,394L345,394L344,392L342,394L341,394L339,393L339,392L336,391L337,391Z\"/><text class=\"v-t meri\" x=\"403.7\" y=\"256.7\" text-anchor=\"middle\" style=\"font-size:12px\">Itämeri</text><text class=\"v-t meri\" x=\"275.8\" y=\"252.6\" text-anchor=\"middle\" style=\"font-size:11px\">Pohjanmeri</text><text class=\"v-t meri\" x=\"173.5\" y=\"170.4\" text-anchor=\"middle\" style=\"font-size:11px\">Atlantti</text></svg>","teksti":"Kartta on piirretty Natural Earth -aineistosta. Korostetut valtiot ovat jäseniä (tilanne 2026). Kahdeksan jäsentä on Itämeren rantavaltioita; Norja ja Islanti ovat mukana pohjoismaisen ja meriyhteistyön kautta. Venäjä ei ole enää jäsen."},{"tyyppi":"taulukko","otsikko":"Suomi ja lähinaapurit liittoumien verkossa (tilanne 2026)","otsikkorivi":["Valtio","EU","Euroalue","Nato","Pohjoismaiden neuvosto","Arktinen neuvosto","Itämeren valtioiden neuvosto"],"rivit":[["Suomi","kyllä","kyllä","kyllä","kyllä","kyllä","kyllä"],["Ruotsi","kyllä","ei","kyllä","kyllä","kyllä","kyllä"],["Norja","ei","ei","kyllä","kyllä","kyllä","kyllä"],["Tanska","kyllä","ei","kyllä","kyllä","kyllä","kyllä"],["Islanti","ei","ei","kyllä","kyllä","kyllä","kyllä"],["Viro","kyllä","kyllä","kyllä","ei","ei","kyllä"]]},{"tyyppi":"kappale","otsikko":"Maantieteelliset syyt yhteistyölle","sisalto":"Valtiot tekevät yhteistyötä usein siksi, että maantiede sitoo ne yhteen. Naapuruus ja yhteinen raja tarkoittavat, että ihmiset, tavarat, saasteet ja turvallisuusuhat liikkuvat valtiosta toiseen. Yhteinen meri on yhteinen ongelma ja mahdollisuus: Itämeri on matala ja lähes suljettu sisämeri, jonka vesi vaihtuu hitaasti, joten yhden rantavaltion päästöt vaikuttavat kaikkiin. Meriliikenne ja öljykuljetukset kulkevat samoja reittejä. Yhteinen luonnonalue yhdistää arktisia valtioita: ilmasto lämpenee arktisella alueella selvästi nopeammin kuin maapallolla keskimäärin, jää sulaa, uusia merireittejä avautuu ja alueen alkuperäiskansojen, kuten saamelaisten ja inuiittien, elämä muuttuu. Kauppareitit ja markkinat yhdistävät EU:n jäseniä: valtiot ovat lähellä toisiaan, ja tavarat kulkevat maanteitä, rautateitä ja meriä pitkin rajojen yli. Yhteinen historia ja kielet yhdistävät pohjoismaita: ruotsin, norjan ja tanskan puhujat ymmärtävät toisiaan, ja maiden yhteiskunnat ovat samankaltaisia. Puolustusyhteistyössä sijainnilla on suuri merkitys: Suomella on noin 1 340 kilometrin raja Venäjän kanssa, ja Itämeren alue on Natolle tärkeä meri- ja ilma-alue."},{"tyyppi":"kuva","otsikko":"Neljä tarkoitusta ja niiden maantieteelliset syyt","svg":"<svg viewBox=\"0 0 600 250\" role=\"img\" aria-label=\"Neljä yhteistyön tarkoitusta ja niiden maantieteelliset syyt\"><ellipse class=\"v-osa v1\" cx=\"300\" cy=\"125\" rx=\"78\" ry=\"34\"/><ellipse class=\"v-akseli\" cx=\"300\" cy=\"125\" rx=\"78\" ry=\"34\" fill=\"none\"/><text class=\"v-t vahva\" x=\"300\" y=\"121\" text-anchor=\"middle\" style=\"font-size:12.5px\">Miksi valtiot</text><text class=\"v-t vahva\" x=\"300\" y=\"137\" text-anchor=\"middle\" style=\"font-size:12.5px\">tekevät yhteistyötä?</text><rect class=\"v-osa\" x=\"10\" y=\"10\" width=\"190\" height=\"70\" rx=\"6\"/><rect class=\"v-akseli\" x=\"10\" y=\"10\" width=\"190\" height=\"70\" rx=\"6\" fill=\"none\"/><text class=\"v-t vahva\" x=\"105\" y=\"32\" text-anchor=\"middle\" style=\"font-size:12.5px\">Talous ja markkinat</text><text class=\"v-t pieni\" x=\"105\" y=\"52\" text-anchor=\"middle\" style=\"font-size:11px\">naapuruus, maantie- ja</text><text class=\"v-t pieni\" x=\"105\" y=\"68\" text-anchor=\"middle\" style=\"font-size:11px\">meriyhteydet, kauppareitit</text><line class=\"v-akseli\" x1=\"200\" y1=\"80\" x2=\"240\" y2=\"105\"/><rect class=\"v-osa\" x=\"400\" y=\"10\" width=\"190\" height=\"70\" rx=\"6\"/><rect class=\"v-akseli\" x=\"400\" y=\"10\" width=\"190\" height=\"70\" rx=\"6\" fill=\"none\"/><text class=\"v-t vahva\" x=\"495\" y=\"32\" text-anchor=\"middle\" style=\"font-size:12.5px\">Puolustus</text><text class=\"v-t pieni\" x=\"495\" y=\"52\" text-anchor=\"middle\" style=\"font-size:11px\">yhteiset rajat ja</text><text class=\"v-t pieni\" x=\"495\" y=\"68\" text-anchor=\"middle\" style=\"font-size:11px\">merialueet, sijainti</text><line class=\"v-akseli\" x1=\"400\" y1=\"80\" x2=\"360\" y2=\"105\"/><rect class=\"v-osa\" x=\"10\" y=\"170\" width=\"190\" height=\"70\" rx=\"6\"/><rect class=\"v-akseli\" x=\"10\" y=\"170\" width=\"190\" height=\"70\" rx=\"6\" fill=\"none\"/><text class=\"v-t vahva\" x=\"105\" y=\"192\" text-anchor=\"middle\" style=\"font-size:12.5px\">Ympäristö</text><text class=\"v-t pieni\" x=\"105\" y=\"212\" text-anchor=\"middle\" style=\"font-size:11px\">yhteinen meri tai arktinen</text><text class=\"v-t pieni\" x=\"105\" y=\"228\" text-anchor=\"middle\" style=\"font-size:11px\">alue, saasteet leviävät</text><line class=\"v-akseli\" x1=\"200\" y1=\"170\" x2=\"240\" y2=\"145\"/><rect class=\"v-osa\" x=\"400\" y=\"170\" width=\"190\" height=\"70\" rx=\"6\"/><rect class=\"v-akseli\" x=\"400\" y=\"170\" width=\"190\" height=\"70\" rx=\"6\" fill=\"none\"/><text class=\"v-t vahva\" x=\"495\" y=\"192\" text-anchor=\"middle\" style=\"font-size:12.5px\">Alueen kehittäminen</text><text class=\"v-t pieni\" x=\"495\" y=\"212\" text-anchor=\"middle\" style=\"font-size:11px\">yhteinen historia, kielet,</text><text class=\"v-t pieni\" x=\"495\" y=\"228\" text-anchor=\"middle\" style=\"font-size:11px\">ihmisten liikkuvuus</text><line class=\"v-akseli\" x1=\"400\" y1=\"170\" x2=\"360\" y2=\"145\"/></svg>","teksti":"Kaavio. Sama liittouma voi palvella useaa tarkoitusta, mutta yleensä yksi on pääasiallinen. Kirjoita syy aina niin, että se perustuu kartan tietoon."},{"tyyppi":"saanto","otsikko":"Näin merkitset jäsenvaltiot ääriviivakarttaan","askeleet":["Tarkista jäsenluettelon vuosi ja lähde. Kirjoita kartan otsikkoon liittoumien nimet ja vuosi.","Valitse jokaiselle liittoumalle oma väri tai kuvio ja tee selite ennen värittämistä.","Kun valtio kuuluu useampaan liittoumaan, käytä raitoja tai rajaa valtio toisella värillä, jotta kaikki jäsenyydet näkyvät.","Etsi pienet valtiot (esimerkiksi Luxemburg, Malta, Kypros) kartastosta ja merkitse ne nuolella, jos alue on liian pieni väritettäväksi.","Laske lopuksi kunkin liittouman merkityt valtiot ja vertaa lukua jäsenluetteloon. Kirjoita kartan alle lähde."]},{"tyyppi":"saanto","otsikko":"Näin kirjoitat maantieteellisen syyn","askeleet":["Nimeä liittouma ja sen pääasiallinen tarkoitus (talous, puolustus, ympäristö tai alueen kehittäminen).","Kerro, mitä yhteistä jäsenillä on kartalla: yhteinen meri, arktinen alue, naapuruus, yhteinen raja tai kauppareitti.","Perustele, miksi yhteinen maantieteellinen piirre tekee yhteistyöstä tarpeellista: mikä ongelma tai hyöty ylittää rajat?","Anna yksi esimerkki siitä, mitä yhteistyö käytännössä koskee (esimerkiksi päästöjen vähentäminen, meripelastus, tullit, opiskelu toisessa maassa).","Kuvaa tietona: kerro, mitä liittouma tekee ja miksi jäsenet ovat siinä, älä arvioi, onko se hyvä vai huono."]},{"tyyppi":"ansa","otsikko":"Ansa 1: EU, euroalue ja Eurooppa eivät ole sama asia","sisalto":"Eurooppa on maanosa, EU on 27 valtion unioni ja euroalue on se osa EU:ta, joka käyttää euroa. Norja ja Islanti ovat Euroopassa mutta eivät EU:ssa. Ruotsi ja Tanska ovat EU:ssa mutta eivät euroalueella. Kun väritat karttaa, tarkista jokainen valtio jäsenluettelosta äläkä päättele jäsenyyttä sijainnista."},{"tyyppi":"ansa","otsikko":"Ansa 2: jäsenyys on sidottu vuoteen","sisalto":"Liittoumat muuttuvat. Suomi liittyi Natoon 2023 ja Ruotsi 2024, ja Venäjän jäsenyys Itämeren valtioiden neuvostossa päättyi 2022. Vanhassa kartastossa tai verkkosivulla voi olla vanhentunut tilanne. Käytä aina opettajan antamaa ajantasaista jäsenluetteloa ja merkitse sen vuosi karttaan."},{"tyyppi":"ansa","otsikko":"Ansa 3: syy ei ole pelkkä sijainti kartalla","sisalto":"\"Norja kuuluu Itämeren valtioiden neuvostoon, koska se on lähellä\" ei vielä selitä mitään, eikä Norja ole edes Itämeren rantavaltio. Hyvä syy kertoo, mikä maantieteellinen piirre yhdistää jäseniä ja miksi se tekee yhteistyöstä tarpeellista: esimerkiksi Itämeren rantavaltioilla on yhteinen, hitaasti vaihtuva meri, jonka saasteet leviävät kaikkien rannoille."},{"tyyppi":"muistilappu","otsikko":"Muista nämä","kohdat":["Liittouma sitoo jäsenet yhteisiin sääntöihin; yhteistyöjärjestössä neuvotellaan ja sovitaan hankkeista.","Neljä tarkoitusta: talous ja markkinat, puolustus, ympäristö, alueen kehittäminen.","Suomi kuuluu kaikkiin kuuteen: EU (1995), euroalue (1999), Pohjoismaiden neuvosto (1955), Nato (2023), Arktinen neuvosto (1996), Itämeren valtioiden neuvosto (1992).","Maantieteelliset syyt: naapuruus ja raja, yhteinen meri, yhteinen arktinen alue, kauppareitit, yhteinen historia ja kielet.","Kartassa selite, otsikko, vuosi ja lähde. Jäsenyys tarkistetaan luettelosta, ei päätellä sijainnista.","Kuvaa liittoumia tietona, älä arvioi niiden hyvyyttä."]}],"valmis_teksti":"Osaat paikantaa keskeisten liittoumien jäsenvaltiot kartalle ja selittää, mitkä maantieteelliset tekijät yhdistävät niiden jäseniä. Tämä taito on nyt näytetty."};
+
+/* ---------- otsikko ---------- */
+const IKONIT={
+  pysakki:'<path d="M7 4h10v11H7z"/><path d="M9 15v4M15 15v4"/><path d="M4 20h16"/><path d="M9 7h6"/>',
+  jarjestys:'<path d="M4 7h6M4 12h10M4 17h4"/><path d="M17 5v14"/><path d="M14.5 16.5L17 19l2.5-2.5"/>',
+  /* allekkainkertolasku: kaksi riviä ja viiva, päällä muistinumero */
+  kerto:'<path d="M6 8h9M6 13h12M4 16.5h16"/><path d="M7.5 19.5h9"/><circle cx="18" cy="5.5" r="2"/>',
+  /* jakokulma */
+  jakokulma:'<path d="M5 8h13"/><path d="M8.5 8v10"/><path d="M8.5 18c-2.2 0-3.5-2.2-3.5-5s1.3-5 3.5-5"/><path d="M11 12h6"/>',
+  /* jakojäännös: ryhmät ja yksi yli jäävä */
+  jaannos:'<rect x="3.5" y="8" width="6" height="6" rx="1"/><rect x="11" y="8" width="6" height="6" rx="1"/><circle cx="20" cy="17.5" r="2"/>',
+  /* desimaalipilkku paikka-arvoruuduissa */
+  desimaali:'<rect x="3" y="7" width="6" height="9" rx="1"/><rect x="13" y="7" width="8" height="9" rx="1"/><path d="M10.8 15.5c.6.3.8 1.2.4 2"/>',
+  /* mitta: viivain */
+  mitta:'<rect x="2.5" y="8.5" width="19" height="7" rx="1"/><path d="M7 8.5v3M11 8.5v4.5M15 8.5v3M19 8.5v4.5"/>',
+  /* lukeminen: avoin kirja */
+  lukeminen:'<path d="M12 6.5C10 5 7 4.7 4 5.3v12c3-.6 6-.3 8 1.2 2-1.5 5-1.8 8-1.2v-12c-3-.6-6-.3-8 1.2z"/><path d="M12 6.5v12"/>',
+  /* lajituntemus: lehti */
+  kasvi:'<path d="M5 19c0-7 4.5-12 14-13 .5 8-3.5 13-10 13H5z"/><path d="M19 6c-5 2.5-8.5 6.5-10.5 12"/>',
+  /* joukkuepeli: pallo ja syöttökaari */
+  pallo:'<circle cx="8" cy="15" r="4.5"/><path d="M8 10.5c1.5-4 5-6.5 9.5-6.5"/><path d="M14.5 4h3v3"/>',
+  /* piirtimet: kynän kärki ja viiva */
+  kyna:'<path d="M4 19l2.5-6L15 4.5a2 2 0 013 3L9.5 16 4 19z"/><path d="M13.5 6.5l3.5 3.5"/>',
+  /* paikka-arvo: neljä numeropaikkaa, tuhansien paikka korostettuna */
+  paikkaarvo:'<rect x="2.5" y="8" width="4.5" height="8" rx="1"/><rect x="8" y="8" width="4.5" height="8" rx="1"/><rect x="13.5" y="8" width="4.5" height="8" rx="1"/><rect x="19" y="8" width="2.5" height="8" rx="1"/><path d="M4.75 10.5v3"/>',
+  /* allekkainlasku: kaksi lukua, viiva ja plus */
+  allekkain:'<path d="M8 7h10M8 12h10M4.5 15h15"/><path d="M4 9.5h3M5.5 8v3"/><path d="M9 18.5h9"/>',
+  /* murtoluku: ympyrä neljäsosiin, yksi väritetty */
+  murtoluku:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/><path d="M12 12h8.5A8.5 8.5 0 0012 3.5z" fill="currentColor" stroke="none"/>',
+  /* vertailu: kaksi eripituista palkkia ja suurempi-kuin-merkki */
+  vertailu:'<rect x="2.5" y="6" width="8" height="4" rx="1"/><rect x="2.5" y="14" width="4.5" height="4" rx="1"/><path d="M15 6.5l4.5 5.5-4.5 5.5"/>',
+  /* samannimisten yhteenlasku: kaksi sektoria yhdistyy */
+  murtoyhteen:'<path d="M9 12A7 7 0 019 5v7z" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="7"/><path d="M18 8v8M14 12h8"/>',
+  /* käänteisyys: kaksi vastakkaista nuolta */
+  kaanteinen:'<path d="M4 9h13"/><path d="M14.5 6L17.5 9l-3 3"/><path d="M20 15H7"/><path d="M9.5 12L6.5 15l3 3"/>',
+
+  /* --- muiden oppiaineiden ikonit --- */
+  keskustelu:'<path d="M3 5h11v7H7l-4 3z"/><path d="M10 14h11v6h-4l-3 2v-2h-4z"/>',
+  esitys:'<rect x="3" y="4" width="18" height="10" rx="1"/><path d="M12 14v3"/><path d="M8.5 21l3.5-4 3.5 4"/>',
+  kirja:'<path d="M12 6c-2-1.5-5-2-8-1.5v12C7 16 10 16.5 12 18c2-1.5 5-2 8-1.5v-12C17 4 14 4.5 12 6z"/><path d="M12 6v12"/>',
+  teksti:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+  kuuntelu:'<path d="M8 10a4 4 0 118 0c0 3-2 3.5-2 6a2 2 0 11-4 0"/><path d="M17.5 5.5a8 8 0 010 13"/><path d="M20.5 3a12 12 0 010 18"/>',
+  puhe:'<path d="M4 5h16v10H9l-5 4z"/><circle cx="9" cy="10" r="1"/><circle cx="12.5" cy="10" r="1"/><circle cx="16" cy="10" r="1"/>',
+  maapallo:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.6 2.5 14.4 0 17c-2.5-2.6-2.5-14.4 0-17z"/>',
+  nuotti:'<path d="M9 18V6l9-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="15.5" cy="16" r="2.5"/>',
+  syke:'<path d="M3 12h4l2.5-6 4 12 2.5-6h5"/>',
+  soitin:'<rect x="3.5" y="9" width="17" height="7" rx="1"/><path d="M7 9v7M10.5 9v7M14 9v7M17.5 9v7"/>',
+  sivellin:'<path d="M14.5 3.5l6 6-7 7-6-6z"/><path d="M7.5 10.5l-3 3c-1.5 1.5-1 4 0 5s3.5 1.5 5 0l3-3"/>',
+  muotoilu:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  tyokalu:'<path d="M14.5 3.5a4.5 4.5 0 00-5.8 5.8L3 15v5h5l5.7-5.7a4.5 4.5 0 005.8-5.8L17 11h-3V8z"/>',
+  neula:'<path d="M20 4L9 15"/><path d="M7 17l-3 3"/><ellipse cx="19.5" cy="4.5" rx="1.5" ry="2.5" transform="rotate(45 19.5 4.5)"/><path d="M9 15c-2 0-3 1-3 2s1 2 2 2"/>',
+  kartta:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  aikajana:'<path d="M3 12h18"/><circle cx="7" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="17" cy="12" r="2"/><path d="M7 7v2M12 15v2M17 7v2"/>',
+  puu:'<path d="M12 21v-6"/><path d="M12 15l-5-3 5-9 5 9z"/><path d="M12 15l-6-4"/><path d="M12 15l6-4"/>',
+  elain:'<ellipse cx="12" cy="16" rx="4" ry="3.5"/><circle cx="6.5" cy="11" r="2"/><circle cx="17.5" cy="11" r="2"/><circle cx="9.5" cy="6.5" r="2"/><circle cx="14.5" cy="6.5" r="2"/>',
+  turva:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  liike:'<circle cx="14" cy="5" r="2"/><path d="M13 9l-3 4 3 3 1 5"/><path d="M10 13l-4 1"/><path d="M13 9l4 2 2-1"/>',
+  tasapaino:'<path d="M12 4v16"/><path d="M5 8h14"/><path d="M5 8l-2.5 5a2.5 2.5 0 005 0z"/><path d="M19 8l-2.5 5a2.5 2.5 0 005 0z"/><path d="M8 20h8"/>',
+  vesi:'<path d="M3 8c2-2 4-2 6 0s4 2 6 0s4-2 6 0"/><path d="M3 13c2-2 4-2 6 0s4 2 6 0s4-2 6 0"/><path d="M3 18c2-2 4-2 6 0s4 2 6 0s4-2 6 0"/>',
+  ajattelu:'<path d="M9 20v-2.5C6.5 16 5 13.7 5 11a7 7 0 1114 0c0 2.7-1.5 5-4 6.5V20z"/><path d="M9.5 20h5"/><path d="M12 14c0-2 2-2 2-3.5a2 2 0 10-4 0"/>',
+  pyha:'<path d="M12 3c1.5 2.5 2.5 3.5 2.5 5a2.5 2.5 0 11-5 0c0-1.5 1-2.5 2.5-5z"/><path d="M12 11v7"/><rect x="8" y="18" width="8" height="3" rx="1"/>',
+  kadet:'<path d="M8 21v-6l-2.5-2.5a2 2 0 012.8-2.8L10 11V4a1.5 1.5 0 013 0v7"/><path d="M13 11V5.5a1.5 1.5 0 013 0V13c0 4-2 8-2 8"/>',
+  tutkimus:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M10.5 7.5v6M7.5 10.5h6"/>',
+  mittari:'<path d="M12 3a2.5 2.5 0 012.5 2.5v8a4.5 4.5 0 11-5 0v-8A2.5 2.5 0 0112 3z"/><circle cx="12" cy="17.5" r="2"/><path d="M12 8v7.5"/>',
+};
+document.getElementById("ikoni").innerHTML = IKONIT[D.ikoni] || IKONIT.pysakki;
+document.getElementById("eyebrow").textContent = D.eyebrow || "Matematiikka · 4. luokka · Luvut ja laskutoimitukset";
+document.getElementById("otsikko").textContent = D.otsikko;
+document.getElementById("kuvaus").textContent = D.kuvaus;
+document.getElementById("tags").innerHTML =
+  `<span class="tag core">${D.taso || "ydintaito"}</span><span class="tag">${D.ops.T.join(" ")} ${D.ops.S.join(" ")}</span>`
+  + (Array.isArray(D.harjoitukset) && D.harjoitukset.length
+      ? `<span class="tag">${D.harjoitukset.length} harjoitusta</span>`
+      : "");
+
+/*VIS{*/
+/* ---------- visualisoinnit: ruutulasku ja kuvat (vis.js) ----------
+   Tietopohjaiset havainnollistukset oppilaan sivulle. Kaikki funktiot ovat
+   funktiomäärittelyjä, jotta niitä voi kutsua tekstin piirrossa ennen tätä kohtaa.
+   Lohkotyypit: ruutulasku, palikat, kymppikehys, ruudukko, lukusuorakuva, murtokuva,
+   kello, koordinaatisto, pylvaat, kuva, nuotit. */
+
+function visEsc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function visNum(x){
+  var s = (Math.round(x*1e6)/1e6).toString(), neg = s[0] === "-"; if (neg) s = s.slice(1);
+  var o = s.split("."), k = o[0];
+  if (k.length > 3) k = k.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+  return (neg ? "−" : "") + k + (o[1] ? "," + o[1] : "");
+}
+function visKuva(o, sisalto){
+  return '<figure class="box vis">' + (o.otsikko ? '<h3>'+visEsc(o.otsikko)+'</h3>' : '') +
+    '<div class="vis-kuva">' + sisalto + '</div>' +
+    (o.teksti ? '<figcaption class="vis-teksti">'+o.teksti+'</figcaption>' : '') + '</figure>';
+}
+/* Vapaan SVG:n juureen lisätään luokka vis-svg (tyylit, tumma tila) ja leveys viewBoxista. */
+function visSvgLuokka(svg){
+  return svg.replace(/<svg\b([^>]*)>/, function(m, attr){
+    if (/class\s*=\s*"/.test(attr)){ if (!/vis-svg/.test(attr)) attr = attr.replace(/class\s*=\s*"/, 'class="vis-svg '); }
+    else attr = ' class="vis-svg"' + attr;
+    if (!/\swidth\s*=/.test(attr)){ var vb = attr.match(/viewBox\s*=\s*"([-\d.\s,]+)"/); if (vb){ var w = vb[1].trim().split(/[\s,]+/)[2]; if (w) attr += ' width="' + w + '"'; } }
+    return '<svg' + attr + '>';
+  });
+}
+function visHtml(o){
+  try {
+    switch(o.tyyppi){
+      case "ruutulasku": return visRuutulasku(o);
+      case "palikat": return visKuva(o, visPalikat(o));
+      case "kymppikehys": return visKuva(o, visKymppikehys(o));
+      case "ruudukko": return visKuva(o, visRuudukko(o));
+      case "lukusuorakuva": return visKuva(o, visLukusuora(o));
+      case "murtokuva": return visKuva(o, visMurto(o));
+      case "kello": return visKuva(o, visKellot(o));
+      case "koordinaatisto": return visKuva(o, visKoord(o));
+      case "pylvaat": return visKuva(o, visPylvaat(o));
+      case "kuva": return visKuva(o, visSvgLuokka(o.svg || ""));
+      case "nuotit": return visKuva(o, visNuotit(o));
+    }
+  } catch(e){ console.error("visualisointi", o, e); return ""; }
+  return "";
+}
+
+/* ===== ruutulasku: allekkainlasku ruutupaperilla, vaihe vaiheelta ===== */
+var VIS_RL = [];
+var VIS_PAIKKA = {"-3":"Tuhannesosat","-2":"Sadasosat","-1":"Kymmenesosat","0":"Ykköset","1":"Kymmenet","2":"Sadat","3":"Tuhannet","4":"Kymmenettuhannet","5":"Sadattuhannet"};
+var VIS_PAIKKA_GEN = {"-3":"tuhannesosien","-2":"sadasosien","-1":"kymmenesosien","0":"ykkösten","1":"kymmenten","2":"satojen","3":"tuhansien","4":"kymmenientuhansien","5":"satojentuhansien"};
+var VIS_LYH = {"-3":"t","-2":"s","-1":"k","0":"Y","1":"K","2":"S","3":"T","4":"KT","5":"ST"};
+
+function visLuku(s){
+  s = String(s).replace(/\s/g,"").replace("−","-");
+  var neg = s[0] === "-"; if (neg) s = s.slice(1);
+  var osat = s.split(/[,.]/), ko = osat[0] || "0", de = osat[1] || "";
+  var d = {}; // paikka -> numero
+  for (var i = 0; i < ko.length; i++) d[ko.length-1-i] = +ko[i];
+  for (var j = 0; j < de.length; j++) d[-(j+1)] = +de[j];
+  return {d: d, max: ko.length-1, min: -de.length, des: de.length, arvo: parseFloat((neg?"-":"")+ko+"."+(de||"0")), teksti: s};
+}
+function visJasenna(lasku){
+  var s = String(lasku).replace(/\*/g,"×").replace(/·/g,"×").replace(/÷/g,":").replace(/−/g,"-");
+  var op = /×/.test(s) ? "×" : /:/.test(s) ? ":" : /\+/.test(s) ? "+" : "-";
+  var osat = s.split(op === "-" ? /-(?=\s*\d)/ : op).map(function(x){ return x.trim(); }).filter(Boolean);
+  return {op: op, luvut: osat};
+}
+/* Tila: rivit[r] = {p -> {ch, cl}}, viivat: rivin alla viiva, merkki: rivin vasen merkki */
+function visRL(o){
+  var j = visJasenna(o.lasku);
+  if (j.op === "+") return visRLplus(j.luvut);
+  if (j.op === "-") return visRLmiinus(j.luvut);
+  if (j.op === "×") return visRLkerto(j.luvut);
+  return visRLjako(j.luvut, o);
+}
+function visUusi(){ return {rivit: [], vaiheet: [], viivat: {}, merkit: {}, otsake: true, pilkku: 0}; }
+function visKirj(v, r, p, ch, cl){ return {r: r, p: p, ch: String(ch), cl: cl || ""}; }
+
+function visRLplus(luvut){
+  var L = luvut.map(visLuku), T = visUusi();
+  var maxP = Math.max.apply(null, L.map(function(x){return x.max;})), minP = Math.min.apply(null, L.map(function(x){return x.min;}));
+  T.pilkku = -minP; var rM = 0, r0 = 1; // rivi 0 muistinumerot
+  var alku = [];
+  L.forEach(function(x, i){ for (var p = x.max; p >= x.min; p--) alku.push(visKirj(T, r0+i, p, x.d[p])); });
+  // nollat desimaaliosan täytteeksi
+  L.forEach(function(x, i){ for (var p = x.min-1; p >= minP; p--) alku.push(visKirj(T, r0+i, p, 0, "taytto")); });
+  var rS = r0 + L.length; T.viivat[rS-1] = true; T.merkit[rS-1] = "+";
+  T.vaiheet.push({kirj: alku, teksti: "Kirjoita luvut allekkain niin, että ykköset ovat ykkösten alla" + (minP < 0 ? " ja pilkku pilkun alla. Tyhjät desimaalipaikat voi täyttää nollilla." : ".") + " Vedä viiva. Aloita oikealta."});
+  var muisti = 0;
+  for (var p = minP; p <= maxP || muisti; p++){
+    var nums = L.map(function(x){ return x.d[p] || 0; }), s = nums.reduce(function(a,b){return a+b;},0) + muisti;
+    var lauseke = nums.join(" + ") + (muisti ? " + " + muisti : "");
+    var kirj = [], nimi = VIS_PAIKKA[p] || "Seuraava sarake", t;
+    if (p > maxP){ kirj.push(visKirj(T, rS, p, muisti)); t = "Muistinumero " + muisti + " kirjoitetaan sellaisenaan viivan alle " + (VIS_PAIKKA_GEN[p]||"") + " kohdalle."; muisti = 0; }
+    else {
+      kirj.push(visKirj(T, rS, p, s % 10));
+      t = nimi + ": " + lauseke + " = " + s + ". ";
+      if (s >= 10){ kirj.push(visKirj(T, rM, p+1, Math.floor(s/10), "muisti")); t += "Kirjoita " + (s%10) + " ja muistinumero " + Math.floor(s/10) + " " + (VIS_PAIKKA_GEN[p+1]||"seuraavan sarakkeen") + " päälle."; }
+      else t += "Kirjoita " + s + ".";
+      muisti = Math.floor(s/10);
+    }
+    T.vaiheet.push({kirj: kirj, teksti: t});
+  }
+  T.vaiheet.push({kirj: [], teksti: "Valmis: " + L.map(function(x){return visNum(x.arvo);}).join(" + ") + " = " + visNum(L.reduce(function(a,x){return a+x.arvo;},0)) + ".", loppu: true});
+  T.rivejä = rS + 1; return T;
+}
+
+function visRLmiinus(luvut){
+  var A = visLuku(luvut[0]), B = visLuku(luvut[1]), T = visUusi();
+  var minP = Math.min(A.min, B.min), maxP = Math.max(A.max, B.max);
+  T.pilkku = -minP; var rL = 0, rA = 1, rB = 2, rE = 3;
+  var alku = [];
+  for (var p = A.max; p >= minP; p--) alku.push(visKirj(T, rA, p, A.d[p] != null ? A.d[p] : 0, A.d[p] != null ? "" : "taytto"));
+  for (var q = B.max; q >= minP; q--) alku.push(visKirj(T, rB, q, B.d[q] != null ? B.d[q] : 0, B.d[q] != null ? "" : "taytto"));
+  T.viivat[rB] = true; T.merkit[rB] = "−";
+  T.vaiheet.push({kirj: alku, teksti: "Kirjoita vähenevä ylös ja vähentäjä sen alle, ykköset ykkösten alle" + (minP < 0 ? " ja pilkku pilkun alle" : "") + ". Vedä viiva. Aloita oikealta."});
+  var cur = {}; for (var k = minP; k <= A.max; k++) cur[k] = A.d[k] || 0;
+  for (var p2 = minP; p2 <= A.max; p2++){
+    var b = B.d[p2] || 0, kirj = [], nimi = VIS_PAIKKA[p2] || "Sarake", t = "";
+    if (cur[p2] < b){
+      var q2 = p2 + 1; while (q2 <= A.max && cur[q2] === 0) q2++;
+      t = nimi + ": " + cur[p2] + " − " + b + " ei onnistu. ";
+      kirj.push(visKirj(T, rA, q2, "", "yli")); cur[q2] -= 1; kirj.push(visKirj(T, rL, q2, cur[q2], "laina"));
+      t += "Lainaa yksi " + ({1:"kymmenen",2:"sata",3:"tuhat",0:"ykkönen","-1":"kymmenesosa"}[q2] || "") + ": " + (VIS_PAIKKA[q2]||"").toLowerCase() + " " + (cur[q2]+1) + " → " + cur[q2] + ". ";
+      for (var m = q2 - 1; m > p2; m--){ kirj.push(visKirj(T, rA, m, "", "yli")); cur[m] = 9; kirj.push(visKirj(T, rL, m, 9, "laina")); }
+      if (q2 - 1 > p2) t += "Välissä olevat nollat muuttuvat ensin kymmeneksi ja niistä lainataan edelleen, joten niiden tilalle tulee 9. ";
+      kirj.push(visKirj(T, rA, p2, "", "yli")); cur[p2] += 10; kirj.push(visKirj(T, rL, p2, cur[p2], "laina"));
+      t += nimi + " on nyt " + cur[p2] + ": " + cur[p2] + " − " + b + " = " + (cur[p2]-b) + ".";
+    } else {
+      t = nimi + ": " + cur[p2] + " − " + b + " = " + (cur[p2]-b) + ".";
+    }
+    var tulos = cur[p2] - b;
+    var etu = (p2 > 0 && p2 === A.max && tulos === 0);
+    if (!etu) kirj.push(visKirj(T, rE, p2, tulos));
+    else t += " Nollaa ei kirjoiteta luvun alkuun.";
+    T.vaiheet.push({kirj: kirj, teksti: t});
+  }
+  T.vaiheet.push({kirj: [], teksti: "Valmis: " + visNum(A.arvo) + " − " + visNum(B.arvo) + " = " + visNum(A.arvo - B.arvo) + ". Tarkista: erotus + vähentäjä = vähenevä.", loppu: true});
+  T.rivejä = rE + 1; return T;
+}
+
+function visRLkerto(luvut){
+  var A = visLuku(luvut[0]), B = visLuku(luvut[1]), T = visUusi();
+  var des = A.des + B.des; // tuloksen desimaalit
+  var a = A.teksti.replace(",","").replace(/^0+(?=\d)/,""), bb = B.teksti.replace(",","").replace(/^0+(?=\d)/,"");
+  var aD = a.split("").reverse().map(Number), bD = bb.split("").reverse().map(Number);
+  var K = []; bD.forEach(function(d, k){ if (d !== 0) K.push(k); });
+  if (!K.length) K = [0];
+  var n = K.length;
+  // rivit: muistirivit (ylin = viimeinen osatulo), a, b, [summan muistit], osatulot, [viiva, tulos]
+  var rMu = function(j){ return n - 1 - j; }, rA = n, rB = n + 1, rSM = n + 2, rP = function(j){ return n + 3 + j; };
+  var rT = n > 1 ? n + 3 + n : rP(0);
+  T.pilkkuRivit = {}; T.pilkkuRivit[rA] = A.des; T.pilkkuRivit[rB] = B.des;
+  var alku = [];
+  // näytetään luvut sellaisinaan (myös etunolla, esim. 0,3); laskenta käyttää lukuja ilman etunollia
+  A.teksti.replace(",","").split("").reverse().forEach(function(d, i){ alku.push(visKirj(T, rA, i, d)); });
+  B.teksti.replace(",","").split("").reverse().forEach(function(d, i){ alku.push(visKirj(T, rB, i, d)); });
+  T.viivat[rB] = true; T.merkit[rB] = "×";
+  T.vaiheet.push({kirj: alku, teksti: "Kirjoita kerrottava ylös ja kertoja sen alle, oikeat reunat kohdakkain" + (des ? ". Pilkkuja ei tarvitse asettaa kohdakkain: kerro kuin kokonaislukuja ja lisää pilkku lopuksi." : ".") + " Vedä viiva."});
+  var PAIKAT = {0: "ykkösillä", 1: "kymmenillä", 2: "sadoilla", 3: "tuhansilla"};
+  var SARAKE = {1: "kymmenten", 2: "satojen", 3: "tuhansien"};
+  var osat = [];
+  K.forEach(function(k, j){
+    var m = bD[k], muisti = 0;
+    if (k > 0){
+      var esi = [];
+      if (j > 0) for (var i0 = 0; i0 <= aD.length; i0++) esi.push({r: rMu(j-1), p: i0, ch: null, cl: "vanha"});
+      for (var z = 0; z < k; z++) esi.push(visKirj(T, rP(j), z, 0, "nolla"));
+      T.vaiheet.push({kirj: esi, teksti: (j > 0 ? "Edellisen rivin muistinumerot on käytetty, yliviivaa ne. " : "") +
+        "Nyt kerrotaan " + (PAIKAT[k] || "seuraavalla numerolla") + ": " + m + " tarkoittaa " + visNum(m*Math.pow(10,k)) + ". " +
+        "Siksi rivi alkaa " + (SARAKE[k] || "seuraavasta") + " sarakkeesta, ja tyhjille paikoille oikealle kirjoitetaan " + (k === 1 ? "nolla." : "nollat.")});
+    }
+    for (var i = 0; i < aD.length; i++){
+      var tulo = m * aD[i] + muisti, kirj = [], viim = (i === aD.length - 1);
+      var t = m + " × " + aD[i] + " = " + (m*aD[i]) + (muisti ? ", ja muistinumero " + muisti + ": " + (m*aD[i]) + " + " + muisti + " = " + tulo : "") + ". ";
+      kirj.push(visKirj(T, rP(j), i + k, tulo % 10));
+      if (viim){
+        if (tulo >= 10) kirj.push(visKirj(T, rP(j), i + k + 1, Math.floor(tulo/10)));
+        t += "Kerrottavan numerot on käyty läpi, joten kirjoita " + tulo + " kokonaan.";
+        muisti = 0;
+      } else {
+        if (tulo >= 10){ kirj.push(visKirj(T, rMu(j), i + 1, Math.floor(tulo/10), "muisti")); t += "Kirjoita " + (tulo%10) + " ja muistinumero " + Math.floor(tulo/10) + " seuraavan numeron päälle."; }
+        else t += "Kirjoita " + tulo + ".";
+        muisti = Math.floor(tulo/10);
+      }
+      T.vaiheet.push({kirj: kirj, teksti: (n > 1 ? (j+1) + ". rivi: " : "") + t});
+    }
+    osat.push(parseInt(a,10) * m * Math.pow(10,k));
+  });
+  var tulos = parseInt(a,10) * parseInt(bb,10);
+  if (n > 1){
+    T.viivat[rP(n-1)] = true; T.merkit[rP(n-1)] = "+";
+    var ts = String(tulos).split("").reverse().map(Number), mu = 0;
+    var osaD = osat.map(function(x){ return String(x).split("").reverse().map(Number); });
+    T.vaiheet.push({kirj: [], teksti: "Laske välitulokset yhteen allekkain: " + osat.join(" + ") + ". Aloita ykkösistä."});
+    for (var p = 0; p < ts.length; p++){
+      var nums = osaD.map(function(d){ return d[p] || 0; }), s2 = nums.reduce(function(x,y){return x+y;},0) + mu, kirj2 = [];
+      var t2 = (VIS_PAIKKA[p]||"Sarake") + ": " + nums.join(" + ") + (mu ? " + " + mu : "") + " = " + s2 + ". ";
+      kirj2.push(visKirj(T, rT, p, s2 % 10));
+      if (s2 >= 10){ kirj2.push(visKirj(T, rSM, p+1, Math.floor(s2/10), "muisti")); t2 += "Kirjoita " + (s2%10) + " ja muistinumero " + Math.floor(s2/10) + " seuraavan sarakkeen päälle."; }
+      else t2 += "Kirjoita " + s2 + ".";
+      mu = Math.floor(s2/10);
+      T.vaiheet.push({kirj: kirj2, teksti: t2});
+    }
+  }
+  T.pilkkuRivit[rT] = des;
+  T.rivejä = rT + 1;
+  var loppu = "Valmis: " + visNum(A.arvo) + " × " + visNum(B.arvo) + " = " + visNum(Math.round(A.arvo*B.arvo*1e6)/1e6) + ".";
+  if (des) loppu = "Tuloon tulee yhtä monta desimaalia kuin tekijöissä yhteensä: " + A.des + " + " + B.des + " = " + des + ". Pilkun oikealle puolelle tulee " + des + (des === 1 ? " numero. " : " numeroa. ") + loppu;
+  if (n > 1) loppu += " Tarkista arviolla, että vastaus on oikeaa suuruusluokkaa.";
+  // jos tulossa on vähemmän numeroita kuin desimaaleja, eteen tarvitaan nollat (0,3 × 0,2 = 0,06)
+  var tulosPit = String(tulos).length, nollat = [];
+  for (var zp = tulosPit; zp <= des; zp++) nollat.push(visKirj(T, rT, zp, 0, "nolla"));
+  if (nollat.length) loppu = "Tulossa on vähemmän numeroita kuin desimaaleja, joten eteen kirjoitetaan nollia. " + loppu;
+  T.vaiheet.push({kirj: nollat, teksti: loppu, loppu: true, pilkut: true});
+  T.otsake = !des;
+  return T;
+}
+
+function visRLjako(luvut, o){
+  // Jakokulma: jakaja vasemmalla, osamäärä kulman päällä. Jaettavassa voi olla desimaaleja,
+  // ja o.desimaalit = n jatkaa laskua lisäämällä jaettavan perään nollia, kunnes osamäärässä on n desimaalia
+  // (tai jako menee tasan). Sarake p = jaettavan numeron järjestysnumero vasemmalta.
+  o = o || {};
+  var jt = String(luvut[0]).replace(/\s/g,""), jakaja = parseInt(String(luvut[1]).replace(/\s/g,""),10);
+  var osat = jt.split(/[,.]/), ko = osat[0], de = osat[1] || "";
+  var c = ko.length, D = (ko + de).split("").map(Number), alkuL = D.length;
+  var tavoite = o.desimaalit != null ? +o.desimaalit : 0, laske = tavoite ? tavoite + 1 : 0; // yksi ylimääräinen pyöristystä varten
+  var T = visUusi(); T.otsake = false;
+  var alku = D.map(function(d, i){ return {r: 1, p: i, ch: String(d), cl: ""}; });
+  T.vaiheet.push({kirj: alku, teksti: "Kirjoita jaettava " + visNum(parseFloat(ko + "." + (de||"0"))) + " kulman sisään ja jakaja " + jakaja +
+    " kulman vasemmalle puolelle. Osamäärä kirjoitetaan kulman päälle, kunkin numeron sen jaettavan numeron kohdalle, jota juuri jaetaan. Aloita vasemmalta, suurimmasta paikasta." +
+    (de ? " Pilkku kirjoitetaan osamäärään samaan kohtaan kuin jaettavassa." : "")});
+  var jaannos = 0, r = 1, aloitettu = false, q0 = [], lisatty = 0, i = 0;
+  while (true){
+    if (i >= D.length){
+      if (jaannos === 0 || (D.length - c) >= Math.max(laske, de.length) ) break;
+      // lisää nolla jaettavan perään
+      D.push(0); lisatty++;
+      var lk = [{r: 1, p: i, ch: "0", cl: "nolla"}];
+      if (r > 1) lk.push({r: r, p: i, ch: "0", cl: "pudotus"});
+      T.vaiheet.push({kirj: lk, teksti: "Jako ei mennyt vielä tasan. " + (D.length - 1 === c && !de ? "Lisää jaettavaan pilkku ja sen perään nolla" : "Lisää jaettavan perään nolla") +
+        " (luvun arvo ei muutu) ja pudota se alas. Nyt jaettavana on " + (jaannos*10) + "."});
+      i = D.length - 1;
+      var luku0 = jaannos * 10, qx = Math.floor(luku0 / jakaja);
+      i = D.length - 1; // käsitellään tämä numero alla
+    }
+    var luku = jaannos * 10 + D[i], q = Math.floor(luku / jakaja);
+    if (!aloitettu && q === 0 && i < c - 1){
+      jaannos = luku;
+      T.vaiheet.push({kirj: [{r: 1, p: i, ch: String(D[i]), cl: ""}], teksti: luku + " ei riitä, koska " + jakaja + " ei mene siihen kertaakaan. Otetaan mukaan seuraava numero."});
+      i++; continue;
+    }
+    var kirj = [{r: 0, p: i, ch: String(q), cl: "osam"}], t;
+    q0[i] = q;
+    if (q === 0){
+      t = "Montako kertaa " + jakaja + " menee lukuun " + luku + "? Ei kertaakaan. Kirjoita 0 kulman päälle" + (i === c - 1 && !aloitettu ? " ykkösten kohdalle." : ".");
+      T.vaiheet.push({kirj: kirj, teksti: t});
+      jaannos = luku; aloitettu = true;
+      if (i + 1 < D.length){
+        if (r > 1){ T.vaiheet.push({kirj: [{r: r, p: i + 1, ch: String(D[i+1]), cl: "pudotus"}], teksti: "Pudota seuraava numero " + D[i+1] + " alas. Nyt jaettavana on " + (luku*10 + D[i+1]) + "."}); }
+      }
+      i++; continue;
+    }
+    var tulo = q * jakaja, erotus = luku - tulo, ts = String(tulo), es = String(erotus);
+    t = "Montako kertaa " + jakaja + " menee lukuun " + luku + "? " + q + " kertaa. Kirjoita " + q + " kulman päälle. " +
+      q + " × " + jakaja + " = " + tulo + ". Kirjoita se alle ja vähennä: " + luku + " − " + tulo + " = " + erotus + ".";
+    var rT = r + 1;
+    for (var a2 = 0; a2 < ts.length; a2++) kirj.push({r: rT, p: i - ts.length + 1 + a2, ch: ts[a2], cl: "tulo"});
+    T.viivat[rT] = true;
+    for (var b2 = 0; b2 < es.length; b2++) kirj.push({r: rT + 1, p: i - es.length + 1 + b2, ch: es[b2], cl: "erotus"});
+    T.vaiheet.push({kirj: kirj, teksti: t});
+    aloitettu = true; jaannos = erotus; r = rT + 1;
+    if (i + 1 < D.length){
+      T.vaiheet.push({kirj: [{r: r, p: i + 1, ch: String(D[i+1]), cl: "pudotus"}], teksti: "Pudota seuraava numero " + D[i+1] + " alas jäännöksen viereen. Nyt jaettavana on " + (erotus*10 + D[i+1]) + "."});
+    }
+    i++;
+  }
+  var dess = D.length - c;
+  T.jako = {L: D.length, jakaja: String(jakaja), pilkku: dess > 0 ? c - 1 : null};
+  var arvo = parseFloat(ko + "." + (de||"0")), osam = 0;
+  for (var k = 0; k < D.length; k++) osam = osam*10 + (q0[k] || 0);
+  osam = osam / Math.pow(10, dess);
+  var jj = Math.round((arvo - osam*jakaja)*1e6)/1e6;
+  var loppu = "Valmis: " + visNum(arvo) + " : " + jakaja + " = " + visNum(osam);
+  if (jj > 1e-9 && !dess) loppu += ", ja jakojäännös on " + visNum(jj) + ". Tarkista: " + visNum(osam) + " × " + jakaja + " + " + visNum(jj) + " = " + visNum(arvo) + ".";
+  else if (jj > 1e-9 && tavoite && dess > tavoite){
+    var pyor = Math.round(osam * Math.pow(10, tavoite)) / Math.pow(10, tavoite);
+    loppu = "Jako ei mene tasan. Laskettiin yksi desimaali enemmän kuin tarvitaan (" + visNum(osam) + ") ja pyöristettiin " +
+      (tavoite === 1 ? "yhden desimaalin" : tavoite + " desimaalin") + " tarkkuuteen: " + visNum(arvo) + " : " + jakaja + " ≈ " + visNum(pyor) + ".";
+  }
+  else if (jj > 1e-9) loppu = "Lasku pysäytetään " + dess + " desimaaliin. " + loppu.replace(" = ", " ≈ ") + ".";
+  else loppu += ". Tarkista kertomalla: " + visNum(osam) + " × " + jakaja + " = " + visNum(arvo) + ".";
+  T.vaiheet.push({kirj: [], teksti: loppu, loppu: true});
+  T.rivejä = r + 2; return T;
+}
+
+function visRuutulasku(o){
+  var id = VIS_RL.length, T = visRL(o);
+  VIS_RL.push({o: o, T: T, vaihe: o.valmis ? T.vaiheet.length - 1 : 0});
+  var nappi = o.valmis ? "" :
+    '<div class="rl-ohjaus"><button type="button" class="btn ghost" data-rl="'+id+'" data-suunta="-1">← Edellinen</button>' +
+    '<span class="rl-laskuri" id="rlLask'+id+'"></span>' +
+    '<button type="button" class="btn" data-rl="'+id+'" data-suunta="1">Seuraava vaihe →</button>' +
+    '<button type="button" class="btn ghost" data-rl="'+id+'" data-suunta="kaikki">Näytä koko lasku</button></div>';
+  return '<figure class="box vis rl">' + (o.otsikko ? '<h3>'+visEsc(o.otsikko)+'</h3>' : '') +
+    (o.ohje ? '<p class="ohje">'+o.ohje+'</p>' : '') +
+    '<div class="rl-paperi" id="rlPaperi'+id+'"></div>' +
+    '<p class="rl-selite" id="rlSel'+id+'" aria-live="polite"></p>' + nappi +
+    (o.teksti ? '<figcaption class="vis-teksti">'+o.teksti+'</figcaption>' : '') + '</figure>';
+}
+function visRLtila(T, vaihe){
+  var cells = {};
+  for (var s = 0; s <= vaihe; s++){
+    T.vaiheet[s].kirj.forEach(function(w){
+      var key = w.r + "|" + w.p;
+      if (w.ch === null){ if (cells[key]) cells[key].cl = (cells[key].cl + " " + w.cl).trim(); return; }
+      if (w.ch === "" ){ if (cells[key]) cells[key].cl = (cells[key].cl.replace(/\bnyt\b/,"") + " " + w.cl).trim(); return; }
+      cells[key] = {ch: w.ch, cl: w.cl};
+    });
+  }
+  var nyt = {}; T.vaiheet[vaihe].kirj.forEach(function(w){ nyt[w.r + "|" + w.p] = true; });
+  return {cells: cells, nyt: nyt};
+}
+function visRLpiirra(id){
+  var R = VIS_RL[id], T = R.T, tila = visRLtila(T, R.vaihe), html = "";
+  if (T.jako){
+    var L = T.jako.L, jw = T.jako.jakaja.length, cols = jw + L;
+    html += '<div class="rl-ruudut" style="grid-template-columns:repeat('+cols+',var(--rl))">';
+    for (var r = 0; r < T.rivejä; r++){
+      // viivan ulottuvuus: vähennettävän tulon ja sen alle tulevan erotuksen sarakkeet
+      var vA = 99, vL = -1;
+      if (T.viivat[r]) for (var q = 0; q < L; q++){
+        var kk = tila.cells[r+"|"+q], ke = tila.cells[(r+1)+"|"+q];
+        if (kk || (ke && ke.cl.indexOf("pudotus") < 0)){ vA = Math.min(vA, q); vL = Math.max(vL, q); }
+      }
+      for (var c = 0; c < cols; c++){
+        var cl = "rl-r", ch = "";
+        if (r === 1 && c < jw){ ch = T.jako.jakaja[c]; cl += " jakaja"; if (c === jw - 1) cl += " kulma-v"; }
+        var p = c - jw;
+        if (p >= 0){
+          var k = tila.cells[r+"|"+p];
+          if (k){ ch = k.ch; cl += " " + k.cl; if (tila.nyt[r+"|"+p]) cl += " nyt"; }
+          if (r === 1) cl += " kulma-y";
+          if (T.viivat[r] && p >= vA && p <= vL) cl += " viiva";
+          if (T.jako.pilkku != null && p === T.jako.pilkku && (r === 1 || (r === 0 && k))) cl += " pilkku";
+        }
+        html += '<span class="'+cl+'">'+visEsc(ch)+'</span>';
+      }
+    }
+    html += '</div>';
+  } else {
+    var ps = []; Object.keys(tila.cells).forEach(function(k){ ps.push(+k.split("|")[1]); });
+    T.vaiheet[T.vaiheet.length-1] && T.vaiheet.forEach(function(v){ v.kirj.forEach(function(w){ ps.push(w.p); }); });
+    var maxP = Math.max.apply(null, ps.concat([0])), minP = Math.min.apply(null, ps.concat([0]));
+    var cols = maxP - minP + 2; // +1 merkkisarake
+    html += '<div class="rl-ruudut" style="grid-template-columns:repeat('+cols+',var(--rl))">';
+    if (T.otsake && minP === 0){
+      html += '<span class="rl-r ots"></span>';
+      for (var p0 = maxP; p0 >= minP; p0--) html += '<span class="rl-r ots pv'+((p0%3+3)%3)+'">'+(VIS_LYH[p0]||"")+'</span>';
+    }
+    var kaytetyt = {}; T.vaiheet.forEach(function(v){ v.kirj.forEach(function(w){ if (w.ch !== null) kaytetyt[w.r] = true; }); });
+    for (var r2 = 0; r2 < T.rivejä; r2++){
+      if (!kaytetyt[r2]) continue;
+      var merkki = T.merkit[r2] || "";
+      html += '<span class="rl-r merkki'+(T.viivat[r2] ? " viiva" : "")+'">'+merkki+'</span>';
+      for (var p1 = maxP; p1 >= minP; p1--){
+        var key = r2+"|"+p1, k2 = tila.cells[key], cl2 = "rl-r pv"+((p1%3+3)%3);
+        if (T.viivat[r2]) cl2 += " viiva";
+        var ch2 = "";
+        if (k2){ ch2 = k2.ch; cl2 += " " + k2.cl; if (tila.nyt[key]) cl2 += " nyt"; }
+        // pilkku: yhteen- ja vähennyslaskussa kaikilla luku-riveillä, kertolaskussa rivikohtaisesti
+        var pk = T.pilkkuRivit ? T.pilkkuRivit[r2] : T.pilkku;
+        var nayta = T.pilkkuRivit ? (T.pilkkuRivit[r2] && (r2 !== T.rivejä-1 || T.vaiheet[R.vaihe].pilkut)) : (pk && k2 && !/muisti|laina/.test(k2.cl));
+        if (nayta && p1 === (T.pilkkuRivit ? pk : 0) && k2) cl2 += " pilkku";
+        html += '<span class="'+cl2+'">'+visEsc(ch2)+'</span>';
+      }
+    }
+    html += '</div>';
+  }
+  document.getElementById("rlPaperi"+id).innerHTML = html;
+  var sel = document.getElementById("rlSel"+id);
+  if (sel) sel.textContent = T.vaiheet[R.vaihe].teksti;
+  var lask = document.getElementById("rlLask"+id);
+  if (lask) lask.textContent = "Vaihe " + (R.vaihe+1) + " / " + T.vaiheet.length;
+  document.querySelectorAll('[data-rl="'+id+'"]').forEach(function(b){
+    if (b.dataset.suunta === "-1") b.disabled = R.vaihe === 0;
+    if (b.dataset.suunta === "1") b.disabled = R.vaihe === T.vaiheet.length - 1;
+  });
+}
+function visPiirraUudet(){
+  VIS_RL.forEach(function(R, id){ if (!R.piirretty && document.getElementById("rlPaperi"+id)){ R.piirretty = true; visRLpiirra(id); } });
+}
+function visInit(){
+  visPiirraUudet();
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-rl]"); if (!b) return;
+    var id = +b.dataset.rl, R = VIS_RL[id], n = R.T.vaiheet.length;
+    R.vaihe = b.dataset.suunta === "kaikki" ? n - 1 : Math.max(0, Math.min(n - 1, R.vaihe + (+b.dataset.suunta)));
+    visRLpiirra(id);
+  });
+  window.addEventListener("beforeprint", function(){ VIS_RL.forEach(function(R, id){ if (!document.getElementById("rlPaperi"+id)) return; R.vaihe = R.T.vaiheet.length - 1; visRLpiirra(id); }); });
+}
+
+/* ===== staattiset kuvat (SVG) ===== */
+function visSvg(w, h, sis, nimi){ return '<svg class="vis-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" role="img" aria-label="'+visEsc(nimi||"kuva")+'">'+sis+'</svg>'; }
+function visT(x, y, s, cl, anchor){ return '<text x="'+x+'" y="'+y+'" class="'+(cl||"v-t")+'" text-anchor="'+(anchor||"middle")+'">'+visEsc(s)+'</text>'; }
+
+function visPalikat(o){
+  var s = o.sadat, k = o.kymmenet, y = o.ykkoset;
+  if (o.luku != null){ var n = +o.luku; s = Math.floor(n/100); k = Math.floor(n/10)%10; y = n%10; if (n >= 1000) s = Math.floor(n/100); }
+  s = s||0; k = k||0; y = y||0;
+  var u = 13, g = "", x = 6, korkeus = 10*u + 34;
+  for (var i = 0; i < s; i++){
+    g += '<g class="v-sata">';
+    for (var a = 0; a < 10; a++) for (var b = 0; b < 10; b++) g += '<rect x="'+(x+a*u)+'" y="'+(6+b*u)+'" width="'+u+'" height="'+u+'"/>';
+    g += '</g>'; x += 10*u + 10;
+  }
+  if (s) x += 6;
+  for (var j = 0; j < k; j++){
+    g += '<g class="v-kymppi">';
+    for (var c = 0; c < 10; c++) g += '<rect x="'+x+'" y="'+(6+c*u)+'" width="'+u+'" height="'+u+'"/>';
+    g += '</g>'; x += u + 6;
+  }
+  if (k) x += 8;
+  for (var m = 0; m < y; m++){ var rx = x + (m%5)*(u+4), ry = 6 + 10*u - u - Math.floor(m/5)*(u+4); g += '<rect class="v-ykkonen" x="'+rx+'" y="'+ry+'" width="'+u+'" height="'+u+'"/>'; }
+  if (y) x += 5*(u+4);
+  var ala = 10*u + 26;
+  var tekstit = [];
+  if (s) tekstit.push(s + (s === 1 ? " sata" : " sataa"));
+  if (k) tekstit.push(k + (k === 1 ? " kymppi" : " kymppiä"));
+  if (y) tekstit.push(y + (y === 1 ? " ykkönen" : " ykköstä"));
+  g += visT(6, ala, tekstit.join(" · "), "v-t pieni", "start");
+  return visSvg(Math.max(x, 200), korkeus, g, (o.luku != null ? o.luku : "") + " palikoina");
+}
+
+function visKymppikehys(o){
+  var k = o.kehykset || [o.maara || 0], pois = o.pois || [], g = "", u = 26, x = 4;
+  k.forEach(function(n, i){
+    g += '<rect class="v-kehys" x="'+x+'" y="4" width="'+(5*u)+'" height="'+(2*u)+'" rx="3"/>';
+    for (var c = 0; c < 10; c++){
+      var cx = x + (c%5)*u + u/2, cy = 4 + Math.floor(c/5)*u + u/2;
+      g += '<line class="v-apu" x1="'+(x+(c%5)*u)+'" y1="4" x2="'+(x+(c%5)*u)+'" y2="'+(4+2*u)+'"/>';
+      if (c < n){
+        var poistettu = pois[i] && c >= n - pois[i];
+        g += '<circle class="'+(poistettu ? "v-piste pois" : "v-piste")+'" cx="'+cx+'" cy="'+cy+'" r="9"/>';
+        if (poistettu) g += '<path class="v-rasti" d="M'+(cx-8)+' '+(cy-8)+'L'+(cx+8)+' '+(cy+8)+'M'+(cx+8)+' '+(cy-8)+'L'+(cx-8)+' '+(cy+8)+'"/>';
+      } else g += '<circle class="v-tyhja" cx="'+cx+'" cy="'+cy+'" r="9"/>';
+    }
+    g += '<line class="v-apu" x1="'+x+'" y1="'+(4+u)+'" x2="'+(x+5*u)+'" y2="'+(4+u)+'"/>';
+    x += 5*u + 16;
+  });
+  return visSvg(x, 2*u + 10, g, "kymppikehys");
+}
+
+function visRuudukko(o){
+  var R = o.rivit || 10, S = o.sarakkeet || 10, u = o.koko || (S > 12 ? 16 : 22), g = "";
+  var alueet = o.alueet || [{maara: o.varitetty || 0, vari: 1}];
+  var vari = []; var kohta = 0;
+  alueet.forEach(function(a){ for (var i = 0; i < a.maara; i++) vari[kohta++] = a.vari || 1; });
+  for (var r = 0; r < R; r++) for (var c = 0; c < S; c++){
+    var i2 = o.sarakkeittain ? c*R + r : r*S + c;
+    g += '<rect class="v-ruutu'+(vari[i2] ? " v"+vari[i2] : "")+'" x="'+(2+c*u)+'" y="'+(2+r*u)+'" width="'+u+'" height="'+u+'"/>';
+  }
+  if (o.rivinimet !== false && o.nimet){ /* varalla */ }
+  return visSvg(S*u + 4, R*u + 4, g, (o.varitetty||"") + " ruutua " + (R*S) + " ruudusta");
+}
+
+function visLukusuora(o){
+  var a = +o.alku, b = +o.loppu, st = +(o.askel || 1), W = 640, x0 = 30, x1 = W - 30;
+  var X = function(v){ return x0 + (v - a) / (b - a) * (x1 - x0); };
+  var g = '<line class="v-akseli" x1="'+(x0-14)+'" y1="70" x2="'+(x1+14)+'" y2="70"/><path class="v-nuoli" d="M'+(x1+14)+' 70l-8 -5v10z"/>';
+  var n = Math.round((b - a) / st), nimiVali = o.nimivali || (n <= 20 ? 1 : n <= 50 ? 5 : 10);
+  for (var i = 0; i <= n; i++){
+    var v = a + i*st, x = X(v), iso = i % nimiVali === 0;
+    g += '<line class="v-tikki" x1="'+x+'" y1="'+(iso?62:65)+'" x2="'+x+'" y2="'+(iso?78:75)+'"/>';
+    if (iso && o.nimet !== false) g += visT(x, 96, (o.nimimuoto === "murto" && o.nimittaja) ? "" : visNum(v));
+  }
+  (o.hypyt || []).forEach(function(h, j){
+    var xa = X(+h.alku), xb = X(+h.loppu), kork = 34 + (j%2)*10, yh = 60 - kork;
+    g += '<path class="v-hyppy" d="M'+xa+' 60 C'+xa+' '+yh+' '+xb+' '+yh+' '+xb+' 60"/>';
+    g += '<path class="v-hyppy-k" d="M'+xb+' 61l-5 -9h10z"/>';
+    if (h.teksti) g += visT((xa+xb)/2, 60 - kork*0.75 - 5, h.teksti, "v-t hyppy");
+  });
+  (o.merkit || []).forEach(function(m){
+    var x = X(+m.arvo);
+    g += '<circle class="v-merkki" cx="'+x+'" cy="70" r="6"/>';
+    if (m.teksti) g += visT(x, 116, m.teksti, "v-t vahva");
+  });
+  return visSvg(W, 126, g, "lukusuora " + visNum(a) + "–" + visNum(b));
+}
+
+function visMurto(o){
+  var kuvat = o.kuvat || [o], g = "", x = 10, H = 150;
+  kuvat.forEach(function(k){
+    var n = +k.nimittaja, m = +k.osoittaja, muoto = k.muoto || "ympyra";
+    if (muoto === "ympyra"){
+      var r = 52, cx = x + r, cy = 60;
+      if (n === 1) g += '<circle class="'+(m >= 1 ? "v-osa v1" : "v-osa")+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>';
+      else for (var i = 0; i < n; i++){
+        var a0 = -Math.PI/2 + i*2*Math.PI/n, a1 = a0 + 2*Math.PI/n;
+        var p = 'M'+cx+' '+cy+'L'+(cx+r*Math.cos(a0))+' '+(cy+r*Math.sin(a0))+'A'+r+' '+r+' 0 0 1 '+(cx+r*Math.cos(a1))+' '+(cy+r*Math.sin(a1))+'Z';
+        g += '<path class="'+(i < m ? "v-osa v1" : "v-osa")+'" d="'+p+'"/>';
+      }
+      g += visT(cx, 138, k.teksti || (m + "/" + n), "v-t vahva"); x += 2*r + 34;
+    } else if (muoto === "suorakaide"){
+      var w = 150, h = 70, sw = w / n;
+      for (var j = 0; j < n; j++) g += '<rect class="'+(j < m ? "v-osa v1" : "v-osa")+'" x="'+(x + j*sw)+'" y="25" width="'+sw+'" height="'+h+'"/>';
+      g += visT(x + w/2, 138, k.teksti || (m + "/" + n), "v-t vahva"); x += w + 34;
+    } else {
+      var w2 = 220, s2 = w2 / n;
+      g += '<line class="v-akseli" x1="'+x+'" y1="60" x2="'+(x+w2)+'" y2="60"/>';
+      g += '<line class="v-osa-jana" x1="'+x+'" y1="60" x2="'+(x+s2*m)+'" y2="60"/>';
+      for (var q = 0; q <= n; q++) g += '<line class="v-tikki" x1="'+(x+q*s2)+'" y1="52" x2="'+(x+q*s2)+'" y2="68"/>';
+      g += visT(x, 88, "0"); g += visT(x + w2, 88, "1");
+      g += visT(x + s2*m, 44, k.teksti || (m + "/" + n), "v-t vahva"); x += w2 + 34;
+    }
+  });
+  return visSvg(x - 24, H, g, "murtoluvut");
+}
+
+function visKello1(aika, x, nimi){
+  var t = String(aika).split(/[.:]/), h = +t[0], m = +(t[1]||0), r = 66, cx = x + r + 4, cy = r + 6, g = "";
+  g += '<circle class="v-kello" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>';
+  for (var i = 0; i < 60; i++){
+    var a = i*Math.PI/30, iso = i % 5 === 0, r1 = iso ? r - 9 : r - 5;
+    g += '<line class="'+(iso ? "v-tikki" : "v-tikki pieni")+'" x1="'+(cx+r1*Math.sin(a))+'" y1="'+(cy-r1*Math.cos(a))+'" x2="'+(cx+(r-2)*Math.sin(a))+'" y2="'+(cy-(r-2)*Math.cos(a))+'"/>';
+    if (iso){ var nro = i === 0 ? 12 : i/5; g += visT(cx+(r-19)*Math.sin(a), cy-(r-19)*Math.cos(a)+4.5, nro, "v-t kello"); }
+  }
+  var ah = ((h%12) + m/60) * Math.PI/6, am = m * Math.PI/30;
+  g += '<line class="v-viisari tunti" x1="'+cx+'" y1="'+cy+'" x2="'+(cx+r*0.42*Math.sin(ah))+'" y2="'+(cy-r*0.42*Math.cos(ah))+'"/>';
+  g += '<line class="v-viisari" x1="'+cx+'" y1="'+cy+'" x2="'+(cx+r*0.6*Math.sin(am))+'" y2="'+(cy-r*0.6*Math.cos(am))+'"/>';
+  g += '<circle class="v-napa" cx="'+cx+'" cy="'+cy+'" r="3.5"/>';
+  if (nimi) g += visT(cx, 2*r + 28, nimi, "v-t vahva");
+  return g;
+}
+function visKellot(o){
+  var k = o.kellot || [{aika: o.aika, teksti: o.nimi}], g = "", x = 0;
+  k.forEach(function(c){ g += visKello1(c.aika, x, c.teksti); x += 156; });
+  return visSvg(x, 176, g, "kello");
+}
+
+function visKoord(o){
+  var xr = o.x || [-5,5], yr = o.y || [-5,5], u = o.yksikko || Math.min(36, Math.floor(420/(xr[1]-xr[0]))), pad = 26;
+  var W = (xr[1]-xr[0])*u + 2*pad, H = (yr[1]-yr[0])*u + 2*pad;
+  var X = function(v){ return pad + (v - xr[0])*u; }, Y = function(v){ return pad + (yr[1] - v)*u; }, g = "";
+  for (var i = xr[0]; i <= xr[1]; i++) g += '<line class="v-apu" x1="'+X(i)+'" y1="'+Y(yr[0])+'" x2="'+X(i)+'" y2="'+Y(yr[1])+'"/>';
+  for (var j = yr[0]; j <= yr[1]; j++) g += '<line class="v-apu" x1="'+X(xr[0])+'" y1="'+Y(j)+'" x2="'+X(xr[1])+'" y2="'+Y(j)+'"/>';
+  if (yr[0] <= 0 && yr[1] >= 0) g += '<line class="v-akseli" x1="'+(X(xr[0])-8)+'" y1="'+Y(0)+'" x2="'+(X(xr[1])+10)+'" y2="'+Y(0)+'"/><path class="v-nuoli" d="M'+(X(xr[1])+10)+' '+Y(0)+'l-8 -5v10z"/>' + visT(X(xr[1])+8, Y(0)-9, "x", "v-t akseli");
+  if (xr[0] <= 0 && xr[1] >= 0) g += '<line class="v-akseli" x1="'+X(0)+'" y1="'+(Y(yr[0])+8)+'" x2="'+X(0)+'" y2="'+(Y(yr[1])-10)+'"/><path class="v-nuoli" d="M'+X(0)+' '+(Y(yr[1])-10)+'l-5 8h10z"/>' + visT(X(0)+14, Y(yr[1])-4, "y", "v-t akseli");
+  var nv = o.nimivali || (xr[1]-xr[0] > 12 ? 2 : 1);
+  for (var a = xr[0]; a <= xr[1]; a++) if (a !== 0 && a % nv === 0 && yr[0] <= 0 && yr[1] >= 0) g += visT(X(a), Y(0)+15, visNum(a), "v-t pieni");
+  for (var b = yr[0]; b <= yr[1]; b++) if (b !== 0 && b % nv === 0 && xr[0] <= 0 && xr[1] >= 0) g += visT(X(0)-6, Y(b)+4, visNum(b), "v-t pieni", "end");
+  if (xr[0] <= 0 && xr[1] >= 0 && yr[0] <= 0 && yr[1] >= 0) g += visT(X(0)-6, Y(0)+15, "0", "v-t pieni", "end");
+  var clip = '<clipPath id="vk'+Math.random().toString(36).slice(2,7)+'"></clipPath>';
+  (o.suorat || []).forEach(function(s, k){
+    var x1 = xr[0], x2 = xr[1], y1 = s.k*x1 + s.b, y2 = s.k*x2 + s.b;
+    // leikataan näkyvään alueeseen
+    var pts = []; [[x1,y1],[x2,y2]].forEach(function(p){ pts.push(p); });
+    if (s.k !== 0){
+      var xa = (yr[0]-s.b)/s.k, xb = (yr[1]-s.b)/s.k, lo = Math.max(xr[0], Math.min(xa,xb)), hi = Math.min(xr[1], Math.max(xa,xb));
+      x1 = lo; x2 = hi; y1 = s.k*x1 + s.b; y2 = s.k*x2 + s.b;
+    }
+    g += '<line class="v-kayra v'+((k%3)+1)+'" x1="'+X(x1)+'" y1="'+Y(y1)+'" x2="'+X(x2)+'" y2="'+Y(y2)+'"/>';
+    if (s.nimi) g += visT(X(x2)-4, Y(y2) + (s.k > 0 ? 16 : -8), s.nimi, "v-t kayra v"+((k%3)+1), "end");
+  });
+  (o.kayrat || []).forEach(function(c, k){
+    var d = c.pisteet.filter(function(p){ return p[1] >= yr[0]-0.5 && p[1] <= yr[1]+0.5; }).map(function(p, i){ return (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join("");
+    g += '<path class="v-kayra v'+(((k+(o.suorat||[]).length)%3)+1)+'" d="'+d+'"/>';
+    if (c.nimi){ var vp = c.pisteet[c.pisteet.length-1]; g += visT(X(vp[0]), Y(Math.min(vp[1], yr[1]))+14, c.nimi, "v-t kayra", "end"); }
+  });
+  (o.janat || []).forEach(function(s){ g += '<line class="v-jana" x1="'+X(s[0])+'" y1="'+Y(s[1])+'" x2="'+X(s[2])+'" y2="'+Y(s[3])+'"/>'; });
+  (o.monikulmiot || []).forEach(function(m){ g += '<polygon class="v-monikulmio" points="'+m.pisteet.map(function(p){ return X(p[0])+","+Y(p[1]); }).join(" ")+'"/>'; });
+  (o.pisteet || []).forEach(function(p){
+    g += '<circle class="v-merkki" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="4.5"/>';
+    if (p.nimi) g += visT(X(p.x)+7, Y(p.y)-7, p.nimi, "v-t vahva", "start");
+  });
+  return visSvg(W, H, g, "koordinaatisto");
+}
+
+function visPylvaat(o){
+  var P = o.pylvaat || [], max = o.max || Math.max.apply(null, P.map(function(p){ return +p.arvo; }).concat([1]));
+  var vali = o.vali || (function(){ var v = [1,2,5,10,20,25,50,100,200,500,1000]; for (var i = 0; i < v.length; i++) if (max / v[i] <= 8) return v[i]; return 1000; })();
+  max = Math.ceil(max / vali) * vali;
+  var H = 200, top = 30, left = 44, bw = Math.min(56, Math.floor(480 / Math.max(P.length,1)) - 14), W = left + P.length*(bw+14) + 20, g = "";
+  for (var v = 0; v <= max; v += vali){
+    var y = top + H - v/max*H;
+    g += '<line class="v-apu" x1="'+left+'" y1="'+y+'" x2="'+(W-10)+'" y2="'+y+'"/>' + visT(left-6, y+4, visNum(v), "v-t pieni", "end");
+  }
+  P.forEach(function(p, i){
+    var h = (+p.arvo)/max*H, x = left + 10 + i*(bw+14);
+    g += '<rect class="v-pylvas'+(p.korosta ? " v2" : "")+'" x="'+x+'" y="'+(top+H-h)+'" width="'+bw+'" height="'+h+'"/>';
+    g += visT(x + bw/2, top + H + 16, p.nimi, "v-t pieni");
+    if (o.arvot !== false) g += visT(x + bw/2, top + H - h - 5, visNum(+p.arvo), "v-t pieni vahva");
+  });
+  g += '<line class="v-akseli" x1="'+left+'" y1="'+(top+H)+'" x2="'+(W-10)+'" y2="'+(top+H)+'"/><line class="v-akseli" x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+(top+H)+'"/>';
+  if (o.yksikko) g += visT(left, 12, o.yksikko, "v-t pieni", "start");
+  return visSvg(W, top + H + 28, g, "pylväsdiagrammi");
+}
+
+/* ===== nuotit: viivasto ja G-avain tai pelkkä rytmi =====
+   {tyyppi:"nuotit", nuotit:"c1/4 d1/4 e1/2 | z/4 g1/8 g1/8 a1/2 ||", tahtilaji:"4/4",
+    rytmi:false, nimet:false, sanat:["Ma","ta",...]}
+   Sävel: c d e f g a h + oktaavi 1 tai 2 (c1 = keski-c), kesto /1 /2 /4 /8, piste perään = pisteellinen.
+   Tauko: z/4. Tahtiviiva |, loppuviiva ||. Rytmi-tilassa sävel voi olla mikä tahansa (esim. x/4). */
+function visNuotit(o){
+  var rytmi = !!o.rytmi, G = 10, top = 22, alin = top + 4*G;   // viivaston alin viiva = e1
+  var ASK = "cdefgah", NIMI = {c:"c",d:"d",e:"e",f:"f",g:"g",a:"a",h:"h"};
+  var tok = String(o.nuotit || "").trim().split(/\s+/), g = "", x = rytmi ? 14 : 58, sanat = o.sanat || [], si = 0;
+  var yAskel = function(a){ return rytmi ? top + 2*G : alin - (a - 2) * G/2; };
+  var leveys = {"1":64, "2":46, "4":34, "8":27};
+  if (o.tahtilaji && !rytmi){ var tl = String(o.tahtilaji).split("/"); g += '<text class="v-t vahva" x="'+(x+2)+'" y="'+(top+G*1.75)+'" text-anchor="middle" style="font-size:19px">'+visEsc(tl[0])+'</text><text class="v-t vahva" x="'+(x+2)+'" y="'+(top+G*3.75)+'" text-anchor="middle" style="font-size:19px">'+visEsc(tl[1])+'</text>'; x += 22; }
+  else if (o.tahtilaji){ var tl2 = String(o.tahtilaji).split("/"); g += '<text class="v-t vahva" x="'+(x+4)+'" y="'+(top+2*G-3)+'" text-anchor="middle" style="font-size:16px">'+visEsc(tl2[0])+'</text><text class="v-t vahva" x="'+(x+4)+'" y="'+(top+2*G+13)+'" text-anchor="middle" style="font-size:16px">'+visEsc(tl2[1])+'</text>'; x += 24; }
+  var palat = [];
+  tok.forEach(function(t){
+    if (t === "|" || t === "||"){ palat.push({viiva: t, x: x + 4}); x += 14; return; }
+    var m = t.match(/^([a-hzx])([12]?)\/(1|2|4|8)(\.?)$/i);
+    if (!m) throw new Error("nuotti " + t);
+    var s = m[1].toLowerCase(), kesto = m[3], p = {x: x + 8, kesto: kesto, piste: !!m[4], tauko: s === "z"};
+    if (!p.tauko){ p.a = rytmi ? 6 : ASK.indexOf(s) + (m[2] === "2" ? 7 : 0); p.nimi = NIMI[s] || ""; p.sana = sanat[si++]; }
+    palat.push(p); x += leveys[kesto] * (p.piste ? 1.4 : 1);
+  });
+  var W = x + 14;
+  // viivasto
+  if (rytmi) g += '<line class="v-viivasto" x1="6" y1="'+(top+2*G)+'" x2="'+(W-6)+'" y2="'+(top+2*G)+'"/>';
+  else {
+    for (var i = 0; i < 5; i++) g += '<line class="v-viivasto" x1="6" y1="'+(top+i*G)+'" x2="'+(W-6)+'" y2="'+(top+i*G)+'"/>';
+    var yg = alin - G, ax = 26;   // G-avain kiertyy g1-viivan ympäri
+    g += '<path class="v-avain" d="M'+(ax+3)+' '+(yg+30)+' c-7 4 -13 -4 -6 -8 c5 -2 8 3 4 6'+
+         ' M'+(ax+3)+' '+(yg+30)+' L'+(ax+1)+' '+(yg-38)+' c0 -8 9 -9 8 -2 c-1 9 -14 16 -18 26 c-5 13 6 22 15 18 c9 -4 7 -16 -1 -16 c-7 0 -9 9 -3 11"/>';
+  }
+  palat.forEach(function(p){
+    if (p.viiva){
+      var y1 = rytmi ? top + G : top, y2 = rytmi ? top + 3*G : alin;
+      g += '<line class="v-tahtiviiva" x1="'+p.x+'" y1="'+y1+'" x2="'+p.x+'" y2="'+y2+'"/>';
+      if (p.viiva === "||") g += '<rect class="v-palkki" x="'+(p.x+3)+'" y="'+y1+'" width="3.5" height="'+(y2-y1)+'"/>';
+      return;
+    }
+    var yk = rytmi ? top + 2*G : top + 2*G;
+    if (p.tauko){
+      if (p.kesto === "1") g += '<rect class="v-palkki" x="'+(p.x-6)+'" y="'+(top+G)+'" width="12" height="5"/>';
+      else if (p.kesto === "2") g += '<rect class="v-palkki" x="'+(p.x-6)+'" y="'+(top+2*G-5)+'" width="12" height="5"/>';
+      else if (p.kesto === "4") g += '<path class="v-tauko" d="M'+(p.x-2)+' '+(yk-14)+' l6 7 l-6 6 l6 7 c-6 -3 -9 2 -3 6"/>';
+      else g += '<circle class="v-palkki" cx="'+(p.x-2)+'" cy="'+(yk-4)+'" r="2.6"/><path class="v-tauko" d="M'+(p.x-2)+' '+(yk-3)+' c3 1 6 0 7 -3 l-5 14"/>';
+      if (p.piste) g += '<circle class="v-palkki" cx="'+(p.x+9)+'" cy="'+(yk-6)+'" r="1.8"/>';
+      return;
+    }
+    var y = yAskel(p.a), ylos = rytmi || p.a < 6, tyhja = p.kesto === "1" || p.kesto === "2";
+    if (!rytmi){ // apuviivat
+      for (var a = 0; a >= p.a; a -= 2) g += '<line class="v-viivasto" x1="'+(p.x-10)+'" y1="'+yAskel(a)+'" x2="'+(p.x+10)+'" y2="'+yAskel(a)+'"/>';
+      for (var b = 12; b <= p.a; b += 2) g += '<line class="v-viivasto" x1="'+(p.x-10)+'" y1="'+yAskel(b)+'" x2="'+(p.x+10)+'" y2="'+yAskel(b)+'"/>';
+    }
+    g += '<ellipse class="v-nuotti'+(tyhja ? " tyhja" : "")+'" cx="'+p.x+'" cy="'+y+'" rx="6" ry="4.3" transform="rotate(-20 '+p.x+' '+y+')"/>';
+    if (p.kesto !== "1"){
+      var sx = ylos ? p.x + 5.6 : p.x - 5.6, sy = ylos ? y - 34 : y + 34;
+      g += '<line class="v-varsi" x1="'+sx+'" y1="'+y+'" x2="'+sx+'" y2="'+sy+'"/>';
+      if (p.kesto === "8") g += ylos ? '<path class="v-avain" style="stroke-width:1.8" d="M'+sx+' '+sy+' c2 8 10 10 8 20"/>' : '<path class="v-avain" style="stroke-width:1.8" d="M'+sx+' '+sy+' c2 -8 10 -10 8 -20"/>';
+    }
+    if (p.piste) g += '<circle class="v-palkki" cx="'+(p.x+10)+'" cy="'+(y - (p.a % 2 === 0 && !rytmi ? 0 : 0) - ( (!rytmi && (alin - y) % G === 0) ? G/2 : 0))+'" r="1.9"/>';
+    var ty = (rytmi ? top + 3*G : alin + 2*G) + 18;
+    if (o.nimet && !rytmi) g += visT(p.x, ty, p.nimi, "v-t pieni vahva");
+    if (p.sana) g += visT(p.x, ty + (o.nimet && !rytmi ? 16 : 0), p.sana, "v-t pieni");
+  });
+  var H = (rytmi ? top + 3*G : alin + 2*G) + 18 + ((o.nimet && !rytmi) ? 16 : 0) + (sanat.length ? 6 : -10);
+  return visSvg(W, H, g, o.kuvaus || (rytmi ? "rytmi" : "nuotit"));
+}
+/*}VIS*/
+/* ---------- teksti ---------- */
+const esc = s => s;
+const osat = D.teksti.map(o=>{
+  switch(o.tyyppi){
+    case "johdanto":
+      return `<p class="lead">${esc(o.sisalto)}</p>`;
+    case "kappale":
+      return `<h2>${esc(o.otsikko)}</h2><p>${esc(o.sisalto)}</p>`;
+    case "saanto":
+      return `<div class="box"><h3>${esc(o.otsikko)}</h3><ol class="steps">${
+        o.askeleet.map(a=>`<li><span>${esc(a)}</span></li>`).join("")}</ol></div>`;
+    case "taulukko":
+      return `<div class="box"><h3>${esc(o.otsikko)}</h3><div class="tablewrap"><table><thead><tr>${
+        o.otsikkorivi.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${
+        o.rivit.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+    case "ansa":
+      return `<div class="box warn"><h3>${esc(o.otsikko)}</h3><p style="margin:0">${esc(o.sisalto)}</p></div>`;
+    case "muistilappu":
+      return `<div class="box note"><h3>${esc(o.otsikko)}</h3><ul class="notes">${
+        o.kohdat.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`;
+    case "numerotaulu":
+      return `<div class="box nt"><h3>${esc(o.otsikko)}</h3><p class="ohje">${esc(o.sisalto)}</p>
+        <div class="nt-valinta" id="ntValinta"></div>
+        <div class="nt-taulu" id="ntTaulu"></div>
+        <p class="nt-selite" id="ntSelite"></p></div>`;
+    case "vahvuusportaat":
+      return `<div class="box vp"><h3>${esc(o.otsikko)}</h3><p class="ohje">${esc(o.sisalto)}</p>
+        <div class="vp-tasot">${o.tasot.map(t=>
+          `<div class="vp-taso" data-taso="${t.id}"><span class="vp-pallo"></span>
+           <div><strong>${t.nimi}</strong><span>${t.selite}</span></div></div>`).join("")}</div>
+        <div class="vp-lauseke" id="vpLauseke"></div>
+        <div class="vp-rivi"><button type="button" class="btn ghost" id="vpSeuraava">Toinen lauseke</button>
+        <span class="vp-vastaus" id="vpVastaus"></span></div></div>`;
+    case "laskujarjestys":
+      return `<div class="box lj"><h3>${esc(o.otsikko)}</h3><p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-2)">${esc(o.sisalto)}</p>
+        <div class="lj-exp" id="ljExp"></div>
+        <div class="lj-fb" id="ljFb"></div>
+        <div class="lj-row"><button type="button" class="btn ghost" id="ljSeuraava">Toinen lauseke</button>
+        <span class="lj-step" id="ljStep"></span></div></div>`;
+    case "lukusuora":
+      return `<div class="box nl"><h3>${esc(o.otsikko)}</h3><p style="margin:0 0 8px;font-size:14.5px;color:var(--ink-2)">${esc(o.sisalto)}</p>
+        <svg id="nlsvg" viewBox="0 0 640 118" role="img" aria-labelledby="nldesc"><desc id="nldesc">Lukusuora, jolla näkyy valittu luku ja lähin kymmenluku.</desc></svg>
+        <div class="nl-controls">
+          <label for="nlrange" style="font-size:13px;color:var(--ink-2)">Luku</label>
+          <input type="range" id="nlrange" min="0" max="100" value="47" aria-describedby="nlout">
+          <span class="nl-out" id="nlout"></span>
+        </div></div>`;
+    case "murtokuvio":
+      return `<div class="box tw mk" id="mk"><h3>${esc(o.otsikko)}</h3><p class="ohje">${esc(o.sisalto)}</p>
+        <div class="tw-tilat" role="group" aria-label="Valitse tila"><button type="button" data-tila="tutki" aria-pressed="true">Tutki itse</button><button type="button" data-tila="tehtava" aria-pressed="false">Tehtävät</button></div>
+        <div class="tw-tehtava" id="mkTehtava" hidden></div>
+        <div class="mk-runko">
+          <div class="mk-kuva"><svg id="mkSvg" viewBox="0 0 260 260" role="group" aria-label="Kuvio, jonka osia voi värittää napauttamalla"></svg></div>
+          <div class="mk-puoli">
+            <div class="tw-ohjaus" id="mkOhjaus">
+              <div class="tw-ryhma" id="mkMuodot"><span class="tw-lbl">Muoto</span><button type="button" class="tw-valinta" data-muoto="ympyra">Ympyrä</button><button type="button" class="tw-valinta" data-muoto="suorakulmio">Suorakulmio</button></div>
+              <div class="tw-ryhma"><span class="tw-lbl">Osien määrä</span><span class="tw-askel"><button type="button" id="mkMiinus" aria-label="Vähemmän osia">−</button><output id="mkN" aria-live="polite"></output><button type="button" id="mkPlus" aria-label="Enemmän osia">+</button></span></div>
+            </div>
+            <div class="mk-luku" id="mkLuku"></div>
+          </div>
+        </div>
+        <p class="mk-sanoin" id="mkSanoin"></p>
+        <div class="tw-rivi" id="mkToiminnot" hidden><button type="button" class="btn" id="mkTarkista">Tarkista</button><button type="button" class="btn ghost" id="mkSeuraava">Seuraava tehtävä</button></div>
+        <p class="tw-palaute" id="mkPalaute" aria-live="polite"></p></div>`;
+    case "jakoleikki": {
+      const W = o.sanat;
+      return `<div class="box tw jl" id="jl"><h3>${esc(o.otsikko)}</h3><p class="ohje">${esc(o.sisalto)}</p>
+        <div class="tw-tilat" role="group" aria-label="Valitse tila"><button type="button" data-tila="tutki" aria-pressed="true">Tutki itse</button><button type="button" data-tila="tehtava" aria-pressed="false">Tehtävät</button></div>
+        <div class="tw-tehtava" id="jlTehtava" hidden></div>
+        <div class="tw-ohjaus" id="jlOhjaus">
+          <div class="tw-ryhma"><span class="tw-lbl">${W.lbl_luku}</span><span class="tw-askel"><button type="button" id="jlLukuM" aria-label="Yksi vähemmän">−</button><output id="jlLuku" aria-live="polite"></output><button type="button" id="jlLukuP" aria-label="Yksi enemmän">+</button></span></div>
+          <div class="tw-ryhma"><span class="tw-lbl">${W.lbl_jakaja}</span><span class="tw-askel"><button type="button" id="jlJakM" aria-label="Yksi vähemmän">−</button><output id="jlJak" aria-live="polite"></output><button type="button" id="jlJakP" aria-label="Yksi enemmän">+</button></span></div>
+        </div>
+        <div class="jl-jono"><span class="tw-lbl" id="jlJonoLbl"></span><div class="jl-pisteet" id="jlJono"></div></div>
+        <div class="tw-rivi">
+          <button type="button" class="btn" id="jlTayta">Täytä yksi ${W.yksi_ryhma}</button>
+          <button type="button" class="btn ghost" id="jlKaikki">Täytä kaikki täydet ${W.ryhmat}</button>
+          <button type="button" class="btn ghost" id="jlVajaa">Ota vielä yksi ${W.yksi_ryhma} lopuille</button>
+          <button type="button" class="btn ghost" id="jlAlusta">Alusta</button>
+        </div>
+        <div class="jl-autot" id="jlAutot"></div>
+        <div class="jl-yv" id="jlYv" aria-live="polite"></div>
+        <div class="tw-rivi" id="jlVastaus" hidden><label>Vastauksesi <input type="text" id="jlIn" inputmode="numeric" autocomplete="off"></label><button type="button" class="btn" id="jlTarkista">Tarkista</button><button type="button" class="btn ghost" id="jlSeuraava">Seuraava tilanne</button></div>
+        <p class="tw-palaute" id="jlPalaute" aria-live="polite"></p></div>`;
+    }
+    case "kestokello":
+      return `<div class="box tw kk" id="kk"><h3>${esc(o.otsikko)}</h3><p class="ohje">${esc(o.sisalto)}</p>
+        <div class="tw-tilat" role="group" aria-label="Valitse tila"><button type="button" data-tila="tutki" aria-pressed="true">Tutki itse</button><button type="button" data-tila="tehtava" aria-pressed="false">Tehtävät</button></div>
+        <div class="tw-tehtava" id="kkTehtava" hidden></div>
+        <div class="kk-runko">
+          <svg class="kk-kello" id="kkSvg" viewBox="0 0 240 240" tabindex="0" role="slider" aria-label="Kello. Vedä minuuttiviisaria tai käytä nuolinäppäimiä." aria-valuemin="0" aria-valuemax="720"></svg>
+          <div class="kk-puoli">
+            <div class="kk-digi" id="kkDigi"></div>
+            <div class="tw-rivi">
+              <button type="button" class="btn ghost" id="kkM5">− 5 min</button>
+              <button type="button" class="btn ghost" id="kkP5">+ 5 min</button>
+              <button type="button" class="btn ghost" id="kkP60">+ 1 tunti</button>
+            </div>
+            <div class="tw-rivi" id="kkTutkiNapit">
+              <button type="button" class="btn ghost" id="kkAloita">Aloita mittaus tästä</button>
+              <button type="button" class="btn ghost" id="kkNolla">Takaisin alkuun</button>
+            </div>
+            <p class="kk-viesti" id="kkViesti" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="kk-palat" id="kkPalat" aria-hidden="true"></div>
+        <p class="kk-selitys" id="kkSelitys"></p>
+        <p class="kk-yht" id="kkYht"></p>
+        <div class="tw-rivi" id="kkVastaus" hidden><label><span id="kkInLbl"></span> <input type="text" id="kkIn" autocomplete="off"></label><button type="button" class="btn" id="kkTarkista">Tarkista</button><button type="button" class="btn ghost" id="kkSeuraava">Seuraava tehtävä</button></div>
+        <p class="tw-palaute" id="kkPalaute" aria-live="polite"></p></div>`;
+/*VIS{*/
+    case "ruutulasku": case "palikat": case "kymppikehys": case "ruudukko": case "lukusuorakuva":
+    case "murtokuva": case "kello": case "koordinaatisto": case "pylvaat": case "kuva": case "nuotit":
+      return visHtml(o);
+/*}VIS*/
+    default: return "";
+  }
+}).join("");
+document.getElementById("teksti").innerHTML = osat;
+/*VIS{*/
+visInit();
+/*}VIS*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- lukusuora ---------- */
+const svg=document.getElementById("nlsvg"), rng=document.getElementById("nlrange"), out=document.getElementById("nlout");
+const X0=34, X1=606, Y=62;
+function piirraNL(v){
+  const ala=Math.floor(v/10)*10, yla=ala+10, puoli=ala+5;
+  const pyor = (v%10)>=5 ? yla : ala;
+  const x = n => X0 + (n/100)*(X1-X0);
+  let s=`<line class="rail" x1="${X0}" y1="${Y}" x2="${X1}" y2="${Y}"/>`;
+  for(let n=0;n<=100;n+=10){
+    const near = (n===ala||n===yla);
+    s+=`<line class="tick" x1="${x(n)}" y1="${Y-7}" x2="${x(n)}" y2="${Y+7}"/>`;
+    s+=`<text class="stop${near?" near":""}" x="${x(n)}" y="${Y+24}" text-anchor="middle">${n}</text>`;
+  }
+  s+=`<line class="halfway" x1="${x(puoli)}" y1="${Y-16}" x2="${x(puoli)}" y2="${Y+12}"/>`;
+  s+=`<text class="stop" x="${x(puoli)}" y="${Y-22}" text-anchor="middle">puoliväli ${puoli}</text>`;
+  s+=`<circle class="dot" cx="${x(v)}" cy="${Y}" r="6"/>`;
+  s+=`<text class="val" x="${x(v)}" y="${Y-32}" text-anchor="middle">${v}</text>`;
+  s+=`<path d="M ${x(v)} ${Y+38} L ${x(pyor)} ${Y+38}" stroke="var(--core)" stroke-width="2" fill="none"/>`;
+  s+=`<path d="M ${x(pyor)} ${Y+38} l ${x(pyor)>x(v)?-7:7} -4 l 0 8 z" fill="var(--core)"/>`;
+  svg.innerHTML=s;
+  out.textContent = `${v} pyöristyy → ${pyor}`;
+}
+if(svg){ piirraNL(+rng.value); rng.addEventListener("input",e=>piirraNL(+e.target.value)); }
+
+/* ---------- paikka-arvotaulu ---------- */
+const ntTaulu=document.getElementById("ntTaulu");
+if(ntTaulu){
+  const O=D.teksti.find(x=>x.tyyppi==="numerotaulu");
+  const PAIKAT=["ykköset","kymmenet","sadat","tuhannet","kymmenettuhannet"];
+  const LYH=["Y","K","S","T","KT"];
+  const IDX={kymmenet:1, sadat:2, tuhannet:3};
+  let ntI=0;
+  document.getElementById("ntValinta").innerHTML=O.esimerkit.map((e,i)=>
+    `<button type="button" data-i="${i}" aria-pressed="${i===0}">${e.luku.toLocaleString("fi-FI",{maximumFractionDigits:10})} → ${e.tarkkuus}</button>`).join("");
+  function ntPiirra(){
+    const e=O.esimerkit[ntI], t=IDX[e.tarkkuus], kerroin=Math.pow(10,t);
+    const tulos=Math.floor((e.luku+kerroin/2)/kerroin)*kerroin;
+    const lev=Math.max(String(e.luku).length, String(tulos).length);
+    const num=String(e.luku).padStart(lev,"0").split("");
+    const res=String(tulos).padStart(lev,"0").split("");
+    const luokka=(i,arr,vain0)=>{
+      const p=arr.length-1-i;
+      if(vain0) return p<t ? "nt-ruutu nolla" : "nt-ruutu";
+      if(p===t) return "nt-ruutu kohta";
+      if(p===t-1) return "nt-ruutu ratkaiseva";
+      return "nt-ruutu";
+    };
+    const otsat=num.map((_,i)=>`<span class="otsa">${LYH[num.length-1-i]||""}</span>`).join("");
+    const rivi1=num.map((n,i)=>`<span class="${luokka(i,num,false)}">${n}</span>`).join("");
+    const rivi2=res.map((n,i)=>`<span class="${luokka(i,res,true)}">${n}</span>`).join("");
+    const ratk=+num[num.length-t];
+    const ylos=ratk>=5;
+    ntTaulu.innerHTML=
+      `<div class="nt-rivi">${otsat}</div>
+       <div class="nt-rivi">${rivi1}<span class="nimi">luku</span></div>
+       <div class="nt-rivi"><span class="nt-nuoli" style="margin-left:${(num.length-1-t)*58+18}px">${ylos?"▲ ylös":"▼ alas"}</span></div>
+       <div class="nt-rivi">${rivi2}<span class="nimi">pyöristettynä</span></div>`;
+    document.getElementById("ntSelite").innerHTML =
+      `Pyöristetään <b>${PAIKAT[t]}</b> (sininen ruutu). Ratkaiseva numero on <b>${ratk}</b> (keltainen ruutu). ` +
+      (ylos ? `Se on 5 tai suurempi, joten sininen ruutu kasvaa yhdellä.` : `Se on pienempi kuin 5, joten sininen ruutu pysyy ennallaan.`) +
+      ` Kaikki keltaisen oikealla puolella muuttuu nolliksi. Vastaus on <b>${tulos.toLocaleString("fi-FI",{maximumFractionDigits:10})}</b>.`;
+    document.querySelectorAll("#ntValinta button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===ntI)));
+  }
+  document.getElementById("ntValinta").addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return; ntI=+b.dataset.i; ntPiirra();
+  });
+  ntPiirra();
+}
+
+/* ---------- vahvuusportaat ---------- */
+const vpEl=document.getElementById("vpLauseke");
+if(vpEl){
+  const O=D.teksti.find(x=>x.tyyppi==="vahvuusportaat");
+  let vpI=0;
+  function vpPiirra(){
+    const e=O.esimerkit[vpI];
+    const tokens=e.lauseke.split(/\s+/);
+    const kartta=Object.fromEntries(e.jarjestys.map(j=>[j.i,j]));
+    vpEl.innerHTML=tokens.map((t,i)=>{
+      const j=kartta[i];
+      return j ? `<span class="op" data-taso="${j.taso}">${t}<i><span>${j.n}</span></i></span>`
+               : `<span class="t">${t}</span>`;
+    }).join("");
+    document.getElementById("vpVastaus").textContent = "= " + e.vastaus;
+  }
+  document.getElementById("vpSeuraava").addEventListener("click",()=>{
+    vpI=(vpI+1)%O.esimerkit.length; vpPiirra();
+  });
+  vpPiirra();
+}
+
+/* ---------- laskujärjestys-widget ---------- */
+const ljExp=document.getElementById("ljExp");
+if(ljExp && D.kokeilu){
+  let ljI=0, ljTokens=[], ljStep=0;
+  const laske=(a,op,b)=>{a=+a;b=+b;return op==="×"?a*b:op==="÷"?a/b:op==="+"?a+b:a-b;};
+  function ljAlku(){
+    const l=D.kokeilu[ljI];
+    ljTokens=l.lauseke.replace(/\(/g,"( ").replace(/\)/g," )").split(/\s+/).filter(Boolean);
+    ljStep=0; ljPiirra(); ljViesti("","");
+  }
+  function ljViesti(t,lk){const f=document.getElementById("ljFb"); f.textContent=t; f.className="lj-fb "+(lk||"");}
+  function ljPiirra(){
+    const l=D.kokeilu[ljI];
+    document.getElementById("ljStep").textContent =
+      ljStep>=l.askeleet.length ? "valmis" : `askel ${ljStep+1} / ${l.askeleet.length}`;
+    if(ljStep>=l.askeleet.length){
+      ljExp.innerHTML=`<span class="valmis">${l.lauseke} = ${l.vastaus}</span>`;
+      return;
+    }
+    ljExp.innerHTML=ljTokens.map((t,i)=>
+      "×÷+−".includes(t) ? `<button type="button" class="op" data-i="${i}">${t}</button>`
+                         : `<span class="tok">${t}</span>`).join("");
+    ljExp.querySelectorAll("button.op").forEach(b=>b.addEventListener("click",()=>ljKlikkaa(+b.dataset.i)));
+  }
+  function ljKlikkaa(i){
+    const l=D.kokeilu[ljI], odotettu=l.askeleet[ljStep];
+    const ehdotus=[ljTokens[i-1],ljTokens[i],ljTokens[i+1]].join(" ");
+    if(ehdotus!==odotettu){
+      ljViesti(ljStep===0
+        ? "Ei vielä. Sulkeet ovat vahvimmat, sitten kerto ja jako. Yhtä vahvat vasemmalta oikealle."
+        : "Ei vielä. Kumpi jäljellä olevista on vahvempi?", "no");
+      return;
+    }
+    const arvo=laske(ljTokens[i-1],ljTokens[i],ljTokens[i+1]);
+    let alku=i-1, loppu=i+1;
+    if(ljTokens[i-2]==="(" && ljTokens[i+2]===")"){ alku=i-2; loppu=i+2; }
+    ljTokens.splice(alku, loppu-alku+1, String(arvo));
+    ljStep++;
+    ljViesti(ljStep>=l.askeleet.length ? "Valmis. Vastaus on "+l.vastaus+"." : "Oikein. Jatka seuraavaan.", "ok");
+    ljPiirra();
+  }
+  document.getElementById("ljSeuraava").addEventListener("click",()=>{
+    ljI=(ljI+1)%D.kokeilu.length; ljAlku();
+  });
+  ljAlku();
+}
+
+/* ---------- toiminnalliset apuvälineet: yhteiset ---------- */
+const LUKUSANAT=["nolla","yksi","kaksi","kolme","neljä","viisi","kuusi","seitsemän","kahdeksan","yhdeksän","kymmenen","yksitoista","kaksitoista"];
+const OSANIMET={2:"kahdesosa",3:"kolmasosa",4:"neljäsosa",5:"viidesosa",6:"kuudesosa",7:"seitsemäsosa",8:"kahdeksasosa",9:"yhdeksäsosa",10:"kymmenesosa",11:"yhdestoistaosa",12:"kahdestoistaosa"};
+const murtoSanoin=(o,n)=>LUKUSANAT[o]+" "+(o===1?OSANIMET[n]:OSANIMET[n]+"a");
+const mfHtml=(o,n)=>`<span class="mf" role="img" aria-label="${o}/${n}"><span>${o}</span><span>${n}</span></span>`;
+const twLuku=s=>{const t=String(s==null?"":s).trim(); return /^\d+$/.test(t)?+t:null;};
+function twPalaute(el,html,laji){el.innerHTML=html||""; el.className="tw-palaute"+(laji?" "+laji:"");}
+function twTilat(juuri,kutsu){
+  const napit=juuri.querySelectorAll(".tw-tilat button");
+  napit.forEach(b=>b.addEventListener("click",()=>{
+    napit.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    kutsu(b.dataset.tila);
+  }));
+}
+
+/* ---------- murtokuvio: väritä osat, lue murtoluku ---------- */
+const mkJuuri=document.getElementById("mk");
+if(mkJuuri){
+  const O=D.teksti.find(x=>x.tyyppi==="murtokuvio"), T=O.tehtavat||[];
+  const $=id=>document.getElementById(id), svg=$("mkSvg");
+  const S={tila:"tutki", muoto:"ympyra", n:4, varit:new Set(), ti:0, valmis:false};
+  const osaa=k=>k===1?"1 osan":k+" osaa";
+  function polut(muoto,n){
+    const out=[];
+    if(muoto==="ympyra"){
+      const cx=130,cy=130,r=118;
+      for(let i=0;i<n;i++){
+        const a0=-Math.PI/2+2*Math.PI*i/n, a1=-Math.PI/2+2*Math.PI*(i+1)/n;
+        const p=a=>`${(cx+r*Math.cos(a)).toFixed(2)},${(cy+r*Math.sin(a)).toFixed(2)}`;
+        out.push(`M${cx},${cy} L${p(a0)} A${r},${r} 0 ${(a1-a0)>Math.PI?1:0} 1 ${p(a1)} Z`);
+      }
+    } else {
+      const x=8,y=72,w=244,h=116;
+      for(let i=0;i<n;i++){const a=(x+w*i/n).toFixed(2), b=(x+w*(i+1)/n).toFixed(2); out.push(`M${a},${y} H${b} V${y+h} H${a} Z`);}
+    }
+    return out;
+  }
+  const tehtava=()=>S.tila==="tehtava"?T[S.ti]:null;
+  function piirra(fokus){
+    const tt=tehtava(), lukittu=!!(tt&&tt.laji==="kirjoita");
+    svg.innerHTML=polut(S.muoto,S.n).map((d,i)=>{
+      const on=S.varit.has(i);
+      return `<path class="mk-osa${on?" on":""}${lukittu?" lukittu":""}" d="${d}" data-i="${i}"`+
+        (lukittu?` aria-hidden="true"`:` tabindex="0" role="button" aria-pressed="${on}" aria-label="Osa ${i+1}${on?", väritetty":""}"`)+`/>`;
+    }).join("");
+    if(fokus!=null){const el=svg.querySelector(`[data-i="${fokus}"]`); if(el) el.focus();}
+    $("mkN").textContent=S.n;
+    $("mkMiinus").disabled=S.n<=2; $("mkPlus").disabled=S.n>=12;
+    mkJuuri.querySelectorAll("[data-muoto]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.muoto===S.muoto)));
+    $("mkOhjaus").hidden=lukittu;
+    $("mkMuodot").hidden=!!tt;
+    const o=S.varit.size;
+    if(lukittu && !S.valmis){
+      $("mkLuku").innerHTML=`<div class="mk-mv"><input type="text" id="mkOsIn" inputmode="numeric" autocomplete="off" aria-label="Osoittaja"><span class="mk-viiva"></span><input type="text" id="mkNiIn" inputmode="numeric" autocomplete="off" aria-label="Nimittäjä"></div>
+        <div class="mk-sel"><span>ylös <b>osoittaja</b>: montako osaa on väritetty</span><span>alas <b>nimittäjä</b>: moneenko osaan kuvio on jaettu</span></div>`;
+      $("mkSanoin").innerHTML="";
+    } else if(S.tila==="tutki" || S.valmis){
+      $("mkLuku").innerHTML=`<div class="mk-mv" aria-hidden="true"><span class="mk-os">${o}</span><span class="mk-viiva"></span><span class="mk-ni">${S.n}</span></div>
+        <div class="mk-sel"><span><b>${o}</b> on osoittaja: väritettyjä osia</span><span><b>${S.n}</b> on nimittäjä: moneenko yhtä suureen osaan kokonainen on jaettu</span></div>`;
+      $("mkSanoin").innerHTML=`Luetaan: <b>${murtoSanoin(o,S.n)}</b>.`+
+        (o===S.n?" Kaikki osat on väritetty, joten väritetty osuus on yksi kokonainen.":"")+
+        (S.tila==="tutki"?` Yksi osa on ${mfHtml(1,S.n)} eli ${OSANIMET[S.n]}. Mitä useampaan osaan saman kuvion jaat, sitä pienempi yksi osa on.`:"");
+    } else {
+      $("mkLuku").innerHTML=`<div class="mk-mv mk-piilo" aria-hidden="true"><span class="mk-os">?</span><span class="mk-viiva"></span><span class="mk-ni">?</span></div>
+        <div class="mk-sel"><span>Väritettyjä osia: <b>${o}</b></span><span>Osia kuviossa: <b>${S.n}</b></span></div>`;
+      $("mkSanoin").innerHTML="";
+    }
+  }
+  function aloita(i){
+    S.ti=i; S.valmis=false; const tt=T[i];
+    S.muoto=tt.muoto;
+    if(tt.laji==="kirjoita"){
+      S.n=tt.nimittaja; S.varit=new Set([...Array(tt.osoittaja).keys()]);
+      $("mkTehtava").innerHTML=`<b>Tehtävä ${i+1} / ${T.length}.</b> Osa kuviosta on väritetty. Kirjoita murtoluku, joka kertoo väritetyn osuuden.`;
+    } else {
+      S.n=2; S.varit=new Set();
+      $("mkTehtava").innerHTML=`<b>Tehtävä ${i+1} / ${T.length}.</b> Väritä ${tt.muoto==="ympyra"?"ympyrästä":"suorakulmiosta"} ${mfHtml(tt.osoittaja,tt.nimittaja)} eli ${murtoSanoin(tt.osoittaja,tt.nimittaja)}.<small>Jaa kuvio ensin oikeaan määrään yhtä suuria osia ja väritä sitten osat.</small>`;
+    }
+    twPalaute($("mkPalaute"),"");
+    piirra();
+  }
+  twTilat(mkJuuri,tila=>{
+    S.tila=tila; twPalaute($("mkPalaute"),"");
+    $("mkTehtava").hidden=$("mkToiminnot").hidden=(tila!=="tehtava");
+    if(tila==="tehtava") aloita(S.ti);
+    else { S.muoto="ympyra"; S.n=4; S.varit=new Set(); piirra(); }
+  });
+  function vaihda(i){
+    const tt=tehtava(); if((tt&&tt.laji==="kirjoita")||S.valmis) return;
+    S.varit.has(i)?S.varit.delete(i):S.varit.add(i);
+    if(tt) twPalaute($("mkPalaute"),"");
+    piirra(i);
+  }
+  svg.addEventListener("click",e=>{const p=e.target.closest(".mk-osa"); if(p) vaihda(+p.dataset.i);});
+  svg.addEventListener("keydown",e=>{
+    const p=e.target.closest(".mk-osa"); if(!p) return;
+    if(e.key==="Enter"||e.key===" "){e.preventDefault(); vaihda(+p.dataset.i);}
+  });
+  mkJuuri.querySelectorAll("[data-muoto]").forEach(b=>b.addEventListener("click",()=>{S.muoto=b.dataset.muoto; S.varit=new Set(); piirra();}));
+  const muutaN=d=>{ if(S.valmis) return; S.n=Math.max(2,Math.min(12,S.n+d)); S.varit=new Set(); if(tehtava()) twPalaute($("mkPalaute"),""); piirra(); };
+  $("mkMiinus").addEventListener("click",()=>muutaN(-1));
+  $("mkPlus").addEventListener("click",()=>muutaN(1));
+  $("mkTarkista").addEventListener("click",()=>{
+    const tt=tehtava(); if(!tt||S.valmis) return;
+    const pal=$("mkPalaute"), on=tt.osoittaja, ni=tt.nimittaja;
+    if(tt.laji==="kirjoita"){
+      const a=twLuku($("mkOsIn").value), b=twLuku($("mkNiIn").value);
+      if(a===null||b===null) return twPalaute(pal,"Kirjoita molemmat luvut: osoittaja ylös ja nimittäjä alas.","hint");
+      if(a===ni && b===on && a!==b) return twPalaute(pal,"Luvut ovat päittäin. Alas tulee nimittäjä eli kaikkien osien määrä. Ylös tulee osoittaja eli väritettyjen osien määrä.","no");
+      if(b!==ni) return twPalaute(pal,"Nimittäjä ei täsmää. Laske kaikki osat: moneenko yhtä suureen osaan kuvio on jaettu?","no");
+      if(a!==on) return twPalaute(pal,"Osoittaja ei täsmää. Laske vain väritetyt osat.","no");
+      S.valmis=true; piirra();
+      return twPalaute(pal,`Oikein! Kuvio on jaettu ${ni} yhtä suureen osaan, ja niistä ${on} on väritetty: ${mfHtml(on,ni)} eli ${murtoSanoin(on,ni)}.`,"ok");
+    }
+    const k=S.varit.size;
+    if(S.n!==ni) return twPalaute(pal,`Kuvio on nyt jaettu ${S.n} osaan. Nimittäjä ${ni} kertoo, että osia pitää olla ${ni}. Muuta osien määrää.`,"no");
+    if(k===0) return twPalaute(pal,`Osien määrä on oikein. Väritä nyt ${osaa(on)}: osoittaja ${on} kertoo, montako osaa väritetään.`,"hint");
+    if(k!==on) return twPalaute(pal,`Olet värittänyt ${osaa(k)}. Osoittaja ${on} kertoo, montako osaa väritetään.`,"no");
+    S.valmis=true; piirra();
+    twPalaute(pal,`Oikein! Kuvio on jaettu ${ni} yhtä suureen osaan, ja niistä ${on} on väritetty.`,"ok");
+  });
+  $("mkSeuraava").addEventListener("click",()=>{
+    const uusi=(S.ti+1)%T.length; aloita(uusi);
+    if(uusi===0) twPalaute($("mkPalaute"),"Kävit kaikki tehtävät läpi. Ne alkavat nyt alusta.","hint");
+  });
+  piirra();
+}
+
+/* ---------- jakoleikki: täytä ryhmät, katso jäännös ---------- */
+const jlJuuri=document.getElementById("jl");
+if(jlJuuri){
+  const O=D.teksti.find(x=>x.tyyppi==="jakoleikki"), W=O.sanat, T=O.tilanteet||[];
+  const $=id=>document.getElementById(id);
+  const S={tila:"tutki", luku:O.tutki.luku, jakaja:O.tutki.jakaja, taydet:0, vajaa:false, ti:0};
+  const esineet=k=>k===1?"1 "+W.yksi_esine:k+" "+W.esinetta;
+  const ryhmat=k=>k===1?"1 "+W.yksi_ryhma:k+" "+W.ryhmaa;
+  const odottaa=()=>S.vajaa?0:S.luku-S.taydet*S.jakaja;
+  function piirra(){
+    $("jlLuku").textContent=S.luku; $("jlJak").textContent=S.jakaja;
+    $("jlLukuM").disabled=S.luku<=1; $("jlLukuP").disabled=S.luku>=60;
+    $("jlJakM").disabled=S.jakaja<=2; $("jlJakP").disabled=S.jakaja>=9;
+    const w=odottaa();
+    $("jlJonoLbl").textContent=`${W.lbl_jono}: ${w}`;
+    $("jlJono").innerHTML=w?Array.from({length:w},()=>`<span class="jl-p"></span>`).join(""):`<span class="jl-tyhja">Ei ketään.</span>`;
+    const sar=Math.min(S.jakaja,3), auto=(nro,tay,vajaa)=>
+      `<div class="jl-auto${vajaa?" vajaa":""}"><span class="nimi">${W.ryhma} ${nro}</span><div class="jl-paikat" style="grid-template-columns:repeat(${sar},17px)">${
+        Array.from({length:S.jakaja},(_,i)=>`<span class="jl-paikka${i<tay?" on":""}"></span>`).join("")}</div></div>`;
+    const r=S.luku%S.jakaja;
+    $("jlAutot").innerHTML=Array.from({length:S.taydet},(_,i)=>auto(i+1,S.jakaja,false)).join("")+(S.vajaa?auto(S.taydet+1,r,true):"");
+    $("jlTayta").disabled=$("jlKaikki").disabled=w<S.jakaja;
+    $("jlVajaa").disabled=!(w>0 && w<S.jakaja);
+    const q=Math.floor(S.luku/S.jakaja);
+    if(S.taydet===q){
+      let h=`<span class="jl-lasku">${S.luku} ÷ ${S.jakaja} = ${q}, jakojäännös ${r}</span><span class="jl-tark">Tarkistus: ${S.jakaja} × ${q} + ${r} = ${S.luku}</span>`;
+      if(S.tila==="tutki") h+=`<ul class="jl-tulkinnat">
+        <li>Täysiä ${W.ryhmia}: <b>${q}</b>. Tämä on osamäärä.</li>
+        <li>Yli jäi <b>${esineet(r)}</b>. Tämä on jäännös.</li>
+        <li>Jotta kaikki pääsevät mukaan, tarvitaan <b>${ryhmat(q+(r>0?1:0))}</b>${r>0?". Tämä on osamäärä + 1.":", koska jäännös on 0 eikä lisää tarvita."}</li></ul>`;
+      $("jlYv").innerHTML=h;
+    } else $("jlYv").innerHTML="";
+  }
+  function nollaa(){S.taydet=0; S.vajaa=false;}
+  function aloita(i){
+    S.ti=i; const tt=T[i]; S.luku=tt.luku; S.jakaja=tt.jakaja; nollaa();
+    $("jlTehtava").innerHTML=`<b>Tilanne ${i+1} / ${T.length}.</b> ${tt.teksti}<small>Voit täyttää ${W.ryhmat} ennen kuin vastaat.</small>`;
+    $("jlIn").value=""; twPalaute($("jlPalaute"),""); piirra();
+  }
+  twTilat(jlJuuri,tila=>{
+    S.tila=tila; twPalaute($("jlPalaute"),"");
+    const t=tila==="tehtava";
+    $("jlTehtava").hidden=$("jlVastaus").hidden=!t; $("jlOhjaus").hidden=t;
+    if(t) aloita(S.ti); else {S.luku=O.tutki.luku; S.jakaja=O.tutki.jakaja; nollaa(); piirra();}
+  });
+  const muuta=(k,d,a,b)=>{S[k]=Math.max(a,Math.min(b,S[k]+d)); nollaa(); piirra();};
+  $("jlLukuM").addEventListener("click",()=>muuta("luku",-1,1,60));
+  $("jlLukuP").addEventListener("click",()=>muuta("luku",1,1,60));
+  $("jlJakM").addEventListener("click",()=>muuta("jakaja",-1,2,9));
+  $("jlJakP").addEventListener("click",()=>muuta("jakaja",1,2,9));
+  $("jlTayta").addEventListener("click",()=>{if(odottaa()>=S.jakaja){S.taydet++; piirra();}});
+  $("jlKaikki").addEventListener("click",()=>{S.taydet=Math.floor(S.luku/S.jakaja); piirra();});
+  $("jlVajaa").addEventListener("click",()=>{const w=odottaa(); if(w>0&&w<S.jakaja){S.vajaa=true; piirra();}});
+  $("jlAlusta").addEventListener("click",()=>{nollaa(); piirra();});
+  $("jlTarkista").addEventListener("click",()=>{
+    const tt=T[S.ti], pal=$("jlPalaute"), a=twLuku($("jlIn").value);
+    if(a===null) return twPalaute(pal,"Kirjoita vastaukseksi luku.","hint");
+    const q=Math.floor(tt.luku/tt.jakaja), r=tt.luku%tt.jakaja;
+    const oikea=tt.kysymys==="taydet"?q:tt.kysymys==="yli"?r:q+(r>0?1:0);
+    if(a===oikea){
+      const miksi=tt.kysymys==="taydet"?`${ryhmat(q)} täyttyy kokonaan${r?`, ja yli jää ${esineet(r)}, mikä ei riitä täyttämään vielä yhtä.`:". Ketään ei jää yli."}`:
+        tt.kysymys==="yli"?`${ryhmat(q)} täyttyy, ja yli jää ${esineet(r)}.`:
+        (r?`${ryhmat(q)} täyttyy, ja ${esineet(r)} jää vielä ilman paikkaa. Siksi tarvitaan yksi lisää, eli ${q+1}.`:`${ryhmat(q)} täyttyy tasan, eikä ketään jää yli. Lisää ei tarvita.`);
+      return twPalaute(pal,"Oikein! "+miksi,"ok");
+    }
+    let v;
+    if(tt.kysymys==="tarvitaan" && a===q && r>0) v=`Silloin ${esineet(r)} jää ilman paikkaa. Pääseekö jokainen mukaan?`;
+    else if(tt.kysymys==="taydet" && a===q+1 && r>0) v=`Viimeisessä olisi vain ${esineet(r)}, joten se ei ole täynnä. Kysymys kysyy täysiä.`;
+    else if(tt.kysymys!=="yli" && a===r) v=`${r} on jäännös eli yli jääneiden määrä. Kysymys kysyy ${W.ryhmia}.`;
+    else if(tt.kysymys==="yli" && (a===q||a===q+1)) v=`${a} kertoo ${W.ryhmien} määrän. Kysymys kysyy, montako jää yli.`;
+    else if(tt.kysymys==="yli" && a>=tt.jakaja) v=`Jäännös on aina pienempi kuin ${tt.jakaja}. Jos yli jää ${tt.jakaja} tai enemmän, niistä saadaan vielä yksi täysi.`;
+    else v=`Ei aivan. Täytä ${W.ryhmat} yllä ja lue kysymys uudelleen.`;
+    twPalaute(pal,v,"no");
+  });
+  $("jlIn").addEventListener("keydown",e=>{if(e.key==="Enter") $("jlTarkista").click();});
+  $("jlSeuraava").addEventListener("click",()=>{
+    const uusi=(S.ti+1)%T.length; aloita(uusi);
+    if(uusi===0) twPalaute($("jlPalaute"),"Kävit kaikki tilanteet läpi. Ne alkavat nyt alusta.","hint");
+  });
+  piirra();
+}
+
+/* ---------- kestokello: kelaa kelloa, katso miten aika kertyy ---------- */
+const kkJuuri=document.getElementById("kk");
+if(kkJuuri){
+  const O=D.teksti.find(x=>x.tyyppi==="kestokello"), T=O.tehtavat||[];
+  const $=id=>document.getElementById(id), svg=$("kkSvg");
+  const aika=s=>{const [h,m]=s.split(".").map(Number); return h*60+m;};
+  const pad=m=>String(m).padStart(2,"0");
+  const klo=t=>{t=((t%1440)+1440)%1440; return Math.floor(t/60)+"."+pad(t%60);};
+  const kesto=k=>{const h=Math.floor(k/60), m=k%60, ht=h===1?"1 tunti":h+" tuntia", mt=m===1?"1 minuutti":m+" minuuttia";
+    return h&&m?ht+" "+mt:h?ht:mt;};
+  const MAX=720;
+  const S={tila:"tutki", alku:aika(O.tutki.alku), kulunut:0, ti:0, valmis:false};
+  // kellotaulu
+  let s=`<circle class="kk-kehys" cx="120" cy="120" r="112"/>`;
+  for(let i=0;i<60;i++){const a=i*Math.PI/30, iso=i%5===0, r1=iso?94:100;
+    s+=`<line class="kk-viiva${iso?" iso":""}" x1="${(120+r1*Math.sin(a)).toFixed(2)}" y1="${(120-r1*Math.cos(a)).toFixed(2)}" x2="${(120+106*Math.sin(a)).toFixed(2)}" y2="${(120-106*Math.cos(a)).toFixed(2)}"/>`;}
+  for(let n=1;n<=12;n++){const a=n*Math.PI/6; s+=`<text class="kk-nro" x="${(120+79*Math.sin(a)).toFixed(2)}" y="${(120-79*Math.cos(a)+6).toFixed(2)}" text-anchor="middle">${n}</text>`;}
+  s+=`<line class="kk-tunti" id="kkT" x1="120" y1="120" x2="120" y2="66"/><line class="kk-min" id="kkMi" x1="120" y1="120" x2="120" y2="34"/>
+      <circle class="kk-kahva" id="kkKahva" cx="120" cy="34" r="11"/><circle class="kk-keski" cx="120" cy="120" r="5"/>`;
+  svg.innerHTML=s;
+  const nyt=()=>S.alku+S.kulunut;
+  const tt=()=>S.tila==="tehtava"?T[S.ti]:null;
+  function viesti(t){$("kkViesti").textContent=t||"";}
+  let flashAjastin=null;
+  function aseta(uusi,lahde){
+    if(S.valmis) return;
+    uusi=Math.max(0,Math.min(MAX,uusi));
+    if(uusi===S.kulunut){ if(uusi===0&&lahde!=="veto") viesti("Tämä on mittauksen alku. Taaksepäin ei voi kelata."); return; }
+    const ennen=Math.floor(nyt()/60); S.kulunut=uusi; const jalkeen=Math.floor(nyt()/60);
+    if(lahde==="tunti") viesti("Yksi tunti eteenpäin: tuntiluku kasvoi yhdellä, ja minuutit pysyivät samoina.");
+    else if(jalkeen>ennen){ viesti("Minuutit täyttyivät 60:een. Tuntiluku kasvoi yhdellä, ja minuutit alkoivat taas nollasta."); flash(); }
+    else if(jalkeen<ennen) viesti("Kelasit taaksepäin edellisen tunnin puolelle. Tuntiluku pieneni yhdellä.");
+    else viesti("");
+    piirra();
+  }
+  function flash(){ const mm=$("kkDigi").querySelector(".mm"); clearTimeout(flashAjastin);
+    requestAnimationFrame(()=>{const e=$("kkDigi").querySelector(".mm"); if(e){e.classList.add("flash"); flashAjastin=setTimeout(()=>e.classList.remove("flash"),900);}}); }
+  function piirra(){
+    const t=nyt(), m=t%60, h=Math.floor(t/60)%12;
+    const am=m*Math.PI/30, ah=(h*30+m*0.5)*Math.PI/180;
+    const mx=(120+86*Math.sin(am)).toFixed(2), my=(120-86*Math.cos(am)).toFixed(2);
+    $("kkMi").setAttribute("x2",mx); $("kkMi").setAttribute("y2",my);
+    $("kkKahva").setAttribute("cx",mx); $("kkKahva").setAttribute("cy",my);
+    $("kkT").setAttribute("x2",(120+54*Math.sin(ah)).toFixed(2)); $("kkT").setAttribute("y2",(120-54*Math.cos(ah)).toFixed(2));
+    svg.setAttribute("aria-valuenow",S.kulunut); svg.setAttribute("aria-valuetext",`Kello on ${klo(t)}`);
+    $("kkDigi").innerHTML=`${Math.floor((t%1440)/60)}.<span class="mm">${pad(m)}</span><small>${S.tila==="tutki"?"mittaus alkoi "+klo(S.alku):"alku "+klo(S.alku)}</small>`;
+    // palat: alusta seuraavaan täyteen tuntiin, täydet tunnit, viimeiset minuutit
+    const ekat=(60-S.alku%60)%60, palat=[];
+    if(S.kulunut<=ekat||ekat===0&&S.kulunut<60){ if(S.kulunut>0) palat.push({luokka:ekat?"alku":"loppu",min:S.kulunut,a:S.alku}); }
+    else {
+      let a=S.alku; if(ekat){palat.push({luokka:"alku",min:ekat,a}); a+=ekat;}
+      const tunnit=Math.floor((S.kulunut-ekat)/60), loput=(S.kulunut-ekat)%60;
+      for(let i=0;i<tunnit;i++){palat.push({luokka:"tunti",min:60,a}); a+=60;}
+      if(loput) palat.push({luokka:"loppu",min:loput,a});
+    }
+    const asteikko=Math.max(120,S.kulunut);
+    $("kkPalat").innerHTML=palat.map(p=>`<span class="kk-pala ${p.luokka}" style="flex:${p.min} 1 0">${p.min>=10?p.min+" min":""}</span>`).join("")+
+      (asteikko>S.kulunut?`<span style="flex:${asteikko-S.kulunut} 1 0"></span>`:"");
+    $("kkSelitys").innerHTML=palat.length?palat.map(p=>`<span>${klo(p.a)} → ${klo(p.a+p.min)}: <b>${p.min} min</b></span>`).join(" · "):"Vedä minuuttiviisaria myötäpäivään tai paina + 5 min.";
+    const t2=tt(), naytaYht=!t2||t2.laji==="loppu"||S.valmis;
+    $("kkYht").innerHTML=palat.length&&naytaYht?`Kulunut yhteensä: ${palat.length>1?palat.map(p=>p.min).join(" + ")+" = ":""}<b>${S.kulunut} minuuttia</b>${S.kulunut>=60?" eli "+kesto(S.kulunut):""}.`:
+      (palat.length?"Laske palat yhteen.":"");
+    $("kkM5").disabled=S.kulunut<=0||S.valmis; $("kkP5").disabled=$("kkP60").disabled=S.kulunut>=MAX||S.valmis;
+    if(t2&&t2.laji==="kesto"&&!S.valmis&&(t%1440)===aika(t2.loppu)) viesti(`Kello on nyt ${t2.loppu}. Perillä! Laske palat yhteen ja kirjoita vastaus.`);
+  }
+  // vetäminen
+  let vetaa=false, edMin=0;
+  function kulmaMin(e){const r=svg.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*240-120, y=(e.clientY-r.top)/r.height*240-120;
+    let a=Math.atan2(x,-y); if(a<0) a+=2*Math.PI; return (Math.round(a/(2*Math.PI)*12)*5)%60;}
+  function liiku(e){const m=kulmaMin(e); let d=m-edMin; if(d>30) d-=60; if(d<-30) d+=60; if(d){aseta(S.kulunut+d,"veto"); edMin=nyt()%60;}}
+  svg.addEventListener("pointerdown",e=>{if(S.valmis) return; vetaa=true; svg.setPointerCapture(e.pointerId); edMin=nyt()%60; liiku(e); e.preventDefault();});
+  svg.addEventListener("pointermove",e=>{if(vetaa) liiku(e);});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(n=>svg.addEventListener(n,()=>{vetaa=false;}));
+  svg.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"||e.key==="ArrowUp"){e.preventDefault(); aseta(S.kulunut+5,"nappi");}
+    if(e.key==="ArrowLeft"||e.key==="ArrowDown"){e.preventDefault(); aseta(S.kulunut-5,"nappi");}
+  });
+  $("kkM5").addEventListener("click",()=>aseta(S.kulunut-5,"nappi"));
+  $("kkP5").addEventListener("click",()=>aseta(S.kulunut+5,"nappi"));
+  $("kkP60").addEventListener("click",()=>aseta(S.kulunut+60,"tunti"));
+  $("kkAloita").addEventListener("click",()=>{S.alku=nyt()%1440; S.kulunut=0; viesti(`Mittaus alkaa nyt kellosta ${klo(S.alku)}.`); piirra();});
+  $("kkNolla").addEventListener("click",()=>{S.kulunut=0; viesti(""); piirra();});
+  function aloita(i){
+    S.ti=i; S.valmis=false; const t=T[i]; S.alku=aika(t.alku); S.kulunut=0;
+    $("kkTehtava").innerHTML=`<b>Tehtävä ${i+1} / ${T.length}.</b> ${t.teksti}<small>${t.laji==="kesto"?
+      `Kelaa kello aikaan ${t.loppu} ja laske palkin palat yhteen.`:`Kelaa kello eteenpäin tehtävän keston verran ja lue kellonaika.`}</small>`;
+    $("kkInLbl").textContent=t.laji==="kesto"?"Minuutteja:":"Päättymisaika (esim. 12.05):";
+    $("kkIn").setAttribute("inputmode",t.laji==="kesto"?"numeric":"decimal");
+    $("kkIn").value=""; twPalaute($("kkPalaute"),""); viesti(""); piirra();
+  }
+  twTilat(kkJuuri,tila=>{
+    S.tila=tila; S.valmis=false; twPalaute($("kkPalaute"),""); viesti("");
+    const t=tila==="tehtava";
+    $("kkTehtava").hidden=$("kkVastaus").hidden=!t; $("kkTutkiNapit").hidden=t;
+    if(t) aloita(S.ti); else {S.alku=aika(O.tutki.alku); S.kulunut=0; piirra();}
+  });
+  $("kkTarkista").addEventListener("click",()=>{
+    const t=tt(); if(!t) return; const pal=$("kkPalaute"), syote=$("kkIn").value.trim();
+    if(t.laji==="kesto"){
+      const a=twLuku(syote); if(a===null) return twPalaute(pal,"Kirjoita vastaukseksi minuuttien määrä numeroina.","hint");
+      const oikea=aika(t.loppu)-aika(t.alku), naivi=Number(t.loppu.replace(".",""))-Number(t.alku.replace(".","")),
+            perakkain=Math.floor(oikea/60)*100+oikea%60;
+      if(a===oikea){S.valmis=true; piirra(); return twPalaute(pal,`Oikein! ${t.alku} → ${t.loppu} kestää ${oikea} minuuttia${oikea>=60?" eli "+kesto(oikea):""}.`,"ok");}
+      if(a===naivi) return twPalaute(pal,`${naivi} tulee, jos kellonajat vähennetään kuin tavalliset luvut. Tunnissa on kuitenkin 60 minuuttia, ei 100. Kelaa kello ja laske palat yhteen.`,"no");
+      if(a===perakkain && oikea>=60) return twPalaute(pal,`Kirjoitit tunnit ja minuutit peräkkäin (${kesto(oikea)}). Kysymys pyytää pelkkiä minuutteja: yksi tunti on 60 minuuttia.`,"no");
+      return twPalaute(pal,`Ei aivan. Kelaa kello aikaan ${t.loppu} ja laske palkin palat yhteen.`,"no");
+    }
+    const m=syote.match(/^(\d{1,2})[.:,](\d{2})$/);
+    if(!m) return twPalaute(pal,"Kirjoita aika muodossa tunnit.minuutit, esimerkiksi 12.05.","hint");
+    const hh=+m[1], mm=+m[2];
+    if(mm>59) return twPalaute(pal,"Minuuttiluku voi olla korkeintaan 59. Kun minuutteja kertyy 60, niistä tulee yksi tunti lisää.","no");
+    const oikea=(aika(t.alku)+t.kesto)%1440;
+    if(hh*60+mm===oikea){S.valmis=true; piirra(); return twPalaute(pal,`Oikein! ${t.alku} + ${kesto(t.kesto)} = ${klo(oikea)}.`,"ok");}
+    twPalaute(pal,`Ei aivan. Kelaa kello tasan ${kesto(t.kesto)} eteenpäin, niin näet päättymisajan.`,"no");
+  });
+  $("kkIn").addEventListener("keydown",e=>{if(e.key==="Enter") $("kkTarkista").click();});
+  $("kkSeuraava").addEventListener("click",()=>{
+    const uusi=(S.ti+1)%T.length; aloita(uusi);
+    if(uusi===0) twPalaute($("kkPalaute"),"Kävit kaikki tehtävät läpi. Ne alkavat nyt alusta.","hint");
+  });
+  piirra();
+}
+
+/* ---------- harjoitukset ----------
+   Kaksi vastaustyyppiä: "numero" (oletus, tekstikenttä + Number()-vertailu) ja
+   "monivalinta" (valintapainikkeet, h.vaihtoehdot[] + h.vastaus = oikean vaihtoehdon indeksi).
+   Jos D.harjoitukset puuttuu tai on tyhjä, koko osio piilotetaan (näyttötaidot, ei kirjallista
+   harjoitusta: liikunta, kuvataide). */
+/* Kysymyksessä voi olla luettavaa aineistoa ja sen jälkeen varsinainen kysymys,
+   erotettuna tyhjällä rivillä. Viimeinen osa on kysymys, sitä edeltävät aineistoa. */
+const kysymysHtml = t => {
+  const osat = String(t).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  if(osat.length < 2) return osat[0] || "";
+  const kysymys = osat.pop();
+  return osat.map(p=>`<span class="aineisto">${p}</span>`).join("")
+       + `<span class="kysymysrivi">${kysymys}</span>`;
+};
+
+const ONKO_HARJOITUKSIA = Array.isArray(D.harjoitukset) && D.harjoitukset.length > 0;
+const RYHMAT = ONKO_HARJOITUKSIA ? D.harjoitusryhmat : [];
+const tila={};
+if(ONKO_HARJOITUKSIA) D.harjoitukset.forEach(h=>tila[h.id]={ratkaistu:false, yritetty:false});
+const muotoile = n => (typeof n==="number") ? n.toLocaleString("fi-FI",{maximumFractionDigits:10}) : n;
+
+if(!ONKO_HARJOITUKSIA){
+  document.getElementById("harjoitukset").style.display = "none";
+  const prog = document.querySelector(".progress");
+  if(prog) prog.style.display = "none";
+} else {
+
+document.getElementById("harjoitukset").innerHTML = RYHMAT.map(r=>{
+  const items=D.harjoitukset.filter(h=>h.ryhma===r.id);
+  return `<section class="grp"><div class="grp-head"><h3>${r.nimi}</h3><span>${r.info}</span></div>${
+    items.map((h,i)=>{
+      const nro=D.harjoitukset.indexOf(h)+1;
+      const vastausUi = h.tyyppi==="monivalinta"
+        ? `<div class="row mv" role="group" aria-label="Vaihtoehdot tehtävään ${nro}">
+             ${h.vaihtoehdot.map((v,vi)=>`<button type="button" class="btn ghost mv-valinta" data-mv="${h.id}" data-i="${vi}">${v}</button>`).join("")}
+           </div>`
+        : `<div class="row">
+             <input type="text" inputmode="numeric" id="in-${h.id}" aria-label="Vastaus tehtävään ${nro}" placeholder="vastaus">
+             <button type="button" class="btn" data-tarkista="${h.id}">Tarkista</button>
+             <button type="button" class="btn ghost" data-vinkki="${h.id}">Vinkki</button>
+           </div>`;
+      return `<div class="ex" id="ex-${h.id}">
+        <div class="q"><span class="num">${nro}.</span><span class="txt">${kysymysHtml(h.kysymys)}</span></div>
+        ${h.kuuntele ? `<div class="kuuntele">
+          <button type="button" class="btn ghost" data-kuuntele="${h.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>Kuuntele</button>
+          <button type="button" class="btn ghost" data-hitaasti="${h.id}">Kuuntele hitaasti</button>
+          <p class="varateksti" id="vara-${h.id}" hidden></p></div>` : ""}
+        ${/*VISH*/h.kuva ? visHtml(h.kuva) : ""}
+        ${vastausUi}
+        <div id="fb-${h.id}"></div>
+      </div>`;
+    }).join("")}</section>`;
+}).join("");
+
+/*VISP*/visPiirraUudet();
+function paivitaEdistyminen(){
+  const n=Object.values(tila).filter(t=>t.ratkaistu).length, kaikki=D.harjoitukset.length;
+  document.getElementById("pbar").style.width=Math.round(n/kaikki*100)+"%";
+  document.getElementById("pcnt").textContent=`${n} / ${kaikki}`;
+  document.getElementById("valmis").innerHTML = n===kaikki
+    ? `<div class="done"><h3>Kaikki ${kaikki} oikein.</h3>${D.valmis_teksti || "Tämä taito on nyt näytetty."}</div>`
+    : "";
+}
+
+function merkitseTulos(id, oikein, viesti){
+  const fb=document.getElementById("fb-"+id), kortti=document.getElementById("ex-"+id);
+  tila[id].yritetty=true;
+  if(oikein){
+    tila[id].ratkaistu=true;
+    kortti.dataset.tila="oikein";
+    fb.className="fb ok"; fb.textContent=viesti;
+    /*VISR*/{ const hh=D.harjoitukset.find(x=>x.id===id); if(hh && hh.ratkaisukuva){ fb.insertAdjacentHTML("beforeend", visHtml(Object.assign({valmis:true, otsikko:"Malliratkaisu"}, hh.ratkaisukuva))); visPiirraUudet(); } }
+  } else {
+    kortti.dataset.tila="vaarin";
+    fb.className="fb no"; fb.textContent=viesti;
+  }
+  paivitaEdistyminen();
+}
+
+/* Suomalainen lukumuoto: välilyönti on tuhaterotin, pilkku desimaalierotin.
+   Piste voi olla kumpi tahansa. Se tulkitaan tuhaterottimeksi VAIN silloin, kun
+   koko luku on aitoa tuhaterotinmuotoa: alkuosa 1–3 numeroa ilman etunollaa ja
+   jokainen jatko-osa täsmälleen 3 numeroa (1.500, 12.345.678). Kaikissa muissa
+   tapauksissa piste on desimaalipiste — myös 0.125, joka vanhalla säännöllä
+   ("3 numeroa pisteen jäljessä = tuhaterotin") luettiin virheellisesti luvuksi 125. */
+const TUHATEROTIN = /^[1-9]\d{0,2}(\.\d{3})+$/;
+function lueLuku(teksti){
+  // Murtoluku (3/4, -3/4) ja sekaluku (1 2/3, -1 2/3) hyväksytään sellaisinaan.
+  const raaka = String(teksti).replace(/\u00a0/g, " ").trim();
+  let m = raaka.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if(m){ const nim = Number(m[4]); if(nim === 0) return null;
+    const v = Number(m[2]) + Number(m[3]) / nim; return m[1] ? -v : v; }
+  m = raaka.match(/^(-?)\s*(\d+)\s*\/\s*(\d+)$/);
+  if(m){ const nim = Number(m[3]); if(nim === 0) return null;
+    const v = Number(m[2]) / nim; return m[1] ? -v : v; }
+  let s = String(teksti).replace(/[\s\u00a0]/g, "");
+  if(s === "") return null;
+  if(s.indexOf(",") >= 0){
+    s = s.replace(/\./g, "").replace(",", ".");
+  } else if(TUHATEROTIN.test(s)){
+    s = s.replace(/\./g, "");
+  }
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+function tarkista(id){
+  const h=D.harjoitukset.find(x=>x.id===id);
+  const kentta=document.getElementById("in-"+id);
+  const fb=document.getElementById("fb-"+id);
+  if(kentta.value.trim()===""){ fb.className="fb hint"; fb.textContent="Kirjoita vastaus ensin."; return; }
+  const luku=lueLuku(kentta.value);
+  if(luku===null){ fb.className="fb no"; fb.textContent="Vastauksen pitää olla luku tai murtoluku (esimerkiksi 3/4)."; return; }
+  const oikein = Math.abs(luku - h.vastaus) < 1e-9;
+  merkitseTulos(id, oikein, oikein ? "Oikein. "+h.selitys : `Ei vielä. ${h.vinkki} Kokeile uudelleen.`);
+}
+
+function tarkistaMonivalinta(id, valittuIndeksi, painike){
+  const h=D.harjoitukset.find(x=>x.id===id);
+  const rivi=painike.closest(".row");
+  rivi.querySelectorAll(".mv-valinta").forEach(b=>b.disabled=true);
+  const oikein = valittuIndeksi===h.vastaus;
+  painike.classList.add(oikein?"mv-oikein":"mv-vaarin");
+  if(!oikein){
+    const oikeaBtn=rivi.querySelector(`[data-i="${h.vastaus}"]`);
+    if(oikeaBtn) oikeaBtn.classList.add("mv-oikein");
+  }
+  merkitseTulos(id, oikein, oikein ? "Oikein. "+h.selitys : `Ei ihan. Oikea vastaus on korostettu. ${h.selitys||""}`);
+}
+
+/* Kuuntelu: selain lukee tekstin ääneen omalla puhesynteesillään (englanniksi, jos laitteessa on
+   englanninkielinen ääni). Ei äänitiedostoja eikä verkkoyhteyttä. Jos laite ei osaa puhua,
+   teksti näytetään luettavaksi — silloin tehtävä muuttuu luetun ymmärtämiseksi, mutta ei katkea. */
+function puhu(id, nopeus){
+  const h=D.harjoitukset.find(x=>x.id===id); if(!h || !h.kuuntele) return;
+  const vara=document.getElementById("vara-"+id);
+  const naytaTeksti=syy=>{ vara.hidden=false; vara.textContent=syy+" Teksti: "+h.kuuntele; };
+  if(!("speechSynthesis" in window)){ naytaTeksti("Tämä laite ei osaa lukea ääneen."); return; }
+  const s=window.speechSynthesis; s.cancel();
+  const u=new SpeechSynthesisUtterance(h.kuuntele);
+  u.lang=h.kieli||"en-GB"; u.rate=nopeus;
+  const aanet=s.getVoices(), kieli=u.lang.slice(0,2);
+  const aani=aanet.find(a=>a.lang===u.lang) || aanet.find(a=>a.lang && a.lang.startsWith(kieli));
+  if(aani) u.voice=aani;
+  else if(aanet.length) { naytaTeksti("Laitteessa ei ole englanninkielistä ääntä."); return; }
+  u.onerror=()=>naytaTeksti("Ääneen lukeminen ei onnistunut.");
+  s.speak(u);
+}
+
+document.getElementById("harjoitukset").addEventListener("click",e=>{
+  const k=e.target.closest("[data-kuuntele]"), hk=e.target.closest("[data-hitaasti]");
+  if(k) puhu(k.dataset.kuuntele, 0.9);
+  if(hk) puhu(hk.dataset.hitaasti, 0.6);
+  const t=e.target.closest("[data-tarkista]"), v=e.target.closest("[data-vinkki]"), mv=e.target.closest("[data-mv]");
+  if(t) tarkista(t.dataset.tarkista);
+  if(mv) tarkistaMonivalinta(mv.dataset.mv, Number(mv.dataset.i), mv);
+  if(v){
+    const h=D.harjoitukset.find(x=>x.id===v.dataset.vinkki);
+    const fb=document.getElementById("fb-"+h.id);
+    fb.className="fb hint"; fb.textContent=h.vinkki;
+  }
+});
+document.getElementById("harjoitukset").addEventListener("keydown",e=>{
+  if(e.key==="Enter" && e.target.id.startsWith("in-")){ e.preventDefault(); tarkista(e.target.id.slice(3)); }
+});
+
+} // ONKO_HARJOITUKSIA
+
+if(ONKO_HARJOITUKSIA) paivitaEdistyminen();
+
+document.getElementById("back").innerHTML =
+  `Tämä sivu on yhden osaamistavoitteen sisältö <strong>Osaamispolku ${D.vuosiluokka||4}</strong> -mallissa. Taito: <span class="tag" style="display:inline-block">${D.tavoite_id}</span>`;
+</script>

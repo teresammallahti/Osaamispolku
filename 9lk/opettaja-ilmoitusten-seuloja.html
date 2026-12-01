@@ -1,0 +1,619 @@
+<title>Ilmoitusten seuloja · opettajan sivu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#EFF2F5; --surface:#FFFFFF; --surface-2:#F7F9FB;
+  --grid:#DCE3EA; --line:#C9D3DC;
+  --ink:#15222C; --ink-2:#4E626F; --ink-3:#7E8F9B;
+  --core:#1B5A9E; --core-soft:#E4EDF6;
+  --strong:#1F6E5C; --strong-soft:#E1F0EB;
+  --chal:#9A6A16; --chal-soft:#F6EDDC;
+  --alert:#A33A2B; --alert-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(21,34,44,.06), 0 8px 24px -12px rgba(21,34,44,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+    --grid:#22303A; --line:#2E3E4A;
+    --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+    --core:#7FB2E4; --core-soft:#16303F;
+    --strong:#77CDB4; --strong-soft:#123028;
+    --chal:#E0B267; --chal-soft:#33270F;
+    --alert:#E8907F; --alert-soft:#3A1E19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+  --grid:#22303A; --line:#2E3E4A;
+  --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+  --core:#7FB2E4; --core-soft:#16303F;
+  --strong:#77CDB4; --strong-soft:#123028;
+  --chal:#E0B267; --chal-soft:#33270F;
+  --alert:#E8907F; --alert-soft:#3A1E19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; line-height:1.6;
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+.wrap{max-width:880px; margin:0 auto; padding:28px 20px 90px}
+h1,h2,h3{font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif; text-wrap:balance}
+
+header.top{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 5px}
+header.top h1{margin:0; font-size:29px; font-weight:700; letter-spacing:-.015em}
+header.top p{margin:6px 0 0; color:var(--ink-2); font-size:14.5px; max-width:68ch}
+.oppilaslinkki{display:inline-block; margin-top:13px; font-size:13.5px; padding:7px 14px; border-radius:7px;
+  border:1px solid var(--core); color:var(--core); text-decoration:none}
+.oppilaslinkki:hover{background:var(--core-soft)}
+
+section.blk{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:20px 24px; margin-top:16px; box-shadow:var(--shadow)}
+section.blk > h2{margin:0 0 4px; font-size:19px; font-weight:600}
+section.blk > .ali{margin:0 0 16px; color:var(--ink-2); font-size:13.5px}
+
+/* tuntirunko */
+.saatava{background:var(--core-soft); border-left:3px solid var(--core); border-radius:7px;
+  padding:13px 17px; margin-bottom:18px}
+.saatava .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--core); display:block; margin-bottom:3px}
+.saatava p{margin:0; font-size:15.5px; font-weight:500}
+.vaiheet{display:grid; gap:14px}
+.vaihe{display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:start}
+.vaihe .aika{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:4px 0; text-align:center}
+.vaihe h4{margin:0 0 2px; font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:600}
+.vaihe p{margin:0; font-size:14px; color:var(--ink-2)}
+.tarvikkeet{margin:16px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+/* kriteerit */
+.krit{display:grid; grid-template-columns:auto 1fr; gap:8px 18px; margin:0; font-size:14.5px}
+.krit dt{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.krit dd{margin:0}
+
+/* opettajan huomiot harjoituksista */
+.huomiot{margin:0; padding-left:19px; font-size:14.5px; color:var(--ink-2)}
+.huomiot li{margin-bottom:9px}
+.huomiot li:last-child{margin-bottom:0}
+
+/* virhesanakirja */
+.virhe{border:1px solid var(--line); border-left:3px solid var(--alert); border-radius:8px;
+  padding:14px 17px; margin-bottom:10px; background:var(--surface-2)}
+.virhe:last-child{margin-bottom:0}
+.virhe .otsa{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; margin-bottom:8px}
+.virhe .koodi{font-family:"IBM Plex Mono",monospace; font-size:15px; font-weight:500; color:var(--alert)}
+.virhe .missa{font-size:12px; color:var(--ink-3)}
+.virhe dl{display:grid; grid-template-columns:auto 1fr; gap:5px 16px; margin:0; font-size:14px}
+.virhe dt{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.virhe dd{margin:0; color:var(--ink-2)}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:26px 0 4px}
+.toolbar h2{margin:0 auto 0 0; font-size:19px; font-weight:600}
+.btn{font:inherit; font-size:13.5px; padding:8px 16px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--core); background:var(--core); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+
+/* koe */
+.koe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.koe-head{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline;
+  border-bottom:2px solid var(--ink); padding-bottom:10px}
+.koe-head h3{margin:0; font-size:20px; font-weight:700}
+.koe-head .taito{font-size:13.5px; color:var(--ink-2)}
+.koe-head .tulosta{margin-left:auto}
+.kasik{display:inline-block; font-size:13px; color:var(--ink-2); margin:2px 0 3px}
+.kasik i{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink)}
+.kentat{display:flex; flex-wrap:wrap; gap:22px; margin:14px 0 16px; font-size:13.5px; color:var(--ink-2)}
+.kentat span{border-bottom:1px solid var(--line); min-width:145px; padding-bottom:3px}
+.koejohdanto{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:12px 16px; margin:0 0 16px; background:var(--surface-2)}
+.koejohdanto h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.koejohdanto p{margin:0 0 8px; font-size:14.5px; line-height:1.6}
+.koejohdanto p:last-child{margin-bottom:0}
+/* lukukokeet: ääneen lukemisen sujuvuuden seuranta */
+.lukukoe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.lukukoe .koe-head{border-bottom:2px solid var(--ink)}
+.kappale-otsikko{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:18px 0 8px;
+  border-bottom:1px solid var(--line); padding-bottom:4px}
+.lukuteksti{font-size:16px; line-height:2.0; max-width:62ch; hyphens:none}
+.lukuteksti.ope{font-size:14.5px; line-height:2.2; max-width:66ch}
+.sanamerkki{font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--ink-3);
+  vertical-align:super; margin:0 2px 0 1px; user-select:none}
+.kirjaus{width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px}
+.kirjaus th{text-align:left; font-weight:600; font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--line); padding:6px 8px}
+.kirjaus td{border-bottom:1px solid var(--line); padding:14px 8px; color:var(--ink-3)}
+.viiteasteikko{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:14px 18px; margin-top:14px; background:var(--surface-2)}
+.viiteasteikko h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.viiteasteikko p{margin:0 0 8px; font-size:13.5px; line-height:1.6; color:var(--ink-2); max-width:72ch}
+.viiteasteikko .lahde{font-size:12px; color:var(--ink-3)}
+.osio{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px}
+.tehtavat{display:grid; grid-template-columns:repeat(var(--sar,2),1fr); gap:10px 24px}
+.tehtavat.sanalliset{grid-template-columns:repeat(var(--sar-san,2),1fr)}
+.teht{break-inside:avoid}
+.teht .rivi{display:flex; gap:8px; align-items:baseline; font-size:14.5px}
+/* Koetehtävään voi kuulua luettavaa aineistoa (esim. pieni taulukko), jonka
+   rivit on erotettu rivinvaihdoilla. Tulostettavassa kokeessa niiden on
+   säilyttävä riveinä, muuten taulukko valuu yhdeksi rivipötköksi. */
+.teht .kys{white-space:pre-line}
+.teht .nro{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); min-width:1.8em; text-align:right}
+.teht .tila{display:block; margin-left:26px; margin-top:4px}
+.teht .tila i{display:block; border-bottom:1px solid var(--line); height:15px}
+.teht .tila i + i{display:none}   /* ruudulla vain yksi viiva, tulosteessa kaikki */
+
+.avain{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px;
+  margin-top:12px; box-shadow:var(--shadow)}
+.avain h3{margin:0 0 12px; font-size:17px; font-weight:600}
+.avain ol{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:5px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:13.5px; font-variant-numeric:tabular-nums}
+.avain li{display:flex; gap:8px}
+.avain li b{color:var(--ink-3); font-weight:400; min-width:2em; text-align:right}
+
+@media (max-width:640px){
+  .wrap{padding:16px 13px 70px}
+  .tehtavat, .tehtavat.sanalliset{grid-template-columns:1fr}
+  .avain ol{grid-template-columns:repeat(2,1fr)}
+  .vaihe{grid-template-columns:1fr; gap:5px}
+  .vaihe .aika{justify-self:start; padding:3px 12px}
+}
+
+/* ---------------- TULOSTUS ---------------- */
+@media print{
+  @page{size:A4; margin:10mm}
+  body{background:#fff !important; background-image:none !important; color:#000;
+       font-size:11pt; line-height:1.35}
+  .wrap{max-width:none; padding:0}
+  .noprint, header.top{display:none !important}
+  section.blk, .koe, .avain{border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+
+  /* oletus: tulostetaan kokeet ja avaimet */
+  body:not(.tulosta-ohje) #ohjeet{display:none !important}
+  body.tulosta-ohje #kokeet, body.tulosta-ohje #avaimet{display:none !important}
+  body.vain-yksi .koe:not(.valittu){display:none !important}
+  body.vain-yksi #avaimet, body.vain-yksi #ohjeet{display:none !important}
+
+  /* Sivunvaihto tehdään ENNEN lohkoa, ei sen jälkeen: break-after jättää
+     viimeisen tekstin perään tyhjän sivun, ja yhtä koetta tulostettaessa
+     tyhjiä tuli yhtä monta kuin sivuja. Selain ohittaa break-before:n
+     ensimmäisen tulostuvan laatikon edellä, joten tyhjiä ei synny. */
+  .lukukoe{break-before:page; border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+  .lukukoe:first-of-type{break-before:auto}
+  .lukukoe .lukusivu + .lukusivu{break-before:page}
+  /* Oppilaan kappale mahtuu yhdelle A4:lle: kesken lukemista tuleva sivunvaihto
+     katkaisee mittauksen. Riviväli on silti väljä, koska rivilläpysyminen on osa
+     luettavuutta. Opettajan kappale on tiiviimpi, koska siihen vain merkitään. */
+  .lukuteksti{font-size:12.5pt; line-height:1.72; max-width:none}
+  .lukuteksti.ope{font-size:10.5pt; line-height:1.62; max-width:none}
+  .sanamerkki{font-size:8pt; color:#555}
+  body.vain-yksi .lukukoe:not(.valittu){display:none !important}
+  body.vain-yksi #kirjauslomake, body.vain-yksi #lukuohjeet{display:none !important}
+  /* vain-luku: pelkät lukutekstit ja kirjauslomake, ei tuntirunkoa */
+  body.vain-luku #ohjeet, body.vain-luku #kokeet, body.vain-luku #avaimet{display:none !important}
+  body.vain-luku section.blk:not(#lukuohjeet section.blk):not(#kirjauslomake section.blk){display:none !important}
+  .koe{break-after:page}
+  .koe:last-of-type{break-after:auto}
+  .avain{break-before:page}
+
+  .koe-head{border-bottom:1.2pt solid #000; padding-bottom:4pt}
+  .koe-head h3{font-size:15pt}
+  .koe-head .taito{font-size:9.5pt}
+  .kentat{margin:6pt 0 7pt; gap:16pt; font-size:9.5pt}
+  .kentat span{border-bottom:.5pt solid #000; color:#000; min-width:98pt; padding-bottom:2pt}
+  .koejohdanto{border:.5pt solid #666; border-left:1.5pt solid #000; border-radius:0; background:none;
+    padding:4mm 5mm; margin:0 0 4mm; break-inside:avoid}
+  .koejohdanto h4{font-size:10.5pt; margin:0 0 2mm}
+  .koejohdanto p{font-size:10.5pt; line-height:1.5; margin:0 0 2mm; color:#000}
+  .osio{color:#000; border-bottom:.5pt solid #aaa; margin:4pt 0 2pt; font-size:8pt; padding-bottom:1.5pt;
+        break-after:avoid}
+  .osio.sivunvaihto{break-before:page; margin-top:0}
+  .tehtavat{gap:0 6mm}
+  .teht{padding-bottom:4mm}
+  .teht .rivi{font-size:11pt}
+  .teht .nro{color:#000; font-size:9.5pt}
+  .teht .tila{margin-left:18pt; margin-top:1.5mm}
+  .teht .tila i, .teht .tila i + i{display:block; border-bottom:.4pt solid #c4c4c4; height:7.3mm}
+  .tehtavat.sanalliset .teht .tila i{height:11mm}
+
+  .avain h3{font-size:12.5pt; margin-bottom:8pt}
+  .avain ol{font-size:10.5pt; gap:4pt 16pt}
+
+  /* tuntirunko + virhesanakirja tulostettuna */
+  section.blk{break-inside:avoid; margin-bottom:10pt}
+  section.blk > h2{font-size:14pt; margin-bottom:6pt}
+  .saatava{background:#f2f2f2; border-left:2pt solid #000; padding:7pt 10pt; margin-bottom:10pt}
+  .saatava .lbl{color:#000}
+  .vaihe .aika{border:.5pt solid #999; color:#000}
+  .virhe{background:#fff; border:.5pt solid #999; border-left:2pt solid #000; margin-bottom:7pt; padding:8pt 11pt}
+  .virhe .koodi{color:#000}
+}
+/*VIS{*/
+:root{--rl:14px}
+/* visualisoinnit (vis.css) */
+figure.vis{margin:22px 0}
+.vis .ohje{margin:0 0 12px; font-size:14.5px; color:var(--ink-2)}
+.vis-kuva{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.vis-svg{display:block; max-width:100%; height:auto; margin:4px 0}
+.vis-teksti{margin:10px 0 0; font-size:14px; color:var(--ink-2); white-space:pre-line}
+.vis-svg .v-t{font:500 13px "IBM Plex Sans",system-ui,sans-serif; fill:var(--ink)}
+.vis-svg .v-t.pieni{font-size:11.5px; fill:var(--ink-2)}
+.vis-svg .v-t.vahva{font-weight:600; fill:var(--core)}
+.vis-svg .v-t.kello{font-size:11px; fill:var(--ink-2)}
+.vis-svg .v-t.hyppy{font-size:12.5px; fill:var(--strong); font-weight:600}
+.vis-svg .v-t.akseli{font-style:italic; fill:var(--ink-2)}
+.vis-svg .v-t.kayra.v1{fill:var(--core)} .vis-svg .v-t.kayra.v2{fill:var(--strong)} .vis-svg .v-t.kayra.v3{fill:var(--chal)}
+.vis-svg .v-akseli{stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-nuoli{fill:var(--ink-2)}
+.vis-svg .v-tikki{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-tikki.pieni{stroke:var(--ink-3); stroke-width:1}
+.vis-svg .v-apu{stroke:var(--grid); stroke-width:1}
+.vis-svg .v-merkki{fill:var(--core); stroke:var(--surface); stroke-width:2}
+.vis-svg .v-hyppy{fill:none; stroke:var(--strong); stroke-width:2}
+.vis-svg .v-hyppy-k{fill:var(--strong)}
+.vis-svg .v-sata rect,.vis-svg .v-kymppi rect,.vis-svg .v-ykkonen{fill:var(--core-soft); stroke:var(--core); stroke-width:1}
+.vis-svg .v-kymppi rect{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ykkonen{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-kehys{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-piste{fill:var(--core)}
+.vis-svg .v-piste.pois{fill:var(--core-soft); stroke:var(--core); stroke-dasharray:2 2}
+.vis-svg .v-rasti{stroke:var(--alert); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tyhja{fill:none; stroke:var(--line); stroke-width:1.2}
+.vis-svg .v-ruutu{fill:var(--surface); stroke:var(--line); stroke-width:1}
+.vis-svg .v-ruutu.v1,.vis-svg .v-osa.v1{fill:var(--core-soft); stroke:var(--core)}
+.vis-svg .v-ruutu.v2{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ruutu.v3{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-osa{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-osa.v1{fill:var(--core); fill-opacity:.35}
+.vis-svg .v-osa-jana{stroke:var(--core); stroke-width:6; stroke-linecap:round}
+.vis-svg .v-kello{fill:var(--surface); stroke:var(--ink); stroke-width:2.2}
+.vis-svg .v-viisari{stroke:var(--core); stroke-width:3; stroke-linecap:round}
+.vis-svg .v-viisari.tunti{stroke:var(--ink); stroke-width:5}
+.vis-svg .v-napa{fill:var(--ink)}
+.vis-svg .v-kayra{fill:none; stroke-width:2.4} .vis-svg .v-kayra.v1{stroke:var(--core)} .vis-svg .v-kayra.v2{stroke:var(--strong)} .vis-svg .v-kayra.v3{stroke:var(--chal)}
+.vis-svg .v-jana{stroke:var(--ink); stroke-width:2}
+.vis-svg .v-monikulmio{fill:var(--core); fill-opacity:.15; stroke:var(--core); stroke-width:2}
+.vis-svg .v-pylvas{fill:var(--core); fill-opacity:.75} .vis-svg .v-pylvas.v2{fill:var(--chal)}
+/* ruutulasku: ruutupaperi */
+.rl{--rl:32px}
+.rl-paperi{overflow-x:auto; padding:6px 2px 4px}
+.rl-ruudut{display:grid; width:max-content; background:var(--surface);
+  border-top:1px solid var(--grid); border-left:1px solid var(--grid)}
+.rl-r{width:var(--rl); height:var(--rl); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  display:grid; place-items:center; position:relative;
+  font:500 19px/1 "IBM Plex Mono",ui-monospace,monospace; color:var(--ink); font-variant-numeric:tabular-nums}
+.rl-r.pv0{background:color-mix(in srgb, var(--core-soft) 55%, transparent)}
+.rl-r.pv1{background:color-mix(in srgb, var(--strong-soft) 55%, transparent)}
+.rl-r.pv2{background:color-mix(in srgb, var(--chal-soft) 55%, transparent)}
+.rl-r.ots{font:600 11px/1 "IBM Plex Mono",monospace; color:var(--ink-3)}
+.rl-r.merkki{font-weight:600; color:var(--ink-2)}
+.rl-r.viiva{border-bottom:2.5px solid var(--ink)}
+.rl-r.muisti,.rl-r.laina{font-size:12.5px; color:var(--alert); place-items:end center; padding-bottom:3px}
+.rl-r.laina{color:var(--chal); font-weight:600}
+.rl-r.vanha{color:var(--ink-3); text-decoration:line-through}
+.rl-r.yli{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:2px}
+.rl-r.nolla{color:var(--chal); font-weight:600}
+.rl-r.taytto{color:var(--ink-3)}
+.rl-r.osam{color:var(--core); font-weight:600}
+.rl-r.pudotus{color:var(--strong); font-weight:600}
+.rl-r.jakaja{font-weight:600}
+.rl-r.kulma-y{border-top:2.5px solid var(--ink)}
+.rl-r.kulma-v{border-right:2.5px solid var(--ink)}
+.rl-r.pilkku::after{content:","; position:absolute; right:-4px; bottom:2px; font-size:19px; color:var(--ink)}
+.rl-r.nyt{outline:2.5px solid var(--core); outline-offset:-3px; border-radius:3px; background:var(--core-soft)}
+.rl-selite{min-height:3.2em; margin:10px 0 8px; font-size:15px}
+.rl-ohjaus{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rl-laskuri{font:500 12.5px "IBM Plex Mono",monospace; color:var(--ink-3); padding:0 6px}
+@media (max-width:520px){ .rl{--rl:27px} .rl-r{font-size:16px} }
+@media print{ .rl-ohjaus{display:none} .rl-r.nyt{outline:none; background:none} }
+/* kartat (tee_kartta.js) */
+.vis-svg .v-meri{fill:color-mix(in srgb, var(--core-soft) 70%, var(--surface))}
+.vis-svg .v-maa{fill:var(--surface-2); stroke:var(--ink-3); stroke-width:.6}
+.vis-svg .v-maa.v1{fill:var(--core); fill-opacity:.45; stroke:var(--core)}
+.vis-svg .v-maa.v2{fill:var(--strong); fill-opacity:.45; stroke:var(--strong)}
+.vis-svg .v-maa.v3{fill:var(--chal); fill-opacity:.5; stroke:var(--chal)}
+.vis-svg .v-t.meri{fill:var(--core); font-style:italic}
+/* nuotit */
+.vis-svg .v-viivasto{stroke:var(--ink-2); stroke-width:1.2}
+.vis-svg .v-nuotti{fill:var(--ink); stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-nuotti.tyhja{fill:var(--surface)}
+.vis-svg .v-varsi{stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-palkki{fill:var(--ink)}
+.vis-svg .v-tahtiviiva{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-avain{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tauko{fill:var(--ink); stroke:var(--ink); stroke-width:1.5}
+/*}VIS*/
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="otsikko"></h1>
+    <p id="johdanto"></p>
+    <a class="oppilaslinkki" id="oppilaslinkki" target="_blank" rel="noopener">Katso oppilaan sivu →</a>
+  </header>
+
+  <div id="ohjeet">
+    <section class="blk">
+      <h2>Tuntirunko</h2>
+      <p class="ali" id="kesto"></p>
+      <div class="saatava">
+        <span class="lbl">Yksi asia, joka pitää sanoa ääneen</span>
+        <p id="sanottava"></p>
+      </div>
+      <div class="vaiheet" id="vaiheet"></div>
+      <p class="tarvikkeet" id="tarvikkeet"></p>
+    </section>
+
+    <section class="blk" id="huomiotlohko">
+      <h2>Mitä kannattaa katsoa harjoituksista</h2>
+      <p class="ali">Nämä kohdat erottavat ymmärtämisen ulkoa osaamisesta. Kierrä ja katso juuri ne.</p>
+      <ul class="huomiot" id="opeHuomiot"></ul>
+    </section>
+
+    <section class="blk">
+      <h2>Milloin taito on osattu</h2>
+      <p class="ali">Nämä ovat osaamistavoitteen omat kriteerit. Koe on niiden todentamista varten, ei niiden korvike.</p>
+      <dl class="krit">
+        <dt>Näyttö</dt><dd id="naytto"></dd>
+        <dt>Osaa kun</dt><dd id="osaakun"></dd>
+        <dt>OPS</dt><dd id="ops"></dd>
+      </dl>
+    </section>
+
+    <section class="blk">
+      <h2 id="virheotsikko">Virheiden sanakirja</h2>
+      <p class="ali" id="virheohje">Yleisimmät väärät vastaukset ja se, mitä kukin niistä kertoo. Väärä vastaus on diagnoosi, ei pelkkä virhe.</p>
+      <div id="virheet"></div>
+    </section>
+  </div>
+
+  <div class="toolbar noprint" id="koetoolbar">
+    <h2>Kokeet</h2>
+    <button type="button" class="btn ghost" id="tulostaOhje">Tulosta tuntirunko ja virheet</button>
+    <button type="button" class="btn" id="tulostaKaikki">Tulosta kaikki kokeet + vastaukset</button>
+  </div>
+  <p class="ali noprint" id="koeohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:70ch"></p>
+
+  <div class="toolbar noprint" id="lukutoolbar" style="display:none">
+    <h2>Lukukokeet</h2>
+    <button type="button" class="btn" id="tulostaLuku">Tulosta kaikki lukukokeet</button>
+  </div>
+  <p class="ali noprint" id="lukuohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:74ch"></p>
+  <div id="lukuohjeet"></div>
+  <div id="lukukokeet"></div>
+  <div id="kirjauslomake"></div>
+
+  <div id="kokeet"></div>
+
+  <div id="avaimet">
+    <div class="toolbar noprint"><h2>Vastausavaimet</h2></div>
+    <div id="avainlista"></div>
+  </div>
+
+</div>
+
+<script>
+const D = {"tavoite_id":"ENA9-LUE-01","oppiaine":"ENA","vuosiluokka":9,"taitoalue":"LUE","jakso":"J1","taso":"ydin","otsikko":"Ilmoitusten seuloja","kuvaus":"Osaan lukea englanninkielisiä työpaikka- ja kurssi-ilmoituksia, löytää niistä tarvitsemani tiedot ja päätellä, kenelle kukin paikka sopii.","versio":"0.1","paivitetty":"2026-11-22","ops":{"T":["T9"],"S":["S3"]},"eyebrow":"Englanti · 9. luokka","ikoni":"lukeminen","naytto":"Paperikoe: Luen valmistautumatta viisi keksittyä englanninkielistä ilmoitusta (esim. kesätyö kansainvälisellä leirillä, vapaaehtoistyö eläinsuojassa, nuorten kesäkurssi ulkomailla, osa-aikatyö kahvilassa, harjoittelupaikka) ja yhden pidemmän oppilaitoksen tai järjestön verkkosivun. Tehtäväpaperissa on neljän keksityn nuoren kuvaus (ikä, kielitaito, milloin pääsee, mistä on kiinnostunut). 1) Yhdistän jokaiselle nuorelle sopivimman ilmoituksen ja perustelen kahdella ilmoituksen tiedolla. 2) Vastaan kuuteen yksityiskohtakysymykseen (esim. hakuaika, vaadittavat liitteet, palkka tai hinta). 3) Kerron yhdestä ilmoituksesta asian, jota ei sanota suoraan mutta jonka voi päätellä (esim. työssä tarvitaan ajokorttia, koska ...). 4) Selitän kolmen ilmoituksissa toistuvan ilmauksen merkityksen (esim. full-time, references, no experience necessary).","osaa_kun":"Vähintään kolme yhdistämistä neljästä on oikein ja perusteltu ilmoituksen tiedoilla. Vähintään viisi yksityiskohtaa kuudesta on oikein. Päättely perustuu tekstin kohtaan, jonka osoitan. Vähintään kaksi ilmausta kolmesta on selitetty oikein. Ero ENA7-LUE-01:een ja ENA8-LUE-01:een: tekstilaji on asiointi- ja työelämäteksti, jossa tieto on hajallaan, ja tieto sovelletaan henkilöiden tarpeisiin (Espoon 9. luokan S3: toisen asteen opinnot ja nuorten työelämä).","teksti":[{"tyyppi":"johdanto","sisalto":"Selaat englanninkielistä sivustoa, jolla on kymmeniä ilmoituksia nuorille: kesätöitä, vapaaehtoistyötä, kursseja ja harjoittelupaikkoja. Ilmoitukset ovat lyhyitä, mutta jokaisessa on monta ehtoa: ikäraja, päivämäärät, työajat, palkka tai hinta ja hakuaika. Yksikin ehto voi tehdä paikasta mahdottoman, vaikka kaikki muu sopisi. 7. luokalla luit artikkelin ja löysit sen pääajatuksen, ja 8. luokalla luit kolumnin ja erotit tosiasiat mielipiteistä. Nyt luet asiointi- ja työelämätekstejä, joissa tieto on hajallaan, ja käytät sitä jonkun ihmisen tarpeisiin. Tässä taidossa opit seulomaan ilmoituksista sopivimman, löytämään yksityiskohdat, päättelemään asian, jota ei sanota suoraan, ja ymmärtämään ilmoituksissa toistuvat ilmaukset."},{"tyyppi":"kappale","otsikko":"Ilmoitus on tiivis asiointiteksti","sisalto":"Työ- ja kurssi-ilmoituksessa ei ole kertomusta eikä mielipidettä. Se vastaa muutamaan kysymykseen: mikä paikka on ja missä, kuka voi hakea, milloin työ tai kurssi on, mitä se maksaa tai mitä siitä maksetaan, ja miten haetaan. Tiedot ovat usein lyhyinä riveinä ilman kokonaisia lauseita: Minimum age 16. Pay: €9.20 per hour. Apply by 30 April. Pidempi verkkosivu, esimerkiksi oppilaitoksen tai järjestön sivu, on jaettu väliotsikoihin, jotka ovat usein kysymyksiä: Who can take part? How much does it cost? What should I bring? Väliotsikot ovat sinun karttasi: kun etsit hintaa, mene suoraan otsikon How much does it cost? alle."},{"tyyppi":"kuva","otsikko":"Ilmoituksen viisi osaa","svg":"<svg viewBox=\"0 0 640 262\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"8\" width=\"150\" height=\"40\" rx=\"6\" class=\"v-osa v-akseli\"/><text x=\"16\" y=\"33\" class=\"v-t vahva\" style=\"font-size:13px\">Mikä ja missä</text><line x1=\"156\" y1=\"28\" x2=\"172\" y2=\"28\" class=\"v-jana\" style=\"stroke-width:2\"/><rect x=\"172\" y=\"8\" width=\"462\" height=\"40\" rx=\"6\" class=\"v-osa v-akseli\"/><text x=\"182\" y=\"33\" class=\"v-t\" style=\"font-size:12px\">Summer Job · Volunteers Wanted · Summer Course · Internship</text><rect x=\"6\" y=\"56\" width=\"150\" height=\"40\" rx=\"6\" class=\"v-osa v1 v-akseli\"/><text x=\"16\" y=\"81\" class=\"v-t vahva\" style=\"font-size:13px\">Kuka voi hakea</text><line x1=\"156\" y1=\"76\" x2=\"172\" y2=\"76\" class=\"v-jana\" style=\"stroke-width:2\"/><rect x=\"172\" y=\"56\" width=\"462\" height=\"40\" rx=\"6\" class=\"v-osa v-akseli\"/><text x=\"182\" y=\"81\" class=\"v-t\" style=\"font-size:12px\">Minimum age 16 · For ages 14–16 · Under 16 · No experience necessary</text><rect x=\"6\" y=\"104\" width=\"150\" height=\"40\" rx=\"6\" class=\"v-osa v1 v-akseli\"/><text x=\"16\" y=\"129\" class=\"v-t vahva\" style=\"font-size:13px\">Milloin</text><line x1=\"156\" y1=\"124\" x2=\"172\" y2=\"124\" class=\"v-jana\" style=\"stroke-width:2\"/><rect x=\"172\" y=\"104\" width=\"462\" height=\"40\" rx=\"6\" class=\"v-osa v-akseli\"/><text x=\"182\" y=\"129\" class=\"v-t\" style=\"font-size:12px\">Dates · Full-time · Part-time · Shifts · Weekends</text><rect x=\"6\" y=\"152\" width=\"150\" height=\"40\" rx=\"6\" class=\"v-osa v-akseli\"/><text x=\"16\" y=\"177\" class=\"v-t vahva\" style=\"font-size:13px\">Raha</text><line x1=\"156\" y1=\"172\" x2=\"172\" y2=\"172\" class=\"v-jana\" style=\"stroke-width:2\"/><rect x=\"172\" y=\"152\" width=\"462\" height=\"40\" rx=\"6\" class=\"v-osa v-akseli\"/><text x=\"182\" y=\"177\" class=\"v-t\" style=\"font-size:12px\">Pay per hour · Unpaid · Price · Included / not included</text><rect x=\"6\" y=\"200\" width=\"150\" height=\"40\" rx=\"6\" class=\"v-osa v-akseli\"/><text x=\"16\" y=\"225\" class=\"v-t vahva\" style=\"font-size:13px\">Miten haetaan</text><line x1=\"156\" y1=\"220\" x2=\"172\" y2=\"220\" class=\"v-jana\" style=\"stroke-width:2\"/><rect x=\"172\" y=\"200\" width=\"462\" height=\"40\" rx=\"6\" class=\"v-osa v-akseli\"/><text x=\"182\" y=\"225\" class=\"v-t\" style=\"font-size:12px\">Apply by · Deadline · CV · Cover letter · References</text><text x=\"320\" y=\"254\" text-anchor=\"middle\" class=\"v-t pieni\" style=\"font-size:11px\">Esimerkkejä kunkin osan ilmauksista. Korostetut osat ratkaisevat usein, voiko nuori hakea lainkaan.</text></svg>","teksti":"Lähes jokaisessa ilmoituksessa on nämä viisi osaa, vaikka järjestys vaihtelee. Etsi ensin osat, jotka koskevat juuri sinun tarvitsemaasi tietoa."},{"tyyppi":"taulukko","otsikko":"Ilmoituksissa toistuvat ilmaukset","otsikkorivi":["Ilmaus","Merkitys","Esimerkki"],"rivit":[["full-time","kokoaikainen (koko työpäivä, joka arkipäivä)","This is a full-time job from June to August."],["part-time","osa-aikainen (vain osa päivästä tai viikosta)","We need part-time staff for the weekends."],["shifts","työvuorot","Shifts are four hours long."],["flexible hours","joustavat työajat (työajoista voi sopia)","We offer flexible hours in the summer."],["minimum age 16 / aged 16 or over","vähintään 16-vuotias","Minimum age: 15."],["under 16","alle 16-vuotias (16-vuotias ei kuulu joukkoon)","Applicants under 16 need a parent's permission."],["for ages 14–16","14–16-vuotiaille (molemmat rajat mukaan)","The course is for ages 14–16."],["no experience necessary","aiempaa kokemusta ei tarvita","No experience necessary – we will train you."],["experience is an advantage","kokemus on eduksi, mutta ei pakollinen","Experience with children is an advantage."],["CV","ansioluettelo: koulutus, kokemus ja taidot","Send your CV by email."],["cover letter","saatekirje: miksi haet ja miksi sopisit","Write a short cover letter (max. one page)."],["reference / references","suosittelija: henkilö, joka voi kertoa sinusta (esim. opettaja, valmentaja)","Please give the names of two references."],["deadline / apply by …","määräaika, viimeinen hakupäivä","Deadline: 15 March. Apply by 15 March."],["apply in person","hae käymällä paikan päällä","Apply in person at the front desk."],["attach / enclose","liittää hakemukseen","Please attach a photo."],["per hour","tunnilta (tuntipalkka)","Pay: €10 per hour."],["unpaid","palkaton","This is an unpaid volunteer position."],["accommodation","majoitus, asuminen","Accommodation is included in the price."],["included / not included","kuuluu hintaan / ei kuulu hintaan","Lunch and travel are not included."],["spaces are limited","paikkoja on rajoitetusti","Spaces are limited, so apply early."],["temporary","määräaikainen, tilapäinen","This is a temporary job for the summer."]]},{"tyyppi":"kappale","otsikko":"Seulominen: ensin ehdottomat ehdot","sisalto":"Kun etsit sopivaa paikkaa jollekulle, kirjoita ensin hänen tietonsa lyhyesti: ikä, milloin pääsee, tarvitseeko palkkaa tai paljonko voi maksaa, mitä kieliä tai taitoja on ja mistä on kiinnostunut. Jaa ne kahteen ryhmään. Ehdottomat ehdot pudottavat ilmoituksen heti, jos ne eivät täyty: ikä, päivämäärät, raha ja vaadittu taito. Toiveet, kuten kiinnostus, ratkaisevat vasta, kun ehdottomat ehdot täyttyvät. Käy sitten ilmoitukset läpi yksi kerrallaan ja vertaa jokaista ehtoa. Kun yksikin ehdoton ehto ei täyty, siirry seuraavaan ilmoitukseen. Perustele valintasi kahdella ilmoituksen tiedolla, jotka vastaavat henkilön tarpeita: The course is for ages 15–18, ja henkilö on 15."},{"tyyppi":"kappale","otsikko":"Esimerkki: kolme ilmoitusta ja Sanni","sisalto":"Ilmoitus 1\nKiosk Assistant – Riverside Swimming Hall\nJuly and August, Monday to Friday, 10.00–16.00. Minimum age 16. Pay: €9.60 per hour.\n\nIlmoitus 2\nVolunteer – Riverside Summer Music Festival\n18–20 July. For ages 14 and over. This is unpaid, but you get a free festival ticket. Your tasks: help visitors and sell programmes. Volunteers will be outdoors all day, and the festival takes place whatever the weather.\n\nIlmoitus 3\nSummer Job: Mini Golf Assistant – Riverside Mini Golf\n1 June – 31 July. Full-time, also at weekends. For ages 15–18. Pay: €9.20 per hour. You will work outdoors, help players and keep the course tidy. Apply by 30 April.\n\nSanni on 15-vuotias. Hän haluaa ansaita rahaa heinäkuussa. Hän pitää musiikista ja ulkoilusta.\n\nIlmoitus 1 putoaa heti: Sanni on alle 16. Ilmoitus 2 houkuttelee, koska siinä on musiikkia, mutta työ on palkatonta, ja Sanni haluaa ansaita rahaa. Ilmoitus 3 täyttää kaikki ehdot. Perustelu kahdella tiedolla: se on 15–18-vuotiaille, ja se on palkallinen työ heinäkuussa (€9.20 per hour, 1 June – 31 July)."},{"tyyppi":"kuva","otsikko":"Sannin seulontataulukko","svg":"<svg viewBox=\"0 0 640 214\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"6\" y=\"22\" class=\"v-t vahva\" style=\"font-size:12.5px\">Sanni, 15</text><text x=\"238\" y=\"22\" text-anchor=\"middle\" class=\"v-t vahva\" style=\"font-size:12px\">Ikä 15</text><text x=\"350\" y=\"22\" text-anchor=\"middle\" class=\"v-t vahva\" style=\"font-size:12px\">Heinäkuu</text><text x=\"462\" y=\"22\" text-anchor=\"middle\" class=\"v-t vahva\" style=\"font-size:12px\">Palkka</text><text x=\"574\" y=\"22\" text-anchor=\"middle\" class=\"v-t vahva\" style=\"font-size:12px\">Musiikki tai ulkoilu</text><rect x=\"6\" y=\"34\" width=\"624\" height=\"44\" rx=\"6\" class=\"v-osa v-akseli\"/><text x=\"16\" y=\"61\" class=\"v-t\" style=\"font-size:12.5px\">1 Kiosk Assistant</text><text x=\"238\" y=\"61\" text-anchor=\"middle\" class=\"v-t vahva\" style=\"font-size:12.5px\">ei</text><text x=\"350\" y=\"61\" text-anchor=\"middle\" class=\"v-t\" style=\"font-size:12.5px\">kyllä</text><text x=\"462\" y=\"61\" text-anchor=\"middle\" class=\"v-t\" style=\"font-size:12.5px\">kyllä</text><text x=\"574\" y=\"61\" text-anchor=\"middle\" class=\"v-t vahva\" style=\"font-size:12.5px\">ei</text><rect x=\"6\" y=\"86\" width=\"624\" height=\"44\" rx=\"6\" class=\"v-osa v-akseli\"/><text x=\"16\" y=\"113\" class=\"v-t\" style=\"font-size:12.5px\">2 Festival Volunteer</text><text x=\"238\" y=\"113\" text-anchor=\"middle\" class=\"v-t\" style=\"font-size:12.5px\">kyllä</text><text x=\"350\" y=\"113\" text-anchor=\"middle\" class=\"v-t\" style=\"font-size:12.5px\">kyllä</text><text x=\"462\" y=\"113\" text-anchor=\"middle\" class=\"v-t vahva\" style=\"font-size:12.5px\">ei</text><text x=\"574\" y=\"113\" text-anchor=\"middle\" class=\"v-t\" style=\"font-size:12.5px\">kyllä</text><rect x=\"6\" y=\"138\" width=\"624\" height=\"44\" rx=\"6\" class=\"v-osa v1 v-akseli\"/><text x=\"16\" y=\"165\" class=\"v-t\" style=\"font-size:12.5px\">3 Mini Golf Assistant</text><text x=\"238\" y=\"165\" text-anchor=\"middle\" class=\"v-t\" style=\"font-size:12.5px\">kyllä</text><text x=\"350\" y=\"165\" text-anchor=\"middle\" class=\"v-t\" style=\"font-size:12.5px\">kyllä</text><text x=\"462\" y=\"165\" text-anchor=\"middle\" class=\"v-t\" style=\"font-size:12.5px\">kyllä</text><text x=\"574\" y=\"165\" text-anchor=\"middle\" class=\"v-t\" style=\"font-size:12.5px\">kyllä</text><text x=\"320\" y=\"196\" text-anchor=\"middle\" class=\"v-t pieni\" style=\"font-size:11px\">Yksikin ehdoton ei (ikä, aika, palkka) pudottaa ilmoituksen pois, vaikka kiinnostus sopisi.</text></svg>","teksti":"Taulukko kokoaa vertailun: rivi on ilmoitus, sarake on Sannin ehto. Vain kolmannessa ilmoituksessa ei ole yhtään ei-vastausta ehdottomissa ehdoissa."},{"tyyppi":"kappale","otsikko":"Yksityiskohdat: lue koko rivi","sisalto":"Yksityiskohtakysymys kysyy usein eri sanoin kuin ilmoitus. Kysymys Mihin mennessä pitää hakea? vastaa ilmauksia Apply by …, Deadline: … ja Applications must arrive by … Ilmoituksessa on usein monta päivämäärää ja lukua lähekkäin: hakuaika, haastattelut, alkamispäivä, hinta ja päivähinta. Lue siksi luvun ympäriltä koko rivi ja katso, mihin luku liittyy. Hinnasta kysyttäessä lue aina myös seuraava lause: This includes … ja … is not included kertovat, mitä hintaan kuuluu."},{"tyyppi":"kappale","otsikko":"Päättely: mitä ilmoitus ei sano suoraan","sisalto":"Ilmoitus ei luettele kaikkea. Jos festivaalin vapaaehtoiset ovat ulkona koko päivän ja festivaali järjestetään säällä kuin säällä, ilmoitus ei sano, että mukaan tarvitaan sadevaatteet, mutta sen voi päätellä. Hyvä päätelmä perustuu tekstin kohtaan, jonka voit osoittaa ja kopioida. Testi: jos kaveri kysyy Mistä sinä sen tiedät?, voit näyttää lauseen. Päätelmä ei ole sama kuin arvaus yleistiedon perusteella (Festivaaleilla on yleensä kallista ruokaa), eikä se ole tieto, joka lukee ilmoituksessa suoraan."},{"tyyppi":"saanto","otsikko":"Näin seulot ilmoitukset","askeleet":["Lue henkilön kuvaus ja kirjoita hänen ehtonsa lyhyesti: ikä, aika, raha, taidot, kiinnostus.","Silmäile ilmoitukset: otsikko kertoo, onko kyse työstä, vapaaehtoistyöstä, kurssista vai harjoittelusta.","Tarkista jokaisesta ilmoituksesta ehdottomat ehdot: ikäraja, päivät ja ajat, palkka tai hinta, vaadittu taito.","Pudota ilmoitus heti, kun yksi ehdoton ehto ei täyty. Vasta sitten vertaa kiinnostusta.","Perustele valinta kahdella ilmoituksen tiedolla, jotka vastaavat juuri tämän henkilön tarpeita.","Yksityiskohdissa etsi kysymyksen avainsana ja lue koko rivi: mihin luku tai päivämäärä liittyy?","Päätelmässä kopioi kohta, johon päätelmä perustuu. Jos et löydä kohtaa, päätelmä ei ole tekstistä."]},{"tyyppi":"ansa","otsikko":"Ansa 1: yksi osuma houkuttelee","sisalto":"Kun ilmoituksessa on juuri se asia, josta henkilö on kiinnostunut (musiikki, eläimet, piirtäminen), sen haluaa valita heti. Ilmoituksen laatija ei kuitenkaan tiedä mitään henkilöstäsi: kiinnostava paikka on väärä, jos ikä, päivämäärät tai raha eivät sovi. Sannin festivaali-ilmoituksessa oli musiikkia, mutta se oli palkaton. Tarkista aina ensin ehdottomat ehdot ja vasta sitten kiinnostus."},{"tyyppi":"ansa","otsikko":"Ansa 2: ikärajojen sanat","sisalto":"Under 16 tarkoittaa alle 16-vuotiaita, joten 16-vuotias ei kuulu joukkoon. Minimum age 16, aged 16 or over, 16+ ja at least 16 years old tarkoittavat kaikki, että 16-vuotias saa hakea. For ages 14–16 ottaa mukaan sekä 14- että 16-vuotiaat. Lue myös lisäehdot: Volunteers under 16 need a permission form ei sulje 15-vuotiasta pois, vaan kertoo, mitä hän tarvitsee lisäksi."},{"tyyppi":"ansa","otsikko":"Ansa 3: oikea luku väärästä kohdasta","sisalto":"Lause Applications open on 1 March. Apply by 20 March. Interviews will be on 27 March. sisältää kolme päivämäärää, ja vain yksi on hakuaika. Sama koskee rahaa: €9.20 per hour on tuntipalkka, ei päiväpalkka, ja Price: €850. Meals are not included. tarkoittaa, että ruoka maksaa lisäksi. Kun vastaat lukuun, kopioi sen viereinen sana mielessäsi mukaan: apply by, per hour, not included."},{"tyyppi":"ansa","otsikko":"Ansa 4: päätelmä ilman tekstikohtaa","sisalto":"Päätelmä Festivaalilla on varmaan hauskaa voi olla totta, mutta ilmoituksessa ei ole kohtaa, joka osoittaisi sen. Toisaalta Festivaali on 18.–20. heinäkuuta ei ole päätelmä, koska se lukee ilmoituksessa suoraan. Hyvä päätelmä kertoo asian, jota ei sanota, ja nojaa kohtaan, joka sanotaan: ulkona koko päivän ja säällä kuin säällä, joten sadevaatteet kannattaa ottaa mukaan."},{"tyyppi":"muistilappu","otsikko":"Muista nämä","kohdat":["Ilmoituksen osat: mikä ja missä, kuka voi hakea, milloin, raha, miten haetaan.","Ehdottomat ehdot ensin (ikä, aika, raha, vaadittu taito), kiinnostus vasta sitten.","Perustele kahdella ilmoituksen tiedolla, jotka vastaavat henkilön tarpeita.","Under 16 = alle 16. Minimum age 16 = vähintään 16. For ages 14–16 = myös 14 ja 16.","Luvun viereinen sana kertoo, mihin luku liittyy: apply by, per hour, not included.","Päätelmä = asia, jota ei sanota suoraan, ja kohta, jonka voit kopioida."]}],"harjoitusryhmat":[{"id":"seulonta","nimi":"Kenelle ilmoitus sopii?","info":"Kirjoita ensin henkilön ehdot. Ikä, aika ja raha pudottavat ilmoituksen heti, vaikka kiinnostus sopisi."},{"id":"tiedot","nimi":"Yksityiskohdat ja luvut","info":"Etsi kysymyksen avainsana ja lue koko rivi. Tarkista, mihin luku liittyy: apply by, per hour, not included."},{"id":"paattely","nimi":"Päättely ja ilmaukset","info":"Päätelmä on asia, jota ei sanota suoraan, mutta jonka voi osoittaa tekstistä. Ilmaukset löytyvät taulukosta."}],"ryhmanimet":{"seulonta":"Kenelle ilmoitus sopii?","tiedot":"Yksityiskohdat","paattely":"Päättely ja ilmaukset"},"harjoitukset":[{"id":"H01","ryhma":"seulonta","tyyppi":"luku","kysymys":"Ilmoitus 1: Dog walker wanted. Mornings 7.00–8.00, Monday to Friday. Minimum age 15.\nIlmoitus 2: Dog walker wanted. Saturday and Sunday afternoons. Minimum age 13.\nIlmoitus 3: Cat sitter wanted for two weeks in July. Minimum age 16.\n\nPia on 14-vuotias, ja hänellä on aikaa vain viikonloppuisin. Monesko ilmoitus sopii hänelle?","vastaus":2,"vinkki":"Tarkista jokaisesta ilmoituksesta ensin ikä ja sitten aika.","selitys":"Ilmoitus 2 on viikonloppuisin, ja ikäraja on 13. Ilmoitus 1 on arkiaamuisin ja vaatii 15 vuotta, ilmoitus 3 vaatii 16 vuotta."},{"id":"H02","ryhma":"seulonta","tyyppi":"luku","kysymys":"(1) Minimum age 16.\n(2) For ages 13–15.\n(3) Applicants must be under 16.\n(4) Open to everyone aged 16 or over.\n\nJoel on 16-vuotias. Montako näistä paikoista hän voi hakea?","vastaus":2,"vinkki":"Under 16 tarkoittaa alle 16-vuotiaita.","selitys":"Joel voi hakea paikkoja 1 ja 4. Paikka 2 on enintään 15-vuotiaille, ja under 16 (3) tarkoittaa alle 16-vuotiaita."},{"id":"H03","ryhma":"seulonta","tyyppi":"luku","kysymys":"Ilmoitus 1: Museum shop assistant, 1–30 June, Monday to Friday.\nIlmoitus 2: Museum shop assistant, 1–31 July, Monday to Friday.\nIlmoitus 3: Museum shop assistant, all year round, Saturdays only.\n\nLassi on kesäkuun leirillä ja on vapaa vain heinäkuussa. Lauantaisin hän ei voi tehdä töitä. Monesko ilmoitus sopii hänelle?","vastaus":2,"vinkki":"Vertaa päivämääriä ja viikonpäiviä.","selitys":"Ilmoitus 2 on heinäkuussa arkipäivisin. Ilmoitus 1 on kesäkuussa, ja ilmoitus 3 on vain lauantaisin."},{"id":"H04","ryhma":"seulonta","tyyppi":"luku","kysymys":"Ilmoitus 1: Drama course, 5 days, €240. Lunch is included.\nIlmoitus 2: Drama course, 5 days, €190. Lunch is not included.\nIlmoitus 3: Drama course, 10 days, €390. Lunch is included.\n\nKaisa voi käyttää kurssiin enintään 250 euroa, ja hän haluaa, että lounas kuuluu hintaan. Monesko ilmoitus sopii hänelle?","vastaus":1,"vinkki":"Kaksi ehtoa: hinta ja lounas.","selitys":"Ilmoitus 1 maksaa 240 euroa, ja lounas kuuluu hintaan. Ilmoituksessa 2 lounas ei kuulu hintaan, ja ilmoitus 3 on liian kallis."},{"id":"H05","ryhma":"seulonta","tyyppi":"luku","kysymys":"Ilmoitus 1: Tour guide assistant. You must speak English and German.\nIlmoitus 2: Tour guide assistant. You must speak English. Spanish is an advantage.\nIlmoitus 3: Tour guide assistant. You must speak English and Spanish.\n\nNoora puhuu englantia ja ruotsia. Monesko ilmoitus sopii hänelle?","vastaus":2,"vinkki":"Mikä on pakollista, mikä vain eduksi?","selitys":"Ilmoituksessa 2 vain englanti on pakollinen, ja espanja on eduksi. Ilmoitukset 1 ja 3 vaativat kielen, jota Noora ei puhu."},{"id":"H06","ryhma":"seulonta","tyyppi":"luku","kysymys":"(1) Swimming coach assistant. Tuesdays 17–19. Minimum age 16.\n(2) Football coach assistant. Saturdays 10–12. Minimum age 15.\n(3) Football coach assistant. Tuesdays 17–19. Minimum age 17.\n(4) Basketball coach assistant. Saturdays 10–12. Minimum age 14.\n\nMatias on 15-vuotias, ja hän on vapaa vain lauantaisin. Montako ilmoitusta sopii hänelle?","vastaus":2,"vinkki":"Tarkista jokaisesta ilmoituksesta sekä ikä että päivä.","selitys":"Ilmoitukset 2 ja 4 ovat lauantaisin, ja Matias täyttää niiden ikärajan. Ilmoitukset 1 ja 3 ovat tiistaisin, ja niiden ikäraja on liian korkea."},{"id":"H07","ryhma":"seulonta","tyyppi":"monivalinta","kysymys":"Summer Job at Riverside Zoo Café\n1 June – 31 August, full-time. Minimum age 16. Pay: €9.50 per hour. Apply by 30 April.\n\nElla on 15-vuotias ja kiinnostunut eläimistä. Hän on vapaa koko kesän ja haluaa palkallista työtä. Miksi ilmoitus ei sovi Ellalle?","vaihtoehdot":["Hän on liian nuori.","Työ on palkatonta.","Työ ei ole kesällä."],"vastaus":0,"vinkki":"Käy läpi Ellan ehdot yksi kerrallaan.","selitys":"Ella on 15, ja ikäraja on 16. Työ on palkallinen ja kesällä, joten muut ehdot täyttyisivät."},{"id":"H08","ryhma":"tiedot","tyyppi":"luku","kysymys":"Weekend Assistant – Old Town Bookshop\nPay: €9.80 per hour. Each shift is six hours long.\n\nMontako euroa työntekijä saa yhdestä työvuorosta?","vastaus":58.8,"vinkki":"Per hour = tunnilta.","selitys":"9,80 € × 6 = 58,80 €."},{"id":"H09","ryhma":"tiedot","tyyppi":"luku","kysymys":"Summer Science Camp\nDates: 4–15 July. Registration opens on 1 March.\n\nMontako päivää leiri kestää, kun ensimmäinen ja viimeinen päivä lasketaan mukaan?","vastaus":12,"vinkki":"Laske päivät neljännestä viidenteentoista.","selitys":"4.–15. heinäkuuta on 12 päivää (15 − 4 + 1)."},{"id":"H10","ryhma":"tiedot","tyyppi":"luku","kysymys":"Photography Course\nPrice: €850. This includes lessons and accommodation. Meals are not included and cost €15 a day. The course lasts 10 days.\n\nMontako euroa kurssi maksaa yhteensä, kun ateriat lasketaan mukaan?","vastaus":1000,"vinkki":"Mitä hintaan ei kuulu?","selitys":"Ateriat eivät kuulu hintaan: 10 × 15 € = 150 €. Yhteensä 850 € + 150 € = 1 000 €."},{"id":"H11","ryhma":"tiedot","tyyppi":"luku","kysymys":"Summer Job: Market Stall Assistant\nApplications open on 1 March. Apply by 20 March. Interviews will be on 27 March, and the job starts on 2 April.\n\nMonesko maaliskuuta on viimeinen päivä hakea?","vastaus":20,"vinkki":"Apply by kertoo hakuajan viimeisen päivän.","selitys":"Apply by 20 March: viimeinen hakupäivä on 20.3. Muut päivät ovat hakuajan alku, haastattelut ja työn alku."},{"id":"H12","ryhma":"tiedot","tyyppi":"luku","kysymys":"Junior Leaders Wanted – Brookside Day Camp\nOur campers are children aged 8–12. Junior leaders must be at least four years older than our oldest campers.\n\nMontako vuotta junior leaderin pitää vähintään olla?","vastaus":16,"vinkki":"Kuka on vanhin leiriläinen?","selitys":"Vanhimmat leiriläiset ovat 12-vuotiaita. 12 + 4 = 16."},{"id":"H13","ryhma":"tiedot","tyyppi":"luku","kysymys":"Saturday Assistant – Green Corner Shop\nOpening hours: Monday to Friday 10–18, Saturday 10–15, Sunday closed. Our Saturday assistant arrives 30 minutes before the shop opens and leaves when it closes.\n\nMontako tuntia lauantain työvuoro kestää?","vastaus":5.5,"vinkki":"Työ alkaa ennen avaamista.","selitys":"Työ alkaa klo 9.30 ja päättyy klo 15. Se kestää 5,5 tuntia."},{"id":"H14","ryhma":"tiedot","tyyppi":"luku","kysymys":"Climbing Course\nPrice: members €120, non-members €160. Students get 25 % off the non-member price.\n\nMontako euroa kurssi maksaa opiskelijalle, joka ei ole jäsen?","vastaus":120,"vinkki":"Alennus lasketaan ei-jäsenen hinnasta.","selitys":"25 % 160 eurosta on 40 euroa. 160 € − 40 € = 120 €."},{"id":"H15","ryhma":"paattely","tyyppi":"luku","kysymys":"(1) We are a small garden shop in the town centre.\n(2) Your tasks include delivering plants to customers' homes in our van.\n(3) You will also water the plants every morning.\n(4) Pay: €11 per hour.\n\nMonesko lause osoittaa, että työntekijällä pitää olla ajokortti, vaikka sitä ei sanota suoraan?","vastaus":2,"vinkki":"Mikä tehtävä vaatii autolla ajamista?","selitys":"Lause 2: kasvit viedään asiakkaille pakettiautolla, joten kuljettajalla pitää olla ajokortti."},{"id":"H16","ryhma":"paattely","tyyppi":"luku","kysymys":"(1) Our café is open from 7.00 to 15.00.\n(2) Many of our customers are tourists from Germany.\n(3) We sell homemade cakes.\n(4) The café has 40 seats.\n\nMonesko lause antaa syyn päätellä, että saksan kielen taidosta olisi hyötyä?","vastaus":2,"vinkki":"Kenen kanssa työntekijä puhuu?","selitys":"Lause 2: moni asiakas on saksalainen turisti, joten saksan taidosta olisi hyötyä, vaikka ilmoitus ei sano sitä."},{"id":"H17","ryhma":"paattely","tyyppi":"monivalinta","kysymys":"Lifeguard Assistant – Sandy Bay Beach\nYou will watch the swimmers and help children who get lost. You will spend all day on the beach.\n\nMitä voit päätellä, vaikka sitä ei sanota suoraan?","vaihtoehdot":["Työntekijän pitää osata uida hyvin.","Työ on talvella.","Työntekijä saa ilmaisen lounaan."],"vastaus":0,"vinkki":"Mitä taitoa uimareiden valvominen vaatii?","selitys":"Uimareita valvova apulainen joutuu tarvittaessa veteen, joten hänen pitää osata uida hyvin. Muut vaihtoehdot eivät perustu tekstiin."},{"id":"H18","ryhma":"paattely","tyyppi":"monivalinta","kysymys":"Ilmoituksessa lukee: Experience is an advantage.\n\nMitä ilmaus tarkoittaa?","vaihtoehdot":["Kokemus on eduksi, mutta ei pakollinen.","Kokemusta ei tarvita lainkaan.","Vain kokeneet voivat hakea."],"vastaus":0,"vinkki":"Advantage = etu.","selitys":"Experience is an advantage: kokemus on eduksi, mutta sitä ei vaadita. No experience necessary tarkoittaisi, ettei kokemusta tarvita lainkaan."},{"id":"H19","ryhma":"paattely","tyyppi":"luku","kysymys":"(1) Please attach a photo.\n(2) Include your phone number.\n(3) Interviews will be in May.\n(4) Enclose a copy of your school report.\n\nMontako lausetta kertoo, mitä hakemukseen pitää liittää tai sisällyttää?","vastaus":3,"vinkki":"Attach, include ja enclose liittyvät hakemukseen.","selitys":"Lauseet 1, 2 ja 4 kertovat, mitä hakemukseen laitetaan. Lause 3 kertoo haastattelujen ajan."},{"id":"H20","ryhma":"paattely","tyyppi":"luku","kysymys":"(1) This is a temporary job for the summer.\n(2) This is a permanent job.\n(3) The job lasts from June to August.\n(4) We need help for the Christmas season only.\n\nMontako lauseista kertoo määräaikaisesta työstä?","vastaus":3,"vinkki":"Temporary = määräaikainen. Määräaikainen työ päättyy sovittuna päivänä.","selitys":"Lauseet 1, 3 ja 4 kertovat työstä, joka kestää vain tietyn ajan. Permanent (2) tarkoittaa vakituista."}],"tulostus":{"sivuja":5,"sarakkeita":1,"sanalliset_sarakkeita":1,"apuviivoja":2,"sivunvaihto_ennen":null},"kokeet":[{"id":"A","nimi":"Koe A","johdanto_otsikko":"Näin vastaat","johdanto":"Lue ilmoitukset A–E ja verkkosivu F itse. Opettaja ei lue niitä ääneen, eikä sanakirjaa käytetä. Kaikkia sanoja ei tarvitse ymmärtää. Vastaa suomeksi, ellei toisin pyydetä.\nTehtävät 1–4: kirjoita jokaiselle nuorelle sopivimman ilmoituksen kirjain (A–F) ja kaksi ilmoituksen tietoa, jotka sopivat juuri hänen tilanteeseensa. Jokaiselle nuorelle sopii yksi ilmoitus, ja kaksi ilmoitusta jää yli.\nTehtävät 5–10: vastaa lyhyesti ilmoitusten perusteella.\nTehtävä 11: kirjoita päätelmä, eli asia, jota ilmoituksessa ei sanota suoraan. Tehtävä 12: kopioi ilmoituksesta kohta, johon päätelmäsi perustuu.\nTehtävät 13–15: selitä suomeksi, mitä ilmaus tarkoittaa ilmoituksessa.\n\nNuoret\n\n1. Mila, 15. Pitää eläimistä ja haluaa tehdä jotain hyödyllistä vapaa-ajallaan. Arkisin hänellä on koulua ja harrastuksia, joten hänellä on aikaa vain viikonloppuisin. Hän ei tarvitse palkkaa.\n2. Oskar, 17. Puhuu englantia sujuvasti ja on käynyt ensiapukurssin. Hän haluaa palkallista kesätyötä, jossa voi olla lasten kanssa. Hän on vapaa kesäkuun alusta elokuun loppuun.\n3. Ronja, 15. Miettii, mitä opiskelisi peruskoulun jälkeen, ja haluaisi kokeilla käytännön töitä, esimerkiksi autokorjaamossa. Hän on vapaa vain kesäkuussa, ja hänellä ei ole rahaa maksulliseen kurssiin.\n4. Daniel, 16. Haluaa parantaa englantiaan ulkomailla ja on säästänyt rahaa matkaa varten. Hänen englannin taitonsa on hyvä (taso B1). Hän on vapaa vain heinäkuussa.\n\nIlmoitukset\n\nA\nSummer English Course in Westbay\nSpend two weeks by the sea and improve your English! Our summer course is for students aged 15 to 17 who already have a good basic level of English (level B1). Lessons are in the morning, and in the afternoon there are trips, sports and workshops.\nDates: 6–19 July\nPrice: €1,480. The price includes lessons, all course materials and accommodation with a local host family. Flights are not included.\nApply by 15 April. Places fill up quickly, so we recommend applying early.\n\nB\nPart-time Café Assistant – The Corner Cup\nWe are a busy café next to Northfield railway station. We are looking for a friendly assistant for Saturdays and Sundays, 8.00–14.00, all year round. Your tasks include making coffee, serving customers and keeping the café clean. On Sunday mornings, you will be the only person working in the café until the manager arrives at 11.00.\nMinimum age 16. No experience necessary – full training is given.\nPay: €9.80 per hour. Ask for an application form at the counter.\n\nC\nVolunteers Wanted – Happy Paws Animal Shelter\nDo you love animals? Happy Paws looks after about 40 dogs and cats while they wait for a new home. We need volunteers to walk the dogs, clean the cages and play with the cats.\nWhen: weekends, 10.00–13.00. You can choose which weekends you come.\nWho: young people aged 14 or over. Volunteers under 16 need a permission form signed by a parent or guardian.\nThis is volunteer work without pay, but after 20 hours you will get a certificate for your CV. No experience necessary.\n\nD\nSummer Job: Junior Camp Leader – Pine Lake International Camp\nEvery summer, Pine Lake welcomes children aged 9–13 from more than 20 countries. We are looking for junior camp leaders to help our adult leaders with games, swimming lessons and evening activities.\nDates: 15 June – 6 July (full-time, also at weekends)\nRequirements: you must be at least 16 years old and speak English well. A first aid course is an advantage.\nWe offer: €650 for the whole period, plus free food and accommodation at the camp.\nHow to apply: fill in the online form and send your CV and one reference by 30 April.\n\nE\nSummer Internship – Radio Northfield\nAre you interested in radio, podcasts or journalism? Radio Northfield offers a two-week internship for students who have finished lower secondary school. You will help our reporters plan interviews, record sound and write short news texts for our website.\nDates: 3–14 August, Monday to Friday, 9.00–15.00\nThe internship is unpaid, but lunch is free. Send a short letter that tells us why you are interested in radio. Apply by 15 May.\n\nF (verkkosivu)\nNorthfield Vocational College > For young people > Summer Taster Days\n\nSummer Taster Days\nNot sure what to study after lower secondary school? Come and try! Every June, Northfield Vocational College opens its workshops, kitchens and classrooms to young people who are thinking about their future studies.\n\nWho can take part?\nTaster Days are for young people aged 14 to 16. You do not need any previous experience or special skills. Teachers give all instructions in clear, simple English.\n\nWhat can I try?\nYou can choose two of these five study fields: cooking and catering, car mechanics, hairdressing, information technology, and health and social care. Each field takes one full day. In the car workshop, you will change a tyre and check the oil of a real car. In the kitchen, you will cook lunch for the other participants.\n\nWhen?\nGroup 1: 7–8 June. Group 2: 14–15 June. Both days start at 9.00 and finish at 15.00.\n\nHow much does it cost?\nTaking part is free. Lunch is included every day.\n\nWhat should I bring?\nBring comfortable clothes that can get dirty, indoor shoes and a water bottle. The college provides safety shoes and work clothes for the car workshop.\n\nHow do I register?\nFill in the registration form on this page by 20 May. Places are given in the order in which the forms arrive. If you register after 20 May, we will put you on a waiting list.","tehtavat":[{"nro":1,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 1 (Mila): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"C. Kaksi eri tietoa näistä: viikonloppuisin klo 10–13 / voi valita viikonloput; ikäraja 14 vuotta (aged 14 or over; alle 16-vuotias tarvitsee huoltajan luvan); työ eläinten kanssa (koirien ulkoilutus, kissat); palkaton käy, koska Mila ei tarvitse palkkaa"},{"nro":2,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 2 (Oskar): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"D. Kaksi eri tietoa näistä: kesätyö lasten (9–13-vuotiaiden) kanssa; palkallinen (650 €, ruoka ja majoitus); vähintään 16-vuotiaille; vaatii hyvää englantia; ensiapukurssi on eduksi; 15.6.–6.7. eli Oskarin vapaa-aikana"},{"nro":3,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 3 (Ronja): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"F. Kaksi eri tietoa näistä: kesäkuussa (7.–8.6. tai 14.–15.6.); ilmainen; 14–16-vuotiaille; voi kokeilla autonmekaniikkaa / käytännön töitä eri aloilla; tarkoitettu niille, jotka miettivät jatko-opintoja"},{"nro":4,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 4 (Daniel): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"A. Kaksi eri tietoa näistä: kurssi ulkomailla englannin parantamiseen; 6.–19.7. eli heinäkuussa; 15–17-vuotiaille; vaatii tason B1; maksullinen 1 480 €, johon Danielilla on säästöjä"},{"nro":5,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mihin mennessä Pine Lake -leirin kesätyöhön pitää hakea?","vastaus":"30.4. (30 April)"},{"nro":6,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mitä Pine Lake -leiri tarjoaa kesätyöntekijälle palkan lisäksi? Mainitse kaksi asiaa.","vastaus":"ilmainen ruoka ja majoitus leirillä (molemmat)"},{"nro":7,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Paljonko Westbayn englannin kurssi maksaa?","vastaus":"1 480 €"},{"nro":8,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mitä Westbayn kurssin hinta ei sisällä?","vastaus":"lennot (Flights are not included)"},{"nro":9,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Montako viikkoa Radio Northfieldin harjoittelu kestää?","vastaus":"2 viikkoa (two-week internship, 3.–14.8.)"},{"nro":10,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mainitse kaksi asiaa, jotka Taster Days -päiville pitää ottaa mukaan.","vastaus":"kaksi näistä: mukavat vaatteet, jotka saavat likaantua; sisäkengät; vesipullo. Ei: turvakengät tai työvaatteet (oppilaitos antaa ne)"},{"nro":11,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Ilmoitus B (The Corner Cup): mitä voit päätellä siitä, tekeekö työntekijä työtä yksin vai muiden kanssa? Asiaa ei sanota suoraan vaatimuksissa.","vastaus":"Sunnuntaiaamuisin työntekijä on kahvilassa yksin, joten hänen pitää osata hoitaa kahvila / kaikki tehtävät itsenäisesti ilman esihenkilöä (vähintään klo 8–11)."},{"nro":12,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Kopioi ilmoituksesta kohta (lause tai sen osa), johon tehtävän 11 päätelmä perustuu.","vastaus":"On Sunday mornings, you will be the only person working in the café until the manager arrives at 11.00."},{"nro":13,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus full-time (ilmoitus D) tarkoittaa? Vastaa suomeksi.","vastaus":"kokoaikainen: töitä koko päivän joka päivä (ei osa-aikainen)"},{"nro":14,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus No experience necessary (ilmoitukset B ja C) tarkoittaa? Vastaa suomeksi.","vastaus":"aiempaa kokemusta ei tarvita / ei tarvitse olla tehnyt tällaista ennen"},{"nro":15,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus reference (ilmoitus D) tarkoittaa? Vastaa suomeksi.","vastaus":"suosittelija tai suositus: henkilö (esim. opettaja, valmentaja), joka voi kertoa hakijasta"}]},{"id":"B","nimi":"Koe B","johdanto_otsikko":"Näin vastaat","johdanto":"Lue ilmoitukset A–E ja verkkosivu F itse. Opettaja ei lue niitä ääneen, eikä sanakirjaa käytetä. Kaikkia sanoja ei tarvitse ymmärtää. Vastaa suomeksi, ellei toisin pyydetä.\nTehtävät 1–4: kirjoita jokaiselle nuorelle sopivimman ilmoituksen kirjain (A–F) ja kaksi ilmoituksen tietoa, jotka sopivat juuri hänen tilanteeseensa. Jokaiselle nuorelle sopii yksi ilmoitus, ja kaksi ilmoitusta jää yli.\nTehtävät 5–10: vastaa lyhyesti ilmoitusten perusteella.\nTehtävä 11: kirjoita päätelmä, eli asia, jota ilmoituksessa ei sanota suoraan. Tehtävä 12: kopioi ilmoituksesta kohta, johon päätelmäsi perustuu.\nTehtävät 13–15: selitä suomeksi, mitä ilmaus tarkoittaa ilmoituksessa.\n\nNuoret\n\n1. Aleksi, 16. Asuu Kingsbridgessä ja haluaa oppia purjehtimaan. Hän ei ole purjehtinut koskaan, mutta ui hyvin. Hän on vapaa heinäkuun alussa, eikä hänellä ole rahaa harrastukseen.\n2. Eemeli, 17. Haluaa kokoaikaisen, palkallisen kesätyön ulkona. Hän laskee hyvin päässä. Hän on vapaa kesäkuun alusta elokuun puoliväliin.\n3. Iida, 15. Haluaa tehdä vapaaehtoistyötä ympäristön hyväksi. Hänellä on aikaa sunnuntaiaamuisin. Hän ei tarvitse palkkaa.\n4. Sofia, 15. Kiinnostunut tekniikasta, mutta ei ole koskaan ohjelmoinut. Hän ymmärtää englantia hyvin. Hän haluaa kurssille ulkomaille heinäkuun lopussa ja on säästänyt kurssimaksuun 1 300 euroa.\n\nIlmoitukset\n\nA\nWeekend Assistant – Green Leaf Garden Centre\nGreen Leaf is a large garden centre on the edge of Kingsbridge. From April to September, we need a weekend assistant to help customers find plants, water the flowers and keep the shop tidy. On Saturdays, many customers buy big bags of soil, which weigh 25 kg each, and you will take them to the customers' cars.\nHours: Saturdays 9.00–16.00\nMinimum age: 16\nPay: €10.20 per hour\nYou do not need experience, but you should enjoy working outdoors in all weather. Apply by 10 March.\n\nB\nCoding and Robotics Summer School – Lindale\nLearn to build and program your own robot in ten days! The summer school is for students aged 14 to 16. You do not need to know any programming before the course, but you must be able to follow lessons in English.\nDates: 19–28 July\nPrice: €1,250. This includes lessons, accommodation in the school's student house and the robot kit, which you can take home. Meals are not included, but there is a cheap café at the school.\nApply by 31 March. Spaces are limited: we only take 24 students.\n\nC\nSummer Job: Ice Cream Seller – Sunny Scoops\nSunny Scoops sells ice cream from three kiosks on Kingsbridge beach. We are looking for cheerful summer workers to serve customers and keep the kiosks clean.\nDates: 1 June – 15 August. This is a full-time job, five days a week, including some weekends.\nRequirements: you must be 16 or older and good with numbers, because you will handle cash.\nPay: €9.90 per hour. All workers get a free T-shirt and cap and one free ice cream every day!\nApply by 15 April. Send your CV and the names of two people we can contact about you.\n\nD\nVolunteers Wanted: Clean Coast Project\nHelp us keep Kingsbridge beach clean! Every Sunday morning from May to September, our volunteers collect rubbish from the beach and sort it for recycling. We provide gloves, bags and drinks.\nWhen: Sundays 9.00–12.00. Come as often as you can.\nWho: anyone aged 13 or over. Volunteers under 15 must come with an adult.\nThis is unpaid volunteer work. After ten Sundays, you get a certificate. No experience necessary: just sign up on the list at the town library.\n\nE\nWork Experience Week – Hillview Animal Hospital\nWould you like to become a vet or a vet nurse? Hillview Animal Hospital offers one-week placements for students aged 16 or over. You will follow our nurses at work, feed the animals and help at the reception.\nDates: choose 7–11 June or 14–18 June, 8.00–14.00 every day.\nThe placement is unpaid. Send a short letter about yourself and the name of one teacher we can contact by 30 April.\n\nF (verkkosivu)\nKingsbridge Sailing Club > Youth > Summer Courses\n\nLearn to Sail This Summer\nKingsbridge Sailing Club has taught young people to sail for over fifty years. Our summer courses are run by qualified instructors, and there is always a safety boat near the sailing boats.\n\nWho are the courses for?\nOur courses are for young people aged 12 to 17. You must be able to swim at least 200 metres. You do not need any previous sailing experience for the Beginners' Course.\n\nCourses\nBeginners' Course: five days, Monday to Friday, 10.00–15.00. You learn to prepare a small boat, steer it and sail safely in light wind. Dates: 7–11 June, 5–9 July and 2–6 August.\nImprovers' Course: only for those who have done the Beginners' Course. Dates: 12–16 July.\n\nHow much does it cost?\nThe Beginners' Course costs €180. Thanks to support from the town, the course is free for young people who live in Kingsbridge. The price includes a life jacket, a wetsuit and a snack every day.\n\nWhat should I bring?\nBring a towel, a warm jumper and a packed lunch. Wear trainers that can get wet.\n\nHow do I book?\nBook online on this page. Bookings close two weeks before each course starts. If the weather is too windy, we will call you in the morning and move the day to Saturday.","tehtavat":[{"nro":1,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 1 (Aleksi): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"F. Kaksi eri tietoa näistä: aloittelijoiden kurssi (ei tarvita kokemusta); kurssi 5.–9.7. eli heinäkuun alussa; ilmainen Kingsbridgessä asuville; 12–17-vuotiaille; uimataito (200 m) vaaditaan, ja Aleksi ui hyvin"},{"nro":2,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 2 (Eemeli): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"C. Kaksi eri tietoa näistä: kokoaikainen (full-time) palkallinen kesätyö; ulkona rantakioskeilla; 1.6.–15.8.; vaatii vähintään 16 vuotta; vaatii laskutaitoa (good with numbers)"},{"nro":3,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 3 (Iida): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"D. Kaksi eri tietoa näistä: sunnuntaiaamuisin klo 9–12; ympäristötyö (rannan siivous, kierrätys); vähintään 13-vuotiaille, ja 15-vuotias saa tulla ilman aikuista; palkaton vapaaehtoistyö käy"},{"nro":4,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 4 (Sofia): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"B. Kaksi eri tietoa näistä: ohjelmointia ei tarvitse osata etukäteen; 14–16-vuotiaille; kurssi 19.–28.7. eli heinäkuun lopussa; hinta 1 250 € mahtuu 1 300 euroon; ulkomailla (Lindale) / robotiikka ja ohjelmointi"},{"nro":5,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mihin mennessä Sunny Scoopsin kesätyöhön pitää hakea?","vastaus":"15.4. (15 April)"},{"nro":6,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mitä Sunny Scoops antaa työntekijöille palkan lisäksi? Mainitse kaksi asiaa.","vastaus":"kaksi näistä: T-paita, lippis, yksi ilmainen jäätelö joka päivä"},{"nro":7,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Paljonko Lindalen robotiikkakurssi maksaa?","vastaus":"1 250 €"},{"nro":8,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mitä Lindalen kurssin hinta ei sisällä?","vastaus":"ateriat / ruoka (Meals are not included)"},{"nro":9,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Montako viikkoa Hillview Animal Hospitalin harjoittelu kestää?","vastaus":"1 viikko (one-week placement)"},{"nro":10,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mainitse kaksi asiaa, jotka purjehduskurssille pitää ottaa mukaan.","vastaus":"kaksi näistä: pyyhe, lämmin neule / villapaita, eväät (packed lunch); myös kastuvat lenkkarit päällä kelpaa. Ei: pelastusliivi tai märkäpuku (kerho antaa ne)"},{"nro":11,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Ilmoitus A (Green Leaf): mitä voit päätellä siitä, kuinka fyysisesti raskasta työ voi olla? Asiaa ei sanota suoraan vaatimuksissa.","vastaus":"Työ on ajoittain fyysisesti raskasta: työntekijän pitää jaksaa nostaa ja kantaa painavia (25 kg) multasäkkejä."},{"nro":12,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Kopioi ilmoituksesta kohta (lause tai sen osa), johon tehtävän 11 päätelmä perustuu.","vastaus":"On Saturdays, many customers buy big bags of soil, which weigh 25 kg each, and you will take them to the customers' cars."},{"nro":13,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus unpaid (ilmoitukset D ja E) tarkoittaa? Vastaa suomeksi.","vastaus":"palkaton: työstä ei makseta palkkaa"},{"nro":14,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus Spaces are limited (ilmoitus B) tarkoittaa? Vastaa suomeksi.","vastaus":"paikkoja on rajoitetusti / vähän, kaikki eivät mahdu mukaan"},{"nro":15,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus Minimum age (ilmoitus A) tarkoittaa? Vastaa suomeksi.","vastaus":"vähimmäisikä / alaikäraja: hakijan pitää olla vähintään tämän ikäinen"}]},{"id":"C","nimi":"Koe C","johdanto_otsikko":"Näin vastaat","johdanto":"Lue ilmoitukset A–E ja verkkosivu F itse. Opettaja ei lue niitä ääneen, eikä sanakirjaa käytetä. Kaikkia sanoja ei tarvitse ymmärtää. Vastaa suomeksi, ellei toisin pyydetä.\nTehtävät 1–4: kirjoita jokaiselle nuorelle sopivimman ilmoituksen kirjain (A–F) ja kaksi ilmoituksen tietoa, jotka sopivat juuri hänen tilanteeseensa. Jokaiselle nuorelle sopii yksi ilmoitus, ja kaksi ilmoitusta jää yli.\nTehtävät 5–10: vastaa lyhyesti ilmoitusten perusteella.\nTehtävä 11: kirjoita päätelmä, eli asia, jota ilmoituksessa ei sanota suoraan. Tehtävä 12: kopioi ilmoituksesta kohta, johon päätelmäsi perustuu.\nTehtävät 13–15: selitä suomeksi, mitä ilmaus tarkoittaa ilmoituksessa.\n\nNuoret\n\n1. Anton, 16. Piirtää paljon ja haluaa kesällä taidekurssille ulkomaille. Hän on vapaa heinäkuun puolivälistä alkaen ja on säästänyt rahaa kurssia varten. Hänellä on valmiita piirustuksia.\n2. Linnea, 14. Kiinnostunut luonnosta ja linnuista. Hän on vapaa elokuussa, eikä hänellä ole rahaa maksulliseen kurssiin.\n3. Veera, 15. Auttaa mielellään nuorempia lapsia koulutehtävissä. Hän on vapaa tiistai- ja torstai-iltapäivisin. Hän ei tarvitse palkkaa.\n4. Elias, 17. Haluaa palkallisen kesätyön koko kesäksi. Hän voi tehdä töitä vain arkipäivisin, koska viikonloppuisin hänellä on jalkapallo-otteluita, ja arki-iltapäivisin hän käy harjoituksissa.\n\nIlmoitukset\n\nA\nHomework Helpers – Harbourside Library\nDo you enjoy explaining things? Our Homework Club helps children aged 7–11 with reading, maths and English. We are looking for young volunteers to sit with the children, listen to them read and help them with their homework.\nWhen: Tuesdays and Thursdays, 15.00–17.00, during the school year.\nWho: young people aged 15 or over.\nVolunteers do not get paid, but after one term you will receive a certificate signed by the head librarian. Come and talk to us at the library information desk.\n\nB\nCinema Assistant – Starlight Cinema\nStarlight Cinema is looking for part-time staff. You will sell tickets and snacks, check tickets at the door and help customers find their seats.\nShifts are on Friday and Saturday evenings and start at 18.00. Our last film on Fridays and Saturdays ends at 23.30, and after it, staff clean the hall before they go home.\nMinimum age: 16. Pay: €10.00 per hour. Free cinema tickets for all staff.\nSend your CV to the cinema manager by 31 March.\n\nC\nSummer Job: Breakfast Assistant – Bayview Hotel\nBayview Hotel is looking for summer staff to help in the breakfast room. You will prepare the breakfast buffet, serve coffee and clean the tables.\nDates: 15 June – 15 August\nWorking hours: Monday to Friday, 6.30–12.30\nRequirements: you must be 16 or over. Some English is useful, as many guests are tourists.\nPay: €10.50 per hour. All staff get a free breakfast and a uniform.\nApply by 30 April with your CV.\n\nD\nArt and Design Summer Course – Porthaven\nDraw, paint and design for twelve days by the sea! The course is for young artists aged 15 to 18. Lessons are given by professional artists, and at the end of the course there is an exhibition of your work.\nDates: 26 July – 6 August\nPrice: €1,390. This includes lessons, all materials, and accommodation in shared rooms with breakfast and dinner. Lunch is not included.\nWith your application, send three pictures of your own artwork. Apply by 1 May.\n\nE\nInternship – Harbourside Tourist Information Centre\nWould you like to work with tourists? We offer a two-week internship from 7 to 18 June for students aged 16 or over who speak at least two languages. You will answer visitors' questions, give out maps and help to update our website.\nThe internship is unpaid, but you will get lunch vouchers.\nTo apply, send a cover letter that tells us about your language skills and why you want this internship. Apply by 15 April.\n\nF (verkkosivu)\nHarbourside Nature School > Programmes > Youth Rangers\n\nYouth Ranger Week\nDo you love being outdoors? In the Youth Ranger Week, you will spend five days in the forests and on the shore near Harbourside with our nature guides.\n\nWho can take part?\nThe Youth Ranger Week is for young people aged 13 to 15. You do not need to know anything about nature before you come – only curiosity!\n\nWhat will we do?\nYou will learn to recognise common birds and trees, use a map and a compass, and build a simple shelter. On Thursday, the group will stay one night in tents on Gull Island. Our guides have first aid training, and a guide is always with the group.\n\nWhen?\n9–13 August. The days start at 9.00 at the Nature School and finish at 16.00, except for the night on Gull Island.\n\nHow much does it cost?\nThe Youth Ranger Week is free, because it is paid for by the Harbourside Nature Fund. We provide all meals, tents and sleeping mats.\n\nWhat should I bring?\nBring rain clothes, rubber boots and a backpack. For the night on the island, you will also need a sleeping bag. If you don't have one, you can borrow one from us.\n\nHow do I register?\nFill in the online form by 15 June. There are 16 places. If more than 16 people register, we will choose the participants by lottery.","tehtavat":[{"nro":1,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 1 (Anton): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"D. Kaksi eri tietoa näistä: taidekurssi ulkomailla (Porthaven); 26.7.–6.8. eli heinäkuun puolivälin jälkeen; 15–18-vuotiaille; hakemukseen liitetään kolme kuvaa omista töistä; maksullinen 1 390 €, ja Antonilla on säästöjä"},{"nro":2,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 2 (Linnea): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"F. Kaksi eri tietoa näistä: luonto ja linnut (lintujen tunnistaminen, metsä); 9.–13.8. eli elokuussa; ilmainen; 13–15-vuotiaille"},{"nro":3,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 3 (Veera): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"A. Kaksi eri tietoa näistä: tiistaisin ja torstaisin klo 15–17; lasten (7–11-v.) auttaminen läksyissä; vähintään 15-vuotiaille; palkaton vapaaehtoistyö käy"},{"nro":4,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 4 (Elias): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"C. Kaksi eri tietoa näistä: palkallinen kesätyö 15.6.–15.8.; vain arkipäivisin (maanantaista perjantaihin); työ päättyy klo 12.30, joten iltapäivät jäävät vapaiksi; vähintään 16-vuotiaille"},{"nro":5,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mihin mennessä Bayview-hotellin kesätyöhön pitää hakea?","vastaus":"30.4. (30 April)"},{"nro":6,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mitä Bayview-hotelli antaa työntekijöille palkan lisäksi? Mainitse kaksi asiaa.","vastaus":"ilmainen aamiainen ja työasu / univormu (molemmat)"},{"nro":7,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Paljonko Porthavenin taidekurssi maksaa?","vastaus":"1 390 €"},{"nro":8,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mitä Porthavenin kurssin hinta ei sisällä?","vastaus":"lounas (Lunch is not included)"},{"nro":9,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Montako viikkoa matkailuneuvonnan harjoittelu kestää?","vastaus":"2 viikkoa (two-week internship, 7.–18.6.)"},{"nro":10,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mainitse kaksi asiaa, jotka Youth Ranger Week -leirille pitää ottaa mukaan.","vastaus":"kaksi näistä: sadevaatteet, kumisaappaat, reppu; myös makuupussi kelpaa (sen voi lainata). Ei: teltta tai makuualusta (ne annetaan)"},{"nro":11,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Ilmoitus B (Starlight Cinema): mitä voit päätellä siitä, kuinka myöhään työvuoro voi kestää? Asiaa ei sanota suoraan.","vastaus":"Perjantain ja lauantain vuoro kestää yli klo 23.30, luultavasti lähes puoleenyöhön tai sen yli, koska sali siivotaan viimeisen elokuvan jälkeen."},{"nro":12,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Kopioi ilmoituksesta kohta (lause tai sen osa), johon tehtävän 11 päätelmä perustuu.","vastaus":"Our last film on Fridays and Saturdays ends at 23.30, and after it, staff clean the hall before they go home."},{"nro":13,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus part-time (ilmoitus B) tarkoittaa? Vastaa suomeksi.","vastaus":"osa-aikainen: töitä vain osan viikosta tai päivästä"},{"nro":14,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus Shifts (ilmoitus B) tarkoittaa? Vastaa suomeksi.","vastaus":"työvuorot"},{"nro":15,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus cover letter (ilmoitus E) tarkoittaa? Vastaa suomeksi.","vastaus":"saatekirje / hakemuskirje, jossa kerrotaan, miksi hakee ja miksi sopisi"}]},{"id":"D","nimi":"Koe D","johdanto_otsikko":"Näin vastaat","johdanto":"Lue ilmoitukset A–E ja verkkosivu F itse. Opettaja ei lue niitä ääneen, eikä sanakirjaa käytetä. Kaikkia sanoja ei tarvitse ymmärtää. Vastaa suomeksi, ellei toisin pyydetä.\nTehtävät 1–4: kirjoita jokaiselle nuorelle sopivimman ilmoituksen kirjain (A–F) ja kaksi ilmoituksen tietoa, jotka sopivat juuri hänen tilanteeseensa. Jokaiselle nuorelle sopii yksi ilmoitus, ja kaksi ilmoitusta jää yli.\nTehtävät 5–10: vastaa lyhyesti ilmoitusten perusteella.\nTehtävä 11: kirjoita päätelmä, eli asia, jota ilmoituksessa ei sanota suoraan. Tehtävä 12: kopioi ilmoituksesta kohta, johon päätelmäsi perustuu.\nTehtävät 13–15: selitä suomeksi, mitä ilmaus tarkoittaa ilmoituksessa.\n\nNuoret\n\n1. Helmi, 16. Haluaa oppia meren eläimistä ulkomailla heinäkuussa. Hän ui hyvin ja on säästänyt kurssia varten 1 600 euroa.\n2. Patrik, 16. Kiinnostunut historiasta ja vanhoista rakennuksista, ja hän puhuu mielellään ryhmän edessä. Kesällä hän on vapaa vain arkipäivisin, koska viikonloppuisin hänellä on jalkapallo-otteluita. Hän ei tarvitse palkkaa.\n3. Nelli, 17. Pitää ruoanlaitosta. Hän haluaa kokoaikaisen, palkallisen kesätyön ja on vapaa kesäkuun puolivälistä elokuun alkuun.\n4. Kasper, 14. Haluaa näytellä näytelmässä. Hän on vapaa elokuussa, ja hän voi käyttää harrastukseen enintään 100 euroa.\n\nIlmoitukset\n\nA\nMarine Biology Summer Course – Port Ellis\nDiscover the life of the sea! On this twelve-day course, you will study fish, seals and seabirds with marine scientists. The course is for students aged 15 to 17. You must be able to swim, because some lessons are in the water.\nDates: 12–23 July\nPrice: €1,540. This includes lessons, three boat trips, accommodation in a youth hostel and all meals. Travel to Port Ellis is not included.\nDeadline for applications: 1 April. Late applications cannot be accepted.\n\nB\nVolunteer Guides – Old Mill Museum\nThe Old Mill is 200 years old, and every summer thousands of visitors come to see how flour was made in the past. We are looking for young volunteer guides to show visitors around and tell them the story of the mill. Many of our visitors are families with children.\nWhen: Wednesdays, 14.00–17.00, from June to August. Before you start, there is one training day in May.\nWho: young people aged 15 or over who can speak clearly in front of a group.\nVolunteers are not paid, but you get a museum card for free entry to all museums in the town.\n\nC\nBike Shop Assistant – Spoke & Chain\nSpoke & Chain is a small bike shop near the market square. We need an assistant on Saturdays, 10.00–16.00. In the summer, we can also offer flexible hours on weekdays. You will help customers, pump tyres and keep the shop tidy. When a bike has been repaired, you will test-ride it on the quiet street behind the shop to check the brakes and gears.\nMinimum age: 16. Pay: €10.00 per hour.\nInterested? Come and talk to us in the shop.\n\nD\nSummer Job: Kitchen Helper – Forest Adventure Camp\nForest Adventure Camp needs a kitchen helper for the summer. You will help our cook prepare meals for 80 campers, wash dishes and keep the kitchen clean.\nDates: 21 June – 1 August, full-time, six days a week\nRequirements: you must be at least 16. Experience in cooking is an advantage.\nWe offer: €1,200 for the whole period, free accommodation in a staff cabin and all meals.\nApply by 15 April. Send your CV and tell us what you like to cook.\n\nE\nInternship – The Daily Bridge Newspaper\nDo you want to become a journalist? The Daily Bridge offers a three-week internship from 2 to 20 August for young people who start upper secondary school in the autumn. You will go to events with our reporters and write short news stories.\nThe internship is unpaid, but we pay your travel costs. Send a short letter about yourself and two texts you have written. Apply by 30 April.\n\nF (verkkosivu)\nHilltop Theatre School > Summer > Youth Company\n\nSummer Youth Company\nHave you always wanted to be on stage? Every August, the Summer Youth Company rehearses and performs a play in just two weeks. This year's play is a funny story about a family that wins a holiday on the moon.\n\nWho can join?\nThe Summer Youth Company is for young people aged 13 to 17. You do not need any experience: everyone gets a role, and some people also help with costumes, lights and music.\n\nWhen?\n2–13 August, Monday to Friday, 10.00–15.00. The performance is on the evening of 13 August, and families and friends are welcome.\n\nHow much does it cost?\nThe price is €75. This includes lunch every day and a Youth Company T-shirt.\n\nWhat should I bring?\nBring comfortable clothes that you can move in, a water bottle and a notebook. You do not need to bring a costume: our costume team will make costumes for everyone.\n\nHow do I register?\nFill in the form on this page by 30 June. There are 30 places. On the first morning, there are short games instead of auditions, so nobody needs to prepare anything.","tehtavat":[{"nro":1,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 1 (Helmi): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"A. Kaksi eri tietoa näistä: meribiologia (kalat, hylkeet, merilinnut); 12.–23.7. eli heinäkuussa; 15–17-vuotiaille; uimataito vaaditaan, ja Helmi ui hyvin; hinta 1 540 € mahtuu 1 600 euroon"},{"nro":2,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 2 (Patrik): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"B. Kaksi eri tietoa näistä: keskiviikkoisin klo 14–17 eli arkipäivänä, kesä–elokuussa; museo ja historia (200 vuotta vanha mylly); työssä puhutaan ryhmälle / esitellään museota kävijöille; vähintään 15-vuotiaille; palkaton vapaaehtoistyö käy"},{"nro":3,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 3 (Nelli): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"D. Kaksi eri tietoa näistä: keittiötyö (ruoan valmistus leiriläisille); kokoaikainen (full-time) ja palkallinen 1 200 €; 21.6.–1.8. eli Nellin vapaa-aikana; vähintään 16-vuotiaille; ruoanlaittokokemus on eduksi"},{"nro":4,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 4 (Kasper): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"F. Kaksi eri tietoa näistä: näytelmä, jokainen saa roolin; 2.–13.8. eli elokuussa; hinta 75 € eli alle 100 €; 13–17-vuotiaille; kokemusta ei tarvita"},{"nro":5,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mihin mennessä Forest Adventure Campin kesätyöhön pitää hakea?","vastaus":"15.4. (15 April)"},{"nro":6,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mitä Forest Adventure Camp tarjoaa palkan lisäksi? Mainitse kaksi asiaa.","vastaus":"ilmainen majoitus henkilökunnan mökissä ja kaikki ateriat (molemmat)"},{"nro":7,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Paljonko Port Ellisin meribiologian kurssi maksaa?","vastaus":"1 540 €"},{"nro":8,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mitä Port Ellisin kurssin hinta ei sisällä?","vastaus":"matka Port Ellisiin (Travel is not included)"},{"nro":9,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Montako viikkoa The Daily Bridgen harjoittelu kestää?","vastaus":"3 viikkoa (three-week internship, 2.–20.8.)"},{"nro":10,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mainitse kaksi asiaa, jotka Summer Youth Company -kurssille pitää ottaa mukaan.","vastaus":"kaksi näistä: mukavat vaatteet, joissa voi liikkua; vesipullo; muistivihko. Ei: puku (pukutiimi tekee ne)"},{"nro":11,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Ilmoitus C (Spoke & Chain): mitä taitoa työntekijältä vaaditaan, vaikka sitä ei mainita vaatimuksissa?","vastaus":"Työntekijän pitää osata ajaa pyörällä (varmasti / turvallisesti kadulla)."},{"nro":12,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Kopioi ilmoituksesta kohta (lause tai sen osa), johon tehtävän 11 päätelmä perustuu.","vastaus":"When a bike has been repaired, you will test-ride it on the quiet street behind the shop to check the brakes and gears."},{"nro":13,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus flexible hours (ilmoitus C) tarkoittaa? Vastaa suomeksi.","vastaus":"joustavat työajat: työajoista voi sopia / niitä voi muuttaa"},{"nro":14,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus Deadline (ilmoitus A) tarkoittaa? Vastaa suomeksi.","vastaus":"määräaika / viimeinen hakupäivä"},{"nro":15,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus accommodation (ilmoitukset A ja D) tarkoittaa? Vastaa suomeksi.","vastaus":"majoitus / asuminen / paikka, jossa yöpyy"}]},{"id":"E","nimi":"Koe E","johdanto_otsikko":"Näin vastaat","johdanto":"Lue ilmoitukset A–E ja verkkosivu F itse. Opettaja ei lue niitä ääneen, eikä sanakirjaa käytetä. Kaikkia sanoja ei tarvitse ymmärtää. Vastaa suomeksi, ellei toisin pyydetä.\nTehtävät 1–4: kirjoita jokaiselle nuorelle sopivimman ilmoituksen kirjain (A–F) ja kaksi ilmoituksen tietoa, jotka sopivat juuri hänen tilanteeseensa. Jokaiselle nuorelle sopii yksi ilmoitus, ja kaksi ilmoitusta jää yli.\nTehtävät 5–10: vastaa lyhyesti ilmoitusten perusteella.\nTehtävä 11: kirjoita päätelmä, eli asia, jota ilmoituksessa ei sanota suoraan. Tehtävä 12: kopioi ilmoituksesta kohta, johon päätelmäsi perustuu.\nTehtävät 13–15: selitä suomeksi, mitä ilmaus tarkoittaa ilmoituksessa.\n\nNuoret\n\n1. Aada, 14. Pitää lautapeleistä ja juttelee mielellään vanhempien ihmisten kanssa. Hän on vapaa maanantai- ja torstai-iltapäivisin. Hän ei tarvitse palkkaa.\n2. Viljami, 16. Haluaa oppia tekemään elokuvia ja lähteä kurssille ulkomaille elokuussa. Hän on säästänyt kurssia varten 1 400 euroa.\n3. Emma, 15. Pelaa koripalloa ja haluaisi oppia valmentamaan pieniä lapsia. Hän on vapaa kesäkuun puolivälissä, eikä hänellä ole rahaa maksulliseen kurssiin.\n4. Juho, 17. Haluaa palkallisen kesätyön ulkona kesäkuun lopusta heinäkuun loppuun, arkipäivisin. Hän asuu kaupungin keskustassa, eikä hänellä ole autoa eikä mopoa.\n\nIlmoitukset\n\nA\nBakery Assistant – Golden Crust Bakery\nGolden Crust is a family bakery famous for its fresh bread and cinnamon buns. We are looking for a weekend assistant to help our bakers, fill the shelves and serve customers. The first fresh bread must be in our shop window when we open the doors at 6.00.\nDays: Saturdays and Sundays\nMinimum age: 16. No experience necessary.\nPay: €10.40 per hour. Staff can take home bread that is not sold.\nApply in person: bring your CV to the shop and ask for Mr Hughes.\n\nB\nWork Experience Week – Pixel Forge Studio\nPixel Forge makes games for phones and tablets. During our Work Experience Week (14–18 June), students aged 16 or over can test our new games, find mistakes and write short reports about them in English. You will also meet our designers and see how a game is made.\nThe week is unpaid, but lunch is provided. Send your CV and a short text about your favourite game by 15 May.\n\nC\nSummer Job: Farm Assistant – Applegate Berry Farm\nApplegate Berry Farm grows strawberries and blueberries. We need summer workers to pick berries in the fields and help at our market stall.\nDates: 20 June – 31 July, Monday to Friday, 8.00–15.00\nWho: young people aged 15 or over\nPay: €9.60 per hour. Lunch is free, and our free farm bus picks workers up from the town centre bus station every morning at 7.30.\nApply by 20 May. Send your CV and tell us when you can start.\n\nD\nVolunteers Wanted – Silver Spoon Café for Seniors\nThe Silver Spoon is a meeting place for older people in our town. We need young volunteers to serve coffee, play board games and cards with our visitors, and help them use their phones and tablets.\nWhen: Mondays and Thursdays, 14.00–16.00\nWho: volunteers aged 14 or over. You should be patient and enjoy talking with people.\nThis is volunteer work without pay, but after 15 visits you will get a certificate. Call us or visit the café to sign up.\n\nE\nFilm-making Summer Course – Kingsport\nWrite, film and edit your own short film in twelve days! The course is for students aged 15 to 18 and is taught by film-makers. On the last evening, all films are shown in a real cinema.\nDates: 2–13 August\nPrice: €1,320. This includes lessons, the use of cameras and computers, and accommodation in student flats. Travel to Kingsport is not included.\nApply by 15 April. Spaces are limited.\n\nF (verkkosivu)\nEastbrook Sports Academy > Courses > Young Coach Course\n\nYoung Coach Course\nDo you like sport and children? On the Young Coach Course, you will learn how to plan and lead fun training sessions for children aged 6 to 10. After the course, many young coaches help at local sports clubs.\n\nWho can take part?\nThe course is for young people aged 14 to 16 who play any team sport. You do not need any coaching experience.\n\nWhat will I learn?\nYou will learn how to plan a training session, explain exercises clearly, keep children safe and make sure that everyone can join in. On the last day, you will lead a short session for a real group of children.\n\nWhen?\n14–16 June, every day from 9.00 to 15.00.\n\nHow much does it cost?\nThe course is free, because it is paid for by the Eastbrook Sports Clubs. Lunch is included every day, and everyone who completes the course receives a Young Coach certificate.\n\nWhat should I bring?\nBring sports clothes, indoor trainers and a water bottle. We will give you a course book.\n\nHow do I register?\nRegister on this page by 31 May. There are 20 places. If you can't come after all, please tell us so that someone on the waiting list can take your place.","tehtavat":[{"nro":1,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 1 (Aada): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"D. Kaksi eri tietoa näistä: maanantaisin ja torstaisin klo 14–16; lautapelit ja keskustelu vanhempien ihmisten kanssa; vähintään 14-vuotiaille; palkaton vapaaehtoistyö käy"},{"nro":2,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 2 (Viljami): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"E. Kaksi eri tietoa näistä: elokuvakurssi (käsikirjoitus, kuvaaminen, editointi); 2.–13.8. eli elokuussa; ulkomailla (Kingsport); hinta 1 320 € mahtuu 1 400 euroon; 15–18-vuotiaille"},{"nro":3,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 3 (Emma): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"F. Kaksi eri tietoa näistä: valmentajakurssi (6–10-vuotiaiden lasten valmentaminen); 14.–16.6. eli kesäkuun puolivälissä; ilmainen; 14–16-vuotiaille, jotka pelaavat joukkuelajia"},{"nro":4,"ryhma":"seulonta","tyyppi":"lasku","kysymys":"Nuori 4 (Juho): kirjoita sopivimman ilmoituksen kirjain ja kaksi ilmoituksen tietoa, joiden vuoksi se sopii hänelle.","vastaus":"C. Kaksi eri tietoa näistä: palkallinen kesätyö ulkona (marjanpoiminta pelloilla); 20.6.–31.7. arkipäivisin; ilmainen bussi kaupungin keskustasta, joten autoa ei tarvita; vähintään 15-vuotiaille"},{"nro":5,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mihin mennessä Applegate Berry Farmin kesätyöhön pitää hakea?","vastaus":"20.5. (20 May)"},{"nro":6,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mitä Applegate Berry Farm tarjoaa palkan lisäksi? Mainitse kaksi asiaa.","vastaus":"ilmainen lounas ja ilmainen bussikyyti keskustasta (molemmat)"},{"nro":7,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Paljonko Kingsportin elokuvakurssi maksaa?","vastaus":"1 320 €"},{"nro":8,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mitä Kingsportin kurssin hinta ei sisällä?","vastaus":"matka Kingsportiin (Travel is not included)"},{"nro":9,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Montako viikkoa Pixel Forgen harjoittelu kestää?","vastaus":"1 viikko (Work Experience Week 14.–18.6.)"},{"nro":10,"ryhma":"tiedot","tyyppi":"lasku","kysymys":"Mainitse kaksi asiaa, jotka Young Coach -kurssille pitää ottaa mukaan.","vastaus":"kaksi näistä: urheiluvaatteet, sisäpelikengät / sisätossut, vesipullo. Ei: kurssikirja (se annetaan)"},{"nro":11,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Ilmoitus A (Golden Crust): mitä voit päätellä siitä, mihin aikaan työpäivä alkaa? Asiaa ei sanota suoraan.","vastaus":"Työ alkaa ennen klo 6 eli hyvin aikaisin aamulla, koska leivän pitää olla valmiina ikkunassa, kun ovet avataan klo 6."},{"nro":12,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Kopioi ilmoituksesta kohta (lause tai sen osa), johon tehtävän 11 päätelmä perustuu.","vastaus":"The first fresh bread must be in our shop window when we open the doors at 6.00."},{"nro":13,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus CV (ilmoitukset A, B ja C) tarkoittaa? Vastaa suomeksi.","vastaus":"ansioluettelo: tiedot koulutuksesta, kokemuksesta ja taidoista"},{"nro":14,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus per hour (ilmoitukset A ja C) tarkoittaa? Vastaa suomeksi.","vastaus":"tunnilta / tuntipalkka"},{"nro":15,"ryhma":"paattely","tyyppi":"lasku","kysymys":"Mitä ilmaus Apply in person (ilmoitus A) tarkoittaa? Vastaa suomeksi.","vastaus":"hae käymällä itse paikan päällä (ei postitse tai sähköpostilla)"}]}],"virhesanakirja":[{"virhe":"Valitsee ilmoituksen, jonka aihe vastaa nuoren kiinnostusta, vaikka ikäraja, päivämäärät tai raha eivät sovi (esim. A: Mila → kahvila, vaikka hän on 15 ja ikäraja 16).","tehtava":"seulonta (kokeen tehtävät 1–4, H01–H07)","mita_kertoo":"Oppilas lukee ilmoituksen aiheen, mutta ei vielä vertaa ehtoja järjestelmällisesti. Hän ratkaisee yhden osuman perusteella.","mita_tehda":"Piirtäkää seulontataulukko: rivit ilmoitukset, sarakkeet nuoren ehdot. Merkitse ensin ehdottomat ehdot (ikä, aika, raha) ja vasta sitten kiinnostus. Pyydä perustelemaan, miksi muut ilmoitukset putoavat."},{"virhe":"Perustelee valinnan yleisellä lauseella (Se sopii hänelle, Hän tykkää siitä) tai nuoren tiedolla (Hän on 15) eikä ilmoituksen tiedolla.","tehtava":"seulonta (kokeen tehtävät 1–4)","mita_kertoo":"Oppilas on voinut löytää oikean ilmoituksen, mutta ei osoita, mihin tekstin kohtaan valinta perustuu.","mita_tehda":"Anna lauserunko: Ilmoituksessa lukee …, ja nuori … Harjoitelkaa yhdellä nuorella niin, että jokainen perustelu alkaa ilmoituksen tiedolla (ikäraja, päivät, hinta)."},{"virhe":"Tulkitsee ikärajan väärin: pitää 16-vuotiasta sopivana ilmoitukseen under 16 tai sulkee 15-vuotiaan pois lisäehdon (Volunteers under 16 need a permission form) vuoksi.","tehtava":"seulonta (H02, kokeen tehtävät 1–4)","mita_kertoo":"Oppilas tunnistaa luvun, mutta ikärajan sanat (under, or over, minimum, aged … to …) ja lisäehdot eivät ole vielä varmoja.","mita_tehda":"Tehkää ikäjana 12–18 ja merkitkää siihen ilmaukset under 16, 16 or over, for ages 14–16. Kysy jokaisen kohdalla: kuuluuko 16-vuotias mukaan?"},{"virhe":"Antaa yksityiskohtakysymykseen tekstissä olevan luvun, joka liittyy eri asiaan (hakuajan sijaan haastattelupäivä, kurssin hinnan sijaan päivähinta, palkan sijaan hinta).","tehtava":"tiedot (kokeen tehtävät 5–10, H08–H14)","mita_kertoo":"Oppilas löytää oikean ilmoituksen ja luvun, mutta ei lue luvun viereisiä sanoja, jotka kertovat, mihin luku liittyy.","mita_tehda":"Alleviivatkaa jokaisen luvun viereinen sana (apply by, per hour, not included, starts). Pyydä vastaamaan kokonaisella lauseella: Viimeinen hakupäivä on …"},{"virhe":"Kirjoittaa päätelmäksi asian, joka lukee ilmoituksessa suoraan, tai yleistietoon perustuvan arvauksen, jota tekstin kohta ei tue; kopioi tehtävään 12 kohdan, joka ei liity päätelmään.","tehtava":"paattely (kokeen tehtävät 11–12, H15–H17)","mita_kertoo":"Oppilas ei vielä erota, mikä on sanottu, mikä pääteltävissä ja mikä keksitty. Tämä on taidon mittari.","mita_tehda":"Tee kolmen sarakkeen taulukko: Sanotaan suoraan / Voi päätellä / Ei voi tietää. Lajitelkaa väitteitä yhdestä ilmoituksesta. Kysy aina: mistä lauseesta sen tiedät?"},{"virhe":"Selittää ilmauksen sana sanalta tai sekoittaa samankaltaiset ilmaukset (part-time = osittain maksettu, reference = viite, unpaid = maksamaton lasku, CV = kansikirje).","tehtava":"paattely (kokeen tehtävät 13–15, H18–H20)","mita_kertoo":"Oppilas ei vielä tunne ilmoitusten vakiintuneita ilmauksia, vaan arvaa osista.","mita_tehda":"Kertaa ilmaustaulukko pareina (full-time – part-time, paid – unpaid, CV – cover letter). Etsikää jokaiselle ilmaukselle esimerkki aidon kaltaisesta ilmoituksesta ja selittäkää se omin sanoin."}],"opettajalle":{"kesto":"2 · 45 min","huomiot":["Koe vastaa kartan näyttöä: oppilas lukee valmistautumatta viisi keksittyä ilmoitusta (A–E: kesätyö, vapaaehtoistyö, kurssi ulkomailla, osa-aikatyö, harjoittelupaikka) ja yhden pidemmän oppilaitoksen tai järjestön verkkosivun (F, noin 230–290 sanaa). Tehtäväpaperissa on neljän keksityn nuoren kuvaus suomeksi (ikä, milloin pääsee, raha, kiinnostus, taidot). Tehtävät 1–4 yhdistäminen ja perustelu kahdella ilmoituksen tiedolla; 5–10 kuusi yksityiskohtaa; 11 päätelmä ja 12 tekstikohta, johon se perustuu; 13–15 kolmen toistuvan ilmauksen merkitys. Kaikki 15 tehtävää tarkistetaan suljetulla avaimella (hyväksyttävät tiedot ja muotoilut luetellaan avaimessa).","Arviointi kartan mukaan: taito on osattu, kun tehtävistä 1–4 vähintään kolme on oikein (kirjain ja kaksi eri tietoa, jotka sopivat nuoren tilanteeseen), tehtävistä 5–10 vähintään viisi, tehtävät 11 ja 12 molemmat oikein ja tehtävistä 13–15 vähintään kaksi. Pienin kartan mukainen hyväksytty tulos on 3 + 5 + 2 + 2 = 12/15 (80 %), mikä täyttää myös opettajan sivun 80 %:n rajan. Mittaritehtävät ovat 11 ja 12: päätelmä ja tekstikohta, johon se perustuu (kartta: 'Päättely perustuu tekstin kohtaan, jonka osoitan'). Kartan osarajat ratkaisevat, jos tulos on 12/15 mutta jokin osaraja ei täyty.","Mikä kelpaa. Tehtävät 1–4: oikea kirjain ja kaksi eri tietoa ilmoituksesta, jotka vastaavat nuoren tarpeita; tieto saa olla suomeksi tai lainattu englanniksi. Väärä kirjain tai vain yksi tieto = väärin. Pelkkä nuoren tieto (Hän on 15) ei ole ilmoituksen tieto, mutta 'ikäraja 14, ja Mila on 15' kelpaa. Tehtävät 5–10: avaimen tieto; kun pyydetään kaksi asiaa, molempien pitää olla oikein. Päivämäärä kelpaa missä tahansa selvässä muodossa. Tehtävä 11: avaimen ydin (esim. A: työskentelee yksin / itsenäisesti) omin sanoin; pelkkä ilmoituksessa suoraan lukeva tieto (Kahvila on asemalla) tai tekstistä irrallinen arvaus on väärin. Tehtävä 12: kopio avaimen lauseesta tai sen olennaisesta osasta (esim. A: you will be the only person working in the café); jos kopioitu kohta ei tue tehtävän 11 päätelmää, molemmat ovat väärin. Tehtävät 13–15: merkitys suomeksi omin sanoin; kirjaimellinen käännös, joka muuttaa merkityksen (part-time = osittain), on väärin.","Rakenne on sama kaikissa versioissa: ilmoitukset ovat kesätyö (palkallinen, ikäraja 16), vapaaehtoistyö (palkaton, ikäraja 13–15), kurssi ulkomailla (hinta 1 250–1 540 €, hinnasta puuttuu yksi asia), osa-aikatyö (sisältää päättelykohdan), harjoittelupaikka (palkaton, 1–3 viikkoa) ja verkkosivu (ilmainen tai halpa, väliotsikot kysymyksinä). Nuoret: yksi sopii vapaaehtoistyöhön, yksi kesätyöhön, yksi verkkosivun ohjelmaan ja yksi ulkomaiseen kurssiin. Jokaisella nuorella on houkutteleva väärä vaihtoehto (kiinnostus sopii, mutta ikä, aika tai raha ei), ja osa-aikatyö ja harjoittelupaikka jäävät yli. Kirjainten järjestys vaihtelee versioittain. Ilmaukset: A full-time, no experience necessary, reference; B unpaid, spaces are limited, minimum age; C part-time, shifts, cover letter; D flexible hours, deadline, accommodation; E CV, per hour, apply in person.","Päättelykohdat versioittain: A yksin sunnuntaiaamuisin (itsenäinen työ), B 25 kg:n säkit (fyysisesti raskasta), C sali siivotaan klo 23.30 jälkeen (vuoro kestää lähes puoleenyöhön), D koeajo kadulla (pitää osata pyöräillä), E leipä ikkunassa klo 6 (työ alkaa ennen kuutta). Kaikissa tehtävä 11 nimeää aiheen (yksin vai muiden kanssa, fyysinen rasitus, työvuoron pituus, taito, alkamisaika), jotta päätelmä on yksikäsitteinen, mutta ei paljasta kohtaa, joka kopioidaan tehtävään 12.","Vastausavain versioittain (tarkemmat hyväksyttävät tiedot kunkin tehtävän avaimessa):<table><thead><tr><th>Versio</th><th>Tehtävät 1–4</th><th>Tehtävä 11</th><th>Tehtävät 13–15</th></tr></thead><tbody><tr><td>A</td><td>1 Mila → C · 2 Oskar → D · 3 Ronja → F · 4 Daniel → A (yli: B, E)</td><td>Sunnuntaiaamuisin työntekijä on kahvilassa yksin, joten hänen pitää osata hoitaa kahvila / kaikki tehtävät itsenäisesti ilman esihenkilöä (vähintään klo 8–11).</td><td>full-time; No experience necessary; reference</td></tr><tr><td>B</td><td>1 Aleksi → F · 2 Eemeli → C · 3 Iida → D · 4 Sofia → B (yli: A, E)</td><td>Työ on ajoittain fyysisesti raskasta: työntekijän pitää jaksaa nostaa ja kantaa painavia (25 kg) multasäkkejä.</td><td>unpaid; Spaces are limited; Minimum age</td></tr><tr><td>C</td><td>1 Anton → D · 2 Linnea → F · 3 Veera → A · 4 Elias → C (yli: B, E)</td><td>Perjantain ja lauantain vuoro kestää yli klo 23.30, luultavasti lähes puoleenyöhön tai sen yli, koska sali siivotaan viimeisen elokuvan jälkeen.</td><td>part-time; Shifts; cover letter</td></tr><tr><td>D</td><td>1 Helmi → A · 2 Patrik → B · 3 Nelli → D · 4 Kasper → F (yli: C, E)</td><td>Työntekijän pitää osata ajaa pyörällä (varmasti / turvallisesti kadulla).</td><td>flexible hours; Deadline; accommodation</td></tr><tr><td>E</td><td>1 Aada → D · 2 Viljami → E · 3 Emma → F · 4 Juho → C (yli: A, B)</td><td>Työ alkaa ennen klo 6 eli hyvin aikaisin aamulla, koska leivän pitää olla valmiina ikkunassa, kun ovet avataan klo 6.</td><td>CV; per hour; Apply in person</td></tr></tbody></table>","Ilmaustaulukko on oppilaan sivulla, ja kokeen ilmaukset 13–15 ovat sen sanastoa (taidon kuvaus: 'ymmärtää ilmoituksissa toistuvat ilmaukset'). Harjoitusten ilmaustehtävät (H18–H20: experience is an advantage, attach / include / enclose, temporary) eivät ole kokeen ilmauksia. Oppilaan sivun esimerkit (Sannin kolme ilmoitusta, festivaalin sadevaatteet) eivät ole koeaineistoa.","Toteutus: koe tehdään valvotusti paperilla; aikaa ei mitata eikä rajata tiukasti (varaa yksi oppitunti). Sanakirjaa ei käytetä. Uusinnassa eri versio. Jos oppilaalla on lukivaikeus, tekstit voi antaa suurennettuina; opettaja ei lue englanninkielisiä ilmoituksia ääneen, koska taito on lukeminen, mutta tehtävänannot ja nuorten kuvaukset voi lukea ääneen.","Tarkistettavat ilmaukset ja asiatiedot: kaikki ilmoitukset, paikat, yritykset ja henkilöt ovat keksittyjä; palkat ja hinnat eivät kuvaa todellista tasoa eivätkä Suomen työlainsäädäntöä (esim. alaikäisten työajat), koska ilmoitukset ovat englanninkielisiä keksittyjä tekstejä. Ilmaukset ovat yleistä brittienglantia (CV, references, apply in person, flexible hours)."]},"tuntirunko":{"kesto":"2 · 45 min","sanottava_aaneen":"Kirjoita ensin henkilön ehdot. Ikä, aika ja raha pudottavat ilmoituksen heti, vaikka aihe kiinnostaisi. Perustele aina ilmoituksen tiedolla, ja kun päättelet, näytä lause, johon päätelmä perustuu.","vaiheet":[{"aika":"8 min","otsikko":"Aloitus (tunti 1)","sisalto":"Näytä taululla kolme lyhyttä ilmoitusta Sannin esimerkistä ja kysy: mihin Sanni hakisi? Kerää ensimmäiset vastaukset ja kysy, kuka valitsi festivaalin musiikin vuoksi. Kerro, että tänään opitaan seulomaan ehdot järjestyksessä."},{"aika":"12 min","otsikko":"Ilmoituksen osat ja ilmaukset","sisalto":"Käy läpi ilmoituksen viisi osaa (kuva) ja ilmaustaulukko. Oppilaat lajittelevat ilmaukset pareittain ryhmiin kuka voi hakea, milloin, raha, miten haetaan. Käy läpi ansa ikärajojen sanoista ikäjanalla."},{"aika":"15 min","otsikko":"Seulonta","sisalto":"Käykää Sannin esimerkki läpi seulontataulukon kanssa. Oppilaat tekevät harjoitukset H01–H07 ja kirjoittavat yhteen niistä perustelun kahdella ilmoituksen tiedolla."},{"aika":"10 min","otsikko":"Lopetus","sisalto":"Kootkaa taululle ehdottomat ehdot ja toiveet. Jokainen keksii keksitylle nuorelle yhden ehdon, joka pudottaisi Sannin minigolf-ilmoituksen pois."},{"aika":"10 min","otsikko":"Yksityiskohdat (tunti 2)","sisalto":"Käy läpi ansa luvusta väärästä kohdasta. Oppilaat tekevät harjoitukset H08–H14 ja alleviivaavat jokaisen luvun viereisen sanan."},{"aika":"15 min","otsikko":"Päättely","sisalto":"Lukekaa festivaali-ilmoitus ja lajitelkaa väitteitä kolmeen sarakkeeseen: sanotaan suoraan, voi päätellä, ei voi tietää. Oppilaat tekevät harjoitukset H15–H20 ja kopioivat jokaiseen päätelmään lauseen."},{"aika":"15 min","otsikko":"Harjoitusseulonta","sisalto":"Jaa pareille omia keksittyjä ilmoituksia (eri kuin kokeen) ja nuorten kuvauksia. Parit seulovat, perustelevat ja keksivät yhden päätelmän. Kerro, että koe tehdään valvotusti seuraavalla tunnilla ilman sanakirjaa."},{"aika":"5 min","otsikko":"Lopetus","sisalto":"Jokainen kirjoittaa vihkoon viisi ilmoitusten ilmausta ja niiden merkitykset."}],"tarvikkeet":"Oppilaan sivu laitteelta tai tulostettuna. Harjoitusilmoituksia ja nuorten kuvauksia pareille (keksittyjä, eri kuin kokeet A–E). Kokeet A–E tulostettuina."},"huoltajalle":{"mista_on_kyse":"Nuori harjoittelee lukemaan englanninkielisiä työpaikka-, vapaaehtoistyö- ja kurssi-ilmoituksia: löytämään niistä tarvittavat tiedot (ikäraja, päivämäärät, palkka tai hinta, hakuaika), valitsemaan keksitylle nuorelle sopivimman paikan perusteluineen, päättelemään asioita, joita ei sanota suoraan, ja ymmärtämään ilmoituksissa toistuvia ilmauksia, kuten part-time ja no experience necessary. Ilmoitukset ja henkilöt ovat keksittyjä.","kotona":["Kun näette englanninkielisen ilmoituksen tai mainoksen (verkossa, kaupassa, matkalla), kysykää: kuka voi hakea tai osallistua, milloin ja paljonko se maksaa?","Pyytäkää nuorta selittämään, mitä tarkoittavat full-time, part-time, unpaid tai apply by.","Keksikää kuviteltu henkilö ja hänelle ehto (esimerkiksi ikä tai päivämäärä), ja nuori kertoo, sopisiko jokin ilmoitus hänelle ja miksi."],"milloin_huolestua":"Jos nuori ei löydä lyhyestä ilmoituksesta yksinkertaistakaan tietoa, kuten päivämäärää tai hintaa, tai jos englanninkielisen tekstin lukeminen tuntuu hänestä ylivoimaiselta, kertokaa siitä opettajalle. Taito on ydintaito, joten koulu järjestää tukea ja uusintamahdollisuuden."},"ulkoiset":{},"valmis_teksti":"Osaat seuloa englanninkielisistä ilmoituksista sopivimman, löytää niistä tarvittavat tiedot, päätellä asioita, joita ei sanota suoraan, ja ymmärtää ilmoitusten tavalliset ilmaukset. Taito on nyt näytetty!"};
+/* Kokeen osio-otsikot: ryhmanimet on kirjoitettu nimenomaan koetta varten
+   (esim. "Laske ilman sulkeita"), harjoitusryhmien nimet ovat oppilaan sivun
+   otsikoita ja toimivat varalla. Näyttötaidoilla kumpaakaan ei ole. */
+const RN = Object.assign(
+  Object.fromEntries((D.harjoitusryhmat||[]).map(r=>[r.id, r.nimi])),
+  D.ryhmanimet || {});
+
+document.getElementById("eyebrow").textContent = D.eyebrow + " · " + D.tavoite_id + " · opettajan sivu";
+document.getElementById("otsikko").textContent = D.otsikko;
+document.getElementById("johdanto").textContent =
+  D.kuvaus + " Tällä sivulla on tuntirunko, arviointikriteerit ja virheiden sanakirja" +
+  (D.kokeet && D.kokeet.length ? ", sekä " + D.kokeet.length + " tulostettavaa koetta vastausavaimineen."
+   : D.lukukokeet ? ", sekä " + D.lukukokeet.tekstit.length + " tulostettavaa lukutekstiä ja kirjauslomake."
+   : ". Tämä taito arvioidaan tekemällä, ei paperikokeella — koe-osiota ei siksi ole.") +
+  " Oppilas ei näe tätä sivua.";
+const ol=document.getElementById("oppilaslinkki");
+if(D.oppilas_url) ol.href=D.oppilas_url; else ol.remove();
+
+/* tuntirunko */
+(function(){ const k = String(D.tuntirunko.kesto); const m = k.match(/^(\d+)\s*·/);
+  const sanat = {2:"Kaksi",3:"Kolme",4:"Neljä",5:"Viisi"};
+  document.getElementById("kesto").textContent = m ? (sanat[m[1]] || m[1]) + " oppituntia, " + k + "." : "Yksi oppitunti, " + k + "."; })();
+
+const huomiot = (D.opettajalle && D.opettajalle.huomiot) || [];
+if(huomiot.length){
+  document.getElementById("opeHuomiot").innerHTML = huomiot.map(h=>`<li>${h}</li>`).join("");
+} else {
+  document.getElementById("huomiotlohko").style.display = "none";
+}
+document.getElementById("sanottava").textContent = D.tuntirunko.sanottava_aaneen;
+document.getElementById("vaiheet").innerHTML = D.tuntirunko.vaiheet.map(v=>
+  `<div class="vaihe"><span class="aika">${v.aika}</span>
+   <div><h4>${v.otsikko}</h4><p>${v.sisalto}</p></div></div>`).join("");
+document.getElementById("tarvikkeet").textContent = "Tarvikkeet: " + D.tuntirunko.tarvikkeet;
+
+/* kriteerit */
+document.getElementById("naytto").textContent = D.naytto;
+document.getElementById("osaakun").textContent = D.osaa_kun;
+document.getElementById("ops").textContent =
+  `Perusteiden tavoitteet ${D.ops.T.join(", ")} · sisältöalueet ${D.ops.S.join(", ")}`;
+
+/* virhesanakirja (kirjallisissa taidoissa) tai havainnointikriteerit (näyttötaidoissa) */
+if(D.havainnointikriteerit && D.havainnointikriteerit.length){
+  document.getElementById("virheotsikko").textContent = "Havainnointikriteerit";
+  document.getElementById("virheohje").textContent =
+    "Tätä taitoa ei arvioida paperikokeella vaan tekemällä. Nämä ovat kohdat, joita opettaja tarkkailee suorituksen aikana.";
+  document.getElementById("virheet").innerHTML = D.havainnointikriteerit.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+} else {
+  document.getElementById("virheet").innerHTML = D.virhesanakirja.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+}
+
+/* kokeet */
+const TUL = Object.assign(
+  {sarakkeita:2, sanalliset_sarakkeita:2, apuviivoja:1, sivuja:1, sivunvaihto_ennen:null}, D.tulostus||{});
+const VIIVAT = "<i></i>".repeat(Math.max(1, TUL.apuviivoja));
+
+function tehtava(t){
+  return `<div class="teht"><div class="rivi"><span class="nro">${t.nro}.</span><span class="kys">${t.kysymys}</span></div>
+    <span class="tila">${VIIVAT}</span></div>`;
+}
+/* Sanalliset tehtävät tarvitsevat leveämmän palstan kuin pelkät laskut, joten
+   ryhmän sisällä peräkkäiset samantyyppiset tehtävät kootaan omaksi ruudukokseen. */
+function ruudukot(tehtavat){
+  if(TUL.sanalliset_sarakkeita === TUL.sarakkeita)
+    return `<div class="tehtavat">${tehtavat.map(tehtava).join("")}</div>`;
+  const jonot=[];
+  tehtavat.forEach(t=>{
+    const san = t.tyyppi === "sanallinen";
+    const viim = jonot[jonot.length-1];
+    if(viim && viim.san === san) viim.lista.push(t);
+    else jonot.push({san, lista:[t]});
+  });
+  return jonot.map(j=>
+    `<div class="tehtavat${j.san?" sanalliset":""}">${j.lista.map(tehtava).join("")}</div>`).join("");
+}
+
+/* ---------- lukukokeet ----------
+   Ääneen lukemisen sujuvuuden seuranta. Jokaisesta tekstistä tulostuu kaksi
+   sivua: oppilaan kappale ilman merkintöjä ja opettajan kappale, jossa joka
+   kymmenennen sanan kohdalla on juokseva sanaluku. Näin opettaja voi merkitä
+   pysäytyskohdan eikä joudu laskemaan sanoja jälkikäteen.
+   Tämä osio EI päädy oppilaan sivulle: lukukokeet ei ole OPPILAAN_KENTAT-listalla. */
+const LK = D.lukukokeet;
+if(LK){
+  const sanoiksi = s => s.split(/\s+/).filter(Boolean);
+
+  function oppilaanKappale(teksti){
+    return `<div class="lukuteksti">${teksti}</div>`;
+  }
+  function opettajanKappale(teksti){
+    const sanat = sanoiksi(teksti);
+    return `<div class="lukuteksti ope">${sanat.map((s,i)=>
+      (i+1) % 10 === 0 ? `${s}<span class="sanamerkki">${i+1}</span>` : s).join(" ")}</div>`;
+  }
+
+  document.getElementById("lukukokeet").innerHTML = LK.tekstit.map(x=>{
+    const n = sanoiksi(x.teksti).length;
+    return `<section class="lukukoe" id="luku-${x.id}">
+      <div class="koe-head"><h3>${x.nimi}</h3>
+        <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${n} sanaa</span>
+        <button type="button" class="btn ghost tulosta-luku noprint" data-luku="${x.id}">Tulosta tämä</button></div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Oppilaan kappale · luettavaksi ääneen</div>
+        <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span></div>
+        ${oppilaanKappale(x.teksti)}
+      </div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Opettajan kappale · sanaluku joka kymmenennen sanan kohdalla</div>
+        <div class="kentat"><span>Nimi</span><span>Päivämäärä</span><span>Oikein luetut sanat ___ / ${n}</span></div>
+        ${opettajanKappale(x.teksti)}
+      </div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("lukuohjeet").innerHTML =
+    `<section class="blk"><h2>Näin mittaus tehdään</h2><ol>${
+      LK.ohje.map(o=>`<li>${o}</li>`).join("")}</ol></section>`;
+
+  const va = LK.viiteasteikko;
+  document.getElementById("kirjauslomake").innerHTML =
+    `<section class="blk"><h2>Kirjauslomake</h2>
+      <p class="ali">${LK.kirjaus_ohje}</p>
+      <table class="kirjaus"><thead><tr>
+        <th>Ajankohta</th><th>Päivämäärä</th><th>Teksti</th>
+        <th>Oikein luetut sanat</th><th>Sanaa minuutissa</th><th>Huomiot</th>
+      </tr></thead><tbody>${
+        ["Syksy","Talvi","Kevät"].map(a=>
+          `<tr><td>${a}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}
+      </tbody></table></section>` +
+    (va ? `<div class="viiteasteikko"><h4>${va.otsikko}</h4>${
+        va.selite.map(s=>`<p>${s}</p>`).join("")}
+      ${va.rivit && va.rivit.length ? `<table class="kirjaus"><thead><tr>${
+        va.sarakkeet.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${
+        va.rivit.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <p class="lahde">${va.lahde}</p></div>` : "");
+
+  document.getElementById("lukutoolbar").style.display = "";
+  document.getElementById("lukuohje").textContent =
+    `${LK.tekstit.length} lukutekstiä: kolme lukuvuoden mittauspisteisiin ja kaksi varalle. ` +
+    `Jokaisesta tulostuu oppilaan kappale ja opettajan kappale sanalukuineen. Lukuaika on ` +
+    `${LK.kesto_sekuntia} sekuntia, ja tulos on oikein luettujen sanojen määrä.`;
+
+  document.getElementById("tulostaLuku").addEventListener("click", ()=> tulosta(["vain-luku"]));
+  document.querySelectorAll(".tulosta-luku").forEach(b=> b.addEventListener("click", ()=>{
+    const el = document.getElementById("luku-" + b.dataset.luku);
+    el.classList.add("valittu");
+    tulosta(["vain-yksi"], ()=> el.classList.remove("valittu"));
+  }));
+}
+
+document.getElementById("kokeet").innerHTML = (D.kokeet||[]).map(k=>{
+  const ryhmat=[...new Set(k.tehtavat.map(t=>t.ryhma))];
+  return `<section class="koe" id="koe-${k.id}"
+      style="--sar:${TUL.sarakkeita}; --sar-san:${TUL.sanalliset_sarakkeita}">
+    <div class="koe-head"><h3>${k.nimi}</h3>
+      <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${k.tehtavat.length} tehtävää</span>
+      <button type="button" class="btn ghost tulosta noprint" data-koe="${k.id}">Tulosta tämä</button></div>
+    <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span><span>Pisteet ___ / ${k.tehtavat.length}</span></div>
+    ${k.johdanto ? `<div class="koejohdanto">${k.johdanto_otsikko ? `<h4>${k.johdanto_otsikko}</h4>` : ""}${
+        k.johdanto.split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("")}</div>` : ""}
+    ${ryhmat.map(r=>`<div class="osio${r===TUL.sivunvaihto_ennen?" sivunvaihto":""}">${RN[r]||r}</div>
+      ${ruudukot(k.tehtavat.filter(t=>t.ryhma===r))}`).join("")}
+  </section>`;
+}).join("");
+
+if(!D.kokeet || !D.kokeet.length){
+  document.getElementById("koetoolbar").style.display="none";
+  document.getElementById("koeohje").style.display="none";
+  document.getElementById("avaimet").style.display="none";
+} else {
+  document.getElementById("koeohje").textContent =
+    `Viisi keskenään samantasoista koetta, kussakin ${D.kokeet[0].tehtavat.length} tehtävää. Sama osiojakauma ja samat ` +
+    `sudenkuopat, eri luvut. Yksikään tehtävä ei toistu harjoituksista eikä toisesta kokeesta. ` +
+    (TUL.sivuja === 1
+      ? "Koe tulostuu yhdelle A4:lle niin, että tehtävän alle jää tilaa laskea kynällä."
+      : `Koe tulostuu ${TUL.sivuja} A4-sivulle, ja jokaisen tehtävän alla on ${TUL.apuviivoja} apuviivaa laskemista varten.`) +
+    ` Oletusraja: taito merkitään osatuksi, kun vähintään ${Math.ceil(0.8*D.kokeet[0].tehtavat.length)}/${D.kokeet[0].tehtavat.length} tehtävää on oikein ja opettajan huomioissa taidon mittariksi nimetyt tehtävät ovat oikein. Koulu voi muuttaa rajaa.`;
+}
+
+document.getElementById("avainlista").innerHTML = (D.kokeet||[]).map(k=>
+  `<div class="avain"><h3>Vastaukset · ${k.nimi}</h3><ol>${
+    k.tehtavat.map(t=>`<li><b>${t.nro}.</b> ${t.kasikirjoitus ? `<span class="kasik">Lue ääneen kahdesti: <i>${t.kasikirjoitus}</i></span><br>` : ""}${
+      /* Murtolukutaidoissa vastausavain on merkkijono ("5/7"): se tulostetaan
+         sellaisenaan, vain luvut muotoillaan suomalaisittain. */
+      typeof t.vastaus === "number" ? t.vastaus.toLocaleString("fi-FI",{maximumFractionDigits:10}) : t.vastaus
+    }</li>`).join("")}</ol></div>`).join("");
+
+/* tulostus */
+function tulosta(luokat, jalkeen){
+  luokat.forEach(l=>document.body.classList.add(l));
+  window.print();
+  setTimeout(()=>{luokat.forEach(l=>document.body.classList.remove(l)); if(jalkeen) jalkeen();},400);
+}
+document.querySelectorAll(".tulosta").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById("koe-"+b.dataset.koe);
+  el.classList.add("valittu");
+  tulosta(["vain-yksi"], ()=>el.classList.remove("valittu"));
+}));
+document.getElementById("tulostaKaikki").addEventListener("click",()=>window.print());
+document.getElementById("tulostaOhje").addEventListener("click",()=>tulosta(["tulosta-ohje"]));
+</script>

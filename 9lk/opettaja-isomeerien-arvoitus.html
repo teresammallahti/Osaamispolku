@@ -1,0 +1,619 @@
+<title>Isomeerien arvoitus · opettajan sivu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#EFF2F5; --surface:#FFFFFF; --surface-2:#F7F9FB;
+  --grid:#DCE3EA; --line:#C9D3DC;
+  --ink:#15222C; --ink-2:#4E626F; --ink-3:#7E8F9B;
+  --core:#1B5A9E; --core-soft:#E4EDF6;
+  --strong:#1F6E5C; --strong-soft:#E1F0EB;
+  --chal:#9A6A16; --chal-soft:#F6EDDC;
+  --alert:#A33A2B; --alert-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(21,34,44,.06), 0 8px 24px -12px rgba(21,34,44,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+    --grid:#22303A; --line:#2E3E4A;
+    --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+    --core:#7FB2E4; --core-soft:#16303F;
+    --strong:#77CDB4; --strong-soft:#123028;
+    --chal:#E0B267; --chal-soft:#33270F;
+    --alert:#E8907F; --alert-soft:#3A1E19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+  --grid:#22303A; --line:#2E3E4A;
+  --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+  --core:#7FB2E4; --core-soft:#16303F;
+  --strong:#77CDB4; --strong-soft:#123028;
+  --chal:#E0B267; --chal-soft:#33270F;
+  --alert:#E8907F; --alert-soft:#3A1E19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; line-height:1.6;
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+.wrap{max-width:880px; margin:0 auto; padding:28px 20px 90px}
+h1,h2,h3{font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif; text-wrap:balance}
+
+header.top{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 5px}
+header.top h1{margin:0; font-size:29px; font-weight:700; letter-spacing:-.015em}
+header.top p{margin:6px 0 0; color:var(--ink-2); font-size:14.5px; max-width:68ch}
+.oppilaslinkki{display:inline-block; margin-top:13px; font-size:13.5px; padding:7px 14px; border-radius:7px;
+  border:1px solid var(--core); color:var(--core); text-decoration:none}
+.oppilaslinkki:hover{background:var(--core-soft)}
+
+section.blk{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:20px 24px; margin-top:16px; box-shadow:var(--shadow)}
+section.blk > h2{margin:0 0 4px; font-size:19px; font-weight:600}
+section.blk > .ali{margin:0 0 16px; color:var(--ink-2); font-size:13.5px}
+
+/* tuntirunko */
+.saatava{background:var(--core-soft); border-left:3px solid var(--core); border-radius:7px;
+  padding:13px 17px; margin-bottom:18px}
+.saatava .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--core); display:block; margin-bottom:3px}
+.saatava p{margin:0; font-size:15.5px; font-weight:500}
+.vaiheet{display:grid; gap:14px}
+.vaihe{display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:start}
+.vaihe .aika{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:4px 0; text-align:center}
+.vaihe h4{margin:0 0 2px; font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:600}
+.vaihe p{margin:0; font-size:14px; color:var(--ink-2)}
+.tarvikkeet{margin:16px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+/* kriteerit */
+.krit{display:grid; grid-template-columns:auto 1fr; gap:8px 18px; margin:0; font-size:14.5px}
+.krit dt{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.krit dd{margin:0}
+
+/* opettajan huomiot harjoituksista */
+.huomiot{margin:0; padding-left:19px; font-size:14.5px; color:var(--ink-2)}
+.huomiot li{margin-bottom:9px}
+.huomiot li:last-child{margin-bottom:0}
+
+/* virhesanakirja */
+.virhe{border:1px solid var(--line); border-left:3px solid var(--alert); border-radius:8px;
+  padding:14px 17px; margin-bottom:10px; background:var(--surface-2)}
+.virhe:last-child{margin-bottom:0}
+.virhe .otsa{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; margin-bottom:8px}
+.virhe .koodi{font-family:"IBM Plex Mono",monospace; font-size:15px; font-weight:500; color:var(--alert)}
+.virhe .missa{font-size:12px; color:var(--ink-3)}
+.virhe dl{display:grid; grid-template-columns:auto 1fr; gap:5px 16px; margin:0; font-size:14px}
+.virhe dt{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.virhe dd{margin:0; color:var(--ink-2)}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:26px 0 4px}
+.toolbar h2{margin:0 auto 0 0; font-size:19px; font-weight:600}
+.btn{font:inherit; font-size:13.5px; padding:8px 16px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--core); background:var(--core); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+
+/* koe */
+.koe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.koe-head{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline;
+  border-bottom:2px solid var(--ink); padding-bottom:10px}
+.koe-head h3{margin:0; font-size:20px; font-weight:700}
+.koe-head .taito{font-size:13.5px; color:var(--ink-2)}
+.koe-head .tulosta{margin-left:auto}
+.kasik{display:inline-block; font-size:13px; color:var(--ink-2); margin:2px 0 3px}
+.kasik i{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink)}
+.kentat{display:flex; flex-wrap:wrap; gap:22px; margin:14px 0 16px; font-size:13.5px; color:var(--ink-2)}
+.kentat span{border-bottom:1px solid var(--line); min-width:145px; padding-bottom:3px}
+.koejohdanto{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:12px 16px; margin:0 0 16px; background:var(--surface-2)}
+.koejohdanto h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.koejohdanto p{margin:0 0 8px; font-size:14.5px; line-height:1.6}
+.koejohdanto p:last-child{margin-bottom:0}
+/* lukukokeet: ääneen lukemisen sujuvuuden seuranta */
+.lukukoe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.lukukoe .koe-head{border-bottom:2px solid var(--ink)}
+.kappale-otsikko{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:18px 0 8px;
+  border-bottom:1px solid var(--line); padding-bottom:4px}
+.lukuteksti{font-size:16px; line-height:2.0; max-width:62ch; hyphens:none}
+.lukuteksti.ope{font-size:14.5px; line-height:2.2; max-width:66ch}
+.sanamerkki{font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--ink-3);
+  vertical-align:super; margin:0 2px 0 1px; user-select:none}
+.kirjaus{width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px}
+.kirjaus th{text-align:left; font-weight:600; font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--line); padding:6px 8px}
+.kirjaus td{border-bottom:1px solid var(--line); padding:14px 8px; color:var(--ink-3)}
+.viiteasteikko{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:14px 18px; margin-top:14px; background:var(--surface-2)}
+.viiteasteikko h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.viiteasteikko p{margin:0 0 8px; font-size:13.5px; line-height:1.6; color:var(--ink-2); max-width:72ch}
+.viiteasteikko .lahde{font-size:12px; color:var(--ink-3)}
+.osio{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px}
+.tehtavat{display:grid; grid-template-columns:repeat(var(--sar,2),1fr); gap:10px 24px}
+.tehtavat.sanalliset{grid-template-columns:repeat(var(--sar-san,2),1fr)}
+.teht{break-inside:avoid}
+.teht .rivi{display:flex; gap:8px; align-items:baseline; font-size:14.5px}
+/* Koetehtävään voi kuulua luettavaa aineistoa (esim. pieni taulukko), jonka
+   rivit on erotettu rivinvaihdoilla. Tulostettavassa kokeessa niiden on
+   säilyttävä riveinä, muuten taulukko valuu yhdeksi rivipötköksi. */
+.teht .kys{white-space:pre-line}
+.teht .nro{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); min-width:1.8em; text-align:right}
+.teht .tila{display:block; margin-left:26px; margin-top:4px}
+.teht .tila i{display:block; border-bottom:1px solid var(--line); height:15px}
+.teht .tila i + i{display:none}   /* ruudulla vain yksi viiva, tulosteessa kaikki */
+
+.avain{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px;
+  margin-top:12px; box-shadow:var(--shadow)}
+.avain h3{margin:0 0 12px; font-size:17px; font-weight:600}
+.avain ol{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:5px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:13.5px; font-variant-numeric:tabular-nums}
+.avain li{display:flex; gap:8px}
+.avain li b{color:var(--ink-3); font-weight:400; min-width:2em; text-align:right}
+
+@media (max-width:640px){
+  .wrap{padding:16px 13px 70px}
+  .tehtavat, .tehtavat.sanalliset{grid-template-columns:1fr}
+  .avain ol{grid-template-columns:repeat(2,1fr)}
+  .vaihe{grid-template-columns:1fr; gap:5px}
+  .vaihe .aika{justify-self:start; padding:3px 12px}
+}
+
+/* ---------------- TULOSTUS ---------------- */
+@media print{
+  @page{size:A4; margin:10mm}
+  body{background:#fff !important; background-image:none !important; color:#000;
+       font-size:11pt; line-height:1.35}
+  .wrap{max-width:none; padding:0}
+  .noprint, header.top{display:none !important}
+  section.blk, .koe, .avain{border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+
+  /* oletus: tulostetaan kokeet ja avaimet */
+  body:not(.tulosta-ohje) #ohjeet{display:none !important}
+  body.tulosta-ohje #kokeet, body.tulosta-ohje #avaimet{display:none !important}
+  body.vain-yksi .koe:not(.valittu){display:none !important}
+  body.vain-yksi #avaimet, body.vain-yksi #ohjeet{display:none !important}
+
+  /* Sivunvaihto tehdään ENNEN lohkoa, ei sen jälkeen: break-after jättää
+     viimeisen tekstin perään tyhjän sivun, ja yhtä koetta tulostettaessa
+     tyhjiä tuli yhtä monta kuin sivuja. Selain ohittaa break-before:n
+     ensimmäisen tulostuvan laatikon edellä, joten tyhjiä ei synny. */
+  .lukukoe{break-before:page; border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+  .lukukoe:first-of-type{break-before:auto}
+  .lukukoe .lukusivu + .lukusivu{break-before:page}
+  /* Oppilaan kappale mahtuu yhdelle A4:lle: kesken lukemista tuleva sivunvaihto
+     katkaisee mittauksen. Riviväli on silti väljä, koska rivilläpysyminen on osa
+     luettavuutta. Opettajan kappale on tiiviimpi, koska siihen vain merkitään. */
+  .lukuteksti{font-size:12.5pt; line-height:1.72; max-width:none}
+  .lukuteksti.ope{font-size:10.5pt; line-height:1.62; max-width:none}
+  .sanamerkki{font-size:8pt; color:#555}
+  body.vain-yksi .lukukoe:not(.valittu){display:none !important}
+  body.vain-yksi #kirjauslomake, body.vain-yksi #lukuohjeet{display:none !important}
+  /* vain-luku: pelkät lukutekstit ja kirjauslomake, ei tuntirunkoa */
+  body.vain-luku #ohjeet, body.vain-luku #kokeet, body.vain-luku #avaimet{display:none !important}
+  body.vain-luku section.blk:not(#lukuohjeet section.blk):not(#kirjauslomake section.blk){display:none !important}
+  .koe{break-after:page}
+  .koe:last-of-type{break-after:auto}
+  .avain{break-before:page}
+
+  .koe-head{border-bottom:1.2pt solid #000; padding-bottom:4pt}
+  .koe-head h3{font-size:15pt}
+  .koe-head .taito{font-size:9.5pt}
+  .kentat{margin:6pt 0 7pt; gap:16pt; font-size:9.5pt}
+  .kentat span{border-bottom:.5pt solid #000; color:#000; min-width:98pt; padding-bottom:2pt}
+  .koejohdanto{border:.5pt solid #666; border-left:1.5pt solid #000; border-radius:0; background:none;
+    padding:4mm 5mm; margin:0 0 4mm; break-inside:avoid}
+  .koejohdanto h4{font-size:10.5pt; margin:0 0 2mm}
+  .koejohdanto p{font-size:10.5pt; line-height:1.5; margin:0 0 2mm; color:#000}
+  .osio{color:#000; border-bottom:.5pt solid #aaa; margin:4pt 0 2pt; font-size:8pt; padding-bottom:1.5pt;
+        break-after:avoid}
+  .osio.sivunvaihto{break-before:page; margin-top:0}
+  .tehtavat{gap:0 6mm}
+  .teht{padding-bottom:4mm}
+  .teht .rivi{font-size:11pt}
+  .teht .nro{color:#000; font-size:9.5pt}
+  .teht .tila{margin-left:18pt; margin-top:1.5mm}
+  .teht .tila i, .teht .tila i + i{display:block; border-bottom:.4pt solid #c4c4c4; height:7.3mm}
+  .tehtavat.sanalliset .teht .tila i{height:11mm}
+
+  .avain h3{font-size:12.5pt; margin-bottom:8pt}
+  .avain ol{font-size:10.5pt; gap:4pt 16pt}
+
+  /* tuntirunko + virhesanakirja tulostettuna */
+  section.blk{break-inside:avoid; margin-bottom:10pt}
+  section.blk > h2{font-size:14pt; margin-bottom:6pt}
+  .saatava{background:#f2f2f2; border-left:2pt solid #000; padding:7pt 10pt; margin-bottom:10pt}
+  .saatava .lbl{color:#000}
+  .vaihe .aika{border:.5pt solid #999; color:#000}
+  .virhe{background:#fff; border:.5pt solid #999; border-left:2pt solid #000; margin-bottom:7pt; padding:8pt 11pt}
+  .virhe .koodi{color:#000}
+}
+/*VIS{*/
+:root{--rl:14px}
+/* visualisoinnit (vis.css) */
+figure.vis{margin:22px 0}
+.vis .ohje{margin:0 0 12px; font-size:14.5px; color:var(--ink-2)}
+.vis-kuva{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.vis-svg{display:block; max-width:100%; height:auto; margin:4px 0}
+.vis-teksti{margin:10px 0 0; font-size:14px; color:var(--ink-2); white-space:pre-line}
+.vis-svg .v-t{font:500 13px "IBM Plex Sans",system-ui,sans-serif; fill:var(--ink)}
+.vis-svg .v-t.pieni{font-size:11.5px; fill:var(--ink-2)}
+.vis-svg .v-t.vahva{font-weight:600; fill:var(--core)}
+.vis-svg .v-t.kello{font-size:11px; fill:var(--ink-2)}
+.vis-svg .v-t.hyppy{font-size:12.5px; fill:var(--strong); font-weight:600}
+.vis-svg .v-t.akseli{font-style:italic; fill:var(--ink-2)}
+.vis-svg .v-t.kayra.v1{fill:var(--core)} .vis-svg .v-t.kayra.v2{fill:var(--strong)} .vis-svg .v-t.kayra.v3{fill:var(--chal)}
+.vis-svg .v-akseli{stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-nuoli{fill:var(--ink-2)}
+.vis-svg .v-tikki{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-tikki.pieni{stroke:var(--ink-3); stroke-width:1}
+.vis-svg .v-apu{stroke:var(--grid); stroke-width:1}
+.vis-svg .v-merkki{fill:var(--core); stroke:var(--surface); stroke-width:2}
+.vis-svg .v-hyppy{fill:none; stroke:var(--strong); stroke-width:2}
+.vis-svg .v-hyppy-k{fill:var(--strong)}
+.vis-svg .v-sata rect,.vis-svg .v-kymppi rect,.vis-svg .v-ykkonen{fill:var(--core-soft); stroke:var(--core); stroke-width:1}
+.vis-svg .v-kymppi rect{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ykkonen{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-kehys{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-piste{fill:var(--core)}
+.vis-svg .v-piste.pois{fill:var(--core-soft); stroke:var(--core); stroke-dasharray:2 2}
+.vis-svg .v-rasti{stroke:var(--alert); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tyhja{fill:none; stroke:var(--line); stroke-width:1.2}
+.vis-svg .v-ruutu{fill:var(--surface); stroke:var(--line); stroke-width:1}
+.vis-svg .v-ruutu.v1,.vis-svg .v-osa.v1{fill:var(--core-soft); stroke:var(--core)}
+.vis-svg .v-ruutu.v2{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ruutu.v3{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-osa{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-osa.v1{fill:var(--core); fill-opacity:.35}
+.vis-svg .v-osa-jana{stroke:var(--core); stroke-width:6; stroke-linecap:round}
+.vis-svg .v-kello{fill:var(--surface); stroke:var(--ink); stroke-width:2.2}
+.vis-svg .v-viisari{stroke:var(--core); stroke-width:3; stroke-linecap:round}
+.vis-svg .v-viisari.tunti{stroke:var(--ink); stroke-width:5}
+.vis-svg .v-napa{fill:var(--ink)}
+.vis-svg .v-kayra{fill:none; stroke-width:2.4} .vis-svg .v-kayra.v1{stroke:var(--core)} .vis-svg .v-kayra.v2{stroke:var(--strong)} .vis-svg .v-kayra.v3{stroke:var(--chal)}
+.vis-svg .v-jana{stroke:var(--ink); stroke-width:2}
+.vis-svg .v-monikulmio{fill:var(--core); fill-opacity:.15; stroke:var(--core); stroke-width:2}
+.vis-svg .v-pylvas{fill:var(--core); fill-opacity:.75} .vis-svg .v-pylvas.v2{fill:var(--chal)}
+/* ruutulasku: ruutupaperi */
+.rl{--rl:32px}
+.rl-paperi{overflow-x:auto; padding:6px 2px 4px}
+.rl-ruudut{display:grid; width:max-content; background:var(--surface);
+  border-top:1px solid var(--grid); border-left:1px solid var(--grid)}
+.rl-r{width:var(--rl); height:var(--rl); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  display:grid; place-items:center; position:relative;
+  font:500 19px/1 "IBM Plex Mono",ui-monospace,monospace; color:var(--ink); font-variant-numeric:tabular-nums}
+.rl-r.pv0{background:color-mix(in srgb, var(--core-soft) 55%, transparent)}
+.rl-r.pv1{background:color-mix(in srgb, var(--strong-soft) 55%, transparent)}
+.rl-r.pv2{background:color-mix(in srgb, var(--chal-soft) 55%, transparent)}
+.rl-r.ots{font:600 11px/1 "IBM Plex Mono",monospace; color:var(--ink-3)}
+.rl-r.merkki{font-weight:600; color:var(--ink-2)}
+.rl-r.viiva{border-bottom:2.5px solid var(--ink)}
+.rl-r.muisti,.rl-r.laina{font-size:12.5px; color:var(--alert); place-items:end center; padding-bottom:3px}
+.rl-r.laina{color:var(--chal); font-weight:600}
+.rl-r.vanha{color:var(--ink-3); text-decoration:line-through}
+.rl-r.yli{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:2px}
+.rl-r.nolla{color:var(--chal); font-weight:600}
+.rl-r.taytto{color:var(--ink-3)}
+.rl-r.osam{color:var(--core); font-weight:600}
+.rl-r.pudotus{color:var(--strong); font-weight:600}
+.rl-r.jakaja{font-weight:600}
+.rl-r.kulma-y{border-top:2.5px solid var(--ink)}
+.rl-r.kulma-v{border-right:2.5px solid var(--ink)}
+.rl-r.pilkku::after{content:","; position:absolute; right:-4px; bottom:2px; font-size:19px; color:var(--ink)}
+.rl-r.nyt{outline:2.5px solid var(--core); outline-offset:-3px; border-radius:3px; background:var(--core-soft)}
+.rl-selite{min-height:3.2em; margin:10px 0 8px; font-size:15px}
+.rl-ohjaus{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rl-laskuri{font:500 12.5px "IBM Plex Mono",monospace; color:var(--ink-3); padding:0 6px}
+@media (max-width:520px){ .rl{--rl:27px} .rl-r{font-size:16px} }
+@media print{ .rl-ohjaus{display:none} .rl-r.nyt{outline:none; background:none} }
+/* kartat (tee_kartta.js) */
+.vis-svg .v-meri{fill:color-mix(in srgb, var(--core-soft) 70%, var(--surface))}
+.vis-svg .v-maa{fill:var(--surface-2); stroke:var(--ink-3); stroke-width:.6}
+.vis-svg .v-maa.v1{fill:var(--core); fill-opacity:.45; stroke:var(--core)}
+.vis-svg .v-maa.v2{fill:var(--strong); fill-opacity:.45; stroke:var(--strong)}
+.vis-svg .v-maa.v3{fill:var(--chal); fill-opacity:.5; stroke:var(--chal)}
+.vis-svg .v-t.meri{fill:var(--core); font-style:italic}
+/* nuotit */
+.vis-svg .v-viivasto{stroke:var(--ink-2); stroke-width:1.2}
+.vis-svg .v-nuotti{fill:var(--ink); stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-nuotti.tyhja{fill:var(--surface)}
+.vis-svg .v-varsi{stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-palkki{fill:var(--ink)}
+.vis-svg .v-tahtiviiva{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-avain{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tauko{fill:var(--ink); stroke:var(--ink); stroke-width:1.5}
+/*}VIS*/
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="otsikko"></h1>
+    <p id="johdanto"></p>
+    <a class="oppilaslinkki" id="oppilaslinkki" target="_blank" rel="noopener">Katso oppilaan sivu →</a>
+  </header>
+
+  <div id="ohjeet">
+    <section class="blk">
+      <h2>Tuntirunko</h2>
+      <p class="ali" id="kesto"></p>
+      <div class="saatava">
+        <span class="lbl">Yksi asia, joka pitää sanoa ääneen</span>
+        <p id="sanottava"></p>
+      </div>
+      <div class="vaiheet" id="vaiheet"></div>
+      <p class="tarvikkeet" id="tarvikkeet"></p>
+    </section>
+
+    <section class="blk" id="huomiotlohko">
+      <h2>Mitä kannattaa katsoa harjoituksista</h2>
+      <p class="ali">Nämä kohdat erottavat ymmärtämisen ulkoa osaamisesta. Kierrä ja katso juuri ne.</p>
+      <ul class="huomiot" id="opeHuomiot"></ul>
+    </section>
+
+    <section class="blk">
+      <h2>Milloin taito on osattu</h2>
+      <p class="ali">Nämä ovat osaamistavoitteen omat kriteerit. Koe on niiden todentamista varten, ei niiden korvike.</p>
+      <dl class="krit">
+        <dt>Näyttö</dt><dd id="naytto"></dd>
+        <dt>Osaa kun</dt><dd id="osaakun"></dd>
+        <dt>OPS</dt><dd id="ops"></dd>
+      </dl>
+    </section>
+
+    <section class="blk">
+      <h2 id="virheotsikko">Virheiden sanakirja</h2>
+      <p class="ali" id="virheohje">Yleisimmät väärät vastaukset ja se, mitä kukin niistä kertoo. Väärä vastaus on diagnoosi, ei pelkkä virhe.</p>
+      <div id="virheet"></div>
+    </section>
+  </div>
+
+  <div class="toolbar noprint" id="koetoolbar">
+    <h2>Kokeet</h2>
+    <button type="button" class="btn ghost" id="tulostaOhje">Tulosta tuntirunko ja virheet</button>
+    <button type="button" class="btn" id="tulostaKaikki">Tulosta kaikki kokeet + vastaukset</button>
+  </div>
+  <p class="ali noprint" id="koeohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:70ch"></p>
+
+  <div class="toolbar noprint" id="lukutoolbar" style="display:none">
+    <h2>Lukukokeet</h2>
+    <button type="button" class="btn" id="tulostaLuku">Tulosta kaikki lukukokeet</button>
+  </div>
+  <p class="ali noprint" id="lukuohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:74ch"></p>
+  <div id="lukuohjeet"></div>
+  <div id="lukukokeet"></div>
+  <div id="kirjauslomake"></div>
+
+  <div id="kokeet"></div>
+
+  <div id="avaimet">
+    <div class="toolbar noprint"><h2>Vastausavaimet</h2></div>
+    <div id="avainlista"></div>
+  </div>
+
+</div>
+
+<script>
+const D = {"tavoite_id":"KE9-HII-04","oppiaine":"KE","vuosiluokka":9,"taitoalue":"HII","jakso":"J2","taso":"haaste","otsikko":"Isomeerien arvoitus","kuvaus":"Osaan rakentaa malleilla saman molekyylikaavan eri rakenteita (isomeerejä), nimetä yksinkertaisia haarautuneita hiilivetyjä ja selittää, miksi isomeereillä on erilaiset ominaisuudet.","versio":"0.1","paivitetty":"2026-11-22","ops":{"T":["T11","T10","T14"],"S":["S5"]},"ikoni":"ajattelu","eyebrow":"Kemia · 9. luokka","naytto":"Rakennan molekyylimallisarjalla tai mallinnusohjelmalla kaikki isomeerit molekyylikaavoista C4H10 ja C5H12 ja piirrän niiden rakennekaavat. Nimeän ne (esimerkiksi butaani ja 2-metyylipropaani) ja selitän annetun kiehumispistetaulukon avulla, miksi haarautuneen isomeerin kiehumispiste on alempi kuin suoraketjuisen.","osaa_kun":"Löydän C4H10:stä kaksi ja C5H12:sta kolme isomeeriä enkä piirrä samaa molekyyliä kahdesti eri asennossa. Nimet noudattavat pisimmän ketjun ja sivuryhmän paikan sääntöä. Selitän, että haarautunut molekyyli on tiiviimpi ja sen pinta-ala pienempi, joten molekyylien välinen vetovoima on heikompi ja kiehumispiste matalampi.","teksti":[{"tyyppi":"johdanto","sisalto":"Retkikeittimen kaasusäiliön kyljessä voi lukea sekä butaani että isobutaani. Kummankin molekyylikaava on C₄H₁₀, eli molekyyleissä on täsmälleen samat atomit. Silti aineet ovat eri aineita: niillä on eri kiehumispiste, ja talvipakkasella toinen höyrystyy säiliössä paljon helpommin kuin toinen. Ero johtuu siitä, miten hiiliatomit on liitetty toisiinsa. Tässä taidossa rakennat ja piirrät saman molekyylikaavan eri rakenteita, nimeät haarautuneita hiilivetyjä ja selität, miksi molekyylin muoto vaikuttaa kiehumispisteeseen. Kaikki tehdään malleilla ja piirroksina: hiilivetyjä ei käsitellä, sillä ne ovat helposti syttyviä."},{"tyyppi":"kappale","otsikko":"Isomeeri: samat atomit, eri rakenne","sisalto":"Isomeerit ovat yhdisteitä, joilla on sama molekyylikaava mutta eri rakenne. Atomit ovat samat, mutta ne on liitetty toisiinsa eri järjestyksessä. Alkaaneissa ero on hiiliketjussa: ketju voi olla suora, tai siitä voi lähteä haara eli sivuryhmä. Koska alkaanin molekyylikaava on aina CₙH₂ₙ₊₂, kaikilla saman hiilimäärän alkaaneilla on sama molekyylikaava ja ne ovat toistensa isomeerejä. Isomeerit ovat eri aineita, joilla on omat nimensä ja ominaisuutensa. Isomeerejä on sitä enemmän, mitä enemmän molekyylissä on hiiliatomeja: C₄H₁₀:llä niitä on kaksi, C₆H₁₄:llä viisi ja C₇H₁₆:lla jo yhdeksän."},{"tyyppi":"kuva","otsikko":"Molekyylikaavan C₄H₁₀ kaksi isomeeriä","svg":"<svg viewBox=\"0 0 640 205\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Butaanin ja 2-metyylipropaanin rakennekaavat ja tiivistetyt rakennekaavat\"><text class=\"v-t vahva\" x=\"150\" y=\"22\" text-anchor=\"middle\" style=\"font-size:14px\">butaani</text><line class=\"v-akseli\" x1=\"107.0\" y1=\"96.0\" x2=\"125.0\" y2=\"96.0\"/><line class=\"v-akseli\" x1=\"141.0\" y1=\"96.0\" x2=\"159.0\" y2=\"96.0\"/><line class=\"v-akseli\" x1=\"175.0\" y1=\"96.0\" x2=\"193.0\" y2=\"96.0\"/><text class=\"v-t vahva\" x=\"99.0\" y=\"101.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><line class=\"v-akseli\" x1=\"99.0\" y1=\"88.0\" x2=\"99.0\" y2=\"77.5\"/><text class=\"v-t\" x=\"99.0\" y=\"75.5\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><line class=\"v-akseli\" x1=\"99.0\" y1=\"104.0\" x2=\"99.0\" y2=\"114.5\"/><text class=\"v-t\" x=\"99.0\" y=\"126.5\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><line class=\"v-akseli\" x1=\"91.0\" y1=\"96.0\" x2=\"80.5\" y2=\"96.0\"/><text class=\"v-t\" x=\"73.5\" y=\"101.0\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><text class=\"v-t vahva\" x=\"133.0\" y=\"101.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><line class=\"v-akseli\" x1=\"133.0\" y1=\"88.0\" x2=\"133.0\" y2=\"77.5\"/><text class=\"v-t\" x=\"133.0\" y=\"75.5\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><line class=\"v-akseli\" x1=\"133.0\" y1=\"104.0\" x2=\"133.0\" y2=\"114.5\"/><text class=\"v-t\" x=\"133.0\" y=\"126.5\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><text class=\"v-t vahva\" x=\"167.0\" y=\"101.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><line class=\"v-akseli\" x1=\"167.0\" y1=\"88.0\" x2=\"167.0\" y2=\"77.5\"/><text class=\"v-t\" x=\"167.0\" y=\"75.5\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><line class=\"v-akseli\" x1=\"167.0\" y1=\"104.0\" x2=\"167.0\" y2=\"114.5\"/><text class=\"v-t\" x=\"167.0\" y=\"126.5\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><text class=\"v-t vahva\" x=\"201.0\" y=\"101.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><line class=\"v-akseli\" x1=\"201.0\" y1=\"88.0\" x2=\"201.0\" y2=\"77.5\"/><text class=\"v-t\" x=\"201.0\" y=\"75.5\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><line class=\"v-akseli\" x1=\"201.0\" y1=\"104.0\" x2=\"201.0\" y2=\"114.5\"/><text class=\"v-t\" x=\"201.0\" y=\"126.5\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><line class=\"v-akseli\" x1=\"209.0\" y1=\"96.0\" x2=\"219.5\" y2=\"96.0\"/><text class=\"v-t\" x=\"226.5\" y=\"101.0\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><text class=\"v-t\" x=\"150\" y=\"172\" text-anchor=\"middle\" style=\"font-size:13px\">CH₃–CH₂–CH₂–CH₃</text><text class=\"v-t pieni\" x=\"150\" y=\"192\" text-anchor=\"middle\" style=\"font-size:12px\">pisin ketju: 4 hiiltä</text><text class=\"v-t vahva\" x=\"470\" y=\"22\" text-anchor=\"middle\" style=\"font-size:14px\">2-metyylipropaani</text><line class=\"v-akseli\" x1=\"444.0\" y1=\"68.0\" x2=\"462.0\" y2=\"68.0\"/><line class=\"v-akseli\" x1=\"478.0\" y1=\"68.0\" x2=\"496.0\" y2=\"68.0\"/><line class=\"v-akseli\" x1=\"470.0\" y1=\"76.0\" x2=\"470.0\" y2=\"109.3\"/><text class=\"v-t vahva\" x=\"436.0\" y=\"73.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><line class=\"v-akseli\" x1=\"436.0\" y1=\"60.0\" x2=\"436.0\" y2=\"49.5\"/><text class=\"v-t\" x=\"436.0\" y=\"47.5\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><line class=\"v-akseli\" x1=\"436.0\" y1=\"76.0\" x2=\"436.0\" y2=\"86.5\"/><text class=\"v-t\" x=\"436.0\" y=\"98.5\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><line class=\"v-akseli\" x1=\"428.0\" y1=\"68.0\" x2=\"417.5\" y2=\"68.0\"/><text class=\"v-t\" x=\"410.5\" y=\"73.0\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><text class=\"v-t vahva\" x=\"470.0\" y=\"73.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><line class=\"v-akseli\" x1=\"470.0\" y1=\"60.0\" x2=\"470.0\" y2=\"49.5\"/><text class=\"v-t\" x=\"470.0\" y=\"47.5\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><text class=\"v-t vahva\" x=\"504.0\" y=\"73.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><line class=\"v-akseli\" x1=\"504.0\" y1=\"60.0\" x2=\"504.0\" y2=\"49.5\"/><text class=\"v-t\" x=\"504.0\" y=\"47.5\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><line class=\"v-akseli\" x1=\"504.0\" y1=\"76.0\" x2=\"504.0\" y2=\"86.5\"/><text class=\"v-t\" x=\"504.0\" y=\"98.5\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><line class=\"v-akseli\" x1=\"512.0\" y1=\"68.0\" x2=\"522.5\" y2=\"68.0\"/><text class=\"v-t\" x=\"529.5\" y=\"73.0\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><text class=\"v-t vahva\" x=\"470.0\" y=\"122.3\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><line class=\"v-akseli\" x1=\"470.0\" y1=\"125.3\" x2=\"470.0\" y2=\"135.8\"/><text class=\"v-t\" x=\"470.0\" y=\"147.8\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><line class=\"v-akseli\" x1=\"462.0\" y1=\"117.3\" x2=\"451.5\" y2=\"117.3\"/><text class=\"v-t\" x=\"444.5\" y=\"122.3\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><line class=\"v-akseli\" x1=\"478.0\" y1=\"117.3\" x2=\"488.5\" y2=\"117.3\"/><text class=\"v-t\" x=\"495.5\" y=\"122.3\" text-anchor=\"middle\" style=\"font-size:14px\">H</text><text class=\"v-t\" x=\"470\" y=\"172\" text-anchor=\"middle\" style=\"font-size:13px\">CH₃–CH(CH₃)–CH₃</text><text class=\"v-t pieni\" x=\"470\" y=\"192\" text-anchor=\"middle\" style=\"font-size:12px\">pisin ketju: 3 hiiltä, haara keskimmäisessä</text><line class=\"v-apu\" x1=\"320\" y1=\"30\" x2=\"320\" y2=\"170\"/></svg>","teksti":"Kummassakin on neljä hiiliatomia ja kymmenen vetyatomia, ja jokaisella hiilellä on neljä sidosta. Vasemmalla hiilet ovat yhdessä ketjussa, oikealla yksi hiili on haarana keskimmäisessä hiilessä. Isobutaani on 2-metyylipropaanin vanha nimi."},{"tyyppi":"kappale","otsikko":"Tiivistetty rakennekaava","sisalto":"Täysi rakennekaava vie paljon tilaa, joten isompien molekyylien rakenne kirjoitetaan usein tiivistettynä. Tiivistetyssä rakennekaavassa jokainen hiili kirjoitetaan vetyineen ryhmänä (CH₃, CH₂, CH tai C), ja ryhmät yhdistetään viivoilla. Haara kirjoitetaan sulkeisiin sen hiilen perään, johon se on kiinnittynyt: CH₃–CH(CH₃)–CH₃ tarkoittaa, että keskimmäisestä hiilestä lähtee CH₃-haara. Merkintä C(CH₃)₂ tarkoittaa, että samasta hiilestä lähtee kaksi CH₃-haaraa. Voit tarkistaa kaavan laskemalla: jokaisella hiilellä on neljä sidosta, eli vetyjen ja hiilinaapureiden määrä on yhteensä neljä."},{"tyyppi":"ansa","otsikko":"Ansa 1: sama molekyyli eri asennossa","sisalto":"Hiiliketju voi kiertyä sidosten ympäri, joten saman molekyylin voi piirtää suorana, mutkalle taivutettuna tai peilikuvana. Butaanin ketju, jonka neljäs hiili on piirretty kolmannen alle, on edelleen butaani eikä uusi isomeeri. Samoin CH₃–CH₂–CH₂–CH₃ luettuna oikealta vasemmalle on sama molekyyli. Tarkista jokaisesta piirroksesta pisin yhtenäinen hiiliketju ja haarojen paikat. Jos ne ovat samat, piirsit saman molekyylin kahdesti."},{"tyyppi":"saanto","otsikko":"Näin löydät kaikki isomeerit järjestelmällisesti","askeleet":["Piirrä ensin suoraketjuinen isomeeri, jossa kaikki hiilet ovat yhdessä ketjussa.","Lyhennä ketjua yhdellä hiilellä ja kiinnitä irrotettu hiili CH₃-haarana jokaiseen mahdolliseen kohtaan. Haaraa ei laiteta ketjun päähän, koska silloin ketju vain pitenee takaisin.","Lyhennä ketjua vielä yhdellä hiilellä ja kiinnitä kaksi irrotettua hiiltä kahtena CH₃-haarana eri hiiliin tai samaan hiileen.","Tarkista jokaisesta rakenteesta pisin ketju. Jos pisin ketju on pidempi kuin piirtäessäsi ajattelit, rakenne kuuluu aiempaan vaiheeseen.","Vertaa rakenteita pareittain ja poista kaksoiskappaleet (ansa 1).","Lisää lopuksi vedyt niin, että jokaisella hiilellä on neljä sidosta, ja tarkista molekyylikaava CₙH₂ₙ₊₂."]},{"tyyppi":"taulukko","otsikko":"Pääketjun ja sivuryhmien nimet","otsikkorivi":["Hiiliä","Pääketju (alkaani)","Sivuryhmä"],"rivit":[["1","metaani","metyyli –CH₃"],["2","etaani","etyyli –CH₂–CH₃"],["3","propaani","propyyli"],["4","butaani",""],["5","pentaani",""],["6","heksaani",""],["7","heptaani",""],["8","oktaani",""],["9","nonaani",""]]},{"tyyppi":"saanto","otsikko":"Näin nimeät haarautuneen alkaanin","askeleet":["Etsi pisin yhtenäinen hiiliketju. Se on pääketju, ja se antaa nimen loppuosan. Pisin ketju voi kulkea mutkan kautta tai haaraksi kirjoitetun ryhmän läpi.","Numeroi pääketjun hiilet siitä päästä, jota lähimpänä on sivuryhmä. Silloin paikkanumerot ovat mahdollisimman pieniä.","Nimeä sivuryhmät ja kirjoita niiden eteen paikkanumero ja yhdysmerkki: 3-metyyli.","Jos samoja sivuryhmiä on useita, käytä etuliitettä (di 2, tri 3, tetra 4) ja kirjoita jokaisen paikkanumero pilkuilla erotettuna: 2,2-dimetyyli. Jokaiselle sivuryhmälle tulee oma numero, myös kun ne ovat samassa hiilessä.","Jos sivuryhmiä on eri lajeja, ne kirjoitetaan aakkosjärjestyksessä (etyyli ennen metyyliä). Etuliite di ei vaikuta aakkosjärjestykseen.","Kirjoita sivuryhmät ja pääketjun nimi yhteen: 2,4-dimetyyliheksaani on kuuden hiilen ketju, jonka 2. ja 4. hiilessä on metyyliryhmä."]},{"tyyppi":"ansa","otsikko":"Ansa 2: väärä pääketju tai väärä numerointi","sisalto":"Nimi 6-metyylioktaani on väärin, koska ketju on numeroitu väärästä päästä: toisesta päästä luettuna metyyli on 3. hiilessä, joten oikea nimi on 3-metyylioktaani. Nimi 2-etyyliheksaani on väärin, koska pisin ketju kulkee etyyliryhmän kautta: siinä on seitsemän hiiltä, ja oikea nimi on 3-metyyliheptaani. Metyyliä ei koskaan ole ketjun 1. hiilessä eikä etyyliä 2. hiilessä, sillä silloin pääketju olisi pidempi. Tarkista siksi aina ensin pisin ketju ja sitten numeroinnin suunta."},{"tyyppi":"kappale","otsikko":"Miksi haarautunut isomeeri kiehuu alemmassa lämpötilassa","sisalto":"Kun alkaani kiehuu, molekyylit irtoavat toisistaan ja siirtyvät kaasuksi. Molekyylien sisäiset kovalenttiset sidokset eivät katkea: kaasussa on samoja molekyylejä kuin nesteessä. Kiehumiseen tarvittava energia kuluu molekyylien välisen vetovoiman voittamiseen. Alkaanimolekyylit ovat poolittomia, ja niiden välinen vetovoima on heikkoa. Se on sitä suurempi, mitä suuremmalta pinnalta molekyylit koskettavat toisiaan. Suoraketjuiset molekyylit voivat asettua vierekkäin koko pituudeltaan, kuin kuivat spagetit nipussa. Haarautunut molekyyli on tiiviimpi ja pallomaisempi, joten sen pinta-ala on pienempi ja kosketus naapureihin jää pienemmäksi. Vetovoima on heikompi, molekyylit irtoavat toisistaan pienemmällä energialla ja aine kiehuu alemmassa lämpötilassa. Mitä enemmän haaroja ja mitä tiiviimpi molekyyli, sitä alempi kiehumispiste yleensä on."},{"tyyppi":"kuva","otsikko":"Muoto ja kosketuspinta","svg":"<svg viewBox=\"0 0 640 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Suoraketjuiset molekyylit koskettavat toisiaan pitkältä matkalta, haarautuneet pallomaiset molekyylit vain pieneltä alueelta\"><text class=\"v-t vahva\" x=\"160\" y=\"22\" text-anchor=\"middle\" style=\"font-size:14px\">Suoraketjuiset molekyylit</text><rect class=\"v-osa v1\" x=\"40\" y=\"45\" width=\"240\" height=\"34\" rx=\"17\"/><rect class=\"v-osa v1\" x=\"40\" y=\"89\" width=\"240\" height=\"34\" rx=\"17\"/><line class=\"v-apu\" x1=\"60\" y1=\"79\" x2=\"60\" y2=\"89\"/><line class=\"v-apu\" x1=\"84\" y1=\"79\" x2=\"84\" y2=\"89\"/><line class=\"v-apu\" x1=\"108\" y1=\"79\" x2=\"108\" y2=\"89\"/><line class=\"v-apu\" x1=\"132\" y1=\"79\" x2=\"132\" y2=\"89\"/><line class=\"v-apu\" x1=\"156\" y1=\"79\" x2=\"156\" y2=\"89\"/><line class=\"v-apu\" x1=\"180\" y1=\"79\" x2=\"180\" y2=\"89\"/><line class=\"v-apu\" x1=\"204\" y1=\"79\" x2=\"204\" y2=\"89\"/><line class=\"v-apu\" x1=\"228\" y1=\"79\" x2=\"228\" y2=\"89\"/><line class=\"v-apu\" x1=\"252\" y1=\"79\" x2=\"252\" y2=\"89\"/><line class=\"v-apu\" x1=\"276\" y1=\"79\" x2=\"276\" y2=\"89\"/><text class=\"v-t\" x=\"160\" y=\"150\" text-anchor=\"middle\" style=\"font-size:13px\">pitkä kosketuspinta</text><text class=\"v-t pieni\" x=\"160\" y=\"168\" text-anchor=\"middle\" style=\"font-size:12px\">→ suurempi vetovoima molekyylien välillä</text><text class=\"v-t vahva\" x=\"480\" y=\"22\" text-anchor=\"middle\" style=\"font-size:14px\">Haarautuneet molekyylit</text><circle class=\"v-osa v1\" cx=\"445\" cy=\"84\" r=\"36\"/><circle class=\"v-osa v1\" cx=\"517\" cy=\"84\" r=\"36\"/><line class=\"v-apu\" x1=\"479\" y1=\"80\" x2=\"483\" y2=\"80\"/><line class=\"v-apu\" x1=\"479\" y1=\"88\" x2=\"483\" y2=\"88\"/><text class=\"v-t\" x=\"480\" y=\"150\" text-anchor=\"middle\" style=\"font-size:13px\">pieni kosketuspinta</text><text class=\"v-t pieni\" x=\"480\" y=\"168\" text-anchor=\"middle\" style=\"font-size:12px\">→ pienempi vetovoima molekyylien välillä</text><line class=\"v-apu\" x1=\"320\" y1=\"30\" x2=\"320\" y2=\"170\"/></svg>","teksti":"Kaaviokuva: molekyylit on piirretty yksinkertaistettuina muotoina, ja katkoviivat kuvaavat molekyylien välistä vetovoimaa."},{"tyyppi":"taulukko","otsikko":"Molekyylikaavan C₄H₁₀ isomeerien kiehumispisteet","otsikkorivi":["Aine","Rakenne","Kiehumispiste (normaalipaine)"],"rivit":[["butaani","suora ketju","−0,5 °C"],["2-metyylipropaani","haarautunut","−11,7 °C"]]},{"tyyppi":"ansa","otsikko":"Ansa 3: massa ja sidokset eivät selitä eroa","sisalto":"Isomeereillä on sama molekyylikaava, joten niiden molekyylit ovat yhtä raskaita. Kiehumispisteen ero ei siis johdu massasta eikä atomien määrästä. Se ei myöskään johdu siitä, että haarautuneen molekyylin sidokset katkeaisivat helpommin, sillä kiehumisessa kovalenttiset sidokset eivät katkea lainkaan. Selitä ero aina molekyylien välisellä vetovoimalla: muoto, kosketuspinta, vetovoima ja kiehumispiste."},{"tyyppi":"kappale","otsikko":"Turvallisuus","sisalto":"Pienet alkaanit (metaanista oktaaniin) ovat helposti syttyviä, ja niiden pakkauksissa on liekkiä esittävä varoitusmerkki. Butaani ja 2-metyylipropaani ovat huoneenlämmössä kaasuja, ja niiden höyryt voivat syttyä kaukanakin kipinästä tai liekistä. Tässä taidossa molekyylejä tutkitaan vain malleilla, piirroksina ja taulukoiden avulla. Kaasusäiliöitä ja sytyttimiä ei avata eikä niillä kokeilla koulussa tai kotona."},{"tyyppi":"muistilappu","otsikko":"Muista nämä","kohdat":["Isomeereillä on sama molekyylikaava mutta eri rakenne. Alkaani: CₙH₂ₙ₊₂.","C₄H₁₀: 2 isomeeriä, C₆H₁₄: 5, C₇H₁₆: 9. Etsi järjestelmällisesti: ensin suora ketju, sitten yksi haara, sitten kaksi.","Sama molekyyli eri asennossa ei ole uusi isomeeri. Vertaa pisintä ketjua ja haarojen paikkoja.","Nimi: pisin ketju, numerointi lähimmästä sivuryhmästä, paikkanumero ja sivuryhmä, di/tri, aakkosjärjestys.","Haarautunut molekyyli on tiiviimpi ja pinta-alaltaan pienempi, joten vetovoima on heikompi ja kiehumispiste alempi.","Kiehumisessa molekyylit erkanevat toisistaan. Kovalenttiset sidokset eivät katkea."]}],"harjoitusryhmat":[{"id":"isomeerit","nimi":"Isomeerit","info":"Isomeereillä on sama molekyylikaava mutta eri rakenne. Alkaanin kaava on CₙH₂ₙ₊₂. Sama molekyyli eri asennossa ei ole uusi isomeeri."},{"id":"nimet","nimi":"Haarautuneiden alkaanien nimet","info":"Pisin ketju antaa nimen loppuosan. Numeroi sivuryhmää lähimmästä päästä, ja jokainen sivuryhmä saa oman paikkanumeron."},{"id":"kiehuminen","nimi":"Muoto ja kiehumispiste","info":"Haarautunut molekyyli on tiiviimpi, joten vetovoima on heikompi ja kiehumispiste alempi. Kiehuessa kovalenttiset sidokset eivät katkea."}],"harjoitukset":[{"id":"H01","ryhma":"isomeerit","tyyppi":"luku","kysymys":"Butaanin ja 2-metyylipropaanin molekyylikaava on C₄H₁₀.\n\nMontako hiiliatomia on 2-metyylipropaanin pisimmässä ketjussa?","vastaus":3,"vinkki":"Katso kuvaa: missä on haara?","selitys":"Kolme: 2-metyylipropaanissa kolmen hiilen ketjun keskimmäisestä hiilestä lähtee yksi CH₃-haara."},{"id":"H02","ryhma":"isomeerit","tyyppi":"luku","kysymys":"Oktaanin molekyylikaava on C₈H₁₈.\n\nMontako vetyatomia on yhdessä oktaanin isomeerin molekyylissä?","vastaus":18,"vinkki":"Isomeereillä on sama molekyylikaava.","selitys":"18: isomeereillä on sama molekyylikaava, joten jokaisessa oktaanin isomeerissä on 8 hiiltä ja 18 vetyä."},{"id":"H03","ryhma":"isomeerit","tyyppi":"luku","kysymys":"Alkaanin molekyylissä on 9 hiiliatomia.\n\nMontako vetyatomia siinä on?","vastaus":20,"vinkki":"Alkaanin kaava on CₙH₂ₙ₊₂.","selitys":"20: 2 · 9 + 2 = 20. Kaava on C₉H₂₀, ja sama kaava on kaikilla nonaanin isomeereillä."},{"id":"H04","ryhma":"isomeerit","tyyppi":"luku","kysymys":"Kuvassa on neljä hiilirunkoa. Vetyatomit on jätetty pois. Kaikkien molekyylikaava on C₄H₁₀.\n\nMontako eri molekyyliä kuvissa on?","vastaus":2,"vinkki":"Etsi jokaisesta pisin yhtenäinen ketju. Mutka ei tee uutta molekyyliä.","selitys":"Kaksi: A, B ja D ovat kaikki butaania, sillä niissä neljä hiiltä on yhdessä ketjussa, joka on vain taivutettu eri tavoin. C on 2-metyylipropaani, jossa pisin ketju on kolme hiiltä ja keskimmäisessä on haara.","kuva":{"tyyppi":"kuva","otsikko":"Neljä hiilirunkoa","svg":"<svg viewBox=\"0 0 640 130\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Neljä hiilirunkoa A, B, C ja D, joissa kussakin on neljä hiiliatomia\"><text class=\"v-t vahva\" x=\"85\" y=\"20\" text-anchor=\"middle\" style=\"font-size:15px\">A</text><line class=\"v-akseli\" x1=\"43.0\" y1=\"55.0\" x2=\"63.0\" y2=\"55.0\"/><line class=\"v-akseli\" x1=\"79.0\" y1=\"55.0\" x2=\"99.0\" y2=\"55.0\"/><line class=\"v-akseli\" x1=\"115.0\" y1=\"55.0\" x2=\"135.0\" y2=\"55.0\"/><text class=\"v-t vahva\" x=\"35.0\" y=\"60.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"71.0\" y=\"60.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"107.0\" y=\"60.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"143.0\" y=\"60.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"240\" y=\"20\" text-anchor=\"middle\" style=\"font-size:15px\">B</text><line class=\"v-akseli\" x1=\"198.0\" y1=\"55.0\" x2=\"218.0\" y2=\"55.0\"/><line class=\"v-akseli\" x1=\"234.0\" y1=\"55.0\" x2=\"254.0\" y2=\"55.0\"/><line class=\"v-akseli\" x1=\"262.0\" y1=\"63.0\" x2=\"262.0\" y2=\"83.0\"/><text class=\"v-t vahva\" x=\"190.0\" y=\"60.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"226.0\" y=\"60.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"262.0\" y=\"60.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"262.0\" y=\"96.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"395\" y=\"20\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><line class=\"v-akseli\" x1=\"353.0\" y1=\"91.0\" x2=\"373.0\" y2=\"91.0\"/><line class=\"v-akseli\" x1=\"389.0\" y1=\"91.0\" x2=\"409.0\" y2=\"91.0\"/><line class=\"v-akseli\" x1=\"381.0\" y1=\"83.0\" x2=\"381.0\" y2=\"63.0\"/><text class=\"v-t vahva\" x=\"345.0\" y=\"96.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"381.0\" y=\"96.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"417.0\" y=\"96.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"381.0\" y=\"60.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"550\" y=\"20\" text-anchor=\"middle\" style=\"font-size:15px\">D</text><line class=\"v-akseli\" x1=\"500.0\" y1=\"83.0\" x2=\"500.0\" y2=\"63.0\"/><line class=\"v-akseli\" x1=\"508.0\" y1=\"55.0\" x2=\"528.0\" y2=\"55.0\"/><line class=\"v-akseli\" x1=\"536.0\" y1=\"63.0\" x2=\"536.0\" y2=\"83.0\"/><text class=\"v-t vahva\" x=\"500.0\" y=\"96.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"500.0\" y=\"60.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"536.0\" y=\"60.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text><text class=\"v-t vahva\" x=\"536.0\" y=\"96.0\" text-anchor=\"middle\" style=\"font-size:15px\">C</text></svg>"}},{"id":"H05","ryhma":"isomeerit","tyyppi":"luku","kysymys":"Kaava: CH₃–CH₂–CH₂–CH₂–CH₂–CH(CH₃)–CH₃\n\nMontako hiiliatomia on pisimmässä ketjussa?","vastaus":7,"vinkki":"Haara on ketjun toisessa hiilessä. Kuuluuko haara pisimpään ketjuun?","selitys":"Seitsemän: pisin ketju on seitsemän hiiltä, ja sen toisesta hiilestä lähtee metyyliryhmä. Molekyyli on 2-metyyliheptaani, kaava C₈H₁₈."},{"id":"H06","ryhma":"isomeerit","tyyppi":"luku","kysymys":"Kaava: CH₃–CH₂–CH(CH₂–CH₂–CH₃)–CH₂–CH₃\n\nMontako hiiliatomia on pisimmässä ketjussa?","vastaus":6,"vinkki":"Sulkeissa oleva haara on kolmen hiilen pituinen. Kulkeeko pisin ketju sen kautta?","selitys":"Kuusi: pisin ketju kulkee sulkeissa olevan kolmen hiilen haaran kautta (3 + 1 + 2 = 6). Molekyyli on 3-etyyliheksaani."},{"id":"H07","ryhma":"isomeerit","tyyppi":"monivalinta","kysymys":"Mikä seuraavista on oktaanin C₈H₁₈ isomeeri?","vastaus":0,"vinkki":"Laske jokaisen nimen hiilet: pääketju ja sivuryhmät yhteensä.","selitys":"2-metyyliheptaanissa on 7 + 1 = 8 hiiltä, joten se on C₈H₁₈. 2-metyyliheksaanissa ja 3-etyylipentaanissa on 7 hiiltä (C₇H₁₆).","vaihtoehdot":["2-metyyliheptaani","2-metyyliheksaani","3-etyylipentaani"]},{"id":"H08","ryhma":"nimet","tyyppi":"luku","kysymys":"Kaava: CH₃–CH₂–CH₂–CH₂–CH(CH₃)–CH₂–CH₂–CH₃\n\nMikä on metyyliryhmän paikkanumero oikeassa nimessä?","vastaus":4,"vinkki":"Numeroi kummastakin päästä ja valitse pienempi.","selitys":"4: vasemmalta luettuna metyyli on 5. hiilessä, oikealta 4. hiilessä. Pienempi numero valitaan: 4-metyylioktaani."},{"id":"H09","ryhma":"nimet","tyyppi":"luku","kysymys":"Kaava: CH₃–CH(CH₃)–CH₂–CH₂–CH(CH₃)–CH₃\n\nNimi on muotoa ?,?-dimetyyliheksaani. Mikä on nimen suurempi paikkanumero?","vastaus":5,"vinkki":"Pääketjussa on kuusi hiiltä. Missä hiilissä haarat ovat?","selitys":"5: metyyliryhmät ovat 2. ja 5. hiilessä kummastakin päästä numeroiden. Nimi on 2,5-dimetyyliheksaani."},{"id":"H10","ryhma":"nimet","tyyppi":"luku","kysymys":"Kaava: CH₃–C(CH₃)₂–CH₂–CH₂–CH₂–CH₃\n\nMontako paikkanumeroa nimessä on?","vastaus":2,"vinkki":"Jokainen sivuryhmä saa oman numeronsa, vaikka ne olisivat samassa hiilessä.","selitys":"Kaksi: molemmat metyyliryhmät ovat 2. hiilessä, ja kumpikin saa numeron. Nimi on 2,2-dimetyyliheksaani."},{"id":"H11","ryhma":"nimet","tyyppi":"luku","kysymys":"Nimi: 4-etyyliheptaani\n\nMontako hiiliatomia molekyylissä on?","vastaus":9,"vinkki":"Pääketju ja sivuryhmä yhteensä.","selitys":"Yhdeksän: heptaani on seitsemän hiilen ketju ja etyyliryhmässä on kaksi hiiltä. 7 + 2 = 9."},{"id":"H12","ryhma":"nimet","tyyppi":"monivalinta","kysymys":"Mikä on molekyylin CH₃–CH(CH₃)–CH₂–CH₂–CH₂–CH₂–CH₃ oikea nimi?","vastaus":1,"vinkki":"Pisin ketju ja numerointi lähimmästä päästä.","selitys":"Pisin ketju on seitsemän hiiltä (heptaani), ja metyyli on 2. hiilessä, kun numerointi alkaa haaraa lähimmästä päästä. 6-metyyliheptaani on numeroitu väärästä päästä, ja 1,1-dimetyyliheksaanissa pääketju on valittu liian lyhyeksi.","vaihtoehdot":["6-metyyliheptaani","2-metyyliheptaani","1,1-dimetyyliheksaani"]},{"id":"H13","ryhma":"nimet","tyyppi":"luku","kysymys":"Nimi 2-etyyliheptaani on väärin.\n\nMontako hiiliatomia on oikean nimen pääketjussa?","vastaus":8,"vinkki":"Piirrä molekyyli ja etsi pisin ketju. Kulkeeko se etyyliryhmän kautta?","selitys":"Kahdeksan: etyyliryhmän kaksi hiiltä ja heptaanin hiilet 2–7 muodostavat kahdeksan hiilen ketjun. Oikea nimi on 3-metyylioktaani."},{"id":"H14","ryhma":"nimet","tyyppi":"luku","kysymys":"Nimi: 2,2,3-trimetyylibutaani\n\nMontako vetyatomia molekyylissä on?","vastaus":16,"vinkki":"Laske ensin hiilet ja käytä kaavaa CₙH₂ₙ₊₂.","selitys":"16: hiiliä on 4 + 3 = 7, joten kaava on C₇H₁₆ (2 · 7 + 2 = 16)."},{"id":"H15","ryhma":"kiehuminen","tyyppi":"luku","kysymys":"Kiehumispisteet normaalipaineessa: oktaani 125,7 °C, 2-metyyliheptaani 117,6 °C, 2,5-dimetyyliheksaani 109,1 °C, 2,2,4-trimetyylipentaani 99,2 °C. Kaikki ovat molekyylikaavan C₈H₁₈ isomeerejä.\n\nMontako astetta korkeampi on oktaanin kiehumispiste kuin 2,2,4-trimetyylipentaanin?","vastaus":26.5,"vinkki":"Vähennä suuremmasta pienempi.","selitys":"125,7 − 99,2 = 26,5 astetta. Suoraketjuinen oktaani kiehuu korkeimmassa lämpötilassa, haarautunein isomeeri matalimmassa."},{"id":"H16","ryhma":"kiehuminen","tyyppi":"luku","kysymys":"Kiehumispisteet normaalipaineessa: oktaani 125,7 °C, 2-metyyliheptaani 117,6 °C, 2,5-dimetyyliheksaani 109,1 °C, 2,2,4-trimetyylipentaani 99,2 °C. Kaikki ovat molekyylikaavan C₈H₁₈ isomeerejä.\n\nMontako näistä aineista on kaasuna 112 °C:n lämpötilassa?","vastaus":2,"vinkki":"Aine on kaasu, jos lämpötila on sen kiehumispistettä korkeampi.","selitys":"Kaksi: 2,5-dimetyyliheksaani (109,1 °C) ja 2,2,4-trimetyylipentaani (99,2 °C) kiehuvat alle 112 °C:ssa. Oktaani ja 2-metyyliheptaani ovat vielä nesteitä."},{"id":"H17","ryhma":"kiehuminen","tyyppi":"luku","kysymys":"Kiehumispisteet normaalipaineessa: oktaani 125,7 °C, 2-metyyliheptaani 117,6 °C, 2,5-dimetyyliheksaani 109,1 °C, 2,2,4-trimetyylipentaani 99,2 °C. Kaikki ovat molekyylikaavan C₈H₁₈ isomeerejä.\n\nMontako sivuryhmää on aineessa, jonka kiehumispiste on näistä matalin?","vastaus":3,"vinkki":"Mikä aine kiehuu matalimmassa lämpötilassa? Laske sen nimen sivuryhmät.","selitys":"Kolme: 2,2,4-trimetyylipentaanissa on kolme metyyliryhmää. Se on haarautunein ja tiivein isomeeri, joten sen molekyylien välinen vetovoima on heikoin."},{"id":"H18","ryhma":"kiehuminen","tyyppi":"monivalinta","kysymys":"Miksi 2-metyylipropaanin kiehumispiste on alempi kuin butaanin?","vastaus":0,"vinkki":"Mieti, mitä kiehumisessa tapahtuu ja mikä isomeereissä on erilaista.","selitys":"Haarautunut molekyyli on tiiviimpi, joten molekyylit koskettavat toisiaan pienemmältä alalta ja niiden välinen vetovoima on heikompi. Atomien määrä on isomeereillä sama, eivätkä kovalenttiset sidokset katkea kiehuessa.","vaihtoehdot":["Molekyyli on tiiviimpi, joten kosketuspinta ja molekyylien välinen vetovoima ovat pienemmät","Molekyylissä on vähemmän atomeja","Sen kovalenttiset sidokset katkeavat helpommin"]},{"id":"H19","ryhma":"kiehuminen","tyyppi":"luku","kysymys":"Butaani kiehuu −0,5 °C:ssa ja 2-metyylipropaani −11,7 °C:ssa. Ulkona on −5 °C.\n\nMontako näistä aineista on ulkolämpötilassa kaasuna?","vastaus":1,"vinkki":"Kumman kiehumispiste on alempi kuin −5 °C?","selitys":"Yksi: vain 2-metyylipropaanin kiehumispiste (−11,7 °C) on alempi kuin −5 °C. Butaani on −5 °C:ssa nestettä, koska sen kiehumispiste on −0,5 °C."},{"id":"H20","ryhma":"kiehuminen","tyyppi":"luku","kysymys":"Butaanimolekyylissä on 13 kovalenttista sidosta: 3 hiilten välistä ja 10 hiilen ja vedyn välistä.\n\nMontako näistä sidoksista katkeaa, kun butaani kiehuu?","vastaus":0,"vinkki":"Mitä kaasussa on: butaanimolekyylejä vai atomeja?","selitys":"Nolla: kiehumisessa molekyylit irtoavat toisistaan, mutta molekyylien sisäiset sidokset säilyvät. Kaasussa on samoja C₄H₁₀-molekyylejä kuin nesteessä."}],"ryhmanimet":{"isomeerit":"Isomeerit","nimet":"Nimet","kiehuminen":"Rakenne ja kiehumispiste"},"tulostus":{"sivuja":4,"sarakkeita":2,"sanalliset_sarakkeita":1,"apuviivoja":5,"sivunvaihto_ennen":null},"kokeet":[{"id":"A","nimi":"Koe A","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää jaksollista järjestelmää. Laskinta ei tarvita.\nRakennekaavat saat kirjoittaa tiivistettyinä (esimerkiksi CH₃–CH(CH₃)–CH₃) tai piirtää täysinä rakennekaavoina. Kirjoita nimissä paikkanumerot pilkulla erotettuina ja yhdysmerkki numeron ja sanan väliin (esimerkiksi 2,2-dimetyyli…).\nLaskutehtävissä kirjoita näkyviin, miten päättelit. Sanallisissa tehtävissä vastaa kokonaisin virkkein ja käytä käsitteitä isomeeri, molekyylikaava, pisin ketju ja molekyylien välinen vetovoima.\nTehtävien 15–19 taulukko on tehtävässä 15.","tehtavat":[{"nro":1,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kaavat:\n1) CH₃–CH₂–CH(CH₃)–CH₂–CH₂–CH₃\n2) CH₃–CH(CH₃)–CH₂–CH(CH₃)–CH₃\n3) CH₃–CH₂–CH₂–CH(CH₃)–CH₂–CH₃\n4) CH₃–CH(CH₂–CH₃)–CH₂–CH₂–CH₃\n\nKaikilla neljällä on sama molekyylikaava. Montako eri molekyyliä kaavoissa on?","vastaus":2},{"nro":2,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Montako vetyatomia on molekyylissä 2,3-dimetyylipentaani?","vastaus":16},{"nro":3,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Montako hiiliatomia on molekyylissä 2,2,3-trimetyylipentaani?","vastaus":8},{"nro":4,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kirjoita molekyylikaava: 2,3-dimetyyliheksaani","vastaus":"C₈H₁₈"},{"nro":5,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Aineet: 3-etyylipentaani, 2,2,3-trimetyylibutaani, 2,2-dimetyylibutaani, 2-metyyliheptaani\n\nMontako näistä on heptaanin C₇H₁₆ isomeerejä?","vastaus":2},{"nro":6,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kaava: CH₃–CH(CH₃)–CH₂–CH(CH₂–CH₂–CH₃)–CH₃\n\nMontako hiiliatomia on molekyylin pisimmässä ketjussa?","vastaus":7},{"nro":7,"ryhma":"isomeerit","tyyppi":"sanallinen","kysymys":"Molekyylikaavan C₆H₁₄ isomeereistä kahdessa pisin ketju on 5 hiiliatomin pituinen ja siitä lähtee yksi metyyliryhmä. Piirrä näiden kahden isomeerin rakennekaavat ja nimeä ne.","vastaus":"Malliesimerkki: CH₃–CH(CH₃)–CH₂–CH₂–CH₃ on 2-metyylipentaani ja CH₃–CH₂–CH(CH₃)–CH₂–CH₃ on 3-metyylipentaani. Metyyli ei voi olla ketjun päässä, koska ketju pitenisi, ja muut paikat ovat samoja molekyylejä toisesta päästä luettuna."},{"nro":8,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH₂–CH₂–CH₂–CH₂–CH(CH₃)–CH₃","vastaus":"2-metyylioktaani"},{"nro":9,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH(CH₃)–CH₂–CH₂–CH(CH₃)–CH₃","vastaus":"2,5-dimetyyliheptaani"},{"nro":10,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH(CH₃)–CH(CH₂–CH₃)–CH₃","vastaus":"3,4-dimetyyliheksaani"},{"nro":11,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–C(CH₃)₂–CH₂–CH₂–CH₃","vastaus":"3,3-dimetyyliheksaani"},{"nro":12,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Kirjoita tiivistetty rakennekaava: 3-etyylipentaani","vastaus":"CH₃–CH₂–CH(CH₂–CH₃)–CH₂–CH₃"},{"nro":13,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Montako CH₃-ryhmää on molekyylissä 2,3,4-trimetyylipentaani? Kirjoita ensin tiivistetty rakennekaava.","vastaus":5},{"nro":14,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimi 2-propyylipentaani on väärin. Kirjoita oikea nimi.","vastaus":"4-metyyliheptaani"},{"nro":15,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Taulukko. Molekyylikaavan C₇H₁₆ isomeerien kiehumispisteitä normaalipaineessa (pyöristetty kokonaisiksi asteiksi).\nheptaani: 98 °C\n2-metyyliheksaani: 90 °C\n3,3-dimetyylipentaani: 86 °C\n2,2-dimetyylipentaani: 79 °C\n\nMontako astetta korkeampi on suoraketjuisen isomeerin kiehumispiste kuin taulukon matalin kiehumispiste?","vastaus":19},{"nro":16,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Montako tehtävän 15 taulukon aineista on kaasuna 92 °C:n lämpötilassa normaalipaineessa?","vastaus":3},{"nro":17,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Montako hiiliatomia on pisimmässä ketjussa aineella, jolla on tehtävän 15 taulukossa matalin kiehumispiste?","vastaus":5},{"nro":18,"ryhma":"kiehuminen","tyyppi":"sanallinen","kysymys":"Selitä molekyylien rakenteen avulla, miksi 2,2-dimetyylipentaani kiehuu alemmassa lämpötilassa kuin heptaani. Käytä käsitteitä muoto, pinta-ala ja molekyylien välinen vetovoima.","vastaus":"Malliesimerkki: heptaani on suoraketjuinen ja 2,2-dimetyylipentaani haarautunut. Haarautunut molekyyli on tiiviimpi ja pallomaisempi, joten sen pinta-ala on pienempi ja molekyylit koskettavat toisiaan pienemmältä alalta. Siksi molekyylien välinen vetovoima on heikompi, ja molekyylit irtoavat toisistaan pienemmällä energialla eli alemmassa lämpötilassa. Molekyylikaava ja massa ovat samat, joten ero johtuu muodosta."},{"nro":19,"ryhma":"kiehuminen","tyyppi":"sanallinen","kysymys":"Kun heptaani kiehuu, mitä sen molekyyleille tapahtuu? Katkeavatko molekyylien kovalenttiset sidokset? Perustele.","vastaus":"Malliesimerkki: Kiehuessa molekyylit irtoavat toisistaan, kun molekyylien välinen vetovoima voitetaan, ja siirtyvät kaasuksi. Kovalenttiset sidokset eivät katkea: kaasussa on samoja heptaanimolekyylejä kuin nesteessä."},{"nro":20,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Aineet 3-etyylipentaani ja 2,2,3-trimetyylibutaani ovat molekyylikaavan C₇H₁₆ isomeerejä, eikä niiden kiehumispisteitä ole taulukossa. Kumman kiehumispiste on korkeampi?","vastaus":"3-etyylipentaani"}]},{"id":"B","nimi":"Koe B","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää jaksollista järjestelmää. Laskinta ei tarvita.\nRakennekaavat saat kirjoittaa tiivistettyinä (esimerkiksi CH₃–CH(CH₃)–CH₃) tai piirtää täysinä rakennekaavoina. Kirjoita nimissä paikkanumerot pilkulla erotettuina ja yhdysmerkki numeron ja sanan väliin (esimerkiksi 2,2-dimetyyli…).\nLaskutehtävissä kirjoita näkyviin, miten päättelit. Sanallisissa tehtävissä vastaa kokonaisin virkkein ja käytä käsitteitä isomeeri, molekyylikaava, pisin ketju ja molekyylien välinen vetovoima.\nTehtävien 15–19 taulukko on tehtävässä 15.","tehtavat":[{"nro":1,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kaavat:\n1) CH₃–CH(CH₃)–CH(CH₃)–CH₂–CH₃\n2) CH₃–CH₂–C(CH₃)₂–CH₂–CH₃\n3) CH₃–CH(CH₃)–CH(CH₂–CH₃)–CH₃\n4) CH₃–CH(CH₃)–CH₂–CH(CH₃)–CH₃\n\nKaikilla neljällä on sama molekyylikaava. Montako eri molekyyliä kaavoissa on?","vastaus":3},{"nro":2,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Montako vetyatomia on molekyylissä 2,4-dimetyyliheptaani?","vastaus":20},{"nro":3,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Montako hiiliatomia on molekyylissä 3,4-dimetyyliheksaani?","vastaus":8},{"nro":4,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kirjoita molekyylikaava: 2,2-dimetyylipentaani","vastaus":"C₇H₁₆"},{"nro":5,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Aineet: 2-metyyliheptaani, 3-etyyliheksaani, 2,4-dimetyylipentaani, 2,2,4-trimetyylipentaani\n\nMontako näistä on oktaanin C₈H₁₈ isomeerejä?","vastaus":3},{"nro":6,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kaava: CH₃–CH₂–CH(CH₃)–CH(CH₂–CH₂–CH₂–CH₃)–CH₃\n\nMontako hiiliatomia on molekyylin pisimmässä ketjussa?","vastaus":8},{"nro":7,"ryhma":"isomeerit","tyyppi":"sanallinen","kysymys":"Molekyylikaavan C₇H₁₆ isomeereistä kahdessa pisin ketju on 6 hiiliatomin pituinen ja siitä lähtee yksi metyyliryhmä. Piirrä näiden kahden isomeerin rakennekaavat ja nimeä ne.","vastaus":"Malliesimerkki: CH₃–CH(CH₃)–CH₂–CH₂–CH₂–CH₃ on 2-metyyliheksaani ja CH₃–CH₂–CH(CH₃)–CH₂–CH₂–CH₃ on 3-metyyliheksaani. Metyyli ei voi olla ketjun päässä, koska ketju pitenisi, ja muut paikat ovat samoja molekyylejä toisesta päästä luettuna."},{"nro":8,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH₂–CH₂–CH₂–CH₂–CH(CH₃)–CH₂–CH₃","vastaus":"3-metyylinonaani"},{"nro":9,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH₂–CH(CH₃)–CH(CH₃)–CH₃","vastaus":"2,3-dimetyyliheksaani"},{"nro":10,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH(CH₂–CH₃)–CH₂–CH₂–CH(CH₃)–CH₃","vastaus":"2,5-dimetyyliheptaani"},{"nro":11,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH₂–C(CH₃)₂–CH₂–CH₃","vastaus":"3,3-dimetyyliheksaani"},{"nro":12,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Kirjoita tiivistetty rakennekaava: 2,3-dimetyylibutaani","vastaus":"CH₃–CH(CH₃)–CH(CH₃)–CH₃"},{"nro":13,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Montako CH₃-ryhmää on molekyylissä 2,2,4-trimetyyliheksaani? Kirjoita ensin tiivistetty rakennekaava.","vastaus":5},{"nro":14,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimi 2-propyyliheptaani on väärin. Kirjoita oikea nimi.","vastaus":"4-metyylinonaani"},{"nro":15,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Taulukko. Molekyylikaavan C₆H₁₄ isomeerien kiehumispisteitä normaalipaineessa (pyöristetty kokonaisiksi asteiksi).\nheksaani: 69 °C\n3-metyylipentaani: 63 °C\n2-metyylipentaani: 60 °C\n2,2-dimetyylibutaani: 50 °C\n\nMontako astetta korkeampi on suoraketjuisen isomeerin kiehumispiste kuin taulukon matalin kiehumispiste?","vastaus":19},{"nro":16,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Montako tehtävän 15 taulukon aineista on kaasuna 62 °C:n lämpötilassa normaalipaineessa?","vastaus":2},{"nro":17,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Montako hiiliatomia on pisimmässä ketjussa aineella, jolla on tehtävän 15 taulukossa matalin kiehumispiste?","vastaus":4},{"nro":18,"ryhma":"kiehuminen","tyyppi":"sanallinen","kysymys":"Selitä molekyylien rakenteen avulla, miksi 2,2-dimetyylibutaani kiehuu alemmassa lämpötilassa kuin heksaani. Käytä käsitteitä muoto, pinta-ala ja molekyylien välinen vetovoima.","vastaus":"Malliesimerkki: heksaani on suoraketjuinen ja 2,2-dimetyylibutaani haarautunut. Haarautunut molekyyli on tiiviimpi ja pallomaisempi, joten sen pinta-ala on pienempi ja molekyylit koskettavat toisiaan pienemmältä alalta. Siksi molekyylien välinen vetovoima on heikompi, ja molekyylit irtoavat toisistaan pienemmällä energialla eli alemmassa lämpötilassa. Molekyylikaava ja massa ovat samat, joten ero johtuu muodosta."},{"nro":19,"ryhma":"kiehuminen","tyyppi":"sanallinen","kysymys":"Kun heksaani kiehuu, mitä sen molekyyleille tapahtuu? Katkeavatko molekyylien kovalenttiset sidokset? Perustele.","vastaus":"Malliesimerkki: Kiehuessa molekyylit irtoavat toisistaan, kun molekyylien välinen vetovoima voitetaan, ja siirtyvät kaasuksi. Kovalenttiset sidokset eivät katkea: kaasussa on samoja heksaanimolekyylejä kuin nesteessä."},{"nro":20,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Aineet 2,2,3-trimetyylibutaani ja 2,3-dimetyylipentaani ovat molekyylikaavan C₇H₁₆ isomeerejä, eikä niiden kiehumispisteitä ole taulukossa. Kumman kiehumispiste on korkeampi?","vastaus":"2,3-dimetyylipentaani"}]},{"id":"C","nimi":"Koe C","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää jaksollista järjestelmää. Laskinta ei tarvita.\nRakennekaavat saat kirjoittaa tiivistettyinä (esimerkiksi CH₃–CH(CH₃)–CH₃) tai piirtää täysinä rakennekaavoina. Kirjoita nimissä paikkanumerot pilkulla erotettuina ja yhdysmerkki numeron ja sanan väliin (esimerkiksi 2,2-dimetyyli…).\nLaskutehtävissä kirjoita näkyviin, miten päättelit. Sanallisissa tehtävissä vastaa kokonaisin virkkein ja käytä käsitteitä isomeeri, molekyylikaava, pisin ketju ja molekyylien välinen vetovoima.\nTehtävien 15–19 taulukko on tehtävässä 15.","tehtavat":[{"nro":1,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kaavat:\n1) CH₃–CH₂–CH₂–CH₂–CH(CH₃)–CH₃\n2) CH₃–CH(CH₂–CH₂–CH₂–CH₃)–CH₃\n3) CH₃–CH₂–C(CH₃)₂–CH₂–CH₃\n4) CH₃–CH(CH₃)–CH₂–CH₂–CH₂–CH₃\n\nKaikilla neljällä on sama molekyylikaava. Montako eri molekyyliä kaavoissa on?","vastaus":2},{"nro":2,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Montako vetyatomia on molekyylissä 3,3-dimetyyliheksaani?","vastaus":18},{"nro":3,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Montako hiiliatomia on molekyylissä 3,3-dimetyyliheptaani?","vastaus":9},{"nro":4,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kirjoita molekyylikaava: 2,3,4-trimetyylipentaani","vastaus":"C₈H₁₈"},{"nro":5,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Aineet: 2,2-dimetyylibutaani, 2,3-dimetyylibutaani, 2-metyyliheksaani, 3-etyylipentaani\n\nMontako näistä on heksaanin C₆H₁₄ isomeerejä?","vastaus":2},{"nro":6,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kaava: CH₃–CH₂–CH(CH₂–CH₂–CH₂–CH₃)–CH₂–CH₃\n\nMontako hiiliatomia on molekyylin pisimmässä ketjussa?","vastaus":7},{"nro":7,"ryhma":"isomeerit","tyyppi":"sanallinen","kysymys":"Molekyylikaavan C₆H₁₄ isomeereistä kahdessa pisin ketju on 5 hiiliatomin pituinen ja siitä lähtee yksi metyyliryhmä. Piirrä näiden kahden isomeerin rakennekaavat ja nimeä ne.","vastaus":"Malliesimerkki: CH₃–CH(CH₃)–CH₂–CH₂–CH₃ on 2-metyylipentaani ja CH₃–CH₂–CH(CH₃)–CH₂–CH₃ on 3-metyylipentaani. Metyyli ei voi olla ketjun päässä, koska ketju pitenisi, ja muut paikat ovat samoja molekyylejä toisesta päästä luettuna."},{"nro":8,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH₂–CH₂–CH₂–CH₂–CH₂–CH(CH₃)–CH₃","vastaus":"2-metyylinonaani"},{"nro":9,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH₂–CH(CH₃)–CH₂–CH(CH₃)–CH₃","vastaus":"2,4-dimetyyliheptaani"},{"nro":10,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH(CH₂–CH₃)–CH(CH₃)–CH₂–CH₂–CH₃","vastaus":"3,4-dimetyyliheptaani"},{"nro":11,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH₂–C(CH₃)₂–CH₂–CH₂–CH₃","vastaus":"4,4-dimetyyliheptaani"},{"nro":12,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Kirjoita tiivistetty rakennekaava: 2,2-dimetyylipentaani","vastaus":"CH₃–C(CH₃)₂–CH₂–CH₂–CH₃"},{"nro":13,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Montako CH₃-ryhmää on molekyylissä 2,3-dimetyylipentaani? Kirjoita ensin tiivistetty rakennekaava.","vastaus":4},{"nro":14,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimi 2-etyylipentaani on väärin. Kirjoita oikea nimi.","vastaus":"3-metyyliheksaani"},{"nro":15,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Taulukko. Molekyylikaavan C₇H₁₆ isomeerien kiehumispisteitä normaalipaineessa (pyöristetty kokonaisiksi asteiksi).\nheptaani: 98 °C\n3-etyylipentaani: 93 °C\n2,3-dimetyylipentaani: 90 °C\n2,4-dimetyylipentaani: 80 °C\n\nMontako astetta korkeampi on suoraketjuisen isomeerin kiehumispiste kuin taulukon matalin kiehumispiste?","vastaus":18},{"nro":16,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Montako tehtävän 15 taulukon aineista on kaasuna 85 °C:n lämpötilassa normaalipaineessa?","vastaus":1},{"nro":17,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Montako hiiliatomia on pisimmässä ketjussa aineella, jolla on tehtävän 15 taulukossa matalin kiehumispiste?","vastaus":5},{"nro":18,"ryhma":"kiehuminen","tyyppi":"sanallinen","kysymys":"Selitä molekyylien rakenteen avulla, miksi 2,4-dimetyylipentaani kiehuu alemmassa lämpötilassa kuin heptaani. Käytä käsitteitä muoto, pinta-ala ja molekyylien välinen vetovoima.","vastaus":"Malliesimerkki: heptaani on suoraketjuinen ja 2,4-dimetyylipentaani haarautunut. Haarautunut molekyyli on tiiviimpi ja pallomaisempi, joten sen pinta-ala on pienempi ja molekyylit koskettavat toisiaan pienemmältä alalta. Siksi molekyylien välinen vetovoima on heikompi, ja molekyylit irtoavat toisistaan pienemmällä energialla eli alemmassa lämpötilassa. Molekyylikaava ja massa ovat samat, joten ero johtuu muodosta."},{"nro":19,"ryhma":"kiehuminen","tyyppi":"sanallinen","kysymys":"Kun heptaani kiehuu, mitä sen molekyyleille tapahtuu? Katkeavatko molekyylien kovalenttiset sidokset? Perustele.","vastaus":"Malliesimerkki: Kiehuessa molekyylit irtoavat toisistaan, kun molekyylien välinen vetovoima voitetaan, ja siirtyvät kaasuksi. Kovalenttiset sidokset eivät katkea: kaasussa on samoja heptaanimolekyylejä kuin nesteessä."},{"nro":20,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Aineet 2-metyyliheksaani ja 2,2-dimetyylipentaani ovat molekyylikaavan C₇H₁₆ isomeerejä, eikä niiden kiehumispisteitä ole taulukossa. Kumman kiehumispiste on korkeampi?","vastaus":"2-metyyliheksaani"}]},{"id":"D","nimi":"Koe D","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää jaksollista järjestelmää. Laskinta ei tarvita.\nRakennekaavat saat kirjoittaa tiivistettyinä (esimerkiksi CH₃–CH(CH₃)–CH₃) tai piirtää täysinä rakennekaavoina. Kirjoita nimissä paikkanumerot pilkulla erotettuina ja yhdysmerkki numeron ja sanan väliin (esimerkiksi 2,2-dimetyyli…).\nLaskutehtävissä kirjoita näkyviin, miten päättelit. Sanallisissa tehtävissä vastaa kokonaisin virkkein ja käytä käsitteitä isomeeri, molekyylikaava, pisin ketju ja molekyylien välinen vetovoima.\nTehtävien 15–19 taulukko on tehtävässä 15.","tehtavat":[{"nro":1,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kaavat:\n1) CH₃–CH(CH₃)–CH(CH₃)–CH₂–CH₂–CH₃\n2) CH₃–CH₂–CH(CH₃)–CH(CH₃)–CH₂–CH₃\n3) CH₃–CH(CH₃)–CH(CH₂–CH₂–CH₃)–CH₃\n4) CH₃–CH(CH₃)–CH₂–CH(CH₃)–CH₂–CH₃\n\nKaikilla neljällä on sama molekyylikaava. Montako eri molekyyliä kaavoissa on?","vastaus":3},{"nro":2,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Montako vetyatomia on molekyylissä 2,3,4-trimetyylipentaani?","vastaus":18},{"nro":3,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Montako hiiliatomia on molekyylissä 2,4-dimetyyliheptaani?","vastaus":9},{"nro":4,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kirjoita molekyylikaava: 3,3-dimetyylipentaani","vastaus":"C₇H₁₆"},{"nro":5,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Aineet: 2,2,3-trimetyylibutaani, 3,3-dimetyylipentaani, 2-metyyliheksaani, 2,3-dimetyylibutaani\n\nMontako näistä on heptaanin C₇H₁₆ isomeerejä?","vastaus":3},{"nro":6,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kaava: CH₃–CH₂–CH(CH₂–CH₂–CH₃)–CH₃\n\nMontako hiiliatomia on molekyylin pisimmässä ketjussa?","vastaus":6},{"nro":7,"ryhma":"isomeerit","tyyppi":"sanallinen","kysymys":"Molekyylikaavan C₇H₁₆ isomeereistä kahdessa pisin ketju on 6 hiiliatomin pituinen ja siitä lähtee yksi metyyliryhmä. Piirrä näiden kahden isomeerin rakennekaavat ja nimeä ne.","vastaus":"Malliesimerkki: CH₃–CH(CH₃)–CH₂–CH₂–CH₂–CH₃ on 2-metyyliheksaani ja CH₃–CH₂–CH(CH₃)–CH₂–CH₂–CH₃ on 3-metyyliheksaani. Metyyli ei voi olla ketjun päässä, koska ketju pitenisi, ja muut paikat ovat samoja molekyylejä toisesta päästä luettuna."},{"nro":8,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH₂–CH₂–CH₂–CH(CH₃)–CH₂–CH₂–CH₃","vastaus":"4-metyylinonaani"},{"nro":9,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH₂–CH₂–CH(CH₃)–CH(CH₃)–CH₃","vastaus":"2,3-dimetyyliheptaani"},{"nro":10,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH(CH₂–CH₃)–CH₂–CH(CH₃)–CH₂–CH₃","vastaus":"3,5-dimetyyliheptaani"},{"nro":11,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH₂–CH₂–CH₂–C(CH₃)₂–CH₃","vastaus":"2,2-dimetyyliheptaani"},{"nro":12,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Kirjoita tiivistetty rakennekaava: 3,3-dimetyylipentaani","vastaus":"CH₃–CH₂–C(CH₃)₂–CH₂–CH₃"},{"nro":13,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Montako CH₃-ryhmää on molekyylissä 2,2,3,3-tetrametyylibutaani? Kirjoita ensin tiivistetty rakennekaava.","vastaus":6},{"nro":14,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimi 2-etyylibutaani on väärin. Kirjoita oikea nimi.","vastaus":"3-metyylipentaani"},{"nro":15,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Taulukko. Molekyylikaavan C₆H₁₄ isomeerien kiehumispisteitä normaalipaineessa (pyöristetty kokonaisiksi asteiksi).\nheksaani: 69 °C\n2-metyylipentaani: 60 °C\n2,3-dimetyylibutaani: 58 °C\n2,2-dimetyylibutaani: 50 °C\n\nMontako astetta korkeampi on suoraketjuisen isomeerin kiehumispiste kuin taulukon matalin kiehumispiste?","vastaus":19},{"nro":16,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Montako tehtävän 15 taulukon aineista on kaasuna 59 °C:n lämpötilassa normaalipaineessa?","vastaus":2},{"nro":17,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Montako hiiliatomia on pisimmässä ketjussa aineella, jolla on tehtävän 15 taulukossa matalin kiehumispiste?","vastaus":4},{"nro":18,"ryhma":"kiehuminen","tyyppi":"sanallinen","kysymys":"Selitä molekyylien rakenteen avulla, miksi 2,2-dimetyylibutaani kiehuu alemmassa lämpötilassa kuin heksaani. Käytä käsitteitä muoto, pinta-ala ja molekyylien välinen vetovoima.","vastaus":"Malliesimerkki: heksaani on suoraketjuinen ja 2,2-dimetyylibutaani haarautunut. Haarautunut molekyyli on tiiviimpi ja pallomaisempi, joten sen pinta-ala on pienempi ja molekyylit koskettavat toisiaan pienemmältä alalta. Siksi molekyylien välinen vetovoima on heikompi, ja molekyylit irtoavat toisistaan pienemmällä energialla eli alemmassa lämpötilassa. Molekyylikaava ja massa ovat samat, joten ero johtuu muodosta."},{"nro":19,"ryhma":"kiehuminen","tyyppi":"sanallinen","kysymys":"Kun heksaani kiehuu, mitä sen molekyyleille tapahtuu? Katkeavatko molekyylien kovalenttiset sidokset? Perustele.","vastaus":"Malliesimerkki: Kiehuessa molekyylit irtoavat toisistaan, kun molekyylien välinen vetovoima voitetaan, ja siirtyvät kaasuksi. Kovalenttiset sidokset eivät katkea: kaasussa on samoja heksaanimolekyylejä kuin nesteessä."},{"nro":20,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Aineet 2,4-dimetyylipentaani ja 3-etyylipentaani ovat molekyylikaavan C₇H₁₆ isomeerejä, eikä niiden kiehumispisteitä ole taulukossa. Kumman kiehumispiste on korkeampi?","vastaus":"3-etyylipentaani"}]},{"id":"E","nimi":"Koe E","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää jaksollista järjestelmää. Laskinta ei tarvita.\nRakennekaavat saat kirjoittaa tiivistettyinä (esimerkiksi CH₃–CH(CH₃)–CH₃) tai piirtää täysinä rakennekaavoina. Kirjoita nimissä paikkanumerot pilkulla erotettuina ja yhdysmerkki numeron ja sanan väliin (esimerkiksi 2,2-dimetyyli…).\nLaskutehtävissä kirjoita näkyviin, miten päättelit. Sanallisissa tehtävissä vastaa kokonaisin virkkein ja käytä käsitteitä isomeeri, molekyylikaava, pisin ketju ja molekyylien välinen vetovoima.\nTehtävien 15–19 taulukko on tehtävässä 15.","tehtavat":[{"nro":1,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kaavat:\n1) CH₃–CH(CH₃)–CH₂–CH₂–CH₂–CH₂–CH₂–CH₃\n2) CH₃–C(CH₃)₂–CH₂–CH₂–CH₂–CH₂–CH₃\n3) CH₃–CH(CH₂–CH₂–CH₂–CH₂–CH₂–CH₃)–CH₃\n4) CH₃–CH₂–CH(CH₃)–CH₂–CH₂–CH₂–CH₂–CH₃\n\nKaikilla neljällä on sama molekyylikaava. Montako eri molekyyliä kaavoissa on?","vastaus":3},{"nro":2,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Montako vetyatomia on molekyylissä 2,2,3-trimetyylipentaani?","vastaus":18},{"nro":3,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Montako hiiliatomia on molekyylissä 2,3-dimetyyliheptaani?","vastaus":9},{"nro":4,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kirjoita molekyylikaava: 3,4-dimetyyliheksaani","vastaus":"C₈H₁₈"},{"nro":5,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Aineet: 2,3-dimetyylipentaani, 2,2,3-trimetyylibutaani, 2,3-dimetyylibutaani, 2-metyyliheptaani\n\nMontako näistä on heptaanin C₇H₁₆ isomeerejä?","vastaus":2},{"nro":6,"ryhma":"isomeerit","tyyppi":"lasku","kysymys":"Kaava: CH₃–CH(CH₂–CH₂–CH₂–CH₃)–CH₂–CH₂–CH₃\n\nMontako hiiliatomia on molekyylin pisimmässä ketjussa?","vastaus":8},{"nro":7,"ryhma":"isomeerit","tyyppi":"sanallinen","kysymys":"Molekyylikaavan C₆H₁₄ isomeereistä kahdessa pisin ketju on 5 hiiliatomin pituinen ja siitä lähtee yksi metyyliryhmä. Piirrä näiden kahden isomeerin rakennekaavat ja nimeä ne.","vastaus":"Malliesimerkki: CH₃–CH(CH₃)–CH₂–CH₂–CH₃ on 2-metyylipentaani ja CH₃–CH₂–CH(CH₃)–CH₂–CH₃ on 3-metyylipentaani. Metyyli ei voi olla ketjun päässä, koska ketju pitenisi, ja muut paikat ovat samoja molekyylejä toisesta päästä luettuna."},{"nro":8,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH₂–CH₂–CH₂–CH₂–CH₂–CH(CH₃)–CH₃","vastaus":"2-metyylinonaani"},{"nro":9,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH₂–CH(CH₃)–CH₂–CH₂–CH(CH₃)–CH₃","vastaus":"2,5-dimetyylioktaani"},{"nro":10,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH(CH₂–CH₃)–CH₂–CH₂–CH₂–CH(CH₃)–CH₃","vastaus":"2,6-dimetyylioktaani"},{"nro":11,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimeä yhdiste: CH₃–CH₂–CH₂–CH₂–C(CH₃)₂–CH₂–CH₃","vastaus":"3,3-dimetyyliheptaani"},{"nro":12,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Kirjoita tiivistetty rakennekaava: 3-etyyliheptaani","vastaus":"CH₃–CH₂–CH(CH₂–CH₃)–CH₂–CH₂–CH₂–CH₃"},{"nro":13,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Montako CH₃-ryhmää on molekyylissä 2,4-dimetyyliheksaani? Kirjoita ensin tiivistetty rakennekaava.","vastaus":4},{"nro":14,"ryhma":"nimet","tyyppi":"lasku","kysymys":"Nimi 2-etyylioktaani on väärin. Kirjoita oikea nimi.","vastaus":"3-metyylinonaani"},{"nro":15,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Taulukko. Molekyylikaavan C₇H₁₆ isomeerien kiehumispisteitä normaalipaineessa (pyöristetty kokonaisiksi asteiksi).\nheptaani: 98 °C\n3-metyyliheksaani: 92 °C\n3,3-dimetyylipentaani: 86 °C\n2,4-dimetyylipentaani: 80 °C\n\nMontako astetta korkeampi on suoraketjuisen isomeerin kiehumispiste kuin taulukon matalin kiehumispiste?","vastaus":18},{"nro":16,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Montako tehtävän 15 taulukon aineista on kaasuna 95 °C:n lämpötilassa normaalipaineessa?","vastaus":3},{"nro":17,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Montako hiiliatomia on pisimmässä ketjussa aineella, jolla on tehtävän 15 taulukossa matalin kiehumispiste?","vastaus":5},{"nro":18,"ryhma":"kiehuminen","tyyppi":"sanallinen","kysymys":"Selitä molekyylien rakenteen avulla, miksi 2,4-dimetyylipentaani kiehuu alemmassa lämpötilassa kuin heptaani. Käytä käsitteitä muoto, pinta-ala ja molekyylien välinen vetovoima.","vastaus":"Malliesimerkki: heptaani on suoraketjuinen ja 2,4-dimetyylipentaani haarautunut. Haarautunut molekyyli on tiiviimpi ja pallomaisempi, joten sen pinta-ala on pienempi ja molekyylit koskettavat toisiaan pienemmältä alalta. Siksi molekyylien välinen vetovoima on heikompi, ja molekyylit irtoavat toisistaan pienemmällä energialla eli alemmassa lämpötilassa. Molekyylikaava ja massa ovat samat, joten ero johtuu muodosta."},{"nro":19,"ryhma":"kiehuminen","tyyppi":"sanallinen","kysymys":"Kun heptaani kiehuu, mitä sen molekyyleille tapahtuu? Katkeavatko molekyylien kovalenttiset sidokset? Perustele.","vastaus":"Malliesimerkki: Kiehuessa molekyylit irtoavat toisistaan, kun molekyylien välinen vetovoima voitetaan, ja siirtyvät kaasuksi. Kovalenttiset sidokset eivät katkea: kaasussa on samoja heptaanimolekyylejä kuin nesteessä."},{"nro":20,"ryhma":"kiehuminen","tyyppi":"lasku","kysymys":"Aineet 4-metyyliheptaani ja 2,2-dimetyyliheksaani ovat molekyylikaavan C₈H₁₈ isomeerejä, eikä niiden kiehumispisteitä ole taulukossa. Kumman kiehumispiste on korkeampi?","vastaus":"4-metyyliheptaani"}]}],"virhesanakirja":[{"virhe":"Piirtää saman molekyylin kahdesti eri asennossa (taivutettu ketju, peilikuva, oikealta luettu kaava) ja laskee sen uudeksi isomeeriksi.","tehtava":"isomeerien tunnistaminen (H04; kokeen tehtävät 1 ja 7; näytön mallit)","mita_kertoo":"Oppilas vertaa piirrosten ulkonäköä eikä rakennetta: pisintä ketjua ja haarojen paikkoja.","mita_tehda":"Rakentakaa sama molekyyli mallisarjasta ja kääntäkää ja taivuttakaa sitä: mikään sidos ei katkea, joten aine pysyy samana. Anna tarkistuslista: pisin ketju, haarojen määrä, haarojen paikat lyhyemmästä päästä numeroiden."},{"virhe":"Valitsee pääketjuksi suoraan kirjoitetun ketjun, vaikka pisin ketju kulkee sulkeisiin kirjoitetun haaran kautta (2-etyyli-, 2-propyyli-, 1-metyyli-nimet).","tehtava":"pisin ketju (H05, H06, H13; kokeen tehtävät 6, 10 ja 14)","mita_kertoo":"Oppilas lukee tiivistetyn kaavan vasemmalta oikealle eikä hahmota molekyyliä verkkona.","mita_tehda":"Pyydä piirtämään tiivistetty kaava hiilirunkona (pelkät C:t ja viivat) ja kulkemaan sormella jokaisesta ketjun päästä jokaiseen toiseen päähän. Pisin reitti on pääketju."},{"virhe":"Numeroi pääketjun väärästä päästä (5-metyyliheksaani, 2,5-dimetyyli… väärin päin) tai antaa saman hiilen kahdelle sivuryhmälle vain yhden numeron (2-dimetyyli).","tehtava":"nimeäminen (H08–H10; kokeen tehtävät 8, 9 ja 11)","mita_kertoo":"Oppilas tuntee nimen osat mutta ei vielä sääntöjä numeroinnin suunnasta ja paikkanumeroiden määrästä.","mita_tehda":"Numeroikaa ketju kummastakin päästä kahdella värillä ja valitkaa pienempi sarja. Muistuta: yhtä monta numeroa kuin sivuryhmiä, ja di tarkoittaa kahta numeroa."},{"virhe":"Laskee vetyatomit väärin tai antaa isomeerille eri molekyylikaavan kuin suoraketjuiselle (esimerkiksi C₈H₁₆ haarautuneelle oktaanin isomeerille).","tehtava":"molekyylikaava ja atomien määrä (H02, H03, H11, H14; kokeen tehtävät 2–5 ja 13)","mita_kertoo":"Oppilas ei vielä yhdistä isomeerin käsitettä ja alkaanin yleistä kaavaa CₙH₂ₙ₊₂.","mita_tehda":"Laskekaa hiilet nimestä (pääketju + sivuryhmät) ja käyttäkää kaavaa CₙH₂ₙ₊₂. Tarkistakaa tiivistetystä kaavasta, että jokaisella hiilellä on neljä sidosta."},{"virhe":"Selittää kiehumispisteen eron massalla, atomien määrällä tai sillä, että haarautuneen molekyylin sidokset katkeavat helpommin.","tehtava":"selitys (H18, H20; kokeen tehtävät 18 ja 19)","mita_kertoo":"Oppilas sekoittaa molekyylin sisäiset kovalenttiset sidokset ja molekyylien välisen vetovoiman tai käyttää 9. luokan HII-03:n ketjunpituusselitystä isomeereihin, joiden ketjun kokonaispituus on sama.","mita_tehda":"Piirrä kaksi molekyyliä vierekkäin ja kysy: mitä kiehuessa irtoaa toisistaan, atomit vai molekyylit? Anna selityksen runko: muoto → pinta-ala ja kosketus → vetovoima → kiehumispiste."},{"virhe":"Lukee taulukosta väärin olomuodon annetussa lämpötilassa (pitää ainetta nesteenä, vaikka lämpötila on sen kiehumispistettä korkeampi) tai laskee erotuksen väärin päin negatiivisten lukujen kanssa.","tehtava":"taulukon tulkinta (H15–H17, H19; kokeen tehtävät 15–17)","mita_kertoo":"Oppilas ei vielä käytä kiehumispistettä rajana nesteen ja kaasun välillä.","mita_tehda":"Piirtäkää lämpömittariasteikko ja merkitkää siihen aineiden kiehumispisteet ja annettu lämpötila. Kiehumispisteen alapuolella aine on nestettä, yläpuolella kaasua."}],"tuntirunko":{"kesto":"3 · 45 min","sanottava_aaneen":"Sama molekyylikaava ei tarkoita samaa ainetta. Etsi aina ensin pisin ketju, ja muista: haarautunut molekyyli on tiiviimpi, joten vetovoima on heikompi ja kiehumispiste alempi.","vaiheet":[{"aika":"10 min","otsikko":"1. tunti: kaksi ainetta, yksi kaava","sisalto":"Lukekaa johdanto. Jokainen rakentaa mallisarjasta molekyylin C₄H₁₀; vertailkaa, syntyikö kaikille sama rakenne. Kappale Isomeeri ja kuva molekyylikaavan C₄H₁₀ isomeereistä."},{"aika":"20 min","otsikko":"Tiivistetty rakennekaava ja järjestelmällinen etsintä","sisalto":"Tiivistetty rakennekaava, ansa 1 (taivuta butaanin malli, se pysyy butaanina) ja saanto isomeerien etsimisestä. Harjoitukset H01–H07."},{"aika":"15 min","otsikko":"Nimeäminen","sisalto":"Nimitaulukko, nimeämissääntö esimerkillä 2,4-dimetyyliheksaani ja ansa 2. Harjoitukset H08–H14."},{"aika":"25 min","otsikko":"2. tunti: näyttö, isomeerit malleilla","sisalto":"Jokainen rakentaa mallisarjalla tai mallinnusohjelmalla (varamuoto: hiilirungot paperille) kaikki C₄H₁₀:n ja C₅H₁₂:n isomeerit, piirtää niiden rakennekaavat vihkoon ja nimeää ne. Pari voi jakaa mallisarjan, mutta jokainen piirtää ja nimeää omansa. Tarkista vihko: ei kaksoiskappaleita."},{"aika":"20 min","otsikko":"Muoto ja kiehumispiste","sisalto":"Kappale ja kuva Muoto ja kosketuspinta, C₄H₁₀-taulukko ja ansa 3. Jaa C₅H₁₂-isomeerien kiehumispistetaulukko (huomiot), ja jokainen kirjoittaa vihkoon selityksen (näytön osa). Turvallisuuskappale. Harjoitukset H15–H20."},{"aika":"Kolmas tunti, 45 min","otsikko":"Koe","sisalto":"Lyhyt kertaus nimeämisestä ja pisimmästä ketjusta (5 min), sitten koe A–E. Jaksollinen järjestelmä on käytössä, laskin ei."}],"tarvikkeet":"Molekyylimallisarjat (vähintään 5 hiiltä ja 12 vetyä paria kohden) tai molekyylimallinnusohjelma koulun laitteilla; varamuoto paperi ja kynä. Monistettu C₅H₁₂-kiehumispistetaulukko. Ei kemikaaleja."},"opettajalle":{"kesto":"3 · 45 min","huomiot":["Muoto: koeperustainen. Kartan näyttö alkaa mallien rakentamisella eikä sanalla Paperikoe, mutta osaa_kun-kohdan isomeerien määrä, nimet ja selitys voidaan tarkistaa yksikäsitteisesti, ja rinnakkaisia koeversioita voi tehdä muista molekyylikaavoista. Näytön havainnoitava osa on toisella tunnilla: oppilas rakentaa mallisarjalla tai mallinnusohjelmalla kaikki C₄H₁₀:n (2) ja C₅H₁₂:n (3) isomeerit, piirtää vihkoon niiden rakennekaavat ja nimeää ne, eikä sama molekyyli saa olla vihossa kahdesti. Varamuoto: hiilirungot piirretään paperille. C₅H₁₂:n isomeerejä ei ole opetustekstissä eikä harjoituksissa, joten oppilas etsii ne itse saannon avulla.","Näytön kiehumispistetaulukko C₅H₁₂:n isomeereistä (normaalipaine, pyöristetty) annetaan oppilaille vasta näytössä. Oppilas kirjoittaa vihkoon selityksen, miksi haarautuneet isomeerit kiehuvat alemmassa lämpötilassa kuin pentaani: haarautunut molekyyli on tiiviimpi ja sen pinta-ala pienempi, joten molekyylien välinen vetovoima on heikompi ja kiehumispiste matalampi.<table><tr><th>Aine (C₅H₁₂)</th><th>Kiehumispiste</th></tr><tr><td>pentaani</td><td>36 °C</td></tr><tr><td>2-metyylibutaani</td><td>28 °C</td></tr><tr><td>2,2-dimetyylipropaani</td><td>10 °C</td></tr></table>","Raja: koe on 20 tehtävää, ja opettajan sivu lisää 80 %:n rajan (16/20). Mittaritehtävät ovat 1 (sama molekyyli eri kirjoitusasussa ei ole uusi isomeeri), 7 (isomeerien löytäminen ja nimeäminen), 10 (pisin ketju kulkee haaran kautta) ja 18 (kiehumispisteen selitys muodolla, pinta-alalla ja vetovoimalla). Niiden pitää olla oikein. Taito on osattu, kun sekä vihon näyttö (C₄H₁₀ 2 ja C₅H₁₂ 3 isomeeriä nimineen, ei kaksoiskappaleita, selitys) että koe ovat hyväksyttyjä.","Mikä kelpaa: tehtävissä 1–3, 5, 6, 13 ja 15–17 vain oikea luku. Tehtävässä 4 molekyylikaava alaindekseineen. Tehtävissä 8–11 ja 14 nimen pitää olla täsmälleen oikein: paikkanumerot, pilkut, yhdysmerkit ja etuliite di; väärä numerointisuunta tai liian lyhyt pääketju on väärin. Pienet kirjoitusvirheet sanan sisällä (metyli) hyväksytään, jos rakenne on yksiselitteinen. Tehtävässä 12 kelpaa mikä tahansa oikea tiivistetty tai täysi rakennekaava, myös oikealta vasemmalle kirjoitettu. Tehtävässä 7 molemmat isomeerit pitää piirtää ja nimetä oikein, eikä samaa molekyyliä saa olla kahdesti. Tehtävässä 18 vastauksessa pitää olla muoto (tiiviimpi tai pallomaisempi), pinta-ala tai kosketus ja heikompi vetovoima molekyylien välillä; pelkkä 'haarautunut kiehuu alemmassa lämpötilassa' toistaa kysymyksen eikä riitä. Massaan tai sidosten katkeamiseen nojaava selitys on väärin. Tehtävässä 19 vastauksessa pitää olla, että molekyylit irtoavat toisistaan ja kovalenttiset sidokset eivät katkea. Tehtävässä 20 riittää oikea nimi. Malliesimerkki on yksi hyväksyttävä muotoilu; mikä tahansa oikea muotoilu kelpaa.","Versiot: kaikissa versioissa samat tehtävätyypit samassa järjestyksessä: 1 neljä kaavaa, joista kaksi tai kolme on samaa molekyyliä (suoraan, toisin päin tai haaran kautta kirjoitettuna; vastaus A ja C 2, B, D ja E 3); 6 pisin ketju kulkee sulkeisiin kirjoitetun haaran kautta; 8 yksi metyyli ketjun oikeassa päässä; 9 kaksi metyyliä eri hiilissä; 10 pisin ketju etyylihaaran kautta; 11 kaksi metyyliä samassa hiilessä; 14 väärä nimi, jossa pääketju on liian lyhyt; 15–19 neljän isomeerin kiehumispistetaulukko (A, C, E C₇H₁₆; B, D C₆H₁₄); 20 kaksi haarautunutta isomeeriä, joista vähemmän haarautunut kiehuu korkeammassa lämpötilassa. Kokeen molekyylit eivät ole opetustekstissä eivätkä harjoituksissa samassa tehtävätyypissä, ja vastausavain on tarkistettu ohjelmallisesti nimeämissäännöillä. Lukuvastaukset vaihtelevat versioittain: tehtävä 5 on A, C ja E 2 ja B ja D 3; tehtävä 13 on A ja B 5, C ja E 4 ja D 6; tehtävä 16 on A ja E 3, B ja D 2 ja C 1; tehtävä 17 on B ja D 4 ja muissa 5.","Laajuus: haastetaito. Nimeämisessä riittävät suoraketjuiset sivuryhmät (metyyli, etyyli, propyyli) ja pääketjut nonaaniin asti. Kahden eri sivuryhmän aakkosjärjestys on tekstissä mainittu, mutta kokeessa ei kysytä sellaisia nimiä. Molekyylien välisiä vetovoimia ei nimetä (dispersiovoimat, van der Waalsin voimat ovat lukion sisältöä); riittää 'molekyylien välinen vetovoima'. Avaruusisomeriaa (cis–trans, peilikuvaisomeria) ei käsitellä. Taito jatkaa KE9-HII-03:sta, jossa ketjun pidentymisen vaikutus kiehumispisteeseen opitaan; tässä ketjun kokonaishiilimäärä on sama ja ero syntyy muodosta.","Turvallisuus: taidossa ei käsitellä hiilivetyjä. Butaani, 2-metyylipropaani ja pentaanit ovat erittäin helposti syttyviä (GHS02), joten niiden kiehumista ei demonstroida eikä kaasusäiliöitä avata. Jos haluat näyttää ilmiön, käytä videota.","Tarkistettavat asiatiedot (lähde: CRC Handbook of Chemistry and Physics, normaalipaineen kiehumispisteet; tarkista tarvittaessa): butaani −0,5 °C, 2-metyylipropaani −11,7 °C, pentaani 36,1, 2-metyylibutaani 27,8, 2,2-dimetyylipropaani 9,5, heksaani 68,7, 2-metyylipentaani 60,3, 3-metyylipentaani 63,3, 2,2-dimetyylibutaani 49,7, 2,3-dimetyylibutaani 58,0, heptaani 98,4, 2-metyyliheksaani 90,0, 3-metyyliheksaani 92,0, 3-etyylipentaani 93,5, 2,3-dimetyylipentaani 89,8, 2,4-dimetyylipentaani 80,5, 3,3-dimetyylipentaani 86,1, 2,2-dimetyylipentaani 79,2, 2,2,3-trimetyylibutaani 80,9, oktaani 125,7, 2-metyyliheptaani 117,6, 4-metyyliheptaani 117,7, 2,5-dimetyyliheksaani 109,1, 2,2-dimetyyliheksaani 106,8, 2,2,4-trimetyylipentaani 99,2 °C. Isomeerien määrät C₄ 2, C₅ 3, C₆ 5, C₇ 9 ovat vakiintunutta tietoa. Johdannon tieto retkikeitinkaasun butaanista ja isobutaanista koskee tavallisia kaasuseoksia; koostumus vaihtelee tuotteittain."]},"huoltajalle":{"mista_on_kyse":"Nuori opettelee, että samoista atomeista voi rakentaa erilaisia molekyylejä (isomeerejä). Hän etsii järjestelmällisesti kaikki isomeerit esimerkiksi molekyylikaavoista C₄H₁₀ ja C₅H₁₂, nimeää haarautuneita hiilivetyjä (esimerkiksi 2-metyylipropaani) ja selittää, miksi haarautunut molekyyli kiehuu alemmassa lämpötilassa kuin suoraketjuinen. Tämä on vapaaehtoinen haastetaito, joka katsoo jo lukion kemiaan.","kotona":["Pyytäkää nuorta piirtämään paperille butaanin ja 2-metyylipropaanin hiilirungot ja kertomaan, miksi ne ovat eri aineita, vaikka molekyylikaava on sama.","Kysykää, miksi saman molekyylin voi piirtää monella tavalla ja miten nuori tunnistaa, että kaksi piirrosta ovat sama molekyyli.","Pyytäkää selittämään, miksi pallomainen molekyyli kiehuu alemmassa lämpötilassa kuin pitkä. Vertauksen voi tehdä esimerkiksi spageteista ja herneistä.","Muistuttakaa, että kaasusäiliöitä ja sytyttimiä ei avata eikä niillä kokeilla: butaani on erittäin helposti syttyvää."],"milloin_huolestua":"Tämä on haastetaito, joka ei vaikuta päättötodistukseen. Jos nuori on innostunut aiheesta mutta nimeäminen tuntuu vaikealta, kannattaa palata 9. luokan taitoon Ketjujen nimikirja (alkaanien nimet ja rakennekaavat), joka on tämän pohja. Huolta ei tarvitse, jos haastetaito jää kesken."},"ulkoiset":{},"valmis_teksti":"Hienoa! Löydät saman molekyylikaavan kaikki rakenteet, nimeät haarautuneet hiilivedyt pisimmän ketjun mukaan ja selität, miksi tiivis molekyyli kiehuu alemmassa lämpötilassa. Tällä pohjalla lukion orgaaninen kemia on tuttua jo alusta."};
+/* Kokeen osio-otsikot: ryhmanimet on kirjoitettu nimenomaan koetta varten
+   (esim. "Laske ilman sulkeita"), harjoitusryhmien nimet ovat oppilaan sivun
+   otsikoita ja toimivat varalla. Näyttötaidoilla kumpaakaan ei ole. */
+const RN = Object.assign(
+  Object.fromEntries((D.harjoitusryhmat||[]).map(r=>[r.id, r.nimi])),
+  D.ryhmanimet || {});
+
+document.getElementById("eyebrow").textContent = D.eyebrow + " · " + D.tavoite_id + " · opettajan sivu";
+document.getElementById("otsikko").textContent = D.otsikko;
+document.getElementById("johdanto").textContent =
+  D.kuvaus + " Tällä sivulla on tuntirunko, arviointikriteerit ja virheiden sanakirja" +
+  (D.kokeet && D.kokeet.length ? ", sekä " + D.kokeet.length + " tulostettavaa koetta vastausavaimineen."
+   : D.lukukokeet ? ", sekä " + D.lukukokeet.tekstit.length + " tulostettavaa lukutekstiä ja kirjauslomake."
+   : ". Tämä taito arvioidaan tekemällä, ei paperikokeella — koe-osiota ei siksi ole.") +
+  " Oppilas ei näe tätä sivua.";
+const ol=document.getElementById("oppilaslinkki");
+if(D.oppilas_url) ol.href=D.oppilas_url; else ol.remove();
+
+/* tuntirunko */
+(function(){ const k = String(D.tuntirunko.kesto); const m = k.match(/^(\d+)\s*·/);
+  const sanat = {2:"Kaksi",3:"Kolme",4:"Neljä",5:"Viisi"};
+  document.getElementById("kesto").textContent = m ? (sanat[m[1]] || m[1]) + " oppituntia, " + k + "." : "Yksi oppitunti, " + k + "."; })();
+
+const huomiot = (D.opettajalle && D.opettajalle.huomiot) || [];
+if(huomiot.length){
+  document.getElementById("opeHuomiot").innerHTML = huomiot.map(h=>`<li>${h}</li>`).join("");
+} else {
+  document.getElementById("huomiotlohko").style.display = "none";
+}
+document.getElementById("sanottava").textContent = D.tuntirunko.sanottava_aaneen;
+document.getElementById("vaiheet").innerHTML = D.tuntirunko.vaiheet.map(v=>
+  `<div class="vaihe"><span class="aika">${v.aika}</span>
+   <div><h4>${v.otsikko}</h4><p>${v.sisalto}</p></div></div>`).join("");
+document.getElementById("tarvikkeet").textContent = "Tarvikkeet: " + D.tuntirunko.tarvikkeet;
+
+/* kriteerit */
+document.getElementById("naytto").textContent = D.naytto;
+document.getElementById("osaakun").textContent = D.osaa_kun;
+document.getElementById("ops").textContent =
+  `Perusteiden tavoitteet ${D.ops.T.join(", ")} · sisältöalueet ${D.ops.S.join(", ")}`;
+
+/* virhesanakirja (kirjallisissa taidoissa) tai havainnointikriteerit (näyttötaidoissa) */
+if(D.havainnointikriteerit && D.havainnointikriteerit.length){
+  document.getElementById("virheotsikko").textContent = "Havainnointikriteerit";
+  document.getElementById("virheohje").textContent =
+    "Tätä taitoa ei arvioida paperikokeella vaan tekemällä. Nämä ovat kohdat, joita opettaja tarkkailee suorituksen aikana.";
+  document.getElementById("virheet").innerHTML = D.havainnointikriteerit.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+} else {
+  document.getElementById("virheet").innerHTML = D.virhesanakirja.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+}
+
+/* kokeet */
+const TUL = Object.assign(
+  {sarakkeita:2, sanalliset_sarakkeita:2, apuviivoja:1, sivuja:1, sivunvaihto_ennen:null}, D.tulostus||{});
+const VIIVAT = "<i></i>".repeat(Math.max(1, TUL.apuviivoja));
+
+function tehtava(t){
+  return `<div class="teht"><div class="rivi"><span class="nro">${t.nro}.</span><span class="kys">${t.kysymys}</span></div>
+    <span class="tila">${VIIVAT}</span></div>`;
+}
+/* Sanalliset tehtävät tarvitsevat leveämmän palstan kuin pelkät laskut, joten
+   ryhmän sisällä peräkkäiset samantyyppiset tehtävät kootaan omaksi ruudukokseen. */
+function ruudukot(tehtavat){
+  if(TUL.sanalliset_sarakkeita === TUL.sarakkeita)
+    return `<div class="tehtavat">${tehtavat.map(tehtava).join("")}</div>`;
+  const jonot=[];
+  tehtavat.forEach(t=>{
+    const san = t.tyyppi === "sanallinen";
+    const viim = jonot[jonot.length-1];
+    if(viim && viim.san === san) viim.lista.push(t);
+    else jonot.push({san, lista:[t]});
+  });
+  return jonot.map(j=>
+    `<div class="tehtavat${j.san?" sanalliset":""}">${j.lista.map(tehtava).join("")}</div>`).join("");
+}
+
+/* ---------- lukukokeet ----------
+   Ääneen lukemisen sujuvuuden seuranta. Jokaisesta tekstistä tulostuu kaksi
+   sivua: oppilaan kappale ilman merkintöjä ja opettajan kappale, jossa joka
+   kymmenennen sanan kohdalla on juokseva sanaluku. Näin opettaja voi merkitä
+   pysäytyskohdan eikä joudu laskemaan sanoja jälkikäteen.
+   Tämä osio EI päädy oppilaan sivulle: lukukokeet ei ole OPPILAAN_KENTAT-listalla. */
+const LK = D.lukukokeet;
+if(LK){
+  const sanoiksi = s => s.split(/\s+/).filter(Boolean);
+
+  function oppilaanKappale(teksti){
+    return `<div class="lukuteksti">${teksti}</div>`;
+  }
+  function opettajanKappale(teksti){
+    const sanat = sanoiksi(teksti);
+    return `<div class="lukuteksti ope">${sanat.map((s,i)=>
+      (i+1) % 10 === 0 ? `${s}<span class="sanamerkki">${i+1}</span>` : s).join(" ")}</div>`;
+  }
+
+  document.getElementById("lukukokeet").innerHTML = LK.tekstit.map(x=>{
+    const n = sanoiksi(x.teksti).length;
+    return `<section class="lukukoe" id="luku-${x.id}">
+      <div class="koe-head"><h3>${x.nimi}</h3>
+        <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${n} sanaa</span>
+        <button type="button" class="btn ghost tulosta-luku noprint" data-luku="${x.id}">Tulosta tämä</button></div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Oppilaan kappale · luettavaksi ääneen</div>
+        <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span></div>
+        ${oppilaanKappale(x.teksti)}
+      </div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Opettajan kappale · sanaluku joka kymmenennen sanan kohdalla</div>
+        <div class="kentat"><span>Nimi</span><span>Päivämäärä</span><span>Oikein luetut sanat ___ / ${n}</span></div>
+        ${opettajanKappale(x.teksti)}
+      </div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("lukuohjeet").innerHTML =
+    `<section class="blk"><h2>Näin mittaus tehdään</h2><ol>${
+      LK.ohje.map(o=>`<li>${o}</li>`).join("")}</ol></section>`;
+
+  const va = LK.viiteasteikko;
+  document.getElementById("kirjauslomake").innerHTML =
+    `<section class="blk"><h2>Kirjauslomake</h2>
+      <p class="ali">${LK.kirjaus_ohje}</p>
+      <table class="kirjaus"><thead><tr>
+        <th>Ajankohta</th><th>Päivämäärä</th><th>Teksti</th>
+        <th>Oikein luetut sanat</th><th>Sanaa minuutissa</th><th>Huomiot</th>
+      </tr></thead><tbody>${
+        ["Syksy","Talvi","Kevät"].map(a=>
+          `<tr><td>${a}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}
+      </tbody></table></section>` +
+    (va ? `<div class="viiteasteikko"><h4>${va.otsikko}</h4>${
+        va.selite.map(s=>`<p>${s}</p>`).join("")}
+      ${va.rivit && va.rivit.length ? `<table class="kirjaus"><thead><tr>${
+        va.sarakkeet.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${
+        va.rivit.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <p class="lahde">${va.lahde}</p></div>` : "");
+
+  document.getElementById("lukutoolbar").style.display = "";
+  document.getElementById("lukuohje").textContent =
+    `${LK.tekstit.length} lukutekstiä: kolme lukuvuoden mittauspisteisiin ja kaksi varalle. ` +
+    `Jokaisesta tulostuu oppilaan kappale ja opettajan kappale sanalukuineen. Lukuaika on ` +
+    `${LK.kesto_sekuntia} sekuntia, ja tulos on oikein luettujen sanojen määrä.`;
+
+  document.getElementById("tulostaLuku").addEventListener("click", ()=> tulosta(["vain-luku"]));
+  document.querySelectorAll(".tulosta-luku").forEach(b=> b.addEventListener("click", ()=>{
+    const el = document.getElementById("luku-" + b.dataset.luku);
+    el.classList.add("valittu");
+    tulosta(["vain-yksi"], ()=> el.classList.remove("valittu"));
+  }));
+}
+
+document.getElementById("kokeet").innerHTML = (D.kokeet||[]).map(k=>{
+  const ryhmat=[...new Set(k.tehtavat.map(t=>t.ryhma))];
+  return `<section class="koe" id="koe-${k.id}"
+      style="--sar:${TUL.sarakkeita}; --sar-san:${TUL.sanalliset_sarakkeita}">
+    <div class="koe-head"><h3>${k.nimi}</h3>
+      <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${k.tehtavat.length} tehtävää</span>
+      <button type="button" class="btn ghost tulosta noprint" data-koe="${k.id}">Tulosta tämä</button></div>
+    <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span><span>Pisteet ___ / ${k.tehtavat.length}</span></div>
+    ${k.johdanto ? `<div class="koejohdanto">${k.johdanto_otsikko ? `<h4>${k.johdanto_otsikko}</h4>` : ""}${
+        k.johdanto.split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("")}</div>` : ""}
+    ${ryhmat.map(r=>`<div class="osio${r===TUL.sivunvaihto_ennen?" sivunvaihto":""}">${RN[r]||r}</div>
+      ${ruudukot(k.tehtavat.filter(t=>t.ryhma===r))}`).join("")}
+  </section>`;
+}).join("");
+
+if(!D.kokeet || !D.kokeet.length){
+  document.getElementById("koetoolbar").style.display="none";
+  document.getElementById("koeohje").style.display="none";
+  document.getElementById("avaimet").style.display="none";
+} else {
+  document.getElementById("koeohje").textContent =
+    `Viisi keskenään samantasoista koetta, kussakin ${D.kokeet[0].tehtavat.length} tehtävää. Sama osiojakauma ja samat ` +
+    `sudenkuopat, eri luvut. Yksikään tehtävä ei toistu harjoituksista eikä toisesta kokeesta. ` +
+    (TUL.sivuja === 1
+      ? "Koe tulostuu yhdelle A4:lle niin, että tehtävän alle jää tilaa laskea kynällä."
+      : `Koe tulostuu ${TUL.sivuja} A4-sivulle, ja jokaisen tehtävän alla on ${TUL.apuviivoja} apuviivaa laskemista varten.`) +
+    ` Oletusraja: taito merkitään osatuksi, kun vähintään ${Math.ceil(0.8*D.kokeet[0].tehtavat.length)}/${D.kokeet[0].tehtavat.length} tehtävää on oikein ja opettajan huomioissa taidon mittariksi nimetyt tehtävät ovat oikein. Koulu voi muuttaa rajaa.`;
+}
+
+document.getElementById("avainlista").innerHTML = (D.kokeet||[]).map(k=>
+  `<div class="avain"><h3>Vastaukset · ${k.nimi}</h3><ol>${
+    k.tehtavat.map(t=>`<li><b>${t.nro}.</b> ${t.kasikirjoitus ? `<span class="kasik">Lue ääneen kahdesti: <i>${t.kasikirjoitus}</i></span><br>` : ""}${
+      /* Murtolukutaidoissa vastausavain on merkkijono ("5/7"): se tulostetaan
+         sellaisenaan, vain luvut muotoillaan suomalaisittain. */
+      typeof t.vastaus === "number" ? t.vastaus.toLocaleString("fi-FI",{maximumFractionDigits:10}) : t.vastaus
+    }</li>`).join("")}</ol></div>`).join("");
+
+/* tulostus */
+function tulosta(luokat, jalkeen){
+  luokat.forEach(l=>document.body.classList.add(l));
+  window.print();
+  setTimeout(()=>{luokat.forEach(l=>document.body.classList.remove(l)); if(jalkeen) jalkeen();},400);
+}
+document.querySelectorAll(".tulosta").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById("koe-"+b.dataset.koe);
+  el.classList.add("valittu");
+  tulosta(["vain-yksi"], ()=>el.classList.remove("valittu"));
+}));
+document.getElementById("tulostaKaikki").addEventListener("click",()=>window.print());
+document.getElementById("tulostaOhje").addEventListener("click",()=>tulosta(["tulosta-ohje"]));
+</script>

@@ -1,0 +1,619 @@
+<title>Valmentajan pöydän ääressä · opettajan sivu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#EFF2F5; --surface:#FFFFFF; --surface-2:#F7F9FB;
+  --grid:#DCE3EA; --line:#C9D3DC;
+  --ink:#15222C; --ink-2:#4E626F; --ink-3:#7E8F9B;
+  --core:#1B5A9E; --core-soft:#E4EDF6;
+  --strong:#1F6E5C; --strong-soft:#E1F0EB;
+  --chal:#9A6A16; --chal-soft:#F6EDDC;
+  --alert:#A33A2B; --alert-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(21,34,44,.06), 0 8px 24px -12px rgba(21,34,44,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+    --grid:#22303A; --line:#2E3E4A;
+    --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+    --core:#7FB2E4; --core-soft:#16303F;
+    --strong:#77CDB4; --strong-soft:#123028;
+    --chal:#E0B267; --chal-soft:#33270F;
+    --alert:#E8907F; --alert-soft:#3A1E19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+  --grid:#22303A; --line:#2E3E4A;
+  --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+  --core:#7FB2E4; --core-soft:#16303F;
+  --strong:#77CDB4; --strong-soft:#123028;
+  --chal:#E0B267; --chal-soft:#33270F;
+  --alert:#E8907F; --alert-soft:#3A1E19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; line-height:1.6;
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+.wrap{max-width:880px; margin:0 auto; padding:28px 20px 90px}
+h1,h2,h3{font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif; text-wrap:balance}
+
+header.top{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 5px}
+header.top h1{margin:0; font-size:29px; font-weight:700; letter-spacing:-.015em}
+header.top p{margin:6px 0 0; color:var(--ink-2); font-size:14.5px; max-width:68ch}
+.oppilaslinkki{display:inline-block; margin-top:13px; font-size:13.5px; padding:7px 14px; border-radius:7px;
+  border:1px solid var(--core); color:var(--core); text-decoration:none}
+.oppilaslinkki:hover{background:var(--core-soft)}
+
+section.blk{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:20px 24px; margin-top:16px; box-shadow:var(--shadow)}
+section.blk > h2{margin:0 0 4px; font-size:19px; font-weight:600}
+section.blk > .ali{margin:0 0 16px; color:var(--ink-2); font-size:13.5px}
+
+/* tuntirunko */
+.saatava{background:var(--core-soft); border-left:3px solid var(--core); border-radius:7px;
+  padding:13px 17px; margin-bottom:18px}
+.saatava .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--core); display:block; margin-bottom:3px}
+.saatava p{margin:0; font-size:15.5px; font-weight:500}
+.vaiheet{display:grid; gap:14px}
+.vaihe{display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:start}
+.vaihe .aika{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:4px 0; text-align:center}
+.vaihe h4{margin:0 0 2px; font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:600}
+.vaihe p{margin:0; font-size:14px; color:var(--ink-2)}
+.tarvikkeet{margin:16px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+/* kriteerit */
+.krit{display:grid; grid-template-columns:auto 1fr; gap:8px 18px; margin:0; font-size:14.5px}
+.krit dt{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.krit dd{margin:0}
+
+/* opettajan huomiot harjoituksista */
+.huomiot{margin:0; padding-left:19px; font-size:14.5px; color:var(--ink-2)}
+.huomiot li{margin-bottom:9px}
+.huomiot li:last-child{margin-bottom:0}
+
+/* virhesanakirja */
+.virhe{border:1px solid var(--line); border-left:3px solid var(--alert); border-radius:8px;
+  padding:14px 17px; margin-bottom:10px; background:var(--surface-2)}
+.virhe:last-child{margin-bottom:0}
+.virhe .otsa{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; margin-bottom:8px}
+.virhe .koodi{font-family:"IBM Plex Mono",monospace; font-size:15px; font-weight:500; color:var(--alert)}
+.virhe .missa{font-size:12px; color:var(--ink-3)}
+.virhe dl{display:grid; grid-template-columns:auto 1fr; gap:5px 16px; margin:0; font-size:14px}
+.virhe dt{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.virhe dd{margin:0; color:var(--ink-2)}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:26px 0 4px}
+.toolbar h2{margin:0 auto 0 0; font-size:19px; font-weight:600}
+.btn{font:inherit; font-size:13.5px; padding:8px 16px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--core); background:var(--core); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+
+/* koe */
+.koe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.koe-head{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline;
+  border-bottom:2px solid var(--ink); padding-bottom:10px}
+.koe-head h3{margin:0; font-size:20px; font-weight:700}
+.koe-head .taito{font-size:13.5px; color:var(--ink-2)}
+.koe-head .tulosta{margin-left:auto}
+.kasik{display:inline-block; font-size:13px; color:var(--ink-2); margin:2px 0 3px}
+.kasik i{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink)}
+.kentat{display:flex; flex-wrap:wrap; gap:22px; margin:14px 0 16px; font-size:13.5px; color:var(--ink-2)}
+.kentat span{border-bottom:1px solid var(--line); min-width:145px; padding-bottom:3px}
+.koejohdanto{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:12px 16px; margin:0 0 16px; background:var(--surface-2)}
+.koejohdanto h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.koejohdanto p{margin:0 0 8px; font-size:14.5px; line-height:1.6}
+.koejohdanto p:last-child{margin-bottom:0}
+/* lukukokeet: ääneen lukemisen sujuvuuden seuranta */
+.lukukoe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.lukukoe .koe-head{border-bottom:2px solid var(--ink)}
+.kappale-otsikko{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:18px 0 8px;
+  border-bottom:1px solid var(--line); padding-bottom:4px}
+.lukuteksti{font-size:16px; line-height:2.0; max-width:62ch; hyphens:none}
+.lukuteksti.ope{font-size:14.5px; line-height:2.2; max-width:66ch}
+.sanamerkki{font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--ink-3);
+  vertical-align:super; margin:0 2px 0 1px; user-select:none}
+.kirjaus{width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px}
+.kirjaus th{text-align:left; font-weight:600; font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--line); padding:6px 8px}
+.kirjaus td{border-bottom:1px solid var(--line); padding:14px 8px; color:var(--ink-3)}
+.viiteasteikko{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:14px 18px; margin-top:14px; background:var(--surface-2)}
+.viiteasteikko h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.viiteasteikko p{margin:0 0 8px; font-size:13.5px; line-height:1.6; color:var(--ink-2); max-width:72ch}
+.viiteasteikko .lahde{font-size:12px; color:var(--ink-3)}
+.osio{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px}
+.tehtavat{display:grid; grid-template-columns:repeat(var(--sar,2),1fr); gap:10px 24px}
+.tehtavat.sanalliset{grid-template-columns:repeat(var(--sar-san,2),1fr)}
+.teht{break-inside:avoid}
+.teht .rivi{display:flex; gap:8px; align-items:baseline; font-size:14.5px}
+/* Koetehtävään voi kuulua luettavaa aineistoa (esim. pieni taulukko), jonka
+   rivit on erotettu rivinvaihdoilla. Tulostettavassa kokeessa niiden on
+   säilyttävä riveinä, muuten taulukko valuu yhdeksi rivipötköksi. */
+.teht .kys{white-space:pre-line}
+.teht .nro{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); min-width:1.8em; text-align:right}
+.teht .tila{display:block; margin-left:26px; margin-top:4px}
+.teht .tila i{display:block; border-bottom:1px solid var(--line); height:15px}
+.teht .tila i + i{display:none}   /* ruudulla vain yksi viiva, tulosteessa kaikki */
+
+.avain{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px;
+  margin-top:12px; box-shadow:var(--shadow)}
+.avain h3{margin:0 0 12px; font-size:17px; font-weight:600}
+.avain ol{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:5px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:13.5px; font-variant-numeric:tabular-nums}
+.avain li{display:flex; gap:8px}
+.avain li b{color:var(--ink-3); font-weight:400; min-width:2em; text-align:right}
+
+@media (max-width:640px){
+  .wrap{padding:16px 13px 70px}
+  .tehtavat, .tehtavat.sanalliset{grid-template-columns:1fr}
+  .avain ol{grid-template-columns:repeat(2,1fr)}
+  .vaihe{grid-template-columns:1fr; gap:5px}
+  .vaihe .aika{justify-self:start; padding:3px 12px}
+}
+
+/* ---------------- TULOSTUS ---------------- */
+@media print{
+  @page{size:A4; margin:10mm}
+  body{background:#fff !important; background-image:none !important; color:#000;
+       font-size:11pt; line-height:1.35}
+  .wrap{max-width:none; padding:0}
+  .noprint, header.top{display:none !important}
+  section.blk, .koe, .avain{border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+
+  /* oletus: tulostetaan kokeet ja avaimet */
+  body:not(.tulosta-ohje) #ohjeet{display:none !important}
+  body.tulosta-ohje #kokeet, body.tulosta-ohje #avaimet{display:none !important}
+  body.vain-yksi .koe:not(.valittu){display:none !important}
+  body.vain-yksi #avaimet, body.vain-yksi #ohjeet{display:none !important}
+
+  /* Sivunvaihto tehdään ENNEN lohkoa, ei sen jälkeen: break-after jättää
+     viimeisen tekstin perään tyhjän sivun, ja yhtä koetta tulostettaessa
+     tyhjiä tuli yhtä monta kuin sivuja. Selain ohittaa break-before:n
+     ensimmäisen tulostuvan laatikon edellä, joten tyhjiä ei synny. */
+  .lukukoe{break-before:page; border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+  .lukukoe:first-of-type{break-before:auto}
+  .lukukoe .lukusivu + .lukusivu{break-before:page}
+  /* Oppilaan kappale mahtuu yhdelle A4:lle: kesken lukemista tuleva sivunvaihto
+     katkaisee mittauksen. Riviväli on silti väljä, koska rivilläpysyminen on osa
+     luettavuutta. Opettajan kappale on tiiviimpi, koska siihen vain merkitään. */
+  .lukuteksti{font-size:12.5pt; line-height:1.72; max-width:none}
+  .lukuteksti.ope{font-size:10.5pt; line-height:1.62; max-width:none}
+  .sanamerkki{font-size:8pt; color:#555}
+  body.vain-yksi .lukukoe:not(.valittu){display:none !important}
+  body.vain-yksi #kirjauslomake, body.vain-yksi #lukuohjeet{display:none !important}
+  /* vain-luku: pelkät lukutekstit ja kirjauslomake, ei tuntirunkoa */
+  body.vain-luku #ohjeet, body.vain-luku #kokeet, body.vain-luku #avaimet{display:none !important}
+  body.vain-luku section.blk:not(#lukuohjeet section.blk):not(#kirjauslomake section.blk){display:none !important}
+  .koe{break-after:page}
+  .koe:last-of-type{break-after:auto}
+  .avain{break-before:page}
+
+  .koe-head{border-bottom:1.2pt solid #000; padding-bottom:4pt}
+  .koe-head h3{font-size:15pt}
+  .koe-head .taito{font-size:9.5pt}
+  .kentat{margin:6pt 0 7pt; gap:16pt; font-size:9.5pt}
+  .kentat span{border-bottom:.5pt solid #000; color:#000; min-width:98pt; padding-bottom:2pt}
+  .koejohdanto{border:.5pt solid #666; border-left:1.5pt solid #000; border-radius:0; background:none;
+    padding:4mm 5mm; margin:0 0 4mm; break-inside:avoid}
+  .koejohdanto h4{font-size:10.5pt; margin:0 0 2mm}
+  .koejohdanto p{font-size:10.5pt; line-height:1.5; margin:0 0 2mm; color:#000}
+  .osio{color:#000; border-bottom:.5pt solid #aaa; margin:4pt 0 2pt; font-size:8pt; padding-bottom:1.5pt;
+        break-after:avoid}
+  .osio.sivunvaihto{break-before:page; margin-top:0}
+  .tehtavat{gap:0 6mm}
+  .teht{padding-bottom:4mm}
+  .teht .rivi{font-size:11pt}
+  .teht .nro{color:#000; font-size:9.5pt}
+  .teht .tila{margin-left:18pt; margin-top:1.5mm}
+  .teht .tila i, .teht .tila i + i{display:block; border-bottom:.4pt solid #c4c4c4; height:7.3mm}
+  .tehtavat.sanalliset .teht .tila i{height:11mm}
+
+  .avain h3{font-size:12.5pt; margin-bottom:8pt}
+  .avain ol{font-size:10.5pt; gap:4pt 16pt}
+
+  /* tuntirunko + virhesanakirja tulostettuna */
+  section.blk{break-inside:avoid; margin-bottom:10pt}
+  section.blk > h2{font-size:14pt; margin-bottom:6pt}
+  .saatava{background:#f2f2f2; border-left:2pt solid #000; padding:7pt 10pt; margin-bottom:10pt}
+  .saatava .lbl{color:#000}
+  .vaihe .aika{border:.5pt solid #999; color:#000}
+  .virhe{background:#fff; border:.5pt solid #999; border-left:2pt solid #000; margin-bottom:7pt; padding:8pt 11pt}
+  .virhe .koodi{color:#000}
+}
+/*VIS{*/
+:root{--rl:14px}
+/* visualisoinnit (vis.css) */
+figure.vis{margin:22px 0}
+.vis .ohje{margin:0 0 12px; font-size:14.5px; color:var(--ink-2)}
+.vis-kuva{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.vis-svg{display:block; max-width:100%; height:auto; margin:4px 0}
+.vis-teksti{margin:10px 0 0; font-size:14px; color:var(--ink-2); white-space:pre-line}
+.vis-svg .v-t{font:500 13px "IBM Plex Sans",system-ui,sans-serif; fill:var(--ink)}
+.vis-svg .v-t.pieni{font-size:11.5px; fill:var(--ink-2)}
+.vis-svg .v-t.vahva{font-weight:600; fill:var(--core)}
+.vis-svg .v-t.kello{font-size:11px; fill:var(--ink-2)}
+.vis-svg .v-t.hyppy{font-size:12.5px; fill:var(--strong); font-weight:600}
+.vis-svg .v-t.akseli{font-style:italic; fill:var(--ink-2)}
+.vis-svg .v-t.kayra.v1{fill:var(--core)} .vis-svg .v-t.kayra.v2{fill:var(--strong)} .vis-svg .v-t.kayra.v3{fill:var(--chal)}
+.vis-svg .v-akseli{stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-nuoli{fill:var(--ink-2)}
+.vis-svg .v-tikki{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-tikki.pieni{stroke:var(--ink-3); stroke-width:1}
+.vis-svg .v-apu{stroke:var(--grid); stroke-width:1}
+.vis-svg .v-merkki{fill:var(--core); stroke:var(--surface); stroke-width:2}
+.vis-svg .v-hyppy{fill:none; stroke:var(--strong); stroke-width:2}
+.vis-svg .v-hyppy-k{fill:var(--strong)}
+.vis-svg .v-sata rect,.vis-svg .v-kymppi rect,.vis-svg .v-ykkonen{fill:var(--core-soft); stroke:var(--core); stroke-width:1}
+.vis-svg .v-kymppi rect{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ykkonen{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-kehys{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-piste{fill:var(--core)}
+.vis-svg .v-piste.pois{fill:var(--core-soft); stroke:var(--core); stroke-dasharray:2 2}
+.vis-svg .v-rasti{stroke:var(--alert); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tyhja{fill:none; stroke:var(--line); stroke-width:1.2}
+.vis-svg .v-ruutu{fill:var(--surface); stroke:var(--line); stroke-width:1}
+.vis-svg .v-ruutu.v1,.vis-svg .v-osa.v1{fill:var(--core-soft); stroke:var(--core)}
+.vis-svg .v-ruutu.v2{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ruutu.v3{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-osa{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-osa.v1{fill:var(--core); fill-opacity:.35}
+.vis-svg .v-osa-jana{stroke:var(--core); stroke-width:6; stroke-linecap:round}
+.vis-svg .v-kello{fill:var(--surface); stroke:var(--ink); stroke-width:2.2}
+.vis-svg .v-viisari{stroke:var(--core); stroke-width:3; stroke-linecap:round}
+.vis-svg .v-viisari.tunti{stroke:var(--ink); stroke-width:5}
+.vis-svg .v-napa{fill:var(--ink)}
+.vis-svg .v-kayra{fill:none; stroke-width:2.4} .vis-svg .v-kayra.v1{stroke:var(--core)} .vis-svg .v-kayra.v2{stroke:var(--strong)} .vis-svg .v-kayra.v3{stroke:var(--chal)}
+.vis-svg .v-jana{stroke:var(--ink); stroke-width:2}
+.vis-svg .v-monikulmio{fill:var(--core); fill-opacity:.15; stroke:var(--core); stroke-width:2}
+.vis-svg .v-pylvas{fill:var(--core); fill-opacity:.75} .vis-svg .v-pylvas.v2{fill:var(--chal)}
+/* ruutulasku: ruutupaperi */
+.rl{--rl:32px}
+.rl-paperi{overflow-x:auto; padding:6px 2px 4px}
+.rl-ruudut{display:grid; width:max-content; background:var(--surface);
+  border-top:1px solid var(--grid); border-left:1px solid var(--grid)}
+.rl-r{width:var(--rl); height:var(--rl); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  display:grid; place-items:center; position:relative;
+  font:500 19px/1 "IBM Plex Mono",ui-monospace,monospace; color:var(--ink); font-variant-numeric:tabular-nums}
+.rl-r.pv0{background:color-mix(in srgb, var(--core-soft) 55%, transparent)}
+.rl-r.pv1{background:color-mix(in srgb, var(--strong-soft) 55%, transparent)}
+.rl-r.pv2{background:color-mix(in srgb, var(--chal-soft) 55%, transparent)}
+.rl-r.ots{font:600 11px/1 "IBM Plex Mono",monospace; color:var(--ink-3)}
+.rl-r.merkki{font-weight:600; color:var(--ink-2)}
+.rl-r.viiva{border-bottom:2.5px solid var(--ink)}
+.rl-r.muisti,.rl-r.laina{font-size:12.5px; color:var(--alert); place-items:end center; padding-bottom:3px}
+.rl-r.laina{color:var(--chal); font-weight:600}
+.rl-r.vanha{color:var(--ink-3); text-decoration:line-through}
+.rl-r.yli{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:2px}
+.rl-r.nolla{color:var(--chal); font-weight:600}
+.rl-r.taytto{color:var(--ink-3)}
+.rl-r.osam{color:var(--core); font-weight:600}
+.rl-r.pudotus{color:var(--strong); font-weight:600}
+.rl-r.jakaja{font-weight:600}
+.rl-r.kulma-y{border-top:2.5px solid var(--ink)}
+.rl-r.kulma-v{border-right:2.5px solid var(--ink)}
+.rl-r.pilkku::after{content:","; position:absolute; right:-4px; bottom:2px; font-size:19px; color:var(--ink)}
+.rl-r.nyt{outline:2.5px solid var(--core); outline-offset:-3px; border-radius:3px; background:var(--core-soft)}
+.rl-selite{min-height:3.2em; margin:10px 0 8px; font-size:15px}
+.rl-ohjaus{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rl-laskuri{font:500 12.5px "IBM Plex Mono",monospace; color:var(--ink-3); padding:0 6px}
+@media (max-width:520px){ .rl{--rl:27px} .rl-r{font-size:16px} }
+@media print{ .rl-ohjaus{display:none} .rl-r.nyt{outline:none; background:none} }
+/* kartat (tee_kartta.js) */
+.vis-svg .v-meri{fill:color-mix(in srgb, var(--core-soft) 70%, var(--surface))}
+.vis-svg .v-maa{fill:var(--surface-2); stroke:var(--ink-3); stroke-width:.6}
+.vis-svg .v-maa.v1{fill:var(--core); fill-opacity:.45; stroke:var(--core)}
+.vis-svg .v-maa.v2{fill:var(--strong); fill-opacity:.45; stroke:var(--strong)}
+.vis-svg .v-maa.v3{fill:var(--chal); fill-opacity:.5; stroke:var(--chal)}
+.vis-svg .v-t.meri{fill:var(--core); font-style:italic}
+/* nuotit */
+.vis-svg .v-viivasto{stroke:var(--ink-2); stroke-width:1.2}
+.vis-svg .v-nuotti{fill:var(--ink); stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-nuotti.tyhja{fill:var(--surface)}
+.vis-svg .v-varsi{stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-palkki{fill:var(--ink)}
+.vis-svg .v-tahtiviiva{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-avain{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tauko{fill:var(--ink); stroke:var(--ink); stroke-width:1.5}
+/*}VIS*/
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="otsikko"></h1>
+    <p id="johdanto"></p>
+    <a class="oppilaslinkki" id="oppilaslinkki" target="_blank" rel="noopener">Katso oppilaan sivu →</a>
+  </header>
+
+  <div id="ohjeet">
+    <section class="blk">
+      <h2>Tuntirunko</h2>
+      <p class="ali" id="kesto"></p>
+      <div class="saatava">
+        <span class="lbl">Yksi asia, joka pitää sanoa ääneen</span>
+        <p id="sanottava"></p>
+      </div>
+      <div class="vaiheet" id="vaiheet"></div>
+      <p class="tarvikkeet" id="tarvikkeet"></p>
+    </section>
+
+    <section class="blk" id="huomiotlohko">
+      <h2>Mitä kannattaa katsoa harjoituksista</h2>
+      <p class="ali">Nämä kohdat erottavat ymmärtämisen ulkoa osaamisesta. Kierrä ja katso juuri ne.</p>
+      <ul class="huomiot" id="opeHuomiot"></ul>
+    </section>
+
+    <section class="blk">
+      <h2>Milloin taito on osattu</h2>
+      <p class="ali">Nämä ovat osaamistavoitteen omat kriteerit. Koe on niiden todentamista varten, ei niiden korvike.</p>
+      <dl class="krit">
+        <dt>Näyttö</dt><dd id="naytto"></dd>
+        <dt>Osaa kun</dt><dd id="osaakun"></dd>
+        <dt>OPS</dt><dd id="ops"></dd>
+      </dl>
+    </section>
+
+    <section class="blk">
+      <h2 id="virheotsikko">Virheiden sanakirja</h2>
+      <p class="ali" id="virheohje">Yleisimmät väärät vastaukset ja se, mitä kukin niistä kertoo. Väärä vastaus on diagnoosi, ei pelkkä virhe.</p>
+      <div id="virheet"></div>
+    </section>
+  </div>
+
+  <div class="toolbar noprint" id="koetoolbar">
+    <h2>Kokeet</h2>
+    <button type="button" class="btn ghost" id="tulostaOhje">Tulosta tuntirunko ja virheet</button>
+    <button type="button" class="btn" id="tulostaKaikki">Tulosta kaikki kokeet + vastaukset</button>
+  </div>
+  <p class="ali noprint" id="koeohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:70ch"></p>
+
+  <div class="toolbar noprint" id="lukutoolbar" style="display:none">
+    <h2>Lukukokeet</h2>
+    <button type="button" class="btn" id="tulostaLuku">Tulosta kaikki lukukokeet</button>
+  </div>
+  <p class="ali noprint" id="lukuohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:74ch"></p>
+  <div id="lukuohjeet"></div>
+  <div id="lukukokeet"></div>
+  <div id="kirjauslomake"></div>
+
+  <div id="kokeet"></div>
+
+  <div id="avaimet">
+    <div class="toolbar noprint"><h2>Vastausavaimet</h2></div>
+    <div id="avainlista"></div>
+  </div>
+
+</div>
+
+<script>
+const D = {"tavoite_id":"LI9-OMA-09","oppiaine":"LI","vuosiluokka":9,"taitoalue":"OMA","jakso":"J4","taso":"haaste","otsikko":"Valmentajan pöydän ääressä","kuvaus":"Osaan laatia keksitylle urheilijalle harjoitusviikon hänen vahvuuksiensa, heikkouksiensa ja lajinsa vaatimusten perusteella.","versio":"0.1","paivitetty":"2026-11-22","ops":{"T":["T5"],"S":["S3"]},"ikoni":"ajattelu","eyebrow":"Liikunta · 9. luokka","naytto":"Saan keksityn urheilijan kuvauksen: laji, arvio vahvuuksista ja kehitettävistä ominaisuuksista sekä viikon aikataulu. Kirjoitan hänelle harjoitusviikon perusteluineen.","osaa_kun":"Viikko painottaa lajin kannalta tärkeitä ja kehitettäviä ominaisuuksia, ja vahvuudet säilyvät ylläpitoharjoittelulla. Kovat harjoitukset eivät ole peräkkäisinä päivinä, ja viikossa on lepoa. Perustelen jokaisen valinnan harjoittelun periaatteilla tai lajin vaatimuksilla.","teksti":[{"tyyppi":"johdanto","sisalto":"Valmentaja ei kirjoita kaikille samaa ohjelmaa. Hän katsoo kolmea asiaa: mitä laji vaatii, missä urheilija on jo vahva ja mitä hänen kannattaa kehittää. Sitten hän sovittaa harjoitukset viikkoon, jossa on valmiiksi koulu, seuran yhteiset harjoitukset ja kilpailut. Tässä jaksossa kirjoitit oman neljän ominaisuuden ohjelmasi. Nyt istut valmentajan paikalle: saat keksityn urheilijan kuvauksen ja kirjoitat hänelle harjoitusviikon. Tärkeintä on perustelu. Jokaiselle valinnalle on syy, joka nojaa harjoittelun periaatteisiin tai lajin vaatimuksiin."},{"tyyppi":"taulukko","otsikko":"Käsitteet","otsikkorivi":["Käsite","Merkitys"],"rivit":[["Lajin vaatimukset","Ominaisuudet ja taidot, jotka lajissa ratkaisevat. Ne päätellään siitä, mitä lajissa tehdään: kuinka pitkään suoritus jatkuu yhtäjaksoisesti, toistuuko lyhyitä täysitehoisia pyrähdyksiä tai hyppyjä, liikutetaanko vastusta ja tarvitaanko suuria liikelaajuuksia."],["Vahvuus","Ominaisuus, joka urheilijan kuvauksen mukaan on jo hyvällä tasolla. Se säilytetään ylläpitoharjoittelulla."],["Kehitettävä ominaisuus","Ominaisuus, joka kuvauksen mukaan rajoittaa urheilijaa lajissa. Se saa viikossa enemmän tai vaativampaa harjoittelua."],["Kova harjoitus","Harjoitus, jonka rasitus on rasitusasteikolla 7–10, raskas voimaharjoitus tai kilpailu ja ottelu. Kova harjoitus kuormittaa niin, että keho tarvitsee palautumista."],["Kevyt harjoitus","Harjoitus, jossa puhe sujuu vaivatta tai kulkee lauseina (rasitus noin 1–4), esimerkiksi kevyt lenkki, liikkuvuus tai tekniikkaharjoitus ilman kovaa tehoa."],["Lepopäivä","Päivä ilman harjoitusta. Arkiliikunta, kuten koulumatka, kuuluu lepopäivään."]]},{"tyyppi":"taulukko","otsikko":"Harjoittelun periaatteet viikossa","otsikkorivi":["Periaate","Mitä se tarkoittaa","Miltä se näyttää viikossa"],"rivit":[["Lajinomaisuus","Harjoitus kehittää sitä, mitä siinä tehdään.","Kestävyyslajin urheilija harjoittaa kestävyyttä yhtäjaksoisella liikkeellä, pikajuoksija nopeutta lyhyillä täysitehoisilla suorituksilla."],["Yksilöllisyys","Ohjelma tehdään urheilijan omien vahvuuksien ja kehitettävien mukaan.","Kahdella saman lajin urheilijalla voi olla eri painotus."],["Ylläpito ja kehitys","Kehittyminen vaatii enemmän tai vaativampaa harjoittelua, ylläpitoon riittää vähempi.","Kehitettävä saa useamman kerran tai kovemman harjoituksen, vahvuus harvemman tai kevyemmän."],["Palautuminen","Keho vahvistuu kovan harjoituksen jälkeisessä levossa, ei harjoituksen aikana.","Kovat harjoitukset eivät ole peräkkäisinä päivinä, ja viikossa on lepoa."],["Nousujohteisuus","Kuormaa lisätään vähitellen viikosta toiseen, kun keho on tottunut.","Uusi tai raskaampi harjoitus aloitetaan kevyemmin. Yhden viikon ohjelmassa se näkyy perusteluna: mistä aloitetaan."],["Vaihtelu","Kova ja kevyt vuorottelevat.","Viikossa on kovia, kevyitä ja lepopäiviä, ei pelkkiä kovia."]]},{"tyyppi":"kuva","otsikko":"Valmentajan työjärjestys","svg":"<svg viewBox=\"0 0 640 206\" role=\"img\" aria-label=\"Valmentajan työjärjestys kuutena laatikkona: 1 laji, mitä lajissa ratkaisee; 2 urheilija, vahvuudet ja kehitettävät; 3 kiinteät, eli seuran harjoitukset, kilpailut ja koulu; 4 kovat harjoitukset kehitettävälle ja lajille, ei peräkkäin; 5 ylläpito, vahvuudet kevyemmin; 6 lepo ja perustelu jokaiselle valinnalle.\"><rect class=\"v-ruutu v1\" x=\"10\" y=\"14\" width=\"190\" height=\"80\" rx=\"8\"/><text x=\"105\" y=\"42\" class=\"v-t vahva\" text-anchor=\"middle\">1. Laji</text><text x=\"105\" y=\"64\" class=\"v-t pieni\" text-anchor=\"middle\">mitä lajissa</text><text x=\"105\" y=\"80\" class=\"v-t pieni\" text-anchor=\"middle\">ratkaisee?</text><line class=\"v-hyppy\" x1=\"202\" y1=\"54\" x2=\"214.0\" y2=\"54.0\"/><polygon class=\"v-hyppy-k\" points=\"223,54 214.0,58.5 214.0,49.5\"/><rect class=\"v-ruutu v1\" x=\"225\" y=\"14\" width=\"190\" height=\"80\" rx=\"8\"/><text x=\"320\" y=\"42\" class=\"v-t vahva\" text-anchor=\"middle\">2. Urheilija</text><text x=\"320\" y=\"64\" class=\"v-t pieni\" text-anchor=\"middle\">vahvuudet ja</text><text x=\"320\" y=\"80\" class=\"v-t pieni\" text-anchor=\"middle\">kehitettävät</text><line class=\"v-hyppy\" x1=\"417\" y1=\"54\" x2=\"429.0\" y2=\"54.0\"/><polygon class=\"v-hyppy-k\" points=\"438,54 429.0,58.5 429.0,49.5\"/><rect class=\"v-ruutu\" x=\"440\" y=\"14\" width=\"190\" height=\"80\" rx=\"8\"/><text x=\"535\" y=\"42\" class=\"v-t vahva\" text-anchor=\"middle\">3. Kiinteät</text><text x=\"535\" y=\"64\" class=\"v-t pieni\" text-anchor=\"middle\">seuran harjoitukset,</text><text x=\"535\" y=\"80\" class=\"v-t pieni\" text-anchor=\"middle\">kilpailut, koulu</text><rect class=\"v-ruutu\" x=\"10\" y=\"118\" width=\"190\" height=\"80\" rx=\"8\"/><text x=\"105\" y=\"146\" class=\"v-t vahva\" text-anchor=\"middle\">4. Kovat</text><text x=\"105\" y=\"168\" class=\"v-t pieni\" text-anchor=\"middle\">kehitettävä ja laji,</text><text x=\"105\" y=\"184\" class=\"v-t pieni\" text-anchor=\"middle\">ei peräkkäin</text><line class=\"v-hyppy\" x1=\"202\" y1=\"158\" x2=\"214.0\" y2=\"158.0\"/><polygon class=\"v-hyppy-k\" points=\"223,158 214.0,162.5 214.0,153.5\"/><rect class=\"v-ruutu\" x=\"225\" y=\"118\" width=\"190\" height=\"80\" rx=\"8\"/><text x=\"320\" y=\"146\" class=\"v-t vahva\" text-anchor=\"middle\">5. Ylläpito</text><text x=\"320\" y=\"168\" class=\"v-t pieni\" text-anchor=\"middle\">vahvuudet</text><text x=\"320\" y=\"184\" class=\"v-t pieni\" text-anchor=\"middle\">kevyemmin</text><line class=\"v-hyppy\" x1=\"417\" y1=\"158\" x2=\"429.0\" y2=\"158.0\"/><polygon class=\"v-hyppy-k\" points=\"438,158 429.0,162.5 429.0,153.5\"/><rect class=\"v-ruutu\" x=\"440\" y=\"118\" width=\"190\" height=\"80\" rx=\"8\"/><text x=\"535\" y=\"146\" class=\"v-t vahva\" text-anchor=\"middle\">6. Lepo</text><text x=\"535\" y=\"168\" class=\"v-t pieni\" text-anchor=\"middle\">ja perustelu</text><text x=\"535\" y=\"184\" class=\"v-t pieni\" text-anchor=\"middle\">jokaiselle</text><path class=\"v-hyppy\" d=\"M545 96 L545 104 L105 104 L105 112\"/><polygon class=\"v-hyppy-k\" points=\"105,118 100,108 110,108\"/></svg>","teksti":"Aloita lajista ja urheilijasta. Kiinteät harjoitukset ja kilpailut merkitään viikkoon ennen kuin lisäät omia harjoituksia."},{"tyyppi":"saanto","otsikko":"Näin kirjoitat harjoitusviikon","askeleet":["Lue lajin kuvaus ja päättele, mitkä ominaisuudet lajissa ratkaisevat eniten. Kirjoita perustelu: mitä lajissa tehdään.","Lue urheilijan vahvuudet ja kehitettävät. Päätä, mitä kehitetään ja mitä ylläpidetään.","Merkitse viikkoon kiinteät asiat: seuran harjoitukset ja kilpailut sekä se, onko ne kovia vai kevyitä. Kilpailu ja ottelu ovat aina kovia.","Sijoita kehitettävän ominaisuuden kovat harjoitukset niin, ettei kahta kovaa ole peräkkäisinä päivinä, kiinteät mukaan lukien. Muista, että sunnuntai ja seuraavan viikon maanantai ovat peräkkäisiä päiviä.","Lisää vahvuuksien ylläpito kevyempinä tai harvempina harjoituksina.","Varmista lepo: viikossa on lepopäivä, ja kilpailua edeltävä päivä on kevyt tai lepo.","Kirjoita jokaisen päivän viereen, onko se kova, kevyt vai lepo, ja perustelu, joka nimeää periaatteen tai lajin vaatimuksen."]},{"tyyppi":"kappale","otsikko":"Esimerkki: suunnistaja Ella","sisalto":"Ella on keksitty 16-vuotias suunnistaja. Suunnistuksessa liikutaan yhtäjaksoisesti maastossa pitkään, joten kestävyys on lajin tärkein ominaisuus. Epätasainen maasto ja ylämäet vaativat myös alavartalon voimaa ja nilkkojen hallintaa. Lyhyttä täysitehoista nopeutta laji tarvitsee vähemmän. Ellan valmentajan arvion mukaan hänen vahvuutensa ovat kestävyys ja liikkuvuus, ja kehitettävää on alavartalon voimassa ja nilkkojen hallinnassa. Viikossa on kaksi kiinteää asiaa: seuran intervalliharjoitus tiistaina ja kilpailu lauantaina. Molemmat ovat kovia."},{"tyyppi":"kuva","otsikko":"Ellan harjoitusviikko","svg":"<svg viewBox=\"0 0 640 280\" role=\"img\" aria-label=\"Keksityn suunnistajan Ellan harjoitusviikko seitsemänä sarakkeena. Maanantai kevyt: kevyt lenkki ja liikkuvuus, ylläpito. Tiistai kova: seuran intervalli, kestävyys, kiinteä. Keskiviikko kevyt: nilkat ja tasapaino, kehitys voima. Torstai kova: voima lisäpainoin, kehitys voima. Perjantai lepo. Lauantai kova: kilpailu, kiinteä. Sunnuntai lepo. Alla kovat päivät pisteinä: tiistai, torstai ja lauantai; kovien päivien välissä on aina vähintään yksi kevyt päivä tai lepopäivä.\"><text x=\"53.0\" y=\"22\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:13px\">ma</text><rect class=\"v-ruutu v2\" x=\"10\" y=\"32\" width=\"86\" height=\"150\" rx=\"6\"/><text x=\"53.0\" y=\"56\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:11.5px\">KEVYT</text><text x=\"53.0\" y=\"86\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:11.5px\">Kevyt lenkki</text><text x=\"53.0\" y=\"102\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:11.5px\">+ liikkuvuus</text><text x=\"53.0\" y=\"134\" class=\"v-t pieni\" text-anchor=\"middle\" style=\"font-size:10.5px\">ylläpito</text><text x=\"142.0\" y=\"22\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:13px\">ti</text><rect class=\"v-ruutu v3\" x=\"99\" y=\"32\" width=\"86\" height=\"150\" rx=\"6\"/><text x=\"142.0\" y=\"56\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:11.5px\">KOVA</text><text x=\"142.0\" y=\"86\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:11.5px\">Seuran</text><text x=\"142.0\" y=\"102\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:11.5px\">intervalli</text><text x=\"142.0\" y=\"134\" class=\"v-t pieni\" text-anchor=\"middle\" style=\"font-size:10.5px\">kestävyys</text><text x=\"142.0\" y=\"168\" class=\"v-t pieni\" text-anchor=\"middle\" style=\"font-size:10.5px\">kiinteä</text><text x=\"231.0\" y=\"22\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:13px\">ke</text><rect class=\"v-ruutu v2\" x=\"188\" y=\"32\" width=\"86\" height=\"150\" rx=\"6\"/><text x=\"231.0\" y=\"56\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:11.5px\">KEVYT</text><text x=\"231.0\" y=\"86\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:11.5px\">Nilkat ja</text><text x=\"231.0\" y=\"102\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:11.5px\">tasapaino</text><text x=\"231.0\" y=\"134\" class=\"v-t pieni\" text-anchor=\"middle\" style=\"font-size:10.5px\">kehitys: voima</text><text x=\"320.0\" y=\"22\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:13px\">to</text><rect class=\"v-ruutu v3\" x=\"277\" y=\"32\" width=\"86\" height=\"150\" rx=\"6\"/><text x=\"320.0\" y=\"56\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:11.5px\">KOVA</text><text x=\"320.0\" y=\"86\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:11.5px\">Voima</text><text x=\"320.0\" y=\"102\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:11.5px\">lisäpainoin</text><text x=\"320.0\" y=\"134\" class=\"v-t pieni\" text-anchor=\"middle\" style=\"font-size:10.5px\">kehitys: voima</text><text x=\"409.0\" y=\"22\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:13px\">pe</text><rect class=\"v-ruutu\" x=\"366\" y=\"32\" width=\"86\" height=\"150\" rx=\"6\"/><text x=\"409.0\" y=\"56\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:11.5px\">LEPO</text><text x=\"409.0\" y=\"86\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:11.5px\">Lepo</text><text x=\"498.0\" y=\"22\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:13px\">la</text><rect class=\"v-ruutu v3\" x=\"455\" y=\"32\" width=\"86\" height=\"150\" rx=\"6\"/><text x=\"498.0\" y=\"56\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:11.5px\">KOVA</text><text x=\"498.0\" y=\"86\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:11.5px\">Kilpailu</text><text x=\"498.0\" y=\"134\" class=\"v-t pieni\" text-anchor=\"middle\" style=\"font-size:10.5px\">laji</text><text x=\"498.0\" y=\"168\" class=\"v-t pieni\" text-anchor=\"middle\" style=\"font-size:10.5px\">kiinteä</text><text x=\"587.0\" y=\"22\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:13px\">su</text><rect class=\"v-ruutu\" x=\"544\" y=\"32\" width=\"86\" height=\"150\" rx=\"6\"/><text x=\"587.0\" y=\"56\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:11.5px\">LEPO</text><text x=\"587.0\" y=\"86\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:11.5px\">Lepo</text><text x=\"10\" y=\"212\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:12px\">Kovat päivät:</text><circle class=\"v-osa\" cx=\"53\" cy=\"236\" r=\"9\"/><circle class=\"v-merkki\" cx=\"142\" cy=\"236\" r=\"9\"/><circle class=\"v-osa\" cx=\"231\" cy=\"236\" r=\"9\"/><circle class=\"v-merkki\" cx=\"320\" cy=\"236\" r=\"9\"/><circle class=\"v-osa\" cx=\"409\" cy=\"236\" r=\"9\"/><circle class=\"v-merkki\" cx=\"498\" cy=\"236\" r=\"9\"/><circle class=\"v-osa\" cx=\"587\" cy=\"236\" r=\"9\"/><text x=\"10\" y=\"268\" class=\"v-t\" text-anchor=\"start\" style=\"font-size:12px\">Kovien päivien välissä on aina vähintään yksi kevyt päivä tai lepopäivä. Lepoa kaksi päivää.</text></svg>","teksti":"Kiinteät kovat päivät ovat tiistai ja lauantai, joten voiman kova harjoitus sopii torstaille. Keskiviikon kevyt nilkkaharjoitus on toinen kehitettävän ominaisuuden harjoitus."},{"tyyppi":"taulukko","otsikko":"Ellan viikon perustelut","otsikkorivi":["Päivä","Valinta","Perustelu"],"rivit":[["ma","Kevyt lenkki ja liikkuvuus","Ylläpito: kestävyys ja liikkuvuus ovat vahvuuksia, joten kevyt harjoitus riittää. Kevyt päivä ennen tiistain kovaa intervallia."],["ti","Seuran intervalli (kova, kiinteä)","Lajin vaatimus: kestävyys on suunnistuksen tärkein ominaisuus. Samalla vahvuus säilyy."],["ke","Nilkat ja tasapaino omalla keholla (kevyt)","Kehitettävä ja lajin vaatimus: nilkkojen hallinta epätasaisessa maastossa. Kevyt, koska tiistai oli kova."],["to","Voima lisäpainoin (kova)","Kehitettävä: alavartalon voima ylämäkiin. Kovien välissä on kevyt päivä kummallakin puolella."],["pe","Lepo","Palautuminen ennen kilpailua."],["la","Kilpailu (kova, kiinteä)","Lajin harjoittelua kilpailutilanteessa."],["su","Lepo","Palautuminen kilpailusta. Viikossa on kaksi lepopäivää."]]},{"tyyppi":"ansa","otsikko":"Ansa 1: kilpailu unohtuu kovista","sisalto":"Kilpailu tai ottelu tuntuu eri asialta kuin harjoitus, joten sen jälkeiselle päivälle lisätään helposti kova voimaharjoitus. Kilpailu kuormittaa kuitenkin vähintään yhtä paljon kuin kova harjoitus. Merkitse kiinteät asiat viikkoon ensin ja laske ne mukaan, kun tarkistat, onko kovia peräkkäin."},{"tyyppi":"ansa","otsikko":"Ansa 2: kaikki kehitettäväksi","sisalto":"Kun urheilijalle haluaa hyvää, ohjelmaan tulee kova harjoitus jokaiselle ominaisuudelle. Silloin kovia on liikaa, lepo katoaa, eikä kehitettävä erotu. Vahvuus ei tarvitse kovaa harjoitusta pysyäkseen, ja ylläpito on suunniteltu valinta, ei laiminlyönti."},{"tyyppi":"ansa","otsikko":"Ansa 3: perustelu ilman syytä","sisalto":"\"Voimaa, koska voima on tärkeää\" ei kerro, miksi juuri tämä urheilija tarvitsee voimaa juuri tänä päivänä. Hyvä perustelu nimeää lajin vaatimuksen tai urheilijan kehitettävän ja periaatteen: \"Kehitettävä: alavartalon voima ylämäkiin. Torstaina, koska keskiviikko oli kevyt ja perjantaina on lepo.\""},{"tyyppi":"ansa","otsikko":"Ansa 4: laji arvataan nimestä","sisalto":"Lajin vaatimukset eivät ole aina sitä, miltä laji ensin näyttää. Koripallossa juostaan paljon, mutta ratkaisevat ovat toistuvat lyhyet pyrähdykset ja hypyt, joten pelkkä pitkä tasainen lenkki ei vastaa lajin vaatimuksiin. Päättele vaatimukset siitä, mitä lajissa tehdään, ja kirjoita päättely näkyviin."},{"tyyppi":"muistilappu","otsikko":"Muista nämä","kohdat":["Ensin laji ja urheilija, sitten kiinteät asiat viikkoon.","Kehitettävä saa enemmän tai vaativampaa, vahvuus ylläpitoa.","Kova = rasitus 7–10, raskas voima, kilpailu tai ottelu.","Ei kahta kovaa peräkkäisinä päivinä, kiinteät mukaan lukien.","Lepopäivä viikkoon, kilpailua edeltävä päivä kevyt tai lepo.","Jokaiselle päivälle perustelu: periaate tai lajin vaatimus."]}],"kokeet":[],"havainnointikriteerit":[{"virhe":"Viikon painotus ei vastaa lajia tai kehitettävää: eniten harjoitusta saa ominaisuus, jota laji tarvitsee vähän, tai kehitettävä ei erotu muista","tehtava":"kirjallinen harjoitusviikko: painotus","mita_kertoo":"Oppilas ei vielä päättele lajin vaatimuksia siitä, mitä lajissa tehdään, tai ei yhdistä kuvauksen kehitettävää ominaisuutta ohjelmaan. Kriteerin kohta \"viikko painottaa lajin kannalta tärkeitä ja kehitettäviä ominaisuuksia\" ei täyty.","mita_tehda":"Kysy: mitä tässä lajissa tehdään? Kuinka pitkään suoritus jatkuu, onko pyrähdyksiä tai hyppyjä, liikutetaanko vastusta? Mikä kuvauksessa on kehitettävää? Pyydä merkitsemään viikkoon, monessako harjoituksessa kehitettävä on mukana ja onko se enemmän kuin muilla."},{"virhe":"Vahvuus puuttuu viikosta kokonaan tai saa yhtä paljon kovaa harjoittelua kuin kehitettävä","tehtava":"kirjallinen harjoitusviikko: ylläpito","mita_kertoo":"Oppilas ajattelee, että vahvuutta ei tarvitse harjoittaa lainkaan, tai ei erota ylläpitoa kehittämisestä. Kriteerin kohta \"vahvuudet säilyvät ylläpitoharjoittelulla\" ei täyty.","mita_tehda":"Kertaa ylläpidon ja kehityksen ero. Kysy: missä harjoituksessa vahvuus on mukana? Riittääkö kevyempi tai harvempi? Kiinteä seuran harjoitus voi ylläpitää vahvuutta, kun oppilas kirjoittaa sen perusteluun."},{"virhe":"Merkitsee kilpailun, ottelun tai raskaan voimaharjoituksen kevyeksi, tai jättää päivien kuormittavuuden merkitsemättä","tehtava":"kirjallinen harjoitusviikko: kovan ja kevyen merkitseminen","mita_kertoo":"Oppilas ei vielä tunnista, mikä tekee harjoituksesta kovan, joten peräkkäisyyttä ei voi tarkistaa. Tämä on edellytys kriteerin kohdalle \"kovat harjoitukset eivät ole peräkkäisinä päivinä\".","mita_tehda":"Näytä kovan harjoituksen määritelmä: rasitus 7–10, raskas voima, kilpailu tai ottelu. Pyydä merkitsemään jokaiseen päivään kova, kevyt tai lepo ennen kuin oppilas jatkaa."},{"virhe":"Kaksi kovaa harjoitusta on peräkkäisinä päivinä, usein kilpailun tai kiinteän harjoituksen viereen lisätty oma kova harjoitus","tehtava":"kirjallinen harjoitusviikko: kovien sijoittelu","mita_kertoo":"Oppilas sijoittaa omat harjoitukset ottamatta kiinteitä kovia huomioon tai ei vielä sovella palautumisen periaatetta. Kriteerin kohta \"kovat harjoitukset eivät ole peräkkäisinä päivinä\" ei täyty.","mita_tehda":"Pyydä merkitsemään kovat päivät viikkopohjan alariville pisteillä ja katsomaan, onko kahta pistettä vierekkäin. Kysy: mihin päivään kova harjoitus mahtuu niin, että sen molemmin puolin on kevyt päivä tai lepo? Muistuta, että sunnuntai ja seuraava maanantai ovat peräkkäisiä. Jos vapaata paikkaa ei ole, kehitettävää voi harjoittaa kevyempänä."},{"virhe":"Viikossa ei ole lepopäivää, tai kilpailua edeltävälle päivälle on sijoitettu kova harjoitus","tehtava":"kirjallinen harjoitusviikko: lepo","mita_kertoo":"Oppilas pitää lepoa harjoittelun puutteena eikä sen osana. Kriteerin kohta \"viikossa on lepoa\" ei täyty.","mita_tehda":"Kertaa palautumisen periaate: keho vahvistuu levossa. Kysy: missä kohdassa urheilija palautuu kilpailusta tai kovimmasta harjoituksesta? Lepopäivä kirjoitetaan viikkoon perusteluineen kuten muutkin päivät."},{"virhe":"Perustelut puuttuvat osasta päiviä tai ovat yleisiä (\"tämä on hyvä\", \"voima on tärkeää\") eivätkä nimeä periaatetta tai lajin vaatimusta","tehtava":"kirjallinen harjoitusviikko: perustelut","mita_kertoo":"Oppilas osaa koota viikon mutta ei vielä selitä valintojaan. Kriteerin kohta \"perustelen jokaisen valinnan harjoittelun periaatteilla tai lajin vaatimuksilla\" ei täyty.","mita_tehda":"Pyydä täydentämään jokainen perustelu muotoon: mitä (kehitys, ylläpito, laji, palautuminen) ja miksi juuri tänä päivänä. Ellan perustelutaulukko on malli; uuden urheilijan perustelut kirjoitetaan omin sanoin."}],"tuntirunko":{"kesto":"2 · 45 min","sanottava_aaneen":"Ensin laji ja urheilija, sitten kiinteät asiat viikkoon. Kehitettävä saa enemmän, vahvuus ylläpitoa. Kilpailu ja ottelu ovat kovia. Ei kahta kovaa peräkkäin. Lepo kuuluu viikkoon. Jokaiselle päivälle perustelu. Arvioin suunnitelmaa ja perusteluja.","vaiheet":[{"aika":"10 min","otsikko":"1. tunti: valmentajan kolme kysymystä","sisalto":"Kertaus omasta neljän ominaisuuden ohjelmasta: mikä ero on ylläpidolla ja kehityksellä? Esittele kolme kysymystä: mitä laji vaatii, missä urheilija on vahva, mitä kehitetään."},{"aika":"12 min","otsikko":"1. tunti: lajin vaatimukset","sisalto":"Pareittain kolme lajia, joita ei käytetä näytön kuvauksissa (esimerkiksi pikajuoksu, uinti, jalkapallo): mitä lajissa tehdään ja mitkä ominaisuudet ratkaisevat? Purku: päättely näkyviin."},{"aika":"15 min","otsikko":"1. tunti: Ellan viikko","sisalto":"Käy läpi Ellan esimerkki ja perustelut. Kokeile yhdessä: mitä tapahtuu, jos voima siirretään perjantaille? Mitä, jos lauantain kilpailu siirtyy sunnuntaille?"},{"aika":"8 min","otsikko":"1. tunti: kova, kevyt vai lepo","sisalto":"Opettaja lukee harjoituksia (seuran ottelu, kevyt lenkki, raskas kyykky, tekniikkaharjoitus ilman kovaa tehoa), ja oppilaat merkitsevät kunkin. Perustelu ääneen."},{"aika":"5 min","otsikko":"2. tunti: ohje","sisalto":"Jaa urheilijakuvaukset (eri kuvaus vierustoverille) ja viikkopohjat. Kertaa työjärjestys."},{"aika":"35 min","otsikko":"2. tunti: harjoitusviikko (näyttö)","sisalto":"Oppilas kirjoittaa viikon perusteluineen itsenäisesti. Ellan esimerkki saa olla esillä. Kierrä ja kysy tarvittaessa kysymyksiä kriteerien mukaan, mutta älä anna valmiita valintoja."},{"aika":"5 min","otsikko":"2. tunti: lopetus","sisalto":"Pohjat talteen. Kysy: missä kohdassa jouduit valitsemaan kahden hyvän vaihtoehdon välillä?"}],"tarvikkeet":"Tulostetut urheilijakuvaukset ja viikkopohjat, kyniä. Tunnit voi pitää luokkatilassa."},"opettajalle":{"kesto":"2 · 45 min (luokkatila käy). Toisen tunnin kirjoitus on näyttö; tunnit voi myös jakaa jakson J4 liikuntatuntien alkuun tai loppuun osina.","huomiot":["Muoto: havainnointitaito (kirjallinen tuotos arvioidaan kuudella kriteerillä). Kartan näyttö alkaa \"Saan keksityn urheilijan kuvauksen\", ja tuotos on perusteltu suunnitelma, jolla on useita oikeita ratkaisuja; siksi koe ei sovi. Kuusi kriteeriä: painotus, ylläpito, kovan ja kevyen merkitseminen, kovat eivät peräkkäin, lepo, perustelut.","Mittarikohdat (kaikkien on toteuduttava): kehitettävä ja lajin kannalta tärkeä ominaisuus painottuvat; vahvuus on mukana ylläpitona; kahta kovaa ei ole peräkkäisinä päivinä kiinteät harjoitukset ja kilpailut mukaan lukien; viikossa on lepoa; jokaisella valinnalla on perustelu, joka nimeää periaatteen tai lajin vaatimuksen. Kilpailua edeltävän päivän keveys opetetaan suosituksena; kartan kriteeri vaatii vain, ettei kovia ole peräkkäin. Hyväksy mikä tahansa oikea muotoilu.","Mikä kelpaa: lajin vaatimukset päätelty kuvauksesta (mitä lajissa tehdään). Kiinteä seuran harjoitus saa toimia vahvuuden ylläpitona tai lajin vaatimuksen harjoituksena, kun se on perusteltu. Kaikkia neljää ominaisuutta ei tarvitse olla erillisinä harjoituksina, jos perustelu kertoo, miksi jokin jätetään tai sisältyy toiseen. Harjoitusten kestoja, matkoja tai toistomääriä ei vaadita eikä arvioida; harjoitus kuvataan sisällöllä ja kuormittavuudella (kova, kevyt, lepo).","<b>Urheilijakuvaukset näyttöön</b> (keksittyjä; anna jokaiselle yksi, vierustoverille eri kuvaus):<br><b>A. Aino, 15, koripallo.</b> Laji: Koripallossa toistuu lyhyitä täysitehoisia pyrähdyksiä, hyppyjä ja suunnanmuutoksia koko ottelun ajan. Vahvuudet: kestävyys, liikkuvuus. Kehitettävää: nopeus ja hyppyvoima (alavartalon voima). Viikon kiinteät: Seuran harjoitus ke (kova), ottelu su. Koulun liikuntatunti to (opettajan ohjelma).<br><b>B. Leo, 16, maastohiihto (kesäharjoittelu).</b> Laji: Hiihdossa liikutaan yhtäjaksoisesti pitkään, ja sauvatyöntö vaatii ylävartalon ja keskivartalon voimaa. Vahvuudet: alavartalon voima, nopeus. Kehitettävää: kestävyys ja ylävartalon voima. Viikon kiinteät: Seuran yhteislenkki ti (kevyt, pitkä), seuran mäkiharjoitus to (kova), rullahiihtokilpailu la.<br><b>C. Mira, 15, telinevoimistelu.</b> Laji: Telinevoimistelussa tarvitaan suuria liikelaajuuksia, oman kehon hallintaa ja voimaa sekä lyhyitä räjähtäviä suorituksia. Vahvuudet: voima, nopeus. Kehitettävää: liikkuvuus (erityisesti lonkat ja hartiat). Viikon kiinteät: Seuran harjoitukset ti ja pe (kovia), kilpailu ei tällä viikolla. Koulun liikuntatunti ma (kevyt).<br><b>D. Oskari, 16, sulkapallo.</b> Laji: Sulkapallossa toistuu lyhyitä nopeita siirtymiä ja lyöntejä, ja ottelussa on paljon pallorallia peräkkäin. Vahvuudet: nopeus, liikkuvuus. Kehitettävää: kestävyys (jaksaminen pitkissä otteluissa) ja jalkojen voima. Viikon kiinteät: Seuran harjoitus ke (kova), seuran tekniikkaharjoitus pe (kevyt), turnaus la.","Tarkistus kuvauksille (viikko jatkuu sunnuntaista seuraavaan maanantaihin, joten su ja ma ovat peräkkäisiä päiviä): jokaiseen kuvaukseen on ratkaisu, jossa kahta kovaa ei ole peräkkäin. A (kiinteät kovat ke ja su): ainoa vapaa paikka omalle kovalle harjoitukselle on pe (nopeus tai hyppyvoima), koska su:n ottelu on peräkkäin sekä la:n että seuraavan ma:n kanssa; toinen kehitettävän harjoitus kevyenä tekniikkana. B (kiinteät kovat to ja la, ti kevyt): oma kova harjoitus sopii maanantaille (esimerkiksi ylävartalon voima); kestävyyden kehitys tiistain pitkässä kevyessä lenkissä ja to:n mäkiharjoituksessa. C (kiinteät kovat ti ja pe): kehitettävä liikkuvuus on kevyttä ja sopii useammalle päivälle; ainoa vapaa paikka kovalle on su. D (kiinteät kovat ke ja la, pe kevyt): oma kova harjoitus sopii maanantaille (esimerkiksi kestävyys), jalkojen voima kevyempänä toisena päivänä. Nämä ovat esimerkkejä, eivät ainoita oikeita ratkaisuja; hyväksy myös ratkaisu, jossa kehitettävä harjoitetaan kevyempinä harjoituksina perustellusti.","<b>Tulostettava viikkopohja</b> (yksi oppilaalle; pohja jää opettajalle arvioinnin tueksi):<br><svg class=\"vis-svg\" style=\"max-width:640px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 560\" role=\"img\" aria-label=\"Tulostettava harjoitusviikon pohja: urheilijan nimi ja laji; lajin vaatimukset perusteluineen; kehitettävä ja ylläpidettävä; viikkotaulukko, jossa jokaiselle päivälle maanantaista sunnuntaihin harjoitus, kova kevyt tai lepo, ominaisuus ja perustelu; kovien päivien pisteet; opettajan merkinnät kuudesta kriteeristä.\"><text x=\"20\" y=\"30\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:14px\">Harjoitusviikko: Valmentajan pöydän ääressä (LI9-OMA-09)</text><text x=\"20\" y=\"58\" class=\"v-t\" text-anchor=\"start\" style=\"font-size:11.5px\">Urheilija ja laji: ________________________________   Kuvaus: A  B  C  D</text><text x=\"20\" y=\"86\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:11.5px\">Lajin vaatimukset ja mistä ne päättelin:</text><line class=\"v-apu\" x1=\"20\" y1=\"110\" x2=\"620\" y2=\"110\"/><text x=\"20\" y=\"134\" class=\"v-t\" text-anchor=\"start\" style=\"font-size:11.5px\">Kehitän: ______________________   Ylläpidän: ______________________</text><rect class=\"v-ruutu v1\" x=\"20\" y=\"148\" width=\"600\" height=\"26\" rx=\"2\"/><text x=\"30\" y=\"166\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:11px\">Päivä</text><text x=\"78\" y=\"166\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:11px\">Harjoitus</text><text x=\"250\" y=\"166\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:11px\">Kova / kevyt / lepo</text><text x=\"378\" y=\"166\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:11px\">Ominaisuus</text><text x=\"470\" y=\"166\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:11px\">Perustelu</text><rect class=\"v-ruutu\" x=\"20\" y=\"174\" width=\"600\" height=\"44\" rx=\"0\"/><text x=\"30\" y=\"200\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:12px\">ma</text><line class=\"v-apu\" x1=\"70\" y1=\"174\" x2=\"70\" y2=\"218\"/><line class=\"v-apu\" x1=\"244\" y1=\"174\" x2=\"244\" y2=\"218\"/><line class=\"v-apu\" x1=\"372\" y1=\"174\" x2=\"372\" y2=\"218\"/><line class=\"v-apu\" x1=\"464\" y1=\"174\" x2=\"464\" y2=\"218\"/><rect class=\"v-ruutu\" x=\"20\" y=\"218\" width=\"600\" height=\"44\" rx=\"0\"/><text x=\"30\" y=\"244\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:12px\">ti</text><line class=\"v-apu\" x1=\"70\" y1=\"218\" x2=\"70\" y2=\"262\"/><line class=\"v-apu\" x1=\"244\" y1=\"218\" x2=\"244\" y2=\"262\"/><line class=\"v-apu\" x1=\"372\" y1=\"218\" x2=\"372\" y2=\"262\"/><line class=\"v-apu\" x1=\"464\" y1=\"218\" x2=\"464\" y2=\"262\"/><rect class=\"v-ruutu\" x=\"20\" y=\"262\" width=\"600\" height=\"44\" rx=\"0\"/><text x=\"30\" y=\"288\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:12px\">ke</text><line class=\"v-apu\" x1=\"70\" y1=\"262\" x2=\"70\" y2=\"306\"/><line class=\"v-apu\" x1=\"244\" y1=\"262\" x2=\"244\" y2=\"306\"/><line class=\"v-apu\" x1=\"372\" y1=\"262\" x2=\"372\" y2=\"306\"/><line class=\"v-apu\" x1=\"464\" y1=\"262\" x2=\"464\" y2=\"306\"/><rect class=\"v-ruutu\" x=\"20\" y=\"306\" width=\"600\" height=\"44\" rx=\"0\"/><text x=\"30\" y=\"332\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:12px\">to</text><line class=\"v-apu\" x1=\"70\" y1=\"306\" x2=\"70\" y2=\"350\"/><line class=\"v-apu\" x1=\"244\" y1=\"306\" x2=\"244\" y2=\"350\"/><line class=\"v-apu\" x1=\"372\" y1=\"306\" x2=\"372\" y2=\"350\"/><line class=\"v-apu\" x1=\"464\" y1=\"306\" x2=\"464\" y2=\"350\"/><rect class=\"v-ruutu\" x=\"20\" y=\"350\" width=\"600\" height=\"44\" rx=\"0\"/><text x=\"30\" y=\"376\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:12px\">pe</text><line class=\"v-apu\" x1=\"70\" y1=\"350\" x2=\"70\" y2=\"394\"/><line class=\"v-apu\" x1=\"244\" y1=\"350\" x2=\"244\" y2=\"394\"/><line class=\"v-apu\" x1=\"372\" y1=\"350\" x2=\"372\" y2=\"394\"/><line class=\"v-apu\" x1=\"464\" y1=\"350\" x2=\"464\" y2=\"394\"/><rect class=\"v-ruutu\" x=\"20\" y=\"394\" width=\"600\" height=\"44\" rx=\"0\"/><text x=\"30\" y=\"420\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:12px\">la</text><line class=\"v-apu\" x1=\"70\" y1=\"394\" x2=\"70\" y2=\"438\"/><line class=\"v-apu\" x1=\"244\" y1=\"394\" x2=\"244\" y2=\"438\"/><line class=\"v-apu\" x1=\"372\" y1=\"394\" x2=\"372\" y2=\"438\"/><line class=\"v-apu\" x1=\"464\" y1=\"394\" x2=\"464\" y2=\"438\"/><rect class=\"v-ruutu\" x=\"20\" y=\"438\" width=\"600\" height=\"44\" rx=\"0\"/><text x=\"30\" y=\"464\" class=\"v-t vahva\" text-anchor=\"start\" style=\"font-size:12px\">su</text><line class=\"v-apu\" x1=\"70\" y1=\"438\" x2=\"70\" y2=\"482\"/><line class=\"v-apu\" x1=\"244\" y1=\"438\" x2=\"244\" y2=\"482\"/><line class=\"v-apu\" x1=\"372\" y1=\"438\" x2=\"372\" y2=\"482\"/><line class=\"v-apu\" x1=\"464\" y1=\"438\" x2=\"464\" y2=\"482\"/><text x=\"20\" y=\"508\" class=\"v-t\" text-anchor=\"start\" style=\"font-size:11.5px\">Kovat päivät (väritä): ma ○  ti ○  ke ○  to ○  pe ○  la ○  su ○</text><text x=\"20\" y=\"536\" class=\"v-t pieni\" text-anchor=\"start\" style=\"font-size:11px\">Opettaja: □ painotus  □ ylläpito  □ kova/kevyt merkitty  □ ei kovia peräkkäin  □ lepo  □ perustelut</text></svg>","Herkkä aihe ja tietosuoja: urheilijat ovat keksittyjä. Oppilaan omaa kuntoa, kehoa tai painoa ei käsitellä eikä kysytä, eikä kuvauksiin lisätä painoon, ruokavalioon tai ulkonäköön liittyviä tavoitteita. Jos oppilas harrastaa kilpaurheilua, hän saa käyttää omaa kokemustaan perusteluissa, mutta hänen omaa ohjelmaansa ei arvioida.","Turvallisuus ja vastuu: materiaali opettaa harjoittelun periaatteita keksityn urheilijan avulla. Oppilaan oma harjoittelu tehdään edelleen LI9-OMA-07:n ohjelman mukaan. Muistuta, että nuoren urheilijan todellisesta ohjelmasta päättää hänen valmentajansa yhdessä urheilijan kanssa.","Rajaus ja jatkumo: Neljän kulman ohjelma (LI9-OMA-07) suunnitteli oppilaan oman usean viikon ohjelman neljälle ominaisuudelle oman arvion pohjalta. Uutta on toisen ihmisen ohjelma kuvauksen perusteella, lajin vaatimusten päättely, kiinteiden harjoitusten ja kilpailujen sovittaminen viikkoon ja kovan ja kevyen vuorottelu yhden viikon tarkkuudella. Ellan esimerkkiä (suunnistus) ei käytetä näytön kuvauksissa.","Tarkistettavat asiatiedot: harjoittelun periaatteet (lajinomaisuus, yksilöllisyys, ylläpito ja kehitys, palautuminen, nousujohteisuus, vaihtelu), kovan harjoituksen määritelmä rasitusasteikolla 7–10 ja suositus välttää kovia harjoituksia peräkkäisinä päivinä on kirjoitettu yleisen harjoitusopin ja LI9-OMA-01:n rasitusasteikon mukaan. Lajien vaatimukset (suunnistus, koripallo, maastohiihto, telinevoimistelu, sulkapallo) on kuvattu yleisellä tasolla. Vertaa esimerkiksi UKK-instituutin (https://ukkinstituutti.fi) ja Olympiakomitean valmennusaineistoihin (https://www.olympiakomitea.fi) ennen käyttöä."]},"huoltajalle":{"mista_on_kyse":"Nuori kirjoittaa keksitylle urheilijalle harjoitusviikon. Hän päättelee, mitä urheilijan laji vaatii, mitä urheilijan kannattaa kehittää ja mitä ylläpitää, ja sovittaa harjoitukset viikkoon, jossa on jo seuran harjoituksia ja kilpailu. Kovia harjoituksia ei ole peräkkäisinä päivinä, ja viikossa on lepoa. Jokaiselle valinnalle on perustelu. Arvioinnissa katsotaan suunnitelmaa ja perusteluja, ei nuoren omaa kuntoa.","kotona":["Kysy, mikä tekee harjoituksesta kovan ja miksi kahta kovaa ei kannata tehdä peräkkäisinä päivinä.","Valitkaa jokin laji ja päätelkää yhdessä, mitä ominaisuuksia siinä tarvitaan eniten.","Kysy, mikä ero on ylläpidolla ja kehittämisellä.","Kysy, miksi lepopäivä kuuluu harjoitusviikkoon."],"milloin_huolestua":"Jos nuori alkaa soveltaa ohjelmia itseensä niin, että harjoittelee kovaa joka päivä ilman lepoa, tai puhuu harjoittelusta painon tai ulkonäön kautta, keskustelkaa siitä ja kerro opettajalle tai kouluterveydenhoitajalle."},"ulkoiset":{},"valmis_teksti":"Hienoa! Kirjoitit keksitylle urheilijalle harjoitusviikon, joka painottaa lajin kannalta tärkeitä ja kehitettäviä ominaisuuksia ja ylläpitää vahvuuksia. Kovat harjoitukset eivät ole peräkkäin, viikossa on lepoa, ja perustelit jokaisen valinnan. Taito on näytetty."};
+/* Kokeen osio-otsikot: ryhmanimet on kirjoitettu nimenomaan koetta varten
+   (esim. "Laske ilman sulkeita"), harjoitusryhmien nimet ovat oppilaan sivun
+   otsikoita ja toimivat varalla. Näyttötaidoilla kumpaakaan ei ole. */
+const RN = Object.assign(
+  Object.fromEntries((D.harjoitusryhmat||[]).map(r=>[r.id, r.nimi])),
+  D.ryhmanimet || {});
+
+document.getElementById("eyebrow").textContent = D.eyebrow + " · " + D.tavoite_id + " · opettajan sivu";
+document.getElementById("otsikko").textContent = D.otsikko;
+document.getElementById("johdanto").textContent =
+  D.kuvaus + " Tällä sivulla on tuntirunko, arviointikriteerit ja virheiden sanakirja" +
+  (D.kokeet && D.kokeet.length ? ", sekä " + D.kokeet.length + " tulostettavaa koetta vastausavaimineen."
+   : D.lukukokeet ? ", sekä " + D.lukukokeet.tekstit.length + " tulostettavaa lukutekstiä ja kirjauslomake."
+   : ". Tämä taito arvioidaan tekemällä, ei paperikokeella — koe-osiota ei siksi ole.") +
+  " Oppilas ei näe tätä sivua.";
+const ol=document.getElementById("oppilaslinkki");
+if(D.oppilas_url) ol.href=D.oppilas_url; else ol.remove();
+
+/* tuntirunko */
+(function(){ const k = String(D.tuntirunko.kesto); const m = k.match(/^(\d+)\s*·/);
+  const sanat = {2:"Kaksi",3:"Kolme",4:"Neljä",5:"Viisi"};
+  document.getElementById("kesto").textContent = m ? (sanat[m[1]] || m[1]) + " oppituntia, " + k + "." : "Yksi oppitunti, " + k + "."; })();
+
+const huomiot = (D.opettajalle && D.opettajalle.huomiot) || [];
+if(huomiot.length){
+  document.getElementById("opeHuomiot").innerHTML = huomiot.map(h=>`<li>${h}</li>`).join("");
+} else {
+  document.getElementById("huomiotlohko").style.display = "none";
+}
+document.getElementById("sanottava").textContent = D.tuntirunko.sanottava_aaneen;
+document.getElementById("vaiheet").innerHTML = D.tuntirunko.vaiheet.map(v=>
+  `<div class="vaihe"><span class="aika">${v.aika}</span>
+   <div><h4>${v.otsikko}</h4><p>${v.sisalto}</p></div></div>`).join("");
+document.getElementById("tarvikkeet").textContent = "Tarvikkeet: " + D.tuntirunko.tarvikkeet;
+
+/* kriteerit */
+document.getElementById("naytto").textContent = D.naytto;
+document.getElementById("osaakun").textContent = D.osaa_kun;
+document.getElementById("ops").textContent =
+  `Perusteiden tavoitteet ${D.ops.T.join(", ")} · sisältöalueet ${D.ops.S.join(", ")}`;
+
+/* virhesanakirja (kirjallisissa taidoissa) tai havainnointikriteerit (näyttötaidoissa) */
+if(D.havainnointikriteerit && D.havainnointikriteerit.length){
+  document.getElementById("virheotsikko").textContent = "Havainnointikriteerit";
+  document.getElementById("virheohje").textContent =
+    "Tätä taitoa ei arvioida paperikokeella vaan tekemällä. Nämä ovat kohdat, joita opettaja tarkkailee suorituksen aikana.";
+  document.getElementById("virheet").innerHTML = D.havainnointikriteerit.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+} else {
+  document.getElementById("virheet").innerHTML = D.virhesanakirja.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+}
+
+/* kokeet */
+const TUL = Object.assign(
+  {sarakkeita:2, sanalliset_sarakkeita:2, apuviivoja:1, sivuja:1, sivunvaihto_ennen:null}, D.tulostus||{});
+const VIIVAT = "<i></i>".repeat(Math.max(1, TUL.apuviivoja));
+
+function tehtava(t){
+  return `<div class="teht"><div class="rivi"><span class="nro">${t.nro}.</span><span class="kys">${t.kysymys}</span></div>
+    <span class="tila">${VIIVAT}</span></div>`;
+}
+/* Sanalliset tehtävät tarvitsevat leveämmän palstan kuin pelkät laskut, joten
+   ryhmän sisällä peräkkäiset samantyyppiset tehtävät kootaan omaksi ruudukokseen. */
+function ruudukot(tehtavat){
+  if(TUL.sanalliset_sarakkeita === TUL.sarakkeita)
+    return `<div class="tehtavat">${tehtavat.map(tehtava).join("")}</div>`;
+  const jonot=[];
+  tehtavat.forEach(t=>{
+    const san = t.tyyppi === "sanallinen";
+    const viim = jonot[jonot.length-1];
+    if(viim && viim.san === san) viim.lista.push(t);
+    else jonot.push({san, lista:[t]});
+  });
+  return jonot.map(j=>
+    `<div class="tehtavat${j.san?" sanalliset":""}">${j.lista.map(tehtava).join("")}</div>`).join("");
+}
+
+/* ---------- lukukokeet ----------
+   Ääneen lukemisen sujuvuuden seuranta. Jokaisesta tekstistä tulostuu kaksi
+   sivua: oppilaan kappale ilman merkintöjä ja opettajan kappale, jossa joka
+   kymmenennen sanan kohdalla on juokseva sanaluku. Näin opettaja voi merkitä
+   pysäytyskohdan eikä joudu laskemaan sanoja jälkikäteen.
+   Tämä osio EI päädy oppilaan sivulle: lukukokeet ei ole OPPILAAN_KENTAT-listalla. */
+const LK = D.lukukokeet;
+if(LK){
+  const sanoiksi = s => s.split(/\s+/).filter(Boolean);
+
+  function oppilaanKappale(teksti){
+    return `<div class="lukuteksti">${teksti}</div>`;
+  }
+  function opettajanKappale(teksti){
+    const sanat = sanoiksi(teksti);
+    return `<div class="lukuteksti ope">${sanat.map((s,i)=>
+      (i+1) % 10 === 0 ? `${s}<span class="sanamerkki">${i+1}</span>` : s).join(" ")}</div>`;
+  }
+
+  document.getElementById("lukukokeet").innerHTML = LK.tekstit.map(x=>{
+    const n = sanoiksi(x.teksti).length;
+    return `<section class="lukukoe" id="luku-${x.id}">
+      <div class="koe-head"><h3>${x.nimi}</h3>
+        <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${n} sanaa</span>
+        <button type="button" class="btn ghost tulosta-luku noprint" data-luku="${x.id}">Tulosta tämä</button></div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Oppilaan kappale · luettavaksi ääneen</div>
+        <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span></div>
+        ${oppilaanKappale(x.teksti)}
+      </div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Opettajan kappale · sanaluku joka kymmenennen sanan kohdalla</div>
+        <div class="kentat"><span>Nimi</span><span>Päivämäärä</span><span>Oikein luetut sanat ___ / ${n}</span></div>
+        ${opettajanKappale(x.teksti)}
+      </div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("lukuohjeet").innerHTML =
+    `<section class="blk"><h2>Näin mittaus tehdään</h2><ol>${
+      LK.ohje.map(o=>`<li>${o}</li>`).join("")}</ol></section>`;
+
+  const va = LK.viiteasteikko;
+  document.getElementById("kirjauslomake").innerHTML =
+    `<section class="blk"><h2>Kirjauslomake</h2>
+      <p class="ali">${LK.kirjaus_ohje}</p>
+      <table class="kirjaus"><thead><tr>
+        <th>Ajankohta</th><th>Päivämäärä</th><th>Teksti</th>
+        <th>Oikein luetut sanat</th><th>Sanaa minuutissa</th><th>Huomiot</th>
+      </tr></thead><tbody>${
+        ["Syksy","Talvi","Kevät"].map(a=>
+          `<tr><td>${a}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}
+      </tbody></table></section>` +
+    (va ? `<div class="viiteasteikko"><h4>${va.otsikko}</h4>${
+        va.selite.map(s=>`<p>${s}</p>`).join("")}
+      ${va.rivit && va.rivit.length ? `<table class="kirjaus"><thead><tr>${
+        va.sarakkeet.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${
+        va.rivit.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <p class="lahde">${va.lahde}</p></div>` : "");
+
+  document.getElementById("lukutoolbar").style.display = "";
+  document.getElementById("lukuohje").textContent =
+    `${LK.tekstit.length} lukutekstiä: kolme lukuvuoden mittauspisteisiin ja kaksi varalle. ` +
+    `Jokaisesta tulostuu oppilaan kappale ja opettajan kappale sanalukuineen. Lukuaika on ` +
+    `${LK.kesto_sekuntia} sekuntia, ja tulos on oikein luettujen sanojen määrä.`;
+
+  document.getElementById("tulostaLuku").addEventListener("click", ()=> tulosta(["vain-luku"]));
+  document.querySelectorAll(".tulosta-luku").forEach(b=> b.addEventListener("click", ()=>{
+    const el = document.getElementById("luku-" + b.dataset.luku);
+    el.classList.add("valittu");
+    tulosta(["vain-yksi"], ()=> el.classList.remove("valittu"));
+  }));
+}
+
+document.getElementById("kokeet").innerHTML = (D.kokeet||[]).map(k=>{
+  const ryhmat=[...new Set(k.tehtavat.map(t=>t.ryhma))];
+  return `<section class="koe" id="koe-${k.id}"
+      style="--sar:${TUL.sarakkeita}; --sar-san:${TUL.sanalliset_sarakkeita}">
+    <div class="koe-head"><h3>${k.nimi}</h3>
+      <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${k.tehtavat.length} tehtävää</span>
+      <button type="button" class="btn ghost tulosta noprint" data-koe="${k.id}">Tulosta tämä</button></div>
+    <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span><span>Pisteet ___ / ${k.tehtavat.length}</span></div>
+    ${k.johdanto ? `<div class="koejohdanto">${k.johdanto_otsikko ? `<h4>${k.johdanto_otsikko}</h4>` : ""}${
+        k.johdanto.split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("")}</div>` : ""}
+    ${ryhmat.map(r=>`<div class="osio${r===TUL.sivunvaihto_ennen?" sivunvaihto":""}">${RN[r]||r}</div>
+      ${ruudukot(k.tehtavat.filter(t=>t.ryhma===r))}`).join("")}
+  </section>`;
+}).join("");
+
+if(!D.kokeet || !D.kokeet.length){
+  document.getElementById("koetoolbar").style.display="none";
+  document.getElementById("koeohje").style.display="none";
+  document.getElementById("avaimet").style.display="none";
+} else {
+  document.getElementById("koeohje").textContent =
+    `Viisi keskenään samantasoista koetta, kussakin ${D.kokeet[0].tehtavat.length} tehtävää. Sama osiojakauma ja samat ` +
+    `sudenkuopat, eri luvut. Yksikään tehtävä ei toistu harjoituksista eikä toisesta kokeesta. ` +
+    (TUL.sivuja === 1
+      ? "Koe tulostuu yhdelle A4:lle niin, että tehtävän alle jää tilaa laskea kynällä."
+      : `Koe tulostuu ${TUL.sivuja} A4-sivulle, ja jokaisen tehtävän alla on ${TUL.apuviivoja} apuviivaa laskemista varten.`) +
+    ` Oletusraja: taito merkitään osatuksi, kun vähintään ${Math.ceil(0.8*D.kokeet[0].tehtavat.length)}/${D.kokeet[0].tehtavat.length} tehtävää on oikein ja opettajan huomioissa taidon mittariksi nimetyt tehtävät ovat oikein. Koulu voi muuttaa rajaa.`;
+}
+
+document.getElementById("avainlista").innerHTML = (D.kokeet||[]).map(k=>
+  `<div class="avain"><h3>Vastaukset · ${k.nimi}</h3><ol>${
+    k.tehtavat.map(t=>`<li><b>${t.nro}.</b> ${t.kasikirjoitus ? `<span class="kasik">Lue ääneen kahdesti: <i>${t.kasikirjoitus}</i></span><br>` : ""}${
+      /* Murtolukutaidoissa vastausavain on merkkijono ("5/7"): se tulostetaan
+         sellaisenaan, vain luvut muotoillaan suomalaisittain. */
+      typeof t.vastaus === "number" ? t.vastaus.toLocaleString("fi-FI",{maximumFractionDigits:10}) : t.vastaus
+    }</li>`).join("")}</ol></div>`).join("");
+
+/* tulostus */
+function tulosta(luokat, jalkeen){
+  luokat.forEach(l=>document.body.classList.add(l));
+  window.print();
+  setTimeout(()=>{luokat.forEach(l=>document.body.classList.remove(l)); if(jalkeen) jalkeen();},400);
+}
+document.querySelectorAll(".tulosta").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById("koe-"+b.dataset.koe);
+  el.classList.add("valittu");
+  tulosta(["vain-yksi"], ()=>el.classList.remove("valittu"));
+}));
+document.getElementById("tulostaKaikki").addEventListener("click",()=>window.print());
+document.getElementById("tulostaOhje").addEventListener("click",()=>tulosta(["tulosta-ohje"]));
+</script>

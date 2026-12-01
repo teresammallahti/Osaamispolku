@@ -1,0 +1,619 @@
+<title>Idiomien koodinmurtaja · opettajan sivu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#EFF2F5; --surface:#FFFFFF; --surface-2:#F7F9FB;
+  --grid:#DCE3EA; --line:#C9D3DC;
+  --ink:#15222C; --ink-2:#4E626F; --ink-3:#7E8F9B;
+  --core:#1B5A9E; --core-soft:#E4EDF6;
+  --strong:#1F6E5C; --strong-soft:#E1F0EB;
+  --chal:#9A6A16; --chal-soft:#F6EDDC;
+  --alert:#A33A2B; --alert-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(21,34,44,.06), 0 8px 24px -12px rgba(21,34,44,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+    --grid:#22303A; --line:#2E3E4A;
+    --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+    --core:#7FB2E4; --core-soft:#16303F;
+    --strong:#77CDB4; --strong-soft:#123028;
+    --chal:#E0B267; --chal-soft:#33270F;
+    --alert:#E8907F; --alert-soft:#3A1E19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+  --grid:#22303A; --line:#2E3E4A;
+  --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+  --core:#7FB2E4; --core-soft:#16303F;
+  --strong:#77CDB4; --strong-soft:#123028;
+  --chal:#E0B267; --chal-soft:#33270F;
+  --alert:#E8907F; --alert-soft:#3A1E19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; line-height:1.6;
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+.wrap{max-width:880px; margin:0 auto; padding:28px 20px 90px}
+h1,h2,h3{font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif; text-wrap:balance}
+
+header.top{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 5px}
+header.top h1{margin:0; font-size:29px; font-weight:700; letter-spacing:-.015em}
+header.top p{margin:6px 0 0; color:var(--ink-2); font-size:14.5px; max-width:68ch}
+.oppilaslinkki{display:inline-block; margin-top:13px; font-size:13.5px; padding:7px 14px; border-radius:7px;
+  border:1px solid var(--core); color:var(--core); text-decoration:none}
+.oppilaslinkki:hover{background:var(--core-soft)}
+
+section.blk{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:20px 24px; margin-top:16px; box-shadow:var(--shadow)}
+section.blk > h2{margin:0 0 4px; font-size:19px; font-weight:600}
+section.blk > .ali{margin:0 0 16px; color:var(--ink-2); font-size:13.5px}
+
+/* tuntirunko */
+.saatava{background:var(--core-soft); border-left:3px solid var(--core); border-radius:7px;
+  padding:13px 17px; margin-bottom:18px}
+.saatava .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--core); display:block; margin-bottom:3px}
+.saatava p{margin:0; font-size:15.5px; font-weight:500}
+.vaiheet{display:grid; gap:14px}
+.vaihe{display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:start}
+.vaihe .aika{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:4px 0; text-align:center}
+.vaihe h4{margin:0 0 2px; font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:600}
+.vaihe p{margin:0; font-size:14px; color:var(--ink-2)}
+.tarvikkeet{margin:16px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+/* kriteerit */
+.krit{display:grid; grid-template-columns:auto 1fr; gap:8px 18px; margin:0; font-size:14.5px}
+.krit dt{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.krit dd{margin:0}
+
+/* opettajan huomiot harjoituksista */
+.huomiot{margin:0; padding-left:19px; font-size:14.5px; color:var(--ink-2)}
+.huomiot li{margin-bottom:9px}
+.huomiot li:last-child{margin-bottom:0}
+
+/* virhesanakirja */
+.virhe{border:1px solid var(--line); border-left:3px solid var(--alert); border-radius:8px;
+  padding:14px 17px; margin-bottom:10px; background:var(--surface-2)}
+.virhe:last-child{margin-bottom:0}
+.virhe .otsa{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; margin-bottom:8px}
+.virhe .koodi{font-family:"IBM Plex Mono",monospace; font-size:15px; font-weight:500; color:var(--alert)}
+.virhe .missa{font-size:12px; color:var(--ink-3)}
+.virhe dl{display:grid; grid-template-columns:auto 1fr; gap:5px 16px; margin:0; font-size:14px}
+.virhe dt{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.virhe dd{margin:0; color:var(--ink-2)}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:26px 0 4px}
+.toolbar h2{margin:0 auto 0 0; font-size:19px; font-weight:600}
+.btn{font:inherit; font-size:13.5px; padding:8px 16px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--core); background:var(--core); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+
+/* koe */
+.koe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.koe-head{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline;
+  border-bottom:2px solid var(--ink); padding-bottom:10px}
+.koe-head h3{margin:0; font-size:20px; font-weight:700}
+.koe-head .taito{font-size:13.5px; color:var(--ink-2)}
+.koe-head .tulosta{margin-left:auto}
+.kasik{display:inline-block; font-size:13px; color:var(--ink-2); margin:2px 0 3px}
+.kasik i{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink)}
+.kentat{display:flex; flex-wrap:wrap; gap:22px; margin:14px 0 16px; font-size:13.5px; color:var(--ink-2)}
+.kentat span{border-bottom:1px solid var(--line); min-width:145px; padding-bottom:3px}
+.koejohdanto{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:12px 16px; margin:0 0 16px; background:var(--surface-2)}
+.koejohdanto h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.koejohdanto p{margin:0 0 8px; font-size:14.5px; line-height:1.6}
+.koejohdanto p:last-child{margin-bottom:0}
+/* lukukokeet: ääneen lukemisen sujuvuuden seuranta */
+.lukukoe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.lukukoe .koe-head{border-bottom:2px solid var(--ink)}
+.kappale-otsikko{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:18px 0 8px;
+  border-bottom:1px solid var(--line); padding-bottom:4px}
+.lukuteksti{font-size:16px; line-height:2.0; max-width:62ch; hyphens:none}
+.lukuteksti.ope{font-size:14.5px; line-height:2.2; max-width:66ch}
+.sanamerkki{font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--ink-3);
+  vertical-align:super; margin:0 2px 0 1px; user-select:none}
+.kirjaus{width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px}
+.kirjaus th{text-align:left; font-weight:600; font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--line); padding:6px 8px}
+.kirjaus td{border-bottom:1px solid var(--line); padding:14px 8px; color:var(--ink-3)}
+.viiteasteikko{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:14px 18px; margin-top:14px; background:var(--surface-2)}
+.viiteasteikko h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.viiteasteikko p{margin:0 0 8px; font-size:13.5px; line-height:1.6; color:var(--ink-2); max-width:72ch}
+.viiteasteikko .lahde{font-size:12px; color:var(--ink-3)}
+.osio{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px}
+.tehtavat{display:grid; grid-template-columns:repeat(var(--sar,2),1fr); gap:10px 24px}
+.tehtavat.sanalliset{grid-template-columns:repeat(var(--sar-san,2),1fr)}
+.teht{break-inside:avoid}
+.teht .rivi{display:flex; gap:8px; align-items:baseline; font-size:14.5px}
+/* Koetehtävään voi kuulua luettavaa aineistoa (esim. pieni taulukko), jonka
+   rivit on erotettu rivinvaihdoilla. Tulostettavassa kokeessa niiden on
+   säilyttävä riveinä, muuten taulukko valuu yhdeksi rivipötköksi. */
+.teht .kys{white-space:pre-line}
+.teht .nro{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); min-width:1.8em; text-align:right}
+.teht .tila{display:block; margin-left:26px; margin-top:4px}
+.teht .tila i{display:block; border-bottom:1px solid var(--line); height:15px}
+.teht .tila i + i{display:none}   /* ruudulla vain yksi viiva, tulosteessa kaikki */
+
+.avain{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px;
+  margin-top:12px; box-shadow:var(--shadow)}
+.avain h3{margin:0 0 12px; font-size:17px; font-weight:600}
+.avain ol{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:5px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:13.5px; font-variant-numeric:tabular-nums}
+.avain li{display:flex; gap:8px}
+.avain li b{color:var(--ink-3); font-weight:400; min-width:2em; text-align:right}
+
+@media (max-width:640px){
+  .wrap{padding:16px 13px 70px}
+  .tehtavat, .tehtavat.sanalliset{grid-template-columns:1fr}
+  .avain ol{grid-template-columns:repeat(2,1fr)}
+  .vaihe{grid-template-columns:1fr; gap:5px}
+  .vaihe .aika{justify-self:start; padding:3px 12px}
+}
+
+/* ---------------- TULOSTUS ---------------- */
+@media print{
+  @page{size:A4; margin:10mm}
+  body{background:#fff !important; background-image:none !important; color:#000;
+       font-size:11pt; line-height:1.35}
+  .wrap{max-width:none; padding:0}
+  .noprint, header.top{display:none !important}
+  section.blk, .koe, .avain{border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+
+  /* oletus: tulostetaan kokeet ja avaimet */
+  body:not(.tulosta-ohje) #ohjeet{display:none !important}
+  body.tulosta-ohje #kokeet, body.tulosta-ohje #avaimet{display:none !important}
+  body.vain-yksi .koe:not(.valittu){display:none !important}
+  body.vain-yksi #avaimet, body.vain-yksi #ohjeet{display:none !important}
+
+  /* Sivunvaihto tehdään ENNEN lohkoa, ei sen jälkeen: break-after jättää
+     viimeisen tekstin perään tyhjän sivun, ja yhtä koetta tulostettaessa
+     tyhjiä tuli yhtä monta kuin sivuja. Selain ohittaa break-before:n
+     ensimmäisen tulostuvan laatikon edellä, joten tyhjiä ei synny. */
+  .lukukoe{break-before:page; border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+  .lukukoe:first-of-type{break-before:auto}
+  .lukukoe .lukusivu + .lukusivu{break-before:page}
+  /* Oppilaan kappale mahtuu yhdelle A4:lle: kesken lukemista tuleva sivunvaihto
+     katkaisee mittauksen. Riviväli on silti väljä, koska rivilläpysyminen on osa
+     luettavuutta. Opettajan kappale on tiiviimpi, koska siihen vain merkitään. */
+  .lukuteksti{font-size:12.5pt; line-height:1.72; max-width:none}
+  .lukuteksti.ope{font-size:10.5pt; line-height:1.62; max-width:none}
+  .sanamerkki{font-size:8pt; color:#555}
+  body.vain-yksi .lukukoe:not(.valittu){display:none !important}
+  body.vain-yksi #kirjauslomake, body.vain-yksi #lukuohjeet{display:none !important}
+  /* vain-luku: pelkät lukutekstit ja kirjauslomake, ei tuntirunkoa */
+  body.vain-luku #ohjeet, body.vain-luku #kokeet, body.vain-luku #avaimet{display:none !important}
+  body.vain-luku section.blk:not(#lukuohjeet section.blk):not(#kirjauslomake section.blk){display:none !important}
+  .koe{break-after:page}
+  .koe:last-of-type{break-after:auto}
+  .avain{break-before:page}
+
+  .koe-head{border-bottom:1.2pt solid #000; padding-bottom:4pt}
+  .koe-head h3{font-size:15pt}
+  .koe-head .taito{font-size:9.5pt}
+  .kentat{margin:6pt 0 7pt; gap:16pt; font-size:9.5pt}
+  .kentat span{border-bottom:.5pt solid #000; color:#000; min-width:98pt; padding-bottom:2pt}
+  .koejohdanto{border:.5pt solid #666; border-left:1.5pt solid #000; border-radius:0; background:none;
+    padding:4mm 5mm; margin:0 0 4mm; break-inside:avoid}
+  .koejohdanto h4{font-size:10.5pt; margin:0 0 2mm}
+  .koejohdanto p{font-size:10.5pt; line-height:1.5; margin:0 0 2mm; color:#000}
+  .osio{color:#000; border-bottom:.5pt solid #aaa; margin:4pt 0 2pt; font-size:8pt; padding-bottom:1.5pt;
+        break-after:avoid}
+  .osio.sivunvaihto{break-before:page; margin-top:0}
+  .tehtavat{gap:0 6mm}
+  .teht{padding-bottom:4mm}
+  .teht .rivi{font-size:11pt}
+  .teht .nro{color:#000; font-size:9.5pt}
+  .teht .tila{margin-left:18pt; margin-top:1.5mm}
+  .teht .tila i, .teht .tila i + i{display:block; border-bottom:.4pt solid #c4c4c4; height:7.3mm}
+  .tehtavat.sanalliset .teht .tila i{height:11mm}
+
+  .avain h3{font-size:12.5pt; margin-bottom:8pt}
+  .avain ol{font-size:10.5pt; gap:4pt 16pt}
+
+  /* tuntirunko + virhesanakirja tulostettuna */
+  section.blk{break-inside:avoid; margin-bottom:10pt}
+  section.blk > h2{font-size:14pt; margin-bottom:6pt}
+  .saatava{background:#f2f2f2; border-left:2pt solid #000; padding:7pt 10pt; margin-bottom:10pt}
+  .saatava .lbl{color:#000}
+  .vaihe .aika{border:.5pt solid #999; color:#000}
+  .virhe{background:#fff; border:.5pt solid #999; border-left:2pt solid #000; margin-bottom:7pt; padding:8pt 11pt}
+  .virhe .koodi{color:#000}
+}
+/*VIS{*/
+:root{--rl:14px}
+/* visualisoinnit (vis.css) */
+figure.vis{margin:22px 0}
+.vis .ohje{margin:0 0 12px; font-size:14.5px; color:var(--ink-2)}
+.vis-kuva{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.vis-svg{display:block; max-width:100%; height:auto; margin:4px 0}
+.vis-teksti{margin:10px 0 0; font-size:14px; color:var(--ink-2); white-space:pre-line}
+.vis-svg .v-t{font:500 13px "IBM Plex Sans",system-ui,sans-serif; fill:var(--ink)}
+.vis-svg .v-t.pieni{font-size:11.5px; fill:var(--ink-2)}
+.vis-svg .v-t.vahva{font-weight:600; fill:var(--core)}
+.vis-svg .v-t.kello{font-size:11px; fill:var(--ink-2)}
+.vis-svg .v-t.hyppy{font-size:12.5px; fill:var(--strong); font-weight:600}
+.vis-svg .v-t.akseli{font-style:italic; fill:var(--ink-2)}
+.vis-svg .v-t.kayra.v1{fill:var(--core)} .vis-svg .v-t.kayra.v2{fill:var(--strong)} .vis-svg .v-t.kayra.v3{fill:var(--chal)}
+.vis-svg .v-akseli{stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-nuoli{fill:var(--ink-2)}
+.vis-svg .v-tikki{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-tikki.pieni{stroke:var(--ink-3); stroke-width:1}
+.vis-svg .v-apu{stroke:var(--grid); stroke-width:1}
+.vis-svg .v-merkki{fill:var(--core); stroke:var(--surface); stroke-width:2}
+.vis-svg .v-hyppy{fill:none; stroke:var(--strong); stroke-width:2}
+.vis-svg .v-hyppy-k{fill:var(--strong)}
+.vis-svg .v-sata rect,.vis-svg .v-kymppi rect,.vis-svg .v-ykkonen{fill:var(--core-soft); stroke:var(--core); stroke-width:1}
+.vis-svg .v-kymppi rect{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ykkonen{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-kehys{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-piste{fill:var(--core)}
+.vis-svg .v-piste.pois{fill:var(--core-soft); stroke:var(--core); stroke-dasharray:2 2}
+.vis-svg .v-rasti{stroke:var(--alert); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tyhja{fill:none; stroke:var(--line); stroke-width:1.2}
+.vis-svg .v-ruutu{fill:var(--surface); stroke:var(--line); stroke-width:1}
+.vis-svg .v-ruutu.v1,.vis-svg .v-osa.v1{fill:var(--core-soft); stroke:var(--core)}
+.vis-svg .v-ruutu.v2{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ruutu.v3{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-osa{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-osa.v1{fill:var(--core); fill-opacity:.35}
+.vis-svg .v-osa-jana{stroke:var(--core); stroke-width:6; stroke-linecap:round}
+.vis-svg .v-kello{fill:var(--surface); stroke:var(--ink); stroke-width:2.2}
+.vis-svg .v-viisari{stroke:var(--core); stroke-width:3; stroke-linecap:round}
+.vis-svg .v-viisari.tunti{stroke:var(--ink); stroke-width:5}
+.vis-svg .v-napa{fill:var(--ink)}
+.vis-svg .v-kayra{fill:none; stroke-width:2.4} .vis-svg .v-kayra.v1{stroke:var(--core)} .vis-svg .v-kayra.v2{stroke:var(--strong)} .vis-svg .v-kayra.v3{stroke:var(--chal)}
+.vis-svg .v-jana{stroke:var(--ink); stroke-width:2}
+.vis-svg .v-monikulmio{fill:var(--core); fill-opacity:.15; stroke:var(--core); stroke-width:2}
+.vis-svg .v-pylvas{fill:var(--core); fill-opacity:.75} .vis-svg .v-pylvas.v2{fill:var(--chal)}
+/* ruutulasku: ruutupaperi */
+.rl{--rl:32px}
+.rl-paperi{overflow-x:auto; padding:6px 2px 4px}
+.rl-ruudut{display:grid; width:max-content; background:var(--surface);
+  border-top:1px solid var(--grid); border-left:1px solid var(--grid)}
+.rl-r{width:var(--rl); height:var(--rl); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  display:grid; place-items:center; position:relative;
+  font:500 19px/1 "IBM Plex Mono",ui-monospace,monospace; color:var(--ink); font-variant-numeric:tabular-nums}
+.rl-r.pv0{background:color-mix(in srgb, var(--core-soft) 55%, transparent)}
+.rl-r.pv1{background:color-mix(in srgb, var(--strong-soft) 55%, transparent)}
+.rl-r.pv2{background:color-mix(in srgb, var(--chal-soft) 55%, transparent)}
+.rl-r.ots{font:600 11px/1 "IBM Plex Mono",monospace; color:var(--ink-3)}
+.rl-r.merkki{font-weight:600; color:var(--ink-2)}
+.rl-r.viiva{border-bottom:2.5px solid var(--ink)}
+.rl-r.muisti,.rl-r.laina{font-size:12.5px; color:var(--alert); place-items:end center; padding-bottom:3px}
+.rl-r.laina{color:var(--chal); font-weight:600}
+.rl-r.vanha{color:var(--ink-3); text-decoration:line-through}
+.rl-r.yli{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:2px}
+.rl-r.nolla{color:var(--chal); font-weight:600}
+.rl-r.taytto{color:var(--ink-3)}
+.rl-r.osam{color:var(--core); font-weight:600}
+.rl-r.pudotus{color:var(--strong); font-weight:600}
+.rl-r.jakaja{font-weight:600}
+.rl-r.kulma-y{border-top:2.5px solid var(--ink)}
+.rl-r.kulma-v{border-right:2.5px solid var(--ink)}
+.rl-r.pilkku::after{content:","; position:absolute; right:-4px; bottom:2px; font-size:19px; color:var(--ink)}
+.rl-r.nyt{outline:2.5px solid var(--core); outline-offset:-3px; border-radius:3px; background:var(--core-soft)}
+.rl-selite{min-height:3.2em; margin:10px 0 8px; font-size:15px}
+.rl-ohjaus{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rl-laskuri{font:500 12.5px "IBM Plex Mono",monospace; color:var(--ink-3); padding:0 6px}
+@media (max-width:520px){ .rl{--rl:27px} .rl-r{font-size:16px} }
+@media print{ .rl-ohjaus{display:none} .rl-r.nyt{outline:none; background:none} }
+/* kartat (tee_kartta.js) */
+.vis-svg .v-meri{fill:color-mix(in srgb, var(--core-soft) 70%, var(--surface))}
+.vis-svg .v-maa{fill:var(--surface-2); stroke:var(--ink-3); stroke-width:.6}
+.vis-svg .v-maa.v1{fill:var(--core); fill-opacity:.45; stroke:var(--core)}
+.vis-svg .v-maa.v2{fill:var(--strong); fill-opacity:.45; stroke:var(--strong)}
+.vis-svg .v-maa.v3{fill:var(--chal); fill-opacity:.5; stroke:var(--chal)}
+.vis-svg .v-t.meri{fill:var(--core); font-style:italic}
+/* nuotit */
+.vis-svg .v-viivasto{stroke:var(--ink-2); stroke-width:1.2}
+.vis-svg .v-nuotti{fill:var(--ink); stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-nuotti.tyhja{fill:var(--surface)}
+.vis-svg .v-varsi{stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-palkki{fill:var(--ink)}
+.vis-svg .v-tahtiviiva{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-avain{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tauko{fill:var(--ink); stroke:var(--ink); stroke-width:1.5}
+/*}VIS*/
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="otsikko"></h1>
+    <p id="johdanto"></p>
+    <a class="oppilaslinkki" id="oppilaslinkki" target="_blank" rel="noopener">Katso oppilaan sivu →</a>
+  </header>
+
+  <div id="ohjeet">
+    <section class="blk">
+      <h2>Tuntirunko</h2>
+      <p class="ali" id="kesto"></p>
+      <div class="saatava">
+        <span class="lbl">Yksi asia, joka pitää sanoa ääneen</span>
+        <p id="sanottava"></p>
+      </div>
+      <div class="vaiheet" id="vaiheet"></div>
+      <p class="tarvikkeet" id="tarvikkeet"></p>
+    </section>
+
+    <section class="blk" id="huomiotlohko">
+      <h2>Mitä kannattaa katsoa harjoituksista</h2>
+      <p class="ali">Nämä kohdat erottavat ymmärtämisen ulkoa osaamisesta. Kierrä ja katso juuri ne.</p>
+      <ul class="huomiot" id="opeHuomiot"></ul>
+    </section>
+
+    <section class="blk">
+      <h2>Milloin taito on osattu</h2>
+      <p class="ali">Nämä ovat osaamistavoitteen omat kriteerit. Koe on niiden todentamista varten, ei niiden korvike.</p>
+      <dl class="krit">
+        <dt>Näyttö</dt><dd id="naytto"></dd>
+        <dt>Osaa kun</dt><dd id="osaakun"></dd>
+        <dt>OPS</dt><dd id="ops"></dd>
+      </dl>
+    </section>
+
+    <section class="blk">
+      <h2 id="virheotsikko">Virheiden sanakirja</h2>
+      <p class="ali" id="virheohje">Yleisimmät väärät vastaukset ja se, mitä kukin niistä kertoo. Väärä vastaus on diagnoosi, ei pelkkä virhe.</p>
+      <div id="virheet"></div>
+    </section>
+  </div>
+
+  <div class="toolbar noprint" id="koetoolbar">
+    <h2>Kokeet</h2>
+    <button type="button" class="btn ghost" id="tulostaOhje">Tulosta tuntirunko ja virheet</button>
+    <button type="button" class="btn" id="tulostaKaikki">Tulosta kaikki kokeet + vastaukset</button>
+  </div>
+  <p class="ali noprint" id="koeohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:70ch"></p>
+
+  <div class="toolbar noprint" id="lukutoolbar" style="display:none">
+    <h2>Lukukokeet</h2>
+    <button type="button" class="btn" id="tulostaLuku">Tulosta kaikki lukukokeet</button>
+  </div>
+  <p class="ali noprint" id="lukuohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:74ch"></p>
+  <div id="lukuohjeet"></div>
+  <div id="lukukokeet"></div>
+  <div id="kirjauslomake"></div>
+
+  <div id="kokeet"></div>
+
+  <div id="avaimet">
+    <div class="toolbar noprint"><h2>Vastausavaimet</h2></div>
+    <div id="avainlista"></div>
+  </div>
+
+</div>
+
+<script>
+const D = {"tavoite_id":"ENA9-SAN-07","oppiaine":"ENA","vuosiluokka":9,"taitoalue":"SAN","jakso":"J3","taso":"ydin","otsikko":"Idiomien koodinmurtaja","kuvaus":"Osaan ymmärtää ja käyttää yleisimpiä englannin fraaseja ja idiomeja oikeassa tilanteessa ja tiedän, milloin ne sopivat puheeseen ja milloin eivät.","versio":"0.1","paivitetty":"2026-11-22","ops":{"T":["T10","T3"],"S":["S3"]},"eyebrow":"Englanti · 9. luokka","ikoni":"ajattelu","naytto":"Paperikoe: Luokassa on sovittu noin 30 yleisen idiomin ja vakioilmauksen lista (esim. break the ice, a piece of cake, in the same boat, keep an eye on, once in a blue moon, it's up to you, on second thought, by the way). 1) Tunnistan kahdesta keksitystä nuorten keskustelusta kuusi idiomia ja kerron niiden merkityksen suomeksi. 2) Valitsen kuuteen tilanteeseen sopivan idiomin. 3) Kirjoitan ystävälle viestin, jossa käytän kolmea eri idiomia luontevasti. 4) Kerron kahdesta idiomista, sopiiko se hakemukseen tai muodolliseen sähköpostiin, ja perustelen.","osaa_kun":"Kohdasta 1 vähintään viisi kuudesta on oikein ja kohdasta 2 vähintään viisi kuudesta. Viestin idiomit ovat oikeassa muodossa ja sopivat tilanteeseen merkitykseltään. Kohdan 4 perustelu osoittaa, että ymmärrän idiomien kuuluvan pääosin epämuodolliseen kieleen. Idiomilista sovitaan koulussa. Ero ENA7-SAN-05:een (vahvistava): ydintaitona luokan sovittu lista, idiomien tunnistaminen keskustelusta ja tilanteeseen sopivuuden arviointi (Espoon 9. luokan T10-tarkennus 'yleisimmät kielelle tyypilliset fraasit ja keskeiset idiomit'; arvosanan 8 kuvaus 'joitakin yleisiä fraaseja ja idiomeja').","teksti":[{"tyyppi":"johdanto","sisalto":"Keksitty Onni on vaihto-oppilaana Kanadassa. Luokan ryhmächatissa lukee: Don't spill the beans about Maya's party! We're all in the same boat with the science project, so let's call it a day and play some basketball. Onni ymmärtää jokaisen sanan, mutta viestin merkitys jää hämäräksi: kuka läikyttää papuja ja mikä vene? Viestissä on kolme idiomia. Idiomi on vakiintunut ilmaus, jonka merkitys ei synny sanojen merkityksistä. Tässä taidossa opit luokan listan noin 30 yleistä idiomia ja vakioilmausta, tunnistat ne puheesta ja tekstistä, käytät niitä oikeassa tilanteessa ja tiedät, milloin ne eivät sovi."},{"tyyppi":"kappale","otsikko":"Idiomi ja fraasi","sisalto":"Idiomin merkitys on opeteltava kokonaisena: spill the beans tarkoittaa salaisuuden paljastamista, eikä siinä ole papuja. Fraasi eli vakioilmaus on vakiintunut sanayhdistelmä, jonka merkityksen voi usein päätellä sanoista, mutta sen muoto on silti lukittu: to be honest, no wonder, once in a while. Kumpiakin on paljon puheessa, viesteissä, sarjoissa ja peleissä, ja ne tekevät kielestä luontevaa. 7. luokalla opit jo osan listan ilmauksista (merkintä 7. lk). Nyt lista laajenee, ja tärkeintä on käyttää ilmausta oikeassa tilanteessa ja oikealle vastaanottajalle."},{"tyyppi":"taulukko","otsikko":"Luokan oletuslista: 30 idiomia ja fraasia","otsikkorivi":["Ilmaus","Merkitys","Esimerkki"],"rivit":[["a piece of cake (7. lk)","tosi helppo juttu","The bus timetable app is a piece of cake to use."],["once in a blue moon (7. lk)","hyvin harvoin","My cousin from Canada visits us once in a blue moon."],["it's up to you (7. lk)","sinä saat päättää","Football or the gym tonight? It's up to you."],["by the way (7. lk)","muuten, sivumennen sanoen","Great match! By the way, who was the new goalkeeper?"],["under the weather (7. lk)","vähän kipeä, huonovointinen","Joel stayed home because he felt under the weather."],["call it a day (7. lk)","lopettaa siltä päivältä","We had raked leaves for three hours, so we called it a day."],["get the hang of something (7. lk)","oppia jonkin juju","Coding was confusing at first, but Elsa got the hang of it."],["not my cup of tea (7. lk)","ei minun juttuni","Musicals are fine, but they're not my cup of tea."],["break the ice","saada tunnelma rennoksi, aloittaa keskustelu (murtaa jää)","At the camp, a silly name game broke the ice."],["in the same boat","samassa (hankalassa) tilanteessa","Nobody had a charger, so we were all in the same boat."],["keep an eye on","pitää silmällä, vahtia","Could you keep an eye on the pasta while I set the table?"],["the last straw","viimeinen pisara","The printer jammed again – that was the last straw."],["a blessing in disguise","onni onnettomuudessa: ensin huono asia osoittautui hyväksi","Losing the first match was a blessing in disguise: we practised harder."],["spill the beans","paljastaa salaisuus (liian aikaisin)","Who spilled the beans about the new class trip?"],["be on the same page","olla samaa mieltä, ymmärtää asia samalla tavalla","Before the debate, our team made sure we were on the same page."],["sit on the fence","jättää kantansa kertomatta, olla päättämättä","In the vote, Oskar sat on the fence and didn't choose either side."],["be in hot water","olla pulassa, olla vaikeuksissa","Pia was in hot water after she forgot the club's keys."],["cut corners","oikoa, tehdä huolimattomasti","If you cut corners when you build a shelf, it will fall down."],["go the extra mile","nähdä ylimääräistä vaivaa","The coach always goes the extra mile for the team."],["get cold feet","jänistää, alkaa epäröidä juuri ennen jotain","Aleksi got cold feet before the diving competition."],["the ball is in your court","nyt on sinun vuorosi toimia tai päättää","I've said sorry. Now the ball is in your court."],["ring a bell","kuulostaa tutulta","Does the name Harbour Street ring a bell?"],["on the tip of my tongue","kielen päällä","Her surname is on the tip of my tongue."],["pull someone's leg","laskea leikkiä, huijata leikillään","Relax, I'm only pulling your leg."],["on second thought","toisaalta, kun mietin uudelleen (muutan mieleni)","I'll have tea. On second thought, cocoa, please."],["to be honest","rehellisesti sanottuna","To be honest, the film was too long."],["no wonder","ei ihme","You skipped breakfast? No wonder you're hungry."],["better late than never","parempi myöhään kuin ei milloinkaan","Our team finally scored in the last game. Better late than never!"],["once in a while","silloin tällöin","I play chess with my neighbour once in a while."],["make up your mind","päättää, tehdä päätöksensä","Rami couldn't make up his mind about the course."]]},{"tyyppi":"kappale","otsikko":"Muoto on lukittu, mutta verbi ja omistussana taipuvat","sisalto":"Idiomin sanoja ei vaihdeta: in the same boat, ei in the same ship; spill the beans, ei spill the bean. Kaksi osaa kuitenkin taipuu lauseen mukaan. Verbi taipuu aikamuodon ja tekijän mukaan: Leo spilled the beans, the name rings a bell, I'm getting cold feet. Omistussana vaihtuu sen mukaan, kenestä puhutaan: make up your mind, I can't make up my mind, she can't make up her mind. Samoin pull someone's leg: Are you pulling my leg? ja the ball is in your court: Now the ball is in their court. Taulukossa someone ja your merkitsevät kohtaa, joka vaihtuu."},{"tyyppi":"kappale","otsikko":"Kuva sama vai eri","sisalto":"Osa englannin idiomeista käyttää samaa kuvaa kuin suomi: break the ice ja murtaa jää, in the same boat ja samassa veneessä, on the tip of my tongue ja kielen päällä. Usein kuva on eri: suomen viimeinen pisara on englanniksi the last straw (viimeinen korsi), ja onni onnettomuudessa on a blessing in disguise (naamioitunut siunaus). Useimmilla idiomeilla ei ole suomessa samannäköistä vastinetta: spill the beans tarkoittaa paljastaa salaisuus. Älä siis oleta, että suomen idiomi toimii englanniksi sana sanalta."},{"tyyppi":"kuva","otsikko":"Missä idiomit sopivat","svg":"<svg viewBox=\"0 0 640 236\" role=\"img\" aria-label=\"Rekisteriasteikko vasemmalta oikealle: arkinen, neutraali, muodollinen. Viestissä kaverille sopii idiomi: The maths test was a piece of cake. Keskustelussa opettajan kanssa: The maths test was quite easy. Hakemuksessa tai virallisessa sähköpostissa: I found the maths test easy. Mitä muodollisempi teksti, sitä vähemmän idiomeja.\"><text x=\"320\" y=\"22\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:15px\">Sama asia kolmessa tilanteessa</text><line x1=\"30\" y1=\"50\" x2=\"600\" y2=\"50\" class=\"v-jana\"/><polygon points=\"610,50 600,45 600,55\" class=\"v-merkki\"/><text x=\"30\" y=\"42\" class=\"v-t pieni\" style=\"font-size:12px\">arkinen</text><text x=\"320\" y=\"42\" class=\"v-t pieni\" text-anchor=\"middle\" style=\"font-size:12px\">neutraali</text><text x=\"600\" y=\"42\" class=\"v-t pieni\" text-anchor=\"end\" style=\"font-size:12px\">muodollinen</text><rect x=\"20\" y=\"66\" width=\"188\" height=\"120\" rx=\"8\" class=\"v-osa v1\"/><text x=\"114\" y=\"88\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:12px\">viesti kaverille</text><text x=\"114\" y=\"118\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:13px\">The maths test was</text><text x=\"114\" y=\"138\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:13px\">a piece of cake!</text><text x=\"114\" y=\"172\" class=\"v-t pieni\" text-anchor=\"middle\" style=\"font-size:12px\">idiomi sopii</text><rect x=\"226\" y=\"66\" width=\"188\" height=\"120\" rx=\"8\" class=\"v-osa\"/><text x=\"320\" y=\"88\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:12px\">keskustelu opettajan kanssa</text><text x=\"320\" y=\"118\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:13px\">The maths test was</text><text x=\"320\" y=\"138\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:13px\">quite easy.</text><text x=\"320\" y=\"172\" class=\"v-t pieni\" text-anchor=\"middle\" style=\"font-size:12px\">tavallinen kieli</text><rect x=\"432\" y=\"66\" width=\"188\" height=\"120\" rx=\"8\" class=\"v-osa\"/><text x=\"526\" y=\"88\" class=\"v-t vahva\" text-anchor=\"middle\" style=\"font-size:12px\">hakemus, virallinen sähköposti</text><text x=\"526\" y=\"118\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:13px\">I found the maths</text><text x=\"526\" y=\"138\" class=\"v-t\" text-anchor=\"middle\" style=\"font-size:13px\">test easy.</text><text x=\"526\" y=\"172\" class=\"v-t pieni\" text-anchor=\"middle\" style=\"font-size:12px\">suora, asiallinen ilmaus</text><text x=\"320\" y=\"220\" class=\"v-t pieni\" text-anchor=\"middle\" style=\"font-size:12px\">Mitä muodollisempi teksti, sitä vähemmän idiomeja. Merkitys pysyy, sanat vaihtuvat.</text></svg>","teksti":"Idiomit kuuluvat pääosin arkikieleen. Hakemuksessa ja virallisessa sähköpostissa sama asia sanotaan suoraan ilman idiomia."},{"tyyppi":"kappale","otsikko":"Rekisteri: kenelle kirjoitat","sisalto":"Rekisteri tarkoittaa kielen tyyliä tilanteen ja vastaanottajan mukaan. Lähes kaikki listan ilmaukset kuuluvat epämuodolliseen kieleen: keskusteluun, viesteihin kavereille ja rentoon puheeseen. Työhakemuksessa, virallisessa sähköpostissa rehtorille tai kurssin järjestäjälle ja muissa muodollisissa teksteissä niitä vältetään, koska ne kuulostavat liian rennoilta tai jopa leikillisiltä. Kirjoita silloin suoraan: I learn new tasks easily, ei new tasks are a piece of cake for me; I decided not to come, ei I got cold feet. Muutama ilmaus, kuten keep an eye on ja once in a while, on neutraali ja sopii myös asialliseen tekstiin, mutta varmin valinta muodollisessa tekstissä on suora ilmaus."},{"tyyppi":"saanto","otsikko":"Näin tunnistat ja käytät idiomin","askeleet":["Kun lause tuntuu sana sanalta järjettömältä (papuja, aita, pallo kentällä), epäile idiomia.","Päättele merkitys tilanteesta: mitä puhuja haluaa sanoa, ja onko hän iloinen, huolissaan vai vitsaileeko hän?","Tarkista ilmaus listasta. Opettele se kokonaisena ja yhden esimerkkilauseen kanssa.","Kun käytät idiomia, pidä sanat samoina. Taivuta vain verbi ja vaihda omistussana (my, your, his, her).","Tarkista, että merkitys sopii tilanteeseen: a blessing in disguise vaatii, että ensin huonolta näyttänyt asia osoittautui hyväksi.","Tarkista vastaanottaja: kaverille idiomi sopii, hakemukseen ja viralliseen sähköpostiin ei yleensä."]},{"tyyppi":"ansa","otsikko":"Ansa 1: Sana sanalta käännetty idiomi","sisalto":"Sit on the fence ei tarkoita aidalla istumista vaan sitä, ettei ota kantaa. Pull my leg ei tarkoita jalasta vetämistä vaan leikinlaskua. Jos käännät idiomin sana sanalta, saat järjettömän tai väärän merkityksen. Myös toisin päin: suomen olla pihalla tai heittää veivinsä ei toimi englanniksi."},{"tyyppi":"ansa","otsikko":"Ansa 2: in the same ship ja spill the bean","sisalto":"Idiomin substantiiveja ei vaihdeta synonyymeihin eikä yksiköstä monikkoon tai päinvastoin. Väärin: in the same ship, spill the bean, the last drop, on the top of my tongue, keep an eye at. Taipuva osa on verbi (spilled, rings, got) ja omistussana (my, your, her). Stop pulling my legs on väärin, koska idiomissa on aina leg."},{"tyyppi":"ansa","otsikko":"Ansa 3: Samannäköiset ilmaukset","sisalto":"Once in a blue moon tarkoittaa hyvin harvoin, mutta once in a while tarkoittaa silloin tällöin. Break the ice rentouttaa tunnelman, mutta 7. luokan break a leg toivottaa onnea esiintyjälle. In the same boat tarkoittaa samaa hankalaa tilannetta, mutta on the same page samaa mieltä olemista. Lue koko lause ja tilanne ennen kuin valitset."},{"tyyppi":"ansa","otsikko":"Ansa 4: Oikea idiomi, väärä vastaanottaja","sisalto":"Idiomi voi olla oikein muodostettu ja merkitykseltään sopiva mutta silti väärässä paikassa. Dear Ms Holm, the summer job would be a piece of cake for me kuulostaa hakemuksessa liian rennolta ja jopa ylimieliseltä. Dear Mr Berg, are you pulling my leg? on virallisessa sähköpostissa epäkohtelias. Kysy ennen kirjoittamista: kenelle kirjoitan, ja puhuisinko hänelle näin kasvokkain?"},{"tyyppi":"muistilappu","otsikko":"Muista nämä","kohdat":["Idiomin merkitys ei synny sanoista. Opettele se kokonaisena ja esimerkin kanssa.","Sanat pysyvät samoina. Vain verbi taipuu ja omistussana vaihtuu: Are you pulling my leg?","Merkityksen pitää sopia tilanteeseen: once in a blue moon = hyvin harvoin, once in a while = silloin tällöin.","Idiomit kuuluvat pääosin arkikieleen. Hakemuksessa ja virallisessa sähköpostissa kirjoita suoraan.","Suomen idiomi toimii englanniksi vain joskus: murtaa jää = break the ice, mutta viimeinen pisara = the last straw.","Kun lause tuntuu järjettömältä, se on usein idiomi. Päättele merkitys tilanteesta."]}],"harjoitusryhmat":[{"id":"merkitys","nimi":"Tunnista ja ymmärrä","info":"Idiomin merkitys ei synny sanoista. Päättele se tilanteesta ja tarkista listasta."},{"id":"tilanne","nimi":"Oikea idiomi oikeaan tilanteeseen","info":"Merkityksen pitää sopia tilanteeseen. Lue koko keskustelu ennen kuin valitset."},{"id":"rekisteri","nimi":"Muoto ja rekisteri","info":"Sanat pysyvät samoina, vain verbi ja omistussana taipuvat. Idiomit kuuluvat pääosin arkikieleen."}],"ryhmanimet":{"merkitys":"Idiomit keskustelussa","tilanne":"Oikea idiomi tilanteeseen","rekisteri":"Viesti ja rekisteri"},"harjoitukset":[{"id":"H01","ryhma":"merkitys","kysymys":"1. spill the beans = paljastaa salaisuus\n2. get cold feet = palella\n3. ring a bell = kuulostaa tutulta\n4. cut corners = leikata kulmat pois\n5. sit on the fence = istua aidalla odottamassa\n\nMontako merkityksistä on oikein?","vastaus":2,"vinkki":"Kolme merkityksistä on käännetty sana sanalta.","selitys":"Merkitykset 1 ja 3 ovat oikein. Get cold feet tarkoittaa jänistämistä, cut corners oikomista ja sit on the fence sitä, ettei ota kantaa."},{"id":"H02","ryhma":"merkitys","tyyppi":"monivalinta","vaihtoehdot":["Nimi kuulostaa tutulta.","Hänen puhelimensa soi.","Hän ei ole koskaan kuullut nimeä."],"kysymys":"Ava: Do you remember a girl called Nora Field from the summer camp?\nLeo: Hmm, the name rings a bell, but I can't remember her face.\n\nMitä Leo tarkoittaa?","vastaus":0,"vinkki":"Ring a bell ei liity puhelimeen eikä ovikelloon.","selitys":"Ring a bell tarkoittaa, että jokin kuulostaa tutulta. Leo on kuullut nimen, mutta ei muista kasvoja."},{"id":"H03","ryhma":"merkitys","kysymys":"Sam: I'm so nervous about my speech. I think I'm getting cold feet.\nLia: Don't worry, we're all in the same boat. By the way, the speeches don't have to be long.\nSam: Really? No wonder everyone looks so relaxed.\n\nMontako luokan listan ilmausta keskustelussa on?","vastaus":4,"vinkki":"Käy lista läpi. Don't worry ei ole listalla.","selitys":"Listan ilmaukset ovat getting cold feet, in the same boat, by the way ja no wonder."},{"id":"H04","ryhma":"merkitys","kysymys":"1. break the ice – murtaa jää\n2. in the same boat – samassa veneessä\n3. the last straw – viimeinen pisara\n4. spill the beans – paljastaa salaisuus\n5. on the tip of my tongue – kielen päällä\n\nMontako pareista käyttää englanniksi ja suomeksi samaa kuvaa?","vastaus":3,"vinkki":"Straw on korsi, ei pisara.","selitys":"Parit 1, 2 ja 5 käyttävät samaa kuvaa (jää, vene, kieli). The last straw on viimeinen korsi, ja spill the beans -ilmauksen papuja ei suomen ilmauksessa ole."},{"id":"H05","ryhma":"merkitys","kysymys":"Idiomi: go the extra mile\n\nMerkityksiä:\n1. pitää silmällä\n2. olla pulassa\n3. jänistää\n4. oikoa\n5. nähdä ylimääräistä vaivaa\n\nMonesko merkitys sopii idiomiin?","vastaus":5,"vinkki":"Extra mile on ylimääräinen matka.","selitys":"Go the extra mile tarkoittaa ylimääräisen vaivan näkemistä. Muut merkitykset kuuluvat idiomeille keep an eye on, be in hot water, cut corners ja get cold feet."},{"id":"H06","ryhma":"merkitys","kysymys":"Idiomi: the ball is in your court\n\nMerkityksiä:\n1. Nyt sinä saat pelata.\n2. Nyt on sinun vuorosi toimia tai päättää.\n3. Olet hävinnyt.\n\nMonesko merkitys sopii idiomiin?","vastaus":2,"vinkki":"Idiomi tulee tenniksestä, mutta sitä käytetään muuallakin.","selitys":"The ball is in your court tarkoittaa, että nyt on toisen vuoro toimia tai päättää. Pelaamisesta tai häviämisestä ei ole kyse."},{"id":"H07","ryhma":"merkitys","kysymys":"1. on second thought = toisaalta, kun mietin uudelleen\n2. keep an eye on = pitää silmää kiinni\n3. to be honest = rehellisesti sanottuna\n4. make up your mind = meikata mielesi\n5. the last straw = viimeinen pisara\n\nMontako merkityksistä on oikein?","vastaus":3,"vinkki":"Kaksi on käännetty sana sanalta.","selitys":"Merkitykset 1, 3 ja 5 ovat oikein. Keep an eye on tarkoittaa pitää silmällä, ja make up your mind päättää."},{"id":"H08","ryhma":"tilanne","kysymys":"Lia: I have three exams this week, and I'm so stressed.\nTom: Me too. We're ___.\n\nVaihtoehdot:\n1. in hot water\n2. in the same boat\n3. on the same page\n\nMonesko vaihtoehto sopii aukkoon?","vastaus":2,"vinkki":"Tomilla on sama hankala tilanne kuin Lialla.","selitys":"In the same boat tarkoittaa samaa hankalaa tilannetta. In hot water tarkoittaa pulassa olemista omasta syystä, ja on the same page samaa mieltä olemista."},{"id":"H09","ryhma":"tilanne","kysymys":"1. Losing my phone was a blessing in disguise: I finally started reading books again.\n2. Winning the school quiz was a blessing in disguise.\n3. Breaking my arm was a blessing in disguise – it hurt for weeks.\n\nMontako lauseista käyttää idiomia oikeassa tilanteessa?","vastaus":1,"vinkki":"Idiomissa ensin huonolta näyttänyt asia osoittautuu hyväksi.","selitys":"Vain lause 1 on oikein: puhelimen katoaminen johti hyvään. Voitto ei näyttänyt alussa huonolta, eikä lauseessa 3 seurannut mitään hyvää."},{"id":"H10","ryhma":"tilanne","kysymys":"1. Can you keep an eye on my bag while I buy a coffee?\n2. I'm in hot water – I forgot my friend's birthday, and she's angry.\n3. We cut corners on the project, so it was perfect.\n4. This test was the last straw – it was so easy!\n5. Let's call it a day – we've worked for six hours.\n\nMontako lauseista käyttää idiomia oikeassa tilanteessa?","vastaus":3,"vinkki":"Sopiiko idiomin merkitys lauseen muuhun sisältöön?","selitys":"Lauseet 1, 2 ja 5 ovat oikein. Oikominen ei tee työstä täydellistä, ja the last straw kertoo, että jokin huono asia on liikaa, ei helposta kokeesta."},{"id":"H11","ryhma":"tilanne","kysymys":"Kaverisi on kokeillut kahta takkia kaupassa jo puoli tuntia eikä osaa valita.\n\nVaihtoehdot:\n1. Make up your mind!\n2. Break the ice!\n3. Keep an eye on it!\n\nMonesko vaihtoehto sopii?","vastaus":1,"vinkki":"Kaverin pitää tehdä päätös.","selitys":"Make up your mind tarkoittaa päättämistä. Break the ice rentouttaa tunnelman, ja keep an eye on it tarkoittaa jonkin vahtimista."},{"id":"H12","ryhma":"tilanne","kysymys":"A: I've got the new game, but I can't play it at all.\nB: Don't worry, you'll (1) ___ soon.\nA: Do you want to come over on Saturday?\nB: Yes! Oh wait, (2) ___, I can't – I have a tournament.\n\nIlmaukset:\n1. on second thought\n2. get the hang of it\n3. a piece of cake\n\nMonesko ilmaus tulee aukkoon 2?","vastaus":1,"vinkki":"B muuttaa mieltään kesken lauseen.","selitys":"On second thought kertoo, että puhuja muuttaa mieltään. Aukkoon 1 tulee get the hang of it."},{"id":"H13","ryhma":"tilanne","kysymys":"1. I see my cousins once in a blue moon – almost every day.\n2. I eat sushi once in a while, maybe once a month.\n3. Your name rings a bell – I've never heard it before.\n4. To be honest, I didn't like the film.\n\nMontako lauseista on ristiriitaisia?","vastaus":2,"vinkki":"Sopiiko idiomin merkitys lauseen loppuun?","selitys":"Lauseet 1 ja 3 ovat ristiriitaisia: once in a blue moon tarkoittaa hyvin harvoin, ja tuttu nimi on kuultu ennenkin."},{"id":"H14","ryhma":"tilanne","tyyppi":"monivalinta","vaihtoehdot":["Joku liukastuu jäisellä pihalla.","Joku kertoo kaverin salaisuuden.","Uusi ryhmä ei tunne toisiaan, ja joku aloittaa hauskalla kysymyksellä."],"kysymys":"Missä tilanteessa break the ice sopii?","vastaus":2,"vinkki":"Ice ei tarkoita tässä oikeaa jäätä.","selitys":"Break the ice tarkoittaa jännittyneen tunnelman rentouttamista, kun ihmiset eivät vielä tunne toisiaan."},{"id":"H15","ryhma":"rekisteri","kysymys":"1. It's a piece of a cake.\n2. She spilled the beans.\n3. We're in the same ship.\n4. Are you pulling my leg?\n5. It's on the tip of my tongue.\n6. Keep an eye at the baby.\n\nMontako ilmauksista on oikeassa muodossa?","vastaus":3,"vinkki":"Idiomin sanoja ei vaihdeta. Verbi saa taipua.","selitys":"Lauseet 2, 4 ja 5 ovat oikein. Oikeat muodot ovat a piece of cake, in the same boat ja keep an eye on."},{"id":"H16","ryhma":"rekisteri","kysymys":"Keksitty kesätyöhakemus:\nDear Ms Grant,\nI am writing to apply for the summer job at your café. I have worked at a kiosk before, so serving customers is a piece of cake for me. To be honest, I really need the money. I can start in June. By the way, I love your cakes!\nYours sincerely,\nElla Mäki\n\nMontako luokan listan ilmausta hakemuksessa kannattaisi vaihtaa asialliseen ilmaukseen?","vastaus":3,"vinkki":"Etsi listan ilmaukset. Asiallisia ilmauksia ovat esimerkiksi I am writing to apply ja Yours sincerely.","selitys":"A piece of cake, to be honest ja by the way ovat liian rentoja hakemukseen. Esimerkiksi: I have experience in serving customers. I would like to earn money for my studies. I also like your café very much."},{"id":"H17","ryhma":"rekisteri","tyyppi":"monivalinta","vaihtoehdot":["I'm a bit under the weather today, mate.","I am ill today and cannot come to school.","I'm in hot water today."],"kysymys":"Olet kipeä ja kirjoitat virallisen sähköpostin rehtorille.\n\nMikä lause sopii viestiin?","vastaus":1,"vinkki":"Virallisessa viestissä kirjoitetaan suoraan.","selitys":"I am ill today and cannot come to school kertoo asian suoraan ja kohteliaasti. Mate on kaverille sopiva sana, ja in hot water tarkoittaa pulassa olemista, ei sairautta."},{"id":"H18","ryhma":"rekisteri","kysymys":"Viesti kaverille:\nHi Sam! The maths test was a piece of cake. Leo spilled the bean about my party, so it's not a surprise anymore. I need to make up my mind about the trip soon. And don't worry about the test, I was in the same ship – I didn't know the last answer either!\n\nMontako virhettä idiomien muodossa viestissä on?","vastaus":2,"vinkki":"Tarkista jokaisen idiomin substantiivit.","selitys":"Spilled the bean → spilled the beans ja in the same ship → in the same boat. A piece of cake ja make up my mind ovat oikein."},{"id":"H19","ryhma":"rekisteri","kysymys":"1. Make up your mind!\n2. I can't make up my mind.\n3. She can't make up her mind about the dress.\n4. Now the ball is in their court.\n5. Stop pulling my legs!\n\nMontako lauseista on oikein?","vastaus":4,"vinkki":"Omistussana vaihtuu sen mukaan, kenestä puhutaan. Leg pysyy yksikössä.","selitys":"Lauseet 1, 2, 3 ja 4 ovat oikein. Lauseessa 5 pitää olla my leg."},{"id":"H20","ryhma":"rekisteri","kysymys":"Viesti kaverille:\nI was so nervous before the concert, but I didn't get cold feet. The band asked me to play with them again! I think we're on the same page about the songs. Our next gig is once in a blue moon, maybe next Friday.\n\nMontako idiomia viestissä on käytetty merkitykseltään oikein?","vastaus":2,"vinkki":"Once in a blue moon tarkoittaa hyvin harvoin.","selitys":"Didn't get cold feet ja on the same page sopivat tilanteeseen. Once in a blue moon ei sovi keikkaan, joka on ensi perjantaina."}],"kokeet":[{"id":"A","nimi":"Koe A","johdanto_otsikko":"Näin vastaat","johdanto":"Vastaa ilman kirjaa, muistiinpanoja ja idiomilistaa. Kirjoita merkitykset ja perustelut suomeksi.\nTehtävät 1–6: Lue tehtävän 1 kaksi keksittyä keskustelua. Niissä on yhteensä kuusi luokan listan idiomia tai fraasia, kolme kummassakin keskustelussa. Kirjoita kuhunkin tehtävään yksi ilmaus siinä järjestyksessä kuin ne ovat keskusteluissa ja sen merkitys suomeksi.\nTehtävät 7–12: Valitse jokaiseen tilanteeseen sopiva ilmaus tehtävän 7 laatikosta ja kirjoita se aukkoon lauseeseen sopivassa muodossa (taivuta verbi ja vaihda omistussana tarvittaessa). Jokaista ilmausta käytetään enintään kerran, ja kaksi jää yli.\nTehtävä 13: Kirjoita kaverille englanninkielinen viesti (noin 40–70 sanaa). Käytä viestissä kolmea eri idiomia tai fraasia luokan listalta ja alleviivaa ne.\nTehtävät 14–15: Kerro suomeksi, sopiiko lauseen idiomi tekstiin, ja perustele vastauksesi.","tehtavat":[{"nro":1,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Keskustelu 1 (keksitty): Emma ja Kai\nEmma: Have you finished your part of the history project?\nKai: Not yet. To be honest, I haven't even started.\nEmma: What? The deadline is tomorrow! We'll be in hot water if it isn't ready.\nKai: Relax, it's a piece of cake. I'll do it tonight.\n\nKeskustelu 2 (keksitty): Noor ja Ben\nNoor: How was the first evening at the drama club? You didn't know anyone there.\nBen: The hall was freezing – there was ice on the windows! But the teacher broke the ice with a funny game, and soon everybody was laughing.\nNoor: So will you join the club?\nBen: I said no at first. On second thought, I'll give it a try. Now the ball is in my court: I have to send the form by Friday.\n\nKirjoita keskustelujen ensimmäinen idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"to be honest = rehellisesti sanottuna"},{"nro":2,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen toinen idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"be in hot water = olla pulassa, vaikeuksissa"},{"nro":3,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen kolmas idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"a piece of cake = tosi helppo juttu"},{"nro":4,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen neljäs idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"break the ice = saada tunnelma rennoksi, murtaa jää"},{"nro":5,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen viides idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"on second thought = kun mietin uudelleen, muutan mieleni"},{"nro":6,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen kuudes idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"the ball is in my court = nyt on minun vuoroni toimia tai päättää"},{"nro":7,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Laatikko: under the weather · keep an eye on · spill the beans · get cold feet · call it a day · once in a blue moon · ring a bell · no wonder\n\nOlette harjoitelleet bändin kanssa koko illan, ja kaikki ovat väsyneitä.\nWe have practised for three hours, and everyone is tired. I think we should ___ now.","vastaus":"call it a day"},{"nro":8,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Kaverisi on flunssassa ja kirjoittaa sinulle.\nSorry, I'll stay at home today. I'm feeling ___.","vastaus":"under the weather"},{"nro":9,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Menet uimaan ja pyydät kaveria vahtimaan puhelintasi rannalla.\nCan you ___ my phone while I'm swimming?","vastaus":"keep an eye on"},{"nro":10,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Mia sai tietää yllätyslahjastaan. Joku kertoi siitä hänelle eilen.\nOh no, Mia knows about the present. Who ___?","vastaus":"spilled the beans"},{"nro":11,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Kaveri kertoo pelanneensa koko yön.\nYou played until four in the morning? ___ you're so tired!","vastaus":"No wonder"},{"nro":12,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Kaveri aikoi laulaa koulun kykykilpailussa, mutta nyt häntä alkaa jännittää niin, että hän harkitsee perumista.\nI was going to sing at the talent show, but now I'm ___.","vastaus":"getting cold feet"},{"nro":13,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Kerro kaverille viikonlopun salibandyturnauksesta, johon osallistuit keksityn joukkueen kanssa. Käytä kolmea eri idiomia tai fraasia luokan listalta ja alleviivaa ne.","vastaus":"Malliesimerkki: Hi Aada! The tournament was great. We were nervous before the first game, but our coach broke the ice with a joke. The first game was a piece of cake, we won 6–1. In the final the other team scored twice, so we were in hot water, but we didn't give up. We lost 3–4, but to be honest, I'm still happy. See you on Monday!"},{"nro":14,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Kesätyöhakemus kauppaan: Last summer I was in hot water at my first job, but I learned a lot.\n\nSopiiko idiomi tähän tekstiin? Perustele suomeksi.","vastaus":"Malliesimerkki: Ei sovi. Be in hot water on arkikielinen idiomi, joka sopii kaverille kertomiseen. Hakemus on muodollinen teksti, joten asia sanotaan suoraan, esim. Last summer I had some difficulties at my first job, but I learned a lot."},{"nro":15,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Virallinen sähköposti kurssin järjestäjälle: The late changes to the timetable were the last straw for me.\n\nSopiiko idiomi tähän tekstiin? Perustele suomeksi.","vastaus":"Malliesimerkki: Ei sovi. The last straw on arkikielinen idiomi, joka kuulostaa virallisessa sähköpostissa liian tunteikkaalta ja rennolta. Asia sanotaan suoraan ja kohteliaasti, esim. I am not happy with the late changes to the timetable."}]},{"id":"B","nimi":"Koe B","johdanto_otsikko":"Näin vastaat","johdanto":"Vastaa ilman kirjaa, muistiinpanoja ja idiomilistaa. Kirjoita merkitykset ja perustelut suomeksi.\nTehtävät 1–6: Lue tehtävän 1 kaksi keksittyä keskustelua. Niissä on yhteensä kuusi luokan listan idiomia tai fraasia, kolme kummassakin keskustelussa. Kirjoita kuhunkin tehtävään yksi ilmaus siinä järjestyksessä kuin ne ovat keskusteluissa ja sen merkitys suomeksi.\nTehtävät 7–12: Valitse jokaiseen tilanteeseen sopiva ilmaus tehtävän 7 laatikosta ja kirjoita se aukkoon lauseeseen sopivassa muodossa (taivuta verbi ja vaihda omistussana tarvittaessa). Jokaista ilmausta käytetään enintään kerran, ja kaksi jää yli.\nTehtävä 13: Kirjoita kaverille englanninkielinen viesti (noin 40–70 sanaa). Käytä viestissä kolmea eri idiomia tai fraasia luokan listalta ja alleviivaa ne.\nTehtävät 14–15: Kerro suomeksi, sopiiko lauseen idiomi tekstiin, ja perustele vastauksesi.","tehtavat":[{"nro":1,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Keskustelu 1 (keksitty): Mila ja Joe\nMila: Are you coming to the café with us tonight?\nJoe: I'm feeling a bit under the weather, so I'll stay in.\nMila: Oh no. No wonder you looked so tired in class.\nJoe: Yeah. Can you keep an eye on the group chat and tell me the plan for Saturday?\n\nKeskustelu 2 (keksitty): Aino ja Sam\nAino: Did you hear about Lily's surprise party? Oh no, I've spilled the beans! It was supposed to be a secret.\nSam: Don't worry, I won't tell her. I'm making the food for it, actually – rice and beans.\nAino: You finally offered to help! Better late than never.\nSam: Ha ha. Let's make sure we're on the same page: the party starts at seven, right?\n\nKirjoita keskustelujen ensimmäinen idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"under the weather = vähän kipeä, huonovointinen"},{"nro":2,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen toinen idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"no wonder = ei ihme"},{"nro":3,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen kolmas idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"keep an eye on = pitää silmällä, seurata"},{"nro":4,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen neljäs idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"spill the beans = paljastaa salaisuus"},{"nro":5,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen viides idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"better late than never = parempi myöhään kuin ei milloinkaan"},{"nro":6,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen kuudes idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"be on the same page = olla samaa mieltä, ymmärtää asia samalla tavalla"},{"nro":7,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Laatikko: a piece of cake · break the ice · in the same boat · the last straw · ring a bell · get the hang of it · once in a blue moon · pull someone's leg\n\nKaveri kysyy, millainen englannin koe oli. Se oli tosi helppo.\nHow was the English test? – Easy! It was ___.","vastaus":"a piece of cake"},{"nro":8,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Uusi luokka on hiljainen, koska kukaan ei tunne toisiaan. Opettaja aloittaa leikillä.\nThe new class was very quiet, so the teacher played a game to ___.","vastaus":"break the ice"},{"nro":9,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Joukkuetoveri myöhästyy taas, ja valmentaja menettää lopulta kärsivällisyytensä.\nYou've been late five times this month. This is ___!","vastaus":"the last straw"},{"nro":10,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Kaveri mainitsee nimen, jonka olet kuullut jossain.\nJonas Berg? Hmm, that name ___.","vastaus":"rings a bell"},{"nro":11,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Kaverikaan ei ymmärrä kotitehtävää.\nYou don't understand the homework either? Well, we're ___.","vastaus":"in the same boat"},{"nro":12,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Kaveri sanoo voittaneensa miljoona euroa, mutta virnistää.\nYou won a million euros? You're ___, aren't you?","vastaus":"pulling my leg"},{"nro":13,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Kerro kaverille ensimmäisestä päivästäsi keksityssä kesätyöpaikassa kahvilassa. Käytä kolmea eri idiomia tai fraasia luokan listalta ja alleviivaa ne.","vastaus":"Malliesimerkki: Hi Emil! My first day at the café was OK. The coffee machine was difficult, but I got the hang of it by lunch. My boss always goes the extra mile to help new workers, so I learned a lot. To be honest, I was really tired in the evening. By the way, are you coming to the beach on Sunday?"},{"nro":14,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Kesätyöhakemus kirjakauppaan: I promise I will never spill the beans about your customers.\n\nSopiiko idiomi tähän tekstiin? Perustele suomeksi.","vastaus":"Malliesimerkki: Ei sovi. Spill the beans on arkikielinen idiomi, joka sopii kavereiden väliseen puheeseen. Hakemus on muodollinen teksti, joten asia kirjoitetaan suoraan, esim. I understand that customer information is confidential."},{"nro":15,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Virallinen sähköposti opettajalle: In the class meeting I sat on the fence, because both plans were good.\n\nSopiiko idiomi tähän tekstiin? Perustele suomeksi.","vastaus":"Malliesimerkki: Ei sovi. Sit on the fence on arkikielinen idiomi. Virallisessa sähköpostissa opettajalle asia kerrotaan suoraan, esim. In the class meeting I did not vote for either plan, because both plans were good."}]},{"id":"C","nimi":"Koe C","johdanto_otsikko":"Näin vastaat","johdanto":"Vastaa ilman kirjaa, muistiinpanoja ja idiomilistaa. Kirjoita merkitykset ja perustelut suomeksi.\nTehtävät 1–6: Lue tehtävän 1 kaksi keksittyä keskustelua. Niissä on yhteensä kuusi luokan listan idiomia tai fraasia, kolme kummassakin keskustelussa. Kirjoita kuhunkin tehtävään yksi ilmaus siinä järjestyksessä kuin ne ovat keskusteluissa ja sen merkitys suomeksi.\nTehtävät 7–12: Valitse jokaiseen tilanteeseen sopiva ilmaus tehtävän 7 laatikosta ja kirjoita se aukkoon lauseeseen sopivassa muodossa (taivuta verbi ja vaihda omistussana tarvittaessa). Jokaista ilmausta käytetään enintään kerran, ja kaksi jää yli.\nTehtävä 13: Kirjoita kaverille englanninkielinen viesti (noin 40–70 sanaa). Käytä viestissä kolmea eri idiomia tai fraasia luokan listalta ja alleviivaa ne.\nTehtävät 14–15: Kerro suomeksi, sopiiko lauseen idiomi tekstiin, ja perustele vastauksesi.","tehtavat":[{"nro":1,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Keskustelu 1 (keksitty): Leo ja Rosa\nLeo: How's your new job at the bakery?\nRosa: Hard at first, but I'm getting the hang of it.\nLeo: Do they ever give you free buns?\nRosa: Once in a while, yes. But the boss says we must never cut corners: everything has to be clean and perfect.\n\nKeskustelu 2 (keksitty): Ella ja Max\nElla: Are you still doing the charity run on Sunday?\nMax: I signed up, but now I'm getting cold feet. I've never run that far.\nElla: You'll be fine. To be honest, I'm nervous too. Sara Lahti from the other class is running as well.\nMax: Sara Lahti? That rings a bell. Oh, and I need new socks – my feet are always cold when it rains.\n\nKirjoita keskustelujen ensimmäinen idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"get the hang of something = oppia jonkin juju"},{"nro":2,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen toinen idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"once in a while = silloin tällöin"},{"nro":3,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen kolmas idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"cut corners = oikoa, tehdä huolimattomasti"},{"nro":4,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen neljäs idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"get cold feet = jänistää, alkaa epäröidä"},{"nro":5,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen viides idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"to be honest = rehellisesti sanottuna"},{"nro":6,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen kuudes idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"ring a bell = kuulostaa tutulta"},{"nro":7,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Laatikko: in hot water · make up your mind · a blessing in disguise · not my cup of tea · keep an eye on · call it a day · under the weather · the ball is in your court\n\nPotkaisit pallon vahingossa koulun ikkunaan, ja se meni rikki.\nI broke the school window with my football. Now I'm ___.","vastaus":"in hot water"},{"nro":8,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Kaveri ei osaa päättää, tilaako pizzan vai hampurilaisen, ja tarjoilija odottaa jo.\nPizza or a burger? The waiter is waiting. Just ___!","vastaus":"make up your mind"},{"nro":9,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Retki peruttiin, mutta päivä kotona olikin paras pitkään aikaan.\nThe trip was cancelled, but it was ___: we had the best day at home instead.","vastaus":"a blessing in disguise"},{"nro":10,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Ville kokeili kiipeilyä kerran, mutta se ei ollut hänen juttunsa.\nVille tried climbing once, but it wasn't really ___.","vastaus":"his cup of tea"},{"nro":11,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Menet hakemaan postin ja pyydät kaveria vahtimaan naapurin koiraa pihalla.\nCan you ___ the dog? Don't let it run into the street.","vastaus":"keep an eye on"},{"nro":12,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Maalasitte aitaa koko iltapäivän ja lopetitte kuudelta.\nBy six o'clock we were so tired that we ___.","vastaus":"called it a day"},{"nro":13,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Kerro kaverille luokkaretkestä keksittyyn kaupunkiin. Käytä kolmea eri idiomia tai fraasia luokan listalta ja alleviivaa ne.","vastaus":"Malliesimerkki: Hi Nea! The class trip to Westport was fun. On the first evening nobody talked, but a quiz broke the ice. The museum wasn't really my cup of tea, but the harbour was great. On the last day Joni was in hot water because he lost his ticket. Luckily we found it. See you soon!"},{"nro":14,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Kesätyöhakemus urheiluliikkeeseen: I have never been in hot water at school.\n\nSopiiko idiomi tähän tekstiin? Perustele suomeksi.","vastaus":"Malliesimerkki: Ei sovi. Be in hot water on arkikielinen idiomi. Hakemus on muodollinen teksti, joten asia sanotaan suoraan, esim. I have always followed the school rules."},{"nro":15,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Virallinen sähköposti rehtorille: The new timetable is not my cup of tea.\n\nSopiiko idiomi tähän tekstiin? Perustele suomeksi.","vastaus":"Malliesimerkki: Ei sovi. Not my cup of tea on rento arkikielen ilmaus. Virallisessa sähköpostissa rehtorille mielipide kerrotaan suoraan ja kohteliaasti, esim. I am not happy with the new timetable because ..."}]},{"id":"D","nimi":"Koe D","johdanto_otsikko":"Näin vastaat","johdanto":"Vastaa ilman kirjaa, muistiinpanoja ja idiomilistaa. Kirjoita merkitykset ja perustelut suomeksi.\nTehtävät 1–6: Lue tehtävän 1 kaksi keksittyä keskustelua. Niissä on yhteensä kuusi luokan listan idiomia tai fraasia, kolme kummassakin keskustelussa. Kirjoita kuhunkin tehtävään yksi ilmaus siinä järjestyksessä kuin ne ovat keskusteluissa ja sen merkitys suomeksi.\nTehtävät 7–12: Valitse jokaiseen tilanteeseen sopiva ilmaus tehtävän 7 laatikosta ja kirjoita se aukkoon lauseeseen sopivassa muodossa (taivuta verbi ja vaihda omistussana tarvittaessa). Jokaista ilmausta käytetään enintään kerran, ja kaksi jää yli.\nTehtävä 13: Kirjoita kaverille englanninkielinen viesti (noin 40–70 sanaa). Käytä viestissä kolmea eri idiomia tai fraasia luokan listalta ja alleviivaa ne.\nTehtävät 14–15: Kerro suomeksi, sopiiko lauseen idiomi tekstiin, ja perustele vastauksesi.","tehtavat":[{"nro":1,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Keskustelu 1 (keksitty): Iida ja Tom\nIida: Do you want to go to the jazz concert on Friday?\nTom: Thanks, but jazz isn't really my cup of tea.\nIida: OK. What about the comedy show or the film festival, then?\nTom: Hmm, both sound fine. I don't know.\nIida: Come on, stop sitting on the fence! Make up your mind – the tickets are almost gone.\n\nKeskustelu 2 (keksitty): Saara ja Ben\nSaara: I missed the last bus yesterday and had to walk home.\nBen: Oh no! My legs would be so tired after that.\nSaara: Actually, it was a blessing in disguise. On the way I found a lost dog and took it home to its owner. She was so happy!\nBen: Really? Are you pulling my leg? You always tell funny stories.\nSaara: No, it's true! To be honest, I was a bit scared of the dog at first.\n\nKirjoita keskustelujen ensimmäinen idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"not my cup of tea = ei minun juttuni"},{"nro":2,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen toinen idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"sit on the fence = jättää kantansa kertomatta, olla päättämättä"},{"nro":3,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen kolmas idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"make up your mind = päättää, tehdä päätöksensä"},{"nro":4,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen neljäs idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"a blessing in disguise = onni onnettomuudessa"},{"nro":5,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen viides idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"pull someone's leg = laskea leikkiä, huijata leikillään"},{"nro":6,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen kuudes idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"to be honest = rehellisesti sanottuna"},{"nro":7,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Laatikko: get the hang of it · once in a blue moon · ring a bell · spill the beans · in the same boat · the last straw · a piece of cake · by the way\n\nSkeittitemppu oli aluksi vaikea, mutta viikon harjoittelun jälkeen se onnistui.\nAt first the trick was hard, but after a week I finally ___.","vastaus":"got the hang of it"},{"nro":8,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Näet vanhoja kavereitasi toiselta paikkakunnalta noin kerran kahdessa vuodessa.\nI see my old friends from Oulu ___ – maybe once every two years.","vastaus":"once in a blue moon"},{"nro":9,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Kaveri puhuu elokuvasta, jonka nimen olet kuullut jossain.\nMidnight Harbour? Hmm, the title ___. Is it the one about the lighthouse?","vastaus":"rings a bell"},{"nro":10,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Luokka suunnittelee Lisalle yllätysretkeä, ja pyydät kaveria pitämään asian salassa.\nPlease don't ___ – the trip is a surprise for Lisa.","vastaus":"spill the beans"},{"nro":11,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Sinä ja kaverisi olette molemmat uusia koulussa.\nWe're both new at this school. We're ___.","vastaus":"in the same boat"},{"nro":12,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Joku söi taas eväsi jääkaapista. Olet saanut tarpeeksesi.\nSomebody ate my lunch from the fridge again. That's ___!","vastaus":"the last straw"},{"nro":13,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Kerro kaverille konsertista, jossa kävit viikonloppuna. Käytä kolmea eri idiomia tai fraasia luokan listalta ja alleviivaa ne.","vastaus":"Malliesimerkki: Hi Sami! The concert on Saturday was amazing. I almost didn't go, because I was a bit under the weather, but on second thought I went anyway. The singer broke the ice with a joke, and soon everybody was singing. I go to concerts once in a blue moon, so this was special. See you!"},{"nro":14,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Kesätyöhakemus kauppaan: I left my last summer job because the noise was the last straw.\n\nSopiiko idiomi tähän tekstiin? Perustele suomeksi.","vastaus":"Malliesimerkki: Ei sovi. The last straw on arkikielinen idiomi. Hakemus on muodollinen teksti, joten syy kerrotaan suoraan ja asiallisesti, esim. I left my last summer job because the workplace was very noisy."},{"nro":15,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Virallinen sähköposti kurssin järjestäjälle: My friend spilled the beans and told me about the changes to the course.\n\nSopiiko idiomi tähän tekstiin? Perustele suomeksi.","vastaus":"Malliesimerkki: Ei sovi. Spill the beans on rento arkikielen idiomi. Virallisessa sähköpostissa kirjoitetaan suoraan, esim. I have heard that there are changes to the course."}]},{"id":"E","nimi":"Koe E","johdanto_otsikko":"Näin vastaat","johdanto":"Vastaa ilman kirjaa, muistiinpanoja ja idiomilistaa. Kirjoita merkitykset ja perustelut suomeksi.\nTehtävät 1–6: Lue tehtävän 1 kaksi keksittyä keskustelua. Niissä on yhteensä kuusi luokan listan idiomia tai fraasia, kolme kummassakin keskustelussa. Kirjoita kuhunkin tehtävään yksi ilmaus siinä järjestyksessä kuin ne ovat keskusteluissa ja sen merkitys suomeksi.\nTehtävät 7–12: Valitse jokaiseen tilanteeseen sopiva ilmaus tehtävän 7 laatikosta ja kirjoita se aukkoon lauseeseen sopivassa muodossa (taivuta verbi ja vaihda omistussana tarvittaessa). Jokaista ilmausta käytetään enintään kerran, ja kaksi jää yli.\nTehtävä 13: Kirjoita kaverille englanninkielinen viesti (noin 40–70 sanaa). Käytä viestissä kolmea eri idiomia tai fraasia luokan listalta ja alleviivaa ne.\nTehtävät 14–15: Kerro suomeksi, sopiiko lauseen idiomi tekstiin, ja perustele vastauksesi.","tehtavat":[{"nro":1,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Keskustelu 1 (keksitty): Vilja ja Adam\nVilja: Shall we work on the poster at my place or at the library?\nAdam: It's up to you.\nVilja: The library, then. I go there once in a blue moon, so it's a nice change.\nAdam: Great. This time let's go the extra mile and add some photos too.\n\nKeskustelu 2 (keksitty): Noa ja Lia\nNoa: I couldn't sleep again because of the loud music next door. That was the last straw!\nLia: No wonder you look tired. Here, have some juice – I brought paper straws too.\nNoa: Thanks. Hey, what's the name of the new café near school? It's on the tip of my tongue.\n\nKirjoita keskustelujen ensimmäinen idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"it's up to you = sinä saat päättää"},{"nro":2,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen toinen idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"once in a blue moon = hyvin harvoin"},{"nro":3,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen kolmas idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"go the extra mile = nähdä ylimääräistä vaivaa"},{"nro":4,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen neljäs idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"the last straw = viimeinen pisara"},{"nro":5,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen viides idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"no wonder = ei ihme"},{"nro":6,"ryhma":"merkitys","tyyppi":"sanallinen","kysymys":"Kirjoita tehtävän 1 keskustelujen kuudes idiomi tai fraasi ja sen merkitys suomeksi.","vastaus":"on the tip of my tongue = kielen päällä"},{"nro":7,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Laatikko: sit on the fence · better late than never · under the weather · get cold feet · be on the same page · break the ice · keep an eye on · a piece of cake\n\nKaveri ei suostu sanomaan, kumman ehdotuksen kannalla hän on.\nYou can't agree with both of us. Stop ___ and choose!","vastaus":"sitting on the fence"},{"nro":8,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Kaveri lähetti syntymäpäiväkortin kaksi viikkoa myöhässä.\nYou finally sent the birthday card – two weeks late! Oh well, ___.","vastaus":"better late than never"},{"nro":9,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Olet vilustunut etkä pääse otteluun.\nSorry, I can't come to the match. I've got a cold and I'm ___.","vastaus":"under the weather"},{"nro":10,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Aioit tehdä benjihypyn, mutta tornin huipulla perääntyit.\nI wanted to do the bungee jump, but at the top I ___.","vastaus":"got cold feet"},{"nro":11,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Ennen projektin aloittamista haluatte varmistaa, että kaikki ymmärtävät tavoitteen samalla tavalla.\nBefore we start the project, let's make sure we're all ___.","vastaus":"on the same page"},{"nro":12,"ryhma":"tilanne","tyyppi":"sanallinen","kysymys":"Juhlissa kukaan ei tuntenut toisiaan, joten Ada kertoi hauskan tarinan.\nNobody at the party knew each other, so Ada told a funny story to ___.","vastaus":"break the ice"},{"nro":13,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Kerro kaverille uudesta harrastuksesta, jota olet kokeillut (keksitty tai oikea, saat valita). Käytä kolmea eri idiomia tai fraasia luokan listalta ja alleviivaa ne.","vastaus":"Malliesimerkki: Hi Kerttu! I tried bouldering last week. At first I almost got cold feet, but the instructor broke the ice with some funny stories. The first wall was a piece of cake, but the second one was really hard. To be honest, my arms still hurt! Do you want to come with me next time?"},{"nro":14,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Kesätyöhakemus päiväleirille: Working in an office is not my cup of tea, so I would like to work outdoors with children.\n\nSopiiko idiomi tähän tekstiin? Perustele suomeksi.","vastaus":"Malliesimerkki: Ei sovi. Not my cup of tea on rento arkikielen ilmaus. Hakemuksessa kirjoitetaan suoraan, esim. I prefer working outdoors, and I would like to work with children."},{"nro":15,"ryhma":"rekisteri","tyyppi":"sanallinen","kysymys":"Virallinen sähköposti rehtorille: Please do not sit on the fence: tell us if the school trip will be cancelled.\n\nSopiiko idiomi tähän tekstiin? Perustele suomeksi.","vastaus":"Malliesimerkki: Ei sovi. Sit on the fence on arkikielinen idiomi, ja käskevänä se kuulostaa rehtorille epäkohteliaalta. Asiallisesti: Could you please let us know if the school trip will be cancelled?"}]}],"tulostus":{"sivuja":3,"sarakkeita":1,"sanalliset_sarakkeita":1,"apuviivoja":3,"sivunvaihto_ennen":null},"tuntirunko":{"kesto":"2 · 45 min","sanottava_aaneen":"Idiomin merkitys ei synny sanoista: spill the beans tarkoittaa salaisuuden paljastamista. Opettele idiomi kokonaisena ja tilanteen kanssa. Sanat pysyvät samoina, vain verbi ja omistussana taipuvat. Idiomit sopivat kaverille, eivät yleensä hakemukseen tai viralliseen sähköpostiin.","vaiheet":[{"aika":"5 min","otsikko":"1. tunti: Aloitus","sisalto":"Lue johdannon ryhmächatin viesti. Pyydä oppilaita kääntämään se ensin sana sanalta ja sitten arvaamaan, mitä viestissä oikeasti sanotaan."},{"aika":"15 min","otsikko":"Luokan lista","sisalto":"Sopikaa luokan lista (oletuslista opetustekstissä). Käykää läpi uudet ilmaukset esimerkkeineen ja kertaa 7. luokan ilmaukset nopeasti. Pysähdy kappaleeseen Muoto on lukittu ja ansaan 3 (samannäköiset ilmaukset)."},{"aika":"20 min","otsikko":"Harjoittelu","sisalto":"Harjoitukset ryhmä kerrallaan. Pysähdy tehtäviin H04 (sama kuva vai eri), H09 (a blessing in disguise), H13 (ristiriitaiset lauseet) ja H16 (hakemus). Parit voivat lukea H03:n keskustelun ääneen; tätä ei arvioida."},{"aika":"5 min","otsikko":"Lopetus","sisalto":"Jokainen valitsee listalta kolme ilmausta ja kirjoittaa kustakin oman esimerkkilauseen. Tätä ei kirjata."},{"aika":"10 min","otsikko":"2. tunti: Kertaus","sisalto":"Kertaa muistilappu ja rekisteriasteikon kuva. Muuttakaa yhdessä keksitty idiomeja täynnä oleva viesti asialliseksi sähköpostiksi."},{"aika":"35 min","otsikko":"Näyttö","sisalto":"Koe (versio A–E). Lista ja muistiinpanot eivät ole esillä. Oppilas tekee kokeen itsenäisesti."}],"tarvikkeet":"Luokan sovittu idiomilista (opetustekstin oletuslista tai oma). Harjoitukset laitteelta tai tulostettuna. Koe tulostettuna."},"virhesanakirja":[{"virhe":"Kirjoittaa merkitykseksi sana sanalta käännöksen: 'spill the beans = läikyttää pavut', 'sit on the fence = istua aidalla'.","tehtava":"merkitys (H01, H07, kokeen tehtävät 1–6)","mita_kertoo":"Oppilas tunnistaa ilmauksen mutta ei ole opetellut sitä kokonaisena. Hän luottaa sanojen merkityksiin, vaikka tilanne kertoo muuta.","mita_tehda":"Pyydä oppilasta lukemaan koko repliikki ja kysymään: mitä puhuja haluaa sanoa? Harjoitelkaa listaa kortteina: toisella puolella ilmaus ja esimerkkilause, toisella merkitys."},{"virhe":"Ei tunnista idiomia keskustelusta tai laskee idiomiksi kirjaimellisen ilmauksen ('ice on the windows', 'paper straws').","tehtava":"tunnistaminen (H03, kokeen tehtävät 1–6)","mita_kertoo":"Oppilas etsii tuttuja sanoja eikä kokonaisia ilmauksia. Kun sana esiintyy tavallisessa merkityksessä, hän ei erota sitä idiomista.","mita_tehda":"Harjoitelkaa lausepareja, joissa sama sana on kerran kirjaimellisesti ja kerran idiomissa (There is ice on the lake. – A game broke the ice.). Kysy: tarkoittaako lause oikeaa jäätä?"},{"virhe":"Kirjoittaa 'in the same ship', 'spill the bean', 'pulling my legs' tai 'a piece of a cake'.","tehtava":"lukittu muoto (H15, H18, H19, kokeen tehtävät 7–13)","mita_kertoo":"Oppilas muistaa idiomin merkityksen ja kuvan mutta ei tarkkaa muotoa. Idiomin substantiivit ovat lukittuja.","mita_tehda":"Merkitkää listaan idiomien lukitut sanat ja erikseen taipuva osa (verbi, omistussana). Harjoitelkaa virheiden etsimistä lyhyistä viesteistä."},{"virhe":"Jättää verbin taivuttamatta tai omistussanan vaihtamatta: 'Who spill the beans?', 'You're pulling your leg', 'it wasn't my cup of tea' kolmannesta henkilöstä.","tehtava":"taipuva osa (H19, kokeen tehtävät 7–12)","mita_kertoo":"Oppilas kopioi ilmauksen perusmuodossa eikä sovita sitä lauseeseen.","mita_tehda":"Näytä, että idiomin verbi on tavallinen verbi: se saa aikamuodon ja -s-päätteen. Harjoitelkaa make up your mind -ilmausta eri persoonissa (my, your, his, her, our, their)."},{"virhe":"Käyttää idiomia väärässä merkityksessä: 'once in a blue moon, maybe next Friday', 'Winning the quiz was a blessing in disguise'.","tehtava":"tilanteeseen sopivuus (H09, H10, H13, H20, kokeen tehtävät 7–13)","mita_kertoo":"Oppilas tietää ilmauksen likimääräisen merkityksen mutta ei sen tarkkaa sisältöä, ja samannäköiset ilmaukset (once in a while) sekoittuvat.","mita_tehda":"Vertailkaa samannäköisiä pareja (ansa 3). Pyydä oppilasta keksimään jokaiselle idiomille yksi tilanne, jossa se sopii, ja yksi, jossa se ei sovi."},{"virhe":"Sanoo, että idiomi sopii hakemukseen, tai perustelee pelkällä merkityksellä ('koska piece of cake tarkoittaa helppoa').","tehtava":"rekisteri (H16, H17, kokeen tehtävät 14 ja 15)","mita_kertoo":"Oppilas ei vielä erota arkikielen ja muodollisen kielen tyylejä. Hän arvioi vain, onko merkitys oikea.","mita_tehda":"Käyttäkää rekisteriasteikon kuvaa: kirjoittakaa sama asia kolmelle vastaanottajalle. Kysy: puhuisitko rehtorille tai työnantajalle näin kasvokkain?"}],"opettajalle":{"kesto":"2 · 45 min","huomiot":["Muoto: koeperustainen (kartan näyttö on paperikoe). Koe vastaa kartan näyttöä: 1) tehtävissä 1–6 tunnistetaan kahdesta keksitystä nuorten keskustelusta kuusi idiomia tai fraasia ja kerrotaan niiden merkitys suomeksi, 2) tehtävissä 7–12 valitaan kuuteen tilanteeseen sopiva ilmaus kahdeksan ilmauksen laatikosta, 3) tehtävässä 13 kirjoitetaan kaverille viesti, jossa on kolme eri idiomia tai fraasia, 4) tehtävissä 14–15 kerrotaan kahdesta idiomista, sopiiko se hakemukseen tai muodolliseen sähköpostiin, ja perustellaan. Tehtäviä on 6 + 6 + 1 + 2 = 15. Yksikäsitteisellä avaimella tarkistettavia on 12 (tehtävät 1–12), sanallisia 3 (13–15).","Raja kartan mukaan: kohdasta 1 vähintään 5/6 ja kohdasta 2 vähintään 5/6, tehtävän 13 viestissä kaikki kolme ilmausta oikeassa muodossa ja tilanteeseen sopivia, ja tehtävien 14 ja 15 perustelut osoittavat, että idiomit kuuluvat pääosin epämuodolliseen kieleen. Pienin kartan mukainen hyväksytty tulos on 5 + 5 + 1 + 2 = 13/15 (87 %), mikä täyttää myös opettajan sivun 80 %:n rajan. Arvioi osarajojen mukaan: 13 oikein ei riitä, jos esimerkiksi kohdasta 2 on oikein vain neljä.","Mittaritehtävät: 13 (idiomien käyttö omassa tekstissä oikeassa muodossa ja tilanteessa), 14 ja 15 (rekisterin arviointi ja perustelu).","Tarkistus, tehtävät 1–6: tehtävä on oikein, kun ilmaus on tunnistettu ja merkitys on suomeksi oikein. Ilmaus saa olla kirjoitettu keskustelun muodossa (we'll be in hot water, broke the ice, I'm getting the hang of it) tai perusmuodossa. Merkitykseksi kelpaa mikä tahansa oikea suomennos tai selitys (esim. on second thought: kun mietin uudelleen, sittenkin, muutan mieleni). Sana sanalta käännös (läikyttää pavut) on väärin. Jos oppilas kirjoittaa ilmaukset eri järjestyksessä, hyväksy ne, sillä kartta mittaa tunnistamista. Keskustelu 2 sisältää harhautuksen, jossa idiomin sana esiintyy kirjaimellisesti (A ice on the windows, B rice and beans, C my feet are always cold, D my legs would be so tired, E paper straws); sen kirjoittaminen idiomiksi on väärin, mutta se ei vie toisen ilmauksen paikkaa, jos kuusi oikeaa ilmausta on kirjoitettu. Keskusteluissa ei ole muita listan ilmauksia; tavalliset ilmaukset kuten Don't worry, Relax ja Come on eivät ole listalla.","Tarkistus, tehtävät 7–12: oikea ilmaus oikeassa muodossa. Verbin pitää taipua lauseen mukaan (A10 spilled tai spilt the beans, A12 getting cold feet, B10 rings a bell, B12 pulling my leg, C9 a blessing in disguise, C10 his cup of tea, C12 called it a day, D7 got the hang of it, D9 rings a bell, E7 sitting on the fence, E10 got cold feet). Väärä aikamuoto, väärä omistussana (B12 pulling your leg, C10 my cup of tea) tai muutettu substantiivi on väärin. Laatikon ilmaukset on annettu perusmuodossa (someone, your), ja ohje kertoo, että muotoa saa ja pitää muuttaa. Jokaisessa versiossa kaksi tehtävää vaatii verbin taivutuksen tai omistussanan vaihdon, ja kaksi laatikon ilmausta jää yli.","Tarkistus, tehtävä 13: viestissä on kolme eri listan ilmausta, jokainen oikeassa muodossa (lukitut sanat, verbi ja omistussana lauseeseen sopivia) ja merkitykseltään tilanteeseen sopiva. Ilmausten ei tarvitse olla eri ilmauksia kuin kokeen muissa tehtävissä. Viestin pituutta ei lasketa tarkasti, eikä kielioppivirhe muualla viestissä hylkää tehtävää, jos viesti on ymmärrettävä. Jos jokin kolmesta ilmauksesta on väärin, tehtävä on väärin. Tehtävän E aihe saa olla keksitty: oppilaan omaa harrastusta ei tarvitse kertoa.","Tarkistus, tehtävät 14–15: oikein on vastaus, jossa todetaan, ettei idiomi sovi, ja perustellaan rekisterillä (idiomi on arkikieltä, liian rento, epämuodollinen tai leikillinen hakemukseen tai viralliseen sähköpostiin). Asiallinen vaihtoehto on hyvä lisä mutta ei pakollinen. Pelkkä 'ei sovi' ilman perustelua tai perustelu, joka koskee vain merkitystä (esim. 'piece of cake tarkoittaa kakkua'), on väärin. Kaikki kokeen lauseet on valittu niin, että idiomi on selvästi epämuodollinen (be in hot water, the last straw, spill the beans, sit on the fence, not my cup of tea); neutraalit ilmaukset (keep an eye on, once in a while) ja opetustekstin rekisteriesimerkit (a piece of cake, get cold feet, pull someone's leg) on jätetty pois kohdasta 4.","Idiomilista: kartan mukaan lista sovitaan koulussa. Opetustekstin 30 ilmauksen lista on oletuslista, ja kokeen kaikki ilmaukset ovat siltä. Jos luokka sopii toisen listan, tarkista ennen koetta, että kokeen ilmaukset ovat listalla, ja vaihda tarvittaessa tilanteen ilmaus listan ilmaukseen. Kahdeksan ilmausta (merkintä 7. lk) on kertausta ENA7-SAN-05:stä; uusia on 22. ENA8-SAN-06:n fraasiverbejä (give up, find out) ei lasketa idiomeiksi tässä taidossa.","Kielestä: on second thought on amerikanenglannin ja kansainvälinen muoto; brittienglannissa sanotaan myös on second thoughts. Kumpikin hyväksytään. Spilled ja spilt hyväksytään. Materiaali käyttää muuten brittienglannin kirjoitusasua (practised, cancelled); amerikanenglannin asut hyväksytään.","Rajaus ja eettisyys: kaikki henkilöt, paikat, työpaikat ja tapahtumat ovat keksittyjä. Oppilaalta ei kysytä omia kokemuksia, perhetietoja eikä harrastuksia; tehtävän 13 tilanne saa olla keksitty. Pariharjoittelu tunnilla ei vaikuta suoritukseen; koe tehdään itsenäisesti. Vastausnopeutta ei mitata, eikä mitään ajanoteta. Kokeen keskustelut, tilanteet ja lauseet eivät toista opetustekstin eivätkä harjoitusten esimerkkejä."]},"huoltajalle":{"mista_on_kyse":"Nuori oppii noin 30 yleistä englannin idiomia ja vakioilmausta, kuten spill the beans (paljastaa salaisuus), in the same boat (samassa tilanteessa) ja on the tip of my tongue (kielen päällä). Hän oppii tunnistamaan ne keskustelusta, käyttämään niitä oikeassa tilanteessa ja huomaamaan, että ne sopivat kaverille mutta eivät yleensä hakemukseen tai viralliseen sähköpostiin.","kotona":["Pyytäkää nuorta selittämään teille muutama listan idiomi ja kertomaan, mitä ne tarkoittaisivat sana sanalta käännettyinä.","Kun katsotte yhdessä englanninkielistä sarjaa tai videota, pyytäkää nuorta huomaamaan idiomeja ja kertomaan niiden merkitys.","Keksikää yhdessä suomen idiomeja (esim. viimeinen pisara, nostaa kissa pöydälle) ja miettikää, toimisivatko ne englanniksi.","Pyytäkää nuorta kertomaan, miten sama asia sanottaisiin kaverille ja miten työhakemuksessa (The test was a piece of cake – I found the test easy)."],"milloin_huolestua":"Idiomien tarkka muoto vaatii toistoa, ja muoto voi horjua pitkään. Kerro opettajalle, jos nuori ei jakson lopussa tunnista listan idiomeja lainkaan tai jos hän ei erota rentoa ja muodollista kieltä edes tuttujen esimerkkien avulla."},"ulkoiset":{},"valmis_teksti":"Osaat tunnistaa ja käyttää englannin yleisiä idiomeja ja fraaseja: spill the beans, in the same boat, the last straw. Tiedät, että idiomin merkitys ei synny sanoista, pidät sen muodon oikeana ja tiedät, että idiomit kuuluvat pääosin arkikieleen. Tämä taito on nyt näytetty."};
+/* Kokeen osio-otsikot: ryhmanimet on kirjoitettu nimenomaan koetta varten
+   (esim. "Laske ilman sulkeita"), harjoitusryhmien nimet ovat oppilaan sivun
+   otsikoita ja toimivat varalla. Näyttötaidoilla kumpaakaan ei ole. */
+const RN = Object.assign(
+  Object.fromEntries((D.harjoitusryhmat||[]).map(r=>[r.id, r.nimi])),
+  D.ryhmanimet || {});
+
+document.getElementById("eyebrow").textContent = D.eyebrow + " · " + D.tavoite_id + " · opettajan sivu";
+document.getElementById("otsikko").textContent = D.otsikko;
+document.getElementById("johdanto").textContent =
+  D.kuvaus + " Tällä sivulla on tuntirunko, arviointikriteerit ja virheiden sanakirja" +
+  (D.kokeet && D.kokeet.length ? ", sekä " + D.kokeet.length + " tulostettavaa koetta vastausavaimineen."
+   : D.lukukokeet ? ", sekä " + D.lukukokeet.tekstit.length + " tulostettavaa lukutekstiä ja kirjauslomake."
+   : ". Tämä taito arvioidaan tekemällä, ei paperikokeella — koe-osiota ei siksi ole.") +
+  " Oppilas ei näe tätä sivua.";
+const ol=document.getElementById("oppilaslinkki");
+if(D.oppilas_url) ol.href=D.oppilas_url; else ol.remove();
+
+/* tuntirunko */
+(function(){ const k = String(D.tuntirunko.kesto); const m = k.match(/^(\d+)\s*·/);
+  const sanat = {2:"Kaksi",3:"Kolme",4:"Neljä",5:"Viisi"};
+  document.getElementById("kesto").textContent = m ? (sanat[m[1]] || m[1]) + " oppituntia, " + k + "." : "Yksi oppitunti, " + k + "."; })();
+
+const huomiot = (D.opettajalle && D.opettajalle.huomiot) || [];
+if(huomiot.length){
+  document.getElementById("opeHuomiot").innerHTML = huomiot.map(h=>`<li>${h}</li>`).join("");
+} else {
+  document.getElementById("huomiotlohko").style.display = "none";
+}
+document.getElementById("sanottava").textContent = D.tuntirunko.sanottava_aaneen;
+document.getElementById("vaiheet").innerHTML = D.tuntirunko.vaiheet.map(v=>
+  `<div class="vaihe"><span class="aika">${v.aika}</span>
+   <div><h4>${v.otsikko}</h4><p>${v.sisalto}</p></div></div>`).join("");
+document.getElementById("tarvikkeet").textContent = "Tarvikkeet: " + D.tuntirunko.tarvikkeet;
+
+/* kriteerit */
+document.getElementById("naytto").textContent = D.naytto;
+document.getElementById("osaakun").textContent = D.osaa_kun;
+document.getElementById("ops").textContent =
+  `Perusteiden tavoitteet ${D.ops.T.join(", ")} · sisältöalueet ${D.ops.S.join(", ")}`;
+
+/* virhesanakirja (kirjallisissa taidoissa) tai havainnointikriteerit (näyttötaidoissa) */
+if(D.havainnointikriteerit && D.havainnointikriteerit.length){
+  document.getElementById("virheotsikko").textContent = "Havainnointikriteerit";
+  document.getElementById("virheohje").textContent =
+    "Tätä taitoa ei arvioida paperikokeella vaan tekemällä. Nämä ovat kohdat, joita opettaja tarkkailee suorituksen aikana.";
+  document.getElementById("virheet").innerHTML = D.havainnointikriteerit.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+} else {
+  document.getElementById("virheet").innerHTML = D.virhesanakirja.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+}
+
+/* kokeet */
+const TUL = Object.assign(
+  {sarakkeita:2, sanalliset_sarakkeita:2, apuviivoja:1, sivuja:1, sivunvaihto_ennen:null}, D.tulostus||{});
+const VIIVAT = "<i></i>".repeat(Math.max(1, TUL.apuviivoja));
+
+function tehtava(t){
+  return `<div class="teht"><div class="rivi"><span class="nro">${t.nro}.</span><span class="kys">${t.kysymys}</span></div>
+    <span class="tila">${VIIVAT}</span></div>`;
+}
+/* Sanalliset tehtävät tarvitsevat leveämmän palstan kuin pelkät laskut, joten
+   ryhmän sisällä peräkkäiset samantyyppiset tehtävät kootaan omaksi ruudukokseen. */
+function ruudukot(tehtavat){
+  if(TUL.sanalliset_sarakkeita === TUL.sarakkeita)
+    return `<div class="tehtavat">${tehtavat.map(tehtava).join("")}</div>`;
+  const jonot=[];
+  tehtavat.forEach(t=>{
+    const san = t.tyyppi === "sanallinen";
+    const viim = jonot[jonot.length-1];
+    if(viim && viim.san === san) viim.lista.push(t);
+    else jonot.push({san, lista:[t]});
+  });
+  return jonot.map(j=>
+    `<div class="tehtavat${j.san?" sanalliset":""}">${j.lista.map(tehtava).join("")}</div>`).join("");
+}
+
+/* ---------- lukukokeet ----------
+   Ääneen lukemisen sujuvuuden seuranta. Jokaisesta tekstistä tulostuu kaksi
+   sivua: oppilaan kappale ilman merkintöjä ja opettajan kappale, jossa joka
+   kymmenennen sanan kohdalla on juokseva sanaluku. Näin opettaja voi merkitä
+   pysäytyskohdan eikä joudu laskemaan sanoja jälkikäteen.
+   Tämä osio EI päädy oppilaan sivulle: lukukokeet ei ole OPPILAAN_KENTAT-listalla. */
+const LK = D.lukukokeet;
+if(LK){
+  const sanoiksi = s => s.split(/\s+/).filter(Boolean);
+
+  function oppilaanKappale(teksti){
+    return `<div class="lukuteksti">${teksti}</div>`;
+  }
+  function opettajanKappale(teksti){
+    const sanat = sanoiksi(teksti);
+    return `<div class="lukuteksti ope">${sanat.map((s,i)=>
+      (i+1) % 10 === 0 ? `${s}<span class="sanamerkki">${i+1}</span>` : s).join(" ")}</div>`;
+  }
+
+  document.getElementById("lukukokeet").innerHTML = LK.tekstit.map(x=>{
+    const n = sanoiksi(x.teksti).length;
+    return `<section class="lukukoe" id="luku-${x.id}">
+      <div class="koe-head"><h3>${x.nimi}</h3>
+        <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${n} sanaa</span>
+        <button type="button" class="btn ghost tulosta-luku noprint" data-luku="${x.id}">Tulosta tämä</button></div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Oppilaan kappale · luettavaksi ääneen</div>
+        <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span></div>
+        ${oppilaanKappale(x.teksti)}
+      </div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Opettajan kappale · sanaluku joka kymmenennen sanan kohdalla</div>
+        <div class="kentat"><span>Nimi</span><span>Päivämäärä</span><span>Oikein luetut sanat ___ / ${n}</span></div>
+        ${opettajanKappale(x.teksti)}
+      </div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("lukuohjeet").innerHTML =
+    `<section class="blk"><h2>Näin mittaus tehdään</h2><ol>${
+      LK.ohje.map(o=>`<li>${o}</li>`).join("")}</ol></section>`;
+
+  const va = LK.viiteasteikko;
+  document.getElementById("kirjauslomake").innerHTML =
+    `<section class="blk"><h2>Kirjauslomake</h2>
+      <p class="ali">${LK.kirjaus_ohje}</p>
+      <table class="kirjaus"><thead><tr>
+        <th>Ajankohta</th><th>Päivämäärä</th><th>Teksti</th>
+        <th>Oikein luetut sanat</th><th>Sanaa minuutissa</th><th>Huomiot</th>
+      </tr></thead><tbody>${
+        ["Syksy","Talvi","Kevät"].map(a=>
+          `<tr><td>${a}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}
+      </tbody></table></section>` +
+    (va ? `<div class="viiteasteikko"><h4>${va.otsikko}</h4>${
+        va.selite.map(s=>`<p>${s}</p>`).join("")}
+      ${va.rivit && va.rivit.length ? `<table class="kirjaus"><thead><tr>${
+        va.sarakkeet.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${
+        va.rivit.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <p class="lahde">${va.lahde}</p></div>` : "");
+
+  document.getElementById("lukutoolbar").style.display = "";
+  document.getElementById("lukuohje").textContent =
+    `${LK.tekstit.length} lukutekstiä: kolme lukuvuoden mittauspisteisiin ja kaksi varalle. ` +
+    `Jokaisesta tulostuu oppilaan kappale ja opettajan kappale sanalukuineen. Lukuaika on ` +
+    `${LK.kesto_sekuntia} sekuntia, ja tulos on oikein luettujen sanojen määrä.`;
+
+  document.getElementById("tulostaLuku").addEventListener("click", ()=> tulosta(["vain-luku"]));
+  document.querySelectorAll(".tulosta-luku").forEach(b=> b.addEventListener("click", ()=>{
+    const el = document.getElementById("luku-" + b.dataset.luku);
+    el.classList.add("valittu");
+    tulosta(["vain-yksi"], ()=> el.classList.remove("valittu"));
+  }));
+}
+
+document.getElementById("kokeet").innerHTML = (D.kokeet||[]).map(k=>{
+  const ryhmat=[...new Set(k.tehtavat.map(t=>t.ryhma))];
+  return `<section class="koe" id="koe-${k.id}"
+      style="--sar:${TUL.sarakkeita}; --sar-san:${TUL.sanalliset_sarakkeita}">
+    <div class="koe-head"><h3>${k.nimi}</h3>
+      <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${k.tehtavat.length} tehtävää</span>
+      <button type="button" class="btn ghost tulosta noprint" data-koe="${k.id}">Tulosta tämä</button></div>
+    <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span><span>Pisteet ___ / ${k.tehtavat.length}</span></div>
+    ${k.johdanto ? `<div class="koejohdanto">${k.johdanto_otsikko ? `<h4>${k.johdanto_otsikko}</h4>` : ""}${
+        k.johdanto.split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("")}</div>` : ""}
+    ${ryhmat.map(r=>`<div class="osio${r===TUL.sivunvaihto_ennen?" sivunvaihto":""}">${RN[r]||r}</div>
+      ${ruudukot(k.tehtavat.filter(t=>t.ryhma===r))}`).join("")}
+  </section>`;
+}).join("");
+
+if(!D.kokeet || !D.kokeet.length){
+  document.getElementById("koetoolbar").style.display="none";
+  document.getElementById("koeohje").style.display="none";
+  document.getElementById("avaimet").style.display="none";
+} else {
+  document.getElementById("koeohje").textContent =
+    `Viisi keskenään samantasoista koetta, kussakin ${D.kokeet[0].tehtavat.length} tehtävää. Sama osiojakauma ja samat ` +
+    `sudenkuopat, eri luvut. Yksikään tehtävä ei toistu harjoituksista eikä toisesta kokeesta. ` +
+    (TUL.sivuja === 1
+      ? "Koe tulostuu yhdelle A4:lle niin, että tehtävän alle jää tilaa laskea kynällä."
+      : `Koe tulostuu ${TUL.sivuja} A4-sivulle, ja jokaisen tehtävän alla on ${TUL.apuviivoja} apuviivaa laskemista varten.`) +
+    ` Oletusraja: taito merkitään osatuksi, kun vähintään ${Math.ceil(0.8*D.kokeet[0].tehtavat.length)}/${D.kokeet[0].tehtavat.length} tehtävää on oikein ja opettajan huomioissa taidon mittariksi nimetyt tehtävät ovat oikein. Koulu voi muuttaa rajaa.`;
+}
+
+document.getElementById("avainlista").innerHTML = (D.kokeet||[]).map(k=>
+  `<div class="avain"><h3>Vastaukset · ${k.nimi}</h3><ol>${
+    k.tehtavat.map(t=>`<li><b>${t.nro}.</b> ${t.kasikirjoitus ? `<span class="kasik">Lue ääneen kahdesti: <i>${t.kasikirjoitus}</i></span><br>` : ""}${
+      /* Murtolukutaidoissa vastausavain on merkkijono ("5/7"): se tulostetaan
+         sellaisenaan, vain luvut muotoillaan suomalaisittain. */
+      typeof t.vastaus === "number" ? t.vastaus.toLocaleString("fi-FI",{maximumFractionDigits:10}) : t.vastaus
+    }</li>`).join("")}</ol></div>`).join("");
+
+/* tulostus */
+function tulosta(luokat, jalkeen){
+  luokat.forEach(l=>document.body.classList.add(l));
+  window.print();
+  setTimeout(()=>{luokat.forEach(l=>document.body.classList.remove(l)); if(jalkeen) jalkeen();},400);
+}
+document.querySelectorAll(".tulosta").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById("koe-"+b.dataset.koe);
+  el.classList.add("valittu");
+  tulosta(["vain-yksi"], ()=>el.classList.remove("valittu"));
+}));
+document.getElementById("tulostaKaikki").addEventListener("click",()=>window.print());
+document.getElementById("tulostaOhje").addEventListener("click",()=>tulosta(["tulosta-ohje"]));
+</script>

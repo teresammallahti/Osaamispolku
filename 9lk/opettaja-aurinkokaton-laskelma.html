@@ -1,0 +1,619 @@
+<title>Aurinkokaton laskelma · opettajan sivu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#EFF2F5; --surface:#FFFFFF; --surface-2:#F7F9FB;
+  --grid:#DCE3EA; --line:#C9D3DC;
+  --ink:#15222C; --ink-2:#4E626F; --ink-3:#7E8F9B;
+  --core:#1B5A9E; --core-soft:#E4EDF6;
+  --strong:#1F6E5C; --strong-soft:#E1F0EB;
+  --chal:#9A6A16; --chal-soft:#F6EDDC;
+  --alert:#A33A2B; --alert-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(21,34,44,.06), 0 8px 24px -12px rgba(21,34,44,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+    --grid:#22303A; --line:#2E3E4A;
+    --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+    --core:#7FB2E4; --core-soft:#16303F;
+    --strong:#77CDB4; --strong-soft:#123028;
+    --chal:#E0B267; --chal-soft:#33270F;
+    --alert:#E8907F; --alert-soft:#3A1E19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+  --grid:#22303A; --line:#2E3E4A;
+  --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+  --core:#7FB2E4; --core-soft:#16303F;
+  --strong:#77CDB4; --strong-soft:#123028;
+  --chal:#E0B267; --chal-soft:#33270F;
+  --alert:#E8907F; --alert-soft:#3A1E19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; line-height:1.6;
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+.wrap{max-width:880px; margin:0 auto; padding:28px 20px 90px}
+h1,h2,h3{font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif; text-wrap:balance}
+
+header.top{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 5px}
+header.top h1{margin:0; font-size:29px; font-weight:700; letter-spacing:-.015em}
+header.top p{margin:6px 0 0; color:var(--ink-2); font-size:14.5px; max-width:68ch}
+.oppilaslinkki{display:inline-block; margin-top:13px; font-size:13.5px; padding:7px 14px; border-radius:7px;
+  border:1px solid var(--core); color:var(--core); text-decoration:none}
+.oppilaslinkki:hover{background:var(--core-soft)}
+
+section.blk{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:20px 24px; margin-top:16px; box-shadow:var(--shadow)}
+section.blk > h2{margin:0 0 4px; font-size:19px; font-weight:600}
+section.blk > .ali{margin:0 0 16px; color:var(--ink-2); font-size:13.5px}
+
+/* tuntirunko */
+.saatava{background:var(--core-soft); border-left:3px solid var(--core); border-radius:7px;
+  padding:13px 17px; margin-bottom:18px}
+.saatava .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--core); display:block; margin-bottom:3px}
+.saatava p{margin:0; font-size:15.5px; font-weight:500}
+.vaiheet{display:grid; gap:14px}
+.vaihe{display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:start}
+.vaihe .aika{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:4px 0; text-align:center}
+.vaihe h4{margin:0 0 2px; font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:600}
+.vaihe p{margin:0; font-size:14px; color:var(--ink-2)}
+.tarvikkeet{margin:16px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+/* kriteerit */
+.krit{display:grid; grid-template-columns:auto 1fr; gap:8px 18px; margin:0; font-size:14.5px}
+.krit dt{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.krit dd{margin:0}
+
+/* opettajan huomiot harjoituksista */
+.huomiot{margin:0; padding-left:19px; font-size:14.5px; color:var(--ink-2)}
+.huomiot li{margin-bottom:9px}
+.huomiot li:last-child{margin-bottom:0}
+
+/* virhesanakirja */
+.virhe{border:1px solid var(--line); border-left:3px solid var(--alert); border-radius:8px;
+  padding:14px 17px; margin-bottom:10px; background:var(--surface-2)}
+.virhe:last-child{margin-bottom:0}
+.virhe .otsa{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; margin-bottom:8px}
+.virhe .koodi{font-family:"IBM Plex Mono",monospace; font-size:15px; font-weight:500; color:var(--alert)}
+.virhe .missa{font-size:12px; color:var(--ink-3)}
+.virhe dl{display:grid; grid-template-columns:auto 1fr; gap:5px 16px; margin:0; font-size:14px}
+.virhe dt{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.virhe dd{margin:0; color:var(--ink-2)}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:26px 0 4px}
+.toolbar h2{margin:0 auto 0 0; font-size:19px; font-weight:600}
+.btn{font:inherit; font-size:13.5px; padding:8px 16px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--core); background:var(--core); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+
+/* koe */
+.koe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.koe-head{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline;
+  border-bottom:2px solid var(--ink); padding-bottom:10px}
+.koe-head h3{margin:0; font-size:20px; font-weight:700}
+.koe-head .taito{font-size:13.5px; color:var(--ink-2)}
+.koe-head .tulosta{margin-left:auto}
+.kasik{display:inline-block; font-size:13px; color:var(--ink-2); margin:2px 0 3px}
+.kasik i{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink)}
+.kentat{display:flex; flex-wrap:wrap; gap:22px; margin:14px 0 16px; font-size:13.5px; color:var(--ink-2)}
+.kentat span{border-bottom:1px solid var(--line); min-width:145px; padding-bottom:3px}
+.koejohdanto{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:12px 16px; margin:0 0 16px; background:var(--surface-2)}
+.koejohdanto h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.koejohdanto p{margin:0 0 8px; font-size:14.5px; line-height:1.6}
+.koejohdanto p:last-child{margin-bottom:0}
+/* lukukokeet: ääneen lukemisen sujuvuuden seuranta */
+.lukukoe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.lukukoe .koe-head{border-bottom:2px solid var(--ink)}
+.kappale-otsikko{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:18px 0 8px;
+  border-bottom:1px solid var(--line); padding-bottom:4px}
+.lukuteksti{font-size:16px; line-height:2.0; max-width:62ch; hyphens:none}
+.lukuteksti.ope{font-size:14.5px; line-height:2.2; max-width:66ch}
+.sanamerkki{font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--ink-3);
+  vertical-align:super; margin:0 2px 0 1px; user-select:none}
+.kirjaus{width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px}
+.kirjaus th{text-align:left; font-weight:600; font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--line); padding:6px 8px}
+.kirjaus td{border-bottom:1px solid var(--line); padding:14px 8px; color:var(--ink-3)}
+.viiteasteikko{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:14px 18px; margin-top:14px; background:var(--surface-2)}
+.viiteasteikko h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.viiteasteikko p{margin:0 0 8px; font-size:13.5px; line-height:1.6; color:var(--ink-2); max-width:72ch}
+.viiteasteikko .lahde{font-size:12px; color:var(--ink-3)}
+.osio{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px}
+.tehtavat{display:grid; grid-template-columns:repeat(var(--sar,2),1fr); gap:10px 24px}
+.tehtavat.sanalliset{grid-template-columns:repeat(var(--sar-san,2),1fr)}
+.teht{break-inside:avoid}
+.teht .rivi{display:flex; gap:8px; align-items:baseline; font-size:14.5px}
+/* Koetehtävään voi kuulua luettavaa aineistoa (esim. pieni taulukko), jonka
+   rivit on erotettu rivinvaihdoilla. Tulostettavassa kokeessa niiden on
+   säilyttävä riveinä, muuten taulukko valuu yhdeksi rivipötköksi. */
+.teht .kys{white-space:pre-line}
+.teht .nro{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); min-width:1.8em; text-align:right}
+.teht .tila{display:block; margin-left:26px; margin-top:4px}
+.teht .tila i{display:block; border-bottom:1px solid var(--line); height:15px}
+.teht .tila i + i{display:none}   /* ruudulla vain yksi viiva, tulosteessa kaikki */
+
+.avain{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px;
+  margin-top:12px; box-shadow:var(--shadow)}
+.avain h3{margin:0 0 12px; font-size:17px; font-weight:600}
+.avain ol{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:5px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:13.5px; font-variant-numeric:tabular-nums}
+.avain li{display:flex; gap:8px}
+.avain li b{color:var(--ink-3); font-weight:400; min-width:2em; text-align:right}
+
+@media (max-width:640px){
+  .wrap{padding:16px 13px 70px}
+  .tehtavat, .tehtavat.sanalliset{grid-template-columns:1fr}
+  .avain ol{grid-template-columns:repeat(2,1fr)}
+  .vaihe{grid-template-columns:1fr; gap:5px}
+  .vaihe .aika{justify-self:start; padding:3px 12px}
+}
+
+/* ---------------- TULOSTUS ---------------- */
+@media print{
+  @page{size:A4; margin:10mm}
+  body{background:#fff !important; background-image:none !important; color:#000;
+       font-size:11pt; line-height:1.35}
+  .wrap{max-width:none; padding:0}
+  .noprint, header.top{display:none !important}
+  section.blk, .koe, .avain{border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+
+  /* oletus: tulostetaan kokeet ja avaimet */
+  body:not(.tulosta-ohje) #ohjeet{display:none !important}
+  body.tulosta-ohje #kokeet, body.tulosta-ohje #avaimet{display:none !important}
+  body.vain-yksi .koe:not(.valittu){display:none !important}
+  body.vain-yksi #avaimet, body.vain-yksi #ohjeet{display:none !important}
+
+  /* Sivunvaihto tehdään ENNEN lohkoa, ei sen jälkeen: break-after jättää
+     viimeisen tekstin perään tyhjän sivun, ja yhtä koetta tulostettaessa
+     tyhjiä tuli yhtä monta kuin sivuja. Selain ohittaa break-before:n
+     ensimmäisen tulostuvan laatikon edellä, joten tyhjiä ei synny. */
+  .lukukoe{break-before:page; border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+  .lukukoe:first-of-type{break-before:auto}
+  .lukukoe .lukusivu + .lukusivu{break-before:page}
+  /* Oppilaan kappale mahtuu yhdelle A4:lle: kesken lukemista tuleva sivunvaihto
+     katkaisee mittauksen. Riviväli on silti väljä, koska rivilläpysyminen on osa
+     luettavuutta. Opettajan kappale on tiiviimpi, koska siihen vain merkitään. */
+  .lukuteksti{font-size:12.5pt; line-height:1.72; max-width:none}
+  .lukuteksti.ope{font-size:10.5pt; line-height:1.62; max-width:none}
+  .sanamerkki{font-size:8pt; color:#555}
+  body.vain-yksi .lukukoe:not(.valittu){display:none !important}
+  body.vain-yksi #kirjauslomake, body.vain-yksi #lukuohjeet{display:none !important}
+  /* vain-luku: pelkät lukutekstit ja kirjauslomake, ei tuntirunkoa */
+  body.vain-luku #ohjeet, body.vain-luku #kokeet, body.vain-luku #avaimet{display:none !important}
+  body.vain-luku section.blk:not(#lukuohjeet section.blk):not(#kirjauslomake section.blk){display:none !important}
+  .koe{break-after:page}
+  .koe:last-of-type{break-after:auto}
+  .avain{break-before:page}
+
+  .koe-head{border-bottom:1.2pt solid #000; padding-bottom:4pt}
+  .koe-head h3{font-size:15pt}
+  .koe-head .taito{font-size:9.5pt}
+  .kentat{margin:6pt 0 7pt; gap:16pt; font-size:9.5pt}
+  .kentat span{border-bottom:.5pt solid #000; color:#000; min-width:98pt; padding-bottom:2pt}
+  .koejohdanto{border:.5pt solid #666; border-left:1.5pt solid #000; border-radius:0; background:none;
+    padding:4mm 5mm; margin:0 0 4mm; break-inside:avoid}
+  .koejohdanto h4{font-size:10.5pt; margin:0 0 2mm}
+  .koejohdanto p{font-size:10.5pt; line-height:1.5; margin:0 0 2mm; color:#000}
+  .osio{color:#000; border-bottom:.5pt solid #aaa; margin:4pt 0 2pt; font-size:8pt; padding-bottom:1.5pt;
+        break-after:avoid}
+  .osio.sivunvaihto{break-before:page; margin-top:0}
+  .tehtavat{gap:0 6mm}
+  .teht{padding-bottom:4mm}
+  .teht .rivi{font-size:11pt}
+  .teht .nro{color:#000; font-size:9.5pt}
+  .teht .tila{margin-left:18pt; margin-top:1.5mm}
+  .teht .tila i, .teht .tila i + i{display:block; border-bottom:.4pt solid #c4c4c4; height:7.3mm}
+  .tehtavat.sanalliset .teht .tila i{height:11mm}
+
+  .avain h3{font-size:12.5pt; margin-bottom:8pt}
+  .avain ol{font-size:10.5pt; gap:4pt 16pt}
+
+  /* tuntirunko + virhesanakirja tulostettuna */
+  section.blk{break-inside:avoid; margin-bottom:10pt}
+  section.blk > h2{font-size:14pt; margin-bottom:6pt}
+  .saatava{background:#f2f2f2; border-left:2pt solid #000; padding:7pt 10pt; margin-bottom:10pt}
+  .saatava .lbl{color:#000}
+  .vaihe .aika{border:.5pt solid #999; color:#000}
+  .virhe{background:#fff; border:.5pt solid #999; border-left:2pt solid #000; margin-bottom:7pt; padding:8pt 11pt}
+  .virhe .koodi{color:#000}
+}
+/*VIS{*/
+:root{--rl:14px}
+/* visualisoinnit (vis.css) */
+figure.vis{margin:22px 0}
+.vis .ohje{margin:0 0 12px; font-size:14.5px; color:var(--ink-2)}
+.vis-kuva{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.vis-svg{display:block; max-width:100%; height:auto; margin:4px 0}
+.vis-teksti{margin:10px 0 0; font-size:14px; color:var(--ink-2); white-space:pre-line}
+.vis-svg .v-t{font:500 13px "IBM Plex Sans",system-ui,sans-serif; fill:var(--ink)}
+.vis-svg .v-t.pieni{font-size:11.5px; fill:var(--ink-2)}
+.vis-svg .v-t.vahva{font-weight:600; fill:var(--core)}
+.vis-svg .v-t.kello{font-size:11px; fill:var(--ink-2)}
+.vis-svg .v-t.hyppy{font-size:12.5px; fill:var(--strong); font-weight:600}
+.vis-svg .v-t.akseli{font-style:italic; fill:var(--ink-2)}
+.vis-svg .v-t.kayra.v1{fill:var(--core)} .vis-svg .v-t.kayra.v2{fill:var(--strong)} .vis-svg .v-t.kayra.v3{fill:var(--chal)}
+.vis-svg .v-akseli{stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-nuoli{fill:var(--ink-2)}
+.vis-svg .v-tikki{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-tikki.pieni{stroke:var(--ink-3); stroke-width:1}
+.vis-svg .v-apu{stroke:var(--grid); stroke-width:1}
+.vis-svg .v-merkki{fill:var(--core); stroke:var(--surface); stroke-width:2}
+.vis-svg .v-hyppy{fill:none; stroke:var(--strong); stroke-width:2}
+.vis-svg .v-hyppy-k{fill:var(--strong)}
+.vis-svg .v-sata rect,.vis-svg .v-kymppi rect,.vis-svg .v-ykkonen{fill:var(--core-soft); stroke:var(--core); stroke-width:1}
+.vis-svg .v-kymppi rect{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ykkonen{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-kehys{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-piste{fill:var(--core)}
+.vis-svg .v-piste.pois{fill:var(--core-soft); stroke:var(--core); stroke-dasharray:2 2}
+.vis-svg .v-rasti{stroke:var(--alert); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tyhja{fill:none; stroke:var(--line); stroke-width:1.2}
+.vis-svg .v-ruutu{fill:var(--surface); stroke:var(--line); stroke-width:1}
+.vis-svg .v-ruutu.v1,.vis-svg .v-osa.v1{fill:var(--core-soft); stroke:var(--core)}
+.vis-svg .v-ruutu.v2{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ruutu.v3{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-osa{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-osa.v1{fill:var(--core); fill-opacity:.35}
+.vis-svg .v-osa-jana{stroke:var(--core); stroke-width:6; stroke-linecap:round}
+.vis-svg .v-kello{fill:var(--surface); stroke:var(--ink); stroke-width:2.2}
+.vis-svg .v-viisari{stroke:var(--core); stroke-width:3; stroke-linecap:round}
+.vis-svg .v-viisari.tunti{stroke:var(--ink); stroke-width:5}
+.vis-svg .v-napa{fill:var(--ink)}
+.vis-svg .v-kayra{fill:none; stroke-width:2.4} .vis-svg .v-kayra.v1{stroke:var(--core)} .vis-svg .v-kayra.v2{stroke:var(--strong)} .vis-svg .v-kayra.v3{stroke:var(--chal)}
+.vis-svg .v-jana{stroke:var(--ink); stroke-width:2}
+.vis-svg .v-monikulmio{fill:var(--core); fill-opacity:.15; stroke:var(--core); stroke-width:2}
+.vis-svg .v-pylvas{fill:var(--core); fill-opacity:.75} .vis-svg .v-pylvas.v2{fill:var(--chal)}
+/* ruutulasku: ruutupaperi */
+.rl{--rl:32px}
+.rl-paperi{overflow-x:auto; padding:6px 2px 4px}
+.rl-ruudut{display:grid; width:max-content; background:var(--surface);
+  border-top:1px solid var(--grid); border-left:1px solid var(--grid)}
+.rl-r{width:var(--rl); height:var(--rl); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  display:grid; place-items:center; position:relative;
+  font:500 19px/1 "IBM Plex Mono",ui-monospace,monospace; color:var(--ink); font-variant-numeric:tabular-nums}
+.rl-r.pv0{background:color-mix(in srgb, var(--core-soft) 55%, transparent)}
+.rl-r.pv1{background:color-mix(in srgb, var(--strong-soft) 55%, transparent)}
+.rl-r.pv2{background:color-mix(in srgb, var(--chal-soft) 55%, transparent)}
+.rl-r.ots{font:600 11px/1 "IBM Plex Mono",monospace; color:var(--ink-3)}
+.rl-r.merkki{font-weight:600; color:var(--ink-2)}
+.rl-r.viiva{border-bottom:2.5px solid var(--ink)}
+.rl-r.muisti,.rl-r.laina{font-size:12.5px; color:var(--alert); place-items:end center; padding-bottom:3px}
+.rl-r.laina{color:var(--chal); font-weight:600}
+.rl-r.vanha{color:var(--ink-3); text-decoration:line-through}
+.rl-r.yli{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:2px}
+.rl-r.nolla{color:var(--chal); font-weight:600}
+.rl-r.taytto{color:var(--ink-3)}
+.rl-r.osam{color:var(--core); font-weight:600}
+.rl-r.pudotus{color:var(--strong); font-weight:600}
+.rl-r.jakaja{font-weight:600}
+.rl-r.kulma-y{border-top:2.5px solid var(--ink)}
+.rl-r.kulma-v{border-right:2.5px solid var(--ink)}
+.rl-r.pilkku::after{content:","; position:absolute; right:-4px; bottom:2px; font-size:19px; color:var(--ink)}
+.rl-r.nyt{outline:2.5px solid var(--core); outline-offset:-3px; border-radius:3px; background:var(--core-soft)}
+.rl-selite{min-height:3.2em; margin:10px 0 8px; font-size:15px}
+.rl-ohjaus{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rl-laskuri{font:500 12.5px "IBM Plex Mono",monospace; color:var(--ink-3); padding:0 6px}
+@media (max-width:520px){ .rl{--rl:27px} .rl-r{font-size:16px} }
+@media print{ .rl-ohjaus{display:none} .rl-r.nyt{outline:none; background:none} }
+/* kartat (tee_kartta.js) */
+.vis-svg .v-meri{fill:color-mix(in srgb, var(--core-soft) 70%, var(--surface))}
+.vis-svg .v-maa{fill:var(--surface-2); stroke:var(--ink-3); stroke-width:.6}
+.vis-svg .v-maa.v1{fill:var(--core); fill-opacity:.45; stroke:var(--core)}
+.vis-svg .v-maa.v2{fill:var(--strong); fill-opacity:.45; stroke:var(--strong)}
+.vis-svg .v-maa.v3{fill:var(--chal); fill-opacity:.5; stroke:var(--chal)}
+.vis-svg .v-t.meri{fill:var(--core); font-style:italic}
+/* nuotit */
+.vis-svg .v-viivasto{stroke:var(--ink-2); stroke-width:1.2}
+.vis-svg .v-nuotti{fill:var(--ink); stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-nuotti.tyhja{fill:var(--surface)}
+.vis-svg .v-varsi{stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-palkki{fill:var(--ink)}
+.vis-svg .v-tahtiviiva{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-avain{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tauko{fill:var(--ink); stroke:var(--ink); stroke-width:1.5}
+/*}VIS*/
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="otsikko"></h1>
+    <p id="johdanto"></p>
+    <a class="oppilaslinkki" id="oppilaslinkki" target="_blank" rel="noopener">Katso oppilaan sivu →</a>
+  </header>
+
+  <div id="ohjeet">
+    <section class="blk">
+      <h2>Tuntirunko</h2>
+      <p class="ali" id="kesto"></p>
+      <div class="saatava">
+        <span class="lbl">Yksi asia, joka pitää sanoa ääneen</span>
+        <p id="sanottava"></p>
+      </div>
+      <div class="vaiheet" id="vaiheet"></div>
+      <p class="tarvikkeet" id="tarvikkeet"></p>
+    </section>
+
+    <section class="blk" id="huomiotlohko">
+      <h2>Mitä kannattaa katsoa harjoituksista</h2>
+      <p class="ali">Nämä kohdat erottavat ymmärtämisen ulkoa osaamisesta. Kierrä ja katso juuri ne.</p>
+      <ul class="huomiot" id="opeHuomiot"></ul>
+    </section>
+
+    <section class="blk">
+      <h2>Milloin taito on osattu</h2>
+      <p class="ali">Nämä ovat osaamistavoitteen omat kriteerit. Koe on niiden todentamista varten, ei niiden korvike.</p>
+      <dl class="krit">
+        <dt>Näyttö</dt><dd id="naytto"></dd>
+        <dt>Osaa kun</dt><dd id="osaakun"></dd>
+        <dt>OPS</dt><dd id="ops"></dd>
+      </dl>
+    </section>
+
+    <section class="blk">
+      <h2 id="virheotsikko">Virheiden sanakirja</h2>
+      <p class="ali" id="virheohje">Yleisimmät väärät vastaukset ja se, mitä kukin niistä kertoo. Väärä vastaus on diagnoosi, ei pelkkä virhe.</p>
+      <div id="virheet"></div>
+    </section>
+  </div>
+
+  <div class="toolbar noprint" id="koetoolbar">
+    <h2>Kokeet</h2>
+    <button type="button" class="btn ghost" id="tulostaOhje">Tulosta tuntirunko ja virheet</button>
+    <button type="button" class="btn" id="tulostaKaikki">Tulosta kaikki kokeet + vastaukset</button>
+  </div>
+  <p class="ali noprint" id="koeohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:70ch"></p>
+
+  <div class="toolbar noprint" id="lukutoolbar" style="display:none">
+    <h2>Lukukokeet</h2>
+    <button type="button" class="btn" id="tulostaLuku">Tulosta kaikki lukukokeet</button>
+  </div>
+  <p class="ali noprint" id="lukuohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:74ch"></p>
+  <div id="lukuohjeet"></div>
+  <div id="lukukokeet"></div>
+  <div id="kirjauslomake"></div>
+
+  <div id="kokeet"></div>
+
+  <div id="avaimet">
+    <div class="toolbar noprint"><h2>Vastausavaimet</h2></div>
+    <div id="avainlista"></div>
+  </div>
+
+</div>
+
+<script>
+const D = {"tavoite_id":"FY9-ENE-02","oppiaine":"FY","vuosiluokka":9,"taitoalue":"ENE","jakso":"J5","taso":"haaste","otsikko":"Aurinkokaton laskelma","kuvaus":"Osaan laskea aurinkopaneelien vuodessa tuottaman sähköenergian annetuista tiedoista ja arvioida, kuinka suuren osan keksityn talon sähköstä ne kattavat eri vuodenaikoina.","versio":"0.1","paivitetty":"2026-11-22","ops":{"T":["T4","T10","T11"],"S":["S3"]},"eyebrow":"Fysiikka · 9. luokka","ikoni":"vertailu","naytto":"Saan keksityn omakotitalon tiedot: katolle mahtuvien paneelien pinta-ala, paneelien hyötysuhde, Etelä-Suomen kuukausittainen auringon säteilyenergia neliömetriä kohden ja talon kuukausittainen sähkönkulutus. Lasken paneelien vuodessa tuottaman sähköenergian, teen taulukkolaskentaohjelmalla kuvaajan tuotannosta ja kulutuksesta kuukausittain ja päättelen, minä kuukausina paneelit kattavat kulutuksen ja minä eivät. Arvioin, mitä talon kannattaisi tehdä kesän ylituotannolle.","osaa_kun":"Lasken tuotannon säteilyenergian, pinta-alan ja hyötysuhteen tulona oikeissa yksiköissä (kWh). Kuvaajasta päättelen, että Suomessa aurinkosähköä syntyy eniten kesällä, kun kulutus on pienimmillään, ja talvella vähiten, kun kulutus on suurimmillaan, ja ehdotan fysiikkaan perustuvan ratkaisun (esimerkiksi akku, sähkön myynti verkkoon tai käyttöveden lämmitys). Arvioin, mitkä tekijät tekevät laskelmasta epävarman (lumi, varjot, pilvisyys, paneelien kulma).","teksti":[{"tyyppi":"johdanto","sisalto":"Koivulan perhe (keksitty) harkitsee aurinkopaneeleja omakotitalonsa katolle. Myyjä kertoo, että paneelit tuottavat vuodessa lähes puolet talon sähköstä. Tarkoittaako se, että tammikuussakin puolet sähköstä tulee katolta? Tässä taidossa lasket aurinkopaneelien tuotannon kuukausi kuukaudelta annetuista tiedoista, vertaat sitä talon kulutukseen kuvaajan avulla ja arvioit, mitä kesän ylituotannolle kannattaa tehdä. Taidossa Kilowattitunnin hinta opit sähköenergian yksikön kilowattitunti, ja taidossa Voimalan energiaketju opit, että aurinkopaneeli muuttaa säteilyenergian suoraan sähköksi. Nyt yhdistät nämä."},{"tyyppi":"kappale","otsikko":"Kolme lukua riittää","sisalto":"Aurinkopaneelin tuottama sähköenergia lasketaan kaavalla E = H · A · η. Säteilyenergia H kertoo, kuinka paljon auringon säteilyenergiaa osuu yhdelle neliömetrille tietyn ajan, esimerkiksi kuukauden, aikana. Sen yksikkö on kWh/m². Pinta-ala A on paneelien yhteenlaskettu ala neliömetreinä. Hyötysuhde η kertoo, kuinka suuri osa säteilyenergiasta muuttuu sähköksi; tavallisen paneelin hyötysuhde on noin 20 %. Kaavaan hyötysuhde sijoitetaan desimaalilukuna: 20 % = 0,20. Yksiköt: kWh/m² · m² = kWh. Esimerkki: Koivulan katolle mahtuu 25 m² paneeleja, joiden hyötysuhde on 20 %. Toukokuussa säteilyenergia on 165 kWh/m². Tuotanto E = 165 kWh/m² · 25 m² · 0,20 = 825 kWh. Paneeleille osui 165 · 25 = 4 125 kWh säteilyenergiaa, joten 4 125 − 825 = 3 300 kWh muuttui lämmöksi tai heijastui pois."},{"tyyppi":"taulukko","otsikko":"Koivulan talo: säteily, tuotanto ja kulutus (keksitty, säteily pyöristetty Etelä-Suomen suuruusluokka)","otsikkorivi":["Kuukausi","Säteilyenergia (kWh/m²)","Tuotanto (kWh), 25 m², 20 %","Kulutus (kWh)"],"rivit":[["tammi","12","60","1 500"],["helmi","35","175","1 350"],["maalis","85","425","1 200"],["huhti","125","625","900"],["touko","165","825","650"],["kesä","165","825","500"],["heinä","165","825","500"],["elo","130","650","550"],["syys","85","425","700"],["loka","40","200","1 000"],["marras","12","60","1 250"],["joulu","6","30","1 450"],["yhteensä","1 025","5 125","11 550"]]},{"tyyppi":"kuva","otsikko":"Koivulan tuotanto ja kulutus kuukausittain","svg":"<svg viewBox=\"0 0 620 256\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Ryhmitelty pylväsdiagrammi: aurinkopaneelien tuotanto on suurimmillaan touko-heinäkuussa ja lähes nolla talvella, kulutus suurimmillaan talvella. Touko-elokuussa tuotanto ylittää kulutuksen.\"><line class=\"v-apu\" x1=\"52\" y1=\"230.0\" x2=\"610\" y2=\"230.0\"/><text class=\"v-t pieni\" x=\"46\" y=\"234.0\" text-anchor=\"end\" style=\"font-size:11.5px\">0</text><line class=\"v-apu\" x1=\"52\" y1=\"180.0\" x2=\"610\" y2=\"180.0\"/><text class=\"v-t pieni\" x=\"46\" y=\"184.0\" text-anchor=\"end\" style=\"font-size:11.5px\">400</text><line class=\"v-apu\" x1=\"52\" y1=\"130.0\" x2=\"610\" y2=\"130.0\"/><text class=\"v-t pieni\" x=\"46\" y=\"134.0\" text-anchor=\"end\" style=\"font-size:11.5px\">800</text><line class=\"v-apu\" x1=\"52\" y1=\"80.0\" x2=\"610\" y2=\"80.0\"/><text class=\"v-t pieni\" x=\"46\" y=\"84.0\" text-anchor=\"end\" style=\"font-size:11.5px\">1 200</text><line class=\"v-apu\" x1=\"52\" y1=\"30.0\" x2=\"610\" y2=\"30.0\"/><text class=\"v-t pieni\" x=\"46\" y=\"34.0\" text-anchor=\"end\" style=\"font-size:11.5px\">1 600</text><rect class=\"v-pylvas v2\" x=\"60\" y=\"222.5\" width=\"17\" height=\"7.5\"/><rect class=\"v-pylvas\" x=\"78\" y=\"42.5\" width=\"17\" height=\"187.5\"/><text class=\"v-t pieni\" x=\"77\" y=\"245\" text-anchor=\"middle\" style=\"font-size:11px\">tam</text><rect class=\"v-pylvas v2\" x=\"105\" y=\"208.1\" width=\"17\" height=\"21.9\"/><rect class=\"v-pylvas\" x=\"123\" y=\"61.2\" width=\"17\" height=\"168.8\"/><text class=\"v-t pieni\" x=\"122\" y=\"245\" text-anchor=\"middle\" style=\"font-size:11px\">hel</text><rect class=\"v-pylvas v2\" x=\"150\" y=\"176.9\" width=\"17\" height=\"53.1\"/><rect class=\"v-pylvas\" x=\"168\" y=\"80.0\" width=\"17\" height=\"150.0\"/><text class=\"v-t pieni\" x=\"167\" y=\"245\" text-anchor=\"middle\" style=\"font-size:11px\">maa</text><rect class=\"v-pylvas v2\" x=\"195\" y=\"151.9\" width=\"17\" height=\"78.1\"/><rect class=\"v-pylvas\" x=\"213\" y=\"117.5\" width=\"17\" height=\"112.5\"/><text class=\"v-t pieni\" x=\"212\" y=\"245\" text-anchor=\"middle\" style=\"font-size:11px\">huh</text><rect class=\"v-pylvas v2\" x=\"240\" y=\"126.9\" width=\"17\" height=\"103.1\"/><rect class=\"v-pylvas\" x=\"258\" y=\"148.8\" width=\"17\" height=\"81.2\"/><text class=\"v-t pieni\" x=\"257\" y=\"245\" text-anchor=\"middle\" style=\"font-size:11px\">tou</text><rect class=\"v-pylvas v2\" x=\"285\" y=\"126.9\" width=\"17\" height=\"103.1\"/><rect class=\"v-pylvas\" x=\"303\" y=\"167.5\" width=\"17\" height=\"62.5\"/><text class=\"v-t pieni\" x=\"302\" y=\"245\" text-anchor=\"middle\" style=\"font-size:11px\">kes</text><rect class=\"v-pylvas v2\" x=\"330\" y=\"126.9\" width=\"17\" height=\"103.1\"/><rect class=\"v-pylvas\" x=\"348\" y=\"167.5\" width=\"17\" height=\"62.5\"/><text class=\"v-t pieni\" x=\"347\" y=\"245\" text-anchor=\"middle\" style=\"font-size:11px\">hei</text><rect class=\"v-pylvas v2\" x=\"375\" y=\"148.8\" width=\"17\" height=\"81.2\"/><rect class=\"v-pylvas\" x=\"393\" y=\"161.2\" width=\"17\" height=\"68.8\"/><text class=\"v-t pieni\" x=\"392\" y=\"245\" text-anchor=\"middle\" style=\"font-size:11px\">elo</text><rect class=\"v-pylvas v2\" x=\"420\" y=\"176.9\" width=\"17\" height=\"53.1\"/><rect class=\"v-pylvas\" x=\"438\" y=\"142.5\" width=\"17\" height=\"87.5\"/><text class=\"v-t pieni\" x=\"437\" y=\"245\" text-anchor=\"middle\" style=\"font-size:11px\">syy</text><rect class=\"v-pylvas v2\" x=\"465\" y=\"205.0\" width=\"17\" height=\"25.0\"/><rect class=\"v-pylvas\" x=\"483\" y=\"105.0\" width=\"17\" height=\"125.0\"/><text class=\"v-t pieni\" x=\"482\" y=\"245\" text-anchor=\"middle\" style=\"font-size:11px\">lok</text><rect class=\"v-pylvas v2\" x=\"510\" y=\"222.5\" width=\"17\" height=\"7.5\"/><rect class=\"v-pylvas\" x=\"528\" y=\"73.8\" width=\"17\" height=\"156.2\"/><text class=\"v-t pieni\" x=\"527\" y=\"245\" text-anchor=\"middle\" style=\"font-size:11px\">mar</text><rect class=\"v-pylvas v2\" x=\"555\" y=\"226.2\" width=\"17\" height=\"3.8\"/><rect class=\"v-pylvas\" x=\"573\" y=\"48.8\" width=\"17\" height=\"181.2\"/><text class=\"v-t pieni\" x=\"572\" y=\"245\" text-anchor=\"middle\" style=\"font-size:11px\">jou</text><line class=\"v-akseli\" x1=\"52\" y1=\"230\" x2=\"610\" y2=\"230\"/><line class=\"v-akseli\" x1=\"52\" y1=\"30\" x2=\"52\" y2=\"230\"/><text class=\"v-t pieni\" x=\"52\" y=\"14\" text-anchor=\"start\" style=\"font-size:11.5px\">kWh kuukaudessa</text><rect class=\"v-pylvas v2\" x=\"330\" y=\"5\" width=\"14\" height=\"12\"/><text class=\"v-t pieni\" x=\"350\" y=\"15\" text-anchor=\"start\" style=\"font-size:11.5px\">tuotanto</text><rect class=\"v-pylvas\" x=\"430\" y=\"5\" width=\"14\" height=\"12\"/><text class=\"v-t pieni\" x=\"450\" y=\"15\" text-anchor=\"start\" style=\"font-size:11.5px\">kulutus</text></svg>","teksti":"Kunkin kuukauden vasen pylväs on paneelien tuotanto ja oikea talon kulutus. Tuotanto ylittää kulutuksen vain touko–elokuussa."},{"tyyppi":"saanto","otsikko":"Näin lasket aurinkopaneelien tuotannon","askeleet":["Muuta hyötysuhde desimaaliluvuksi: 18 % = 0,18.","Laske kerroin A · η kerran: 25 m² · 0,20 = 5 m². Tuotanto kuukaudessa = säteilyenergia · 5 m².","Laske jokaisen kuukauden tuotanto ja kirjoita yksikkö kWh.","Vuoden tuotanto on kuukausien summa. Voit myös laskea vuoden säteilyenergian summan ja kertoa sen kertoimella: 1 025 · 5 = 5 125 kWh.","Kattavuus prosentteina = tuotanto / kulutus · 100 %. Laske se sekä koko vuodelle että yksittäisille kuukausille.","Ylituotanto = tuotanto − kulutus niinä kuukausina, kun tuotanto on suurempi.","Tarvittaessa muunna: 1 kWh = 3,6 MJ."]},{"tyyppi":"kappale","otsikko":"Kesä ja talvi eivät kohtaa","sisalto":"Koivulan paneelit tuottavat vuodessa 5 125 kWh, ja talo kuluttaa 11 550 kWh. Vuositasolla kattavuus on 5 125 / 11 550 · 100 % ≈ 44 %. Kuukausittain kuva on aivan toinen. Toukokuussa tuotanto (825 kWh) on suurempi kuin kulutus (650 kWh), mutta tammikuussa paneelit tuottavat vain 60 kWh, mikä on 4 % kulutuksesta. Syy on fysiikassa: Suomessa aurinko paistaa talvella matalalta ja vain muutaman tunnin. Matalalta tuleva säteily jakautuu suuremmalle pinta-alalle ja kulkee pidemmän matkan ilmakehän läpi, ja lumi voi peittää paneelit. Kesällä aurinko on korkealla ja päivä on pitkä. Kulutus taas on suurimmillaan talvella, kun valaistusta ja lämmitystä tarvitaan eniten. Aurinkosähköä syntyy siis eniten silloin, kun sitä tarvitaan vähiten."},{"tyyppi":"kappale","otsikko":"Mitä kesän ylituotannolle?","sisalto":"Kun paneelit tuottavat enemmän kuin talo kuluttaa, ylimääräinen sähkö on käytettävä, varastoitava tai siirrettävä muualle. Vaihtoehtoja on kolme. 1) Sähkö myydään sähköverkkoon, jolloin muut käyttävät sen. 2) Sähkö varastoidaan akkuun kemialliseksi energiaksi ja käytetään illalla tai yöllä. Akku tasaa vuorokauden vaihtelua, mutta kesän ylituotantoa ei voi tavallisella kotiakulla siirtää talveen, koska tarvittava energiamäärä on satoja tai tuhansia kilowattitunteja. 3) Sähköä käytetään silloin, kun aurinko paistaa: esimerkiksi lämminvesivaraaja lämmitetään päivällä, jolloin sähköenergia varastoituu veden lämpöenergiaksi. Veden lämmittämiseen tarvittavan energian lasket 8. luokalta tutulla kaavalla Q = c · m · ΔT (veden c = 4,2 kJ/(kg · °C), 1 litra vettä on noin 1 kg ja 1 kWh = 3 600 kJ)."},{"tyyppi":"kappale","otsikko":"Miksi laskelma on epävarma","sisalto":"Laskelma antaa arvion, ei lupausta. Taulukon säteilyenergiat ovat monen vuoden keskiarvoja, ja pilvisyys vaihtelee vuodesta toiseen. Talvella lumi peittää paneelit, ja silloin tuotanto voi olla nolla. Puut, savupiippu tai naapuritalo voivat varjostaa osaa katosta. Paneelien kallistuskulma ja ilmansuunta vaikuttavat: etelään päin kalteva paneeli saa Suomessa eniten säteilyä. Kuumana päivänä paneelin hyötysuhde pienenee, ja lika vähentää tuotantoa. Lisäksi paneelien tasavirta muutetaan vaihtovirraksi invertterissä, jossa osa energiasta muuttuu lämmöksi. Hyvä arvio kertoo, mitkä tekijät pienentävät tai suurentavat tulosta."},{"tyyppi":"saanto","otsikko":"Kuvaaja taulukkolaskentaohjelmalla","askeleet":["Kirjoita sarakkeisiin kuukausi, säteilyenergia (kWh/m²), tuotanto (kWh) ja kulutus (kWh).","Kirjoita pinta-ala ja hyötysuhde omiin soluihinsa ja laske tuotanto kaavalla, esimerkiksi =B2*$G$1*$G$2. Kopioi kaava alas.","Laske summat kaavalla =SUMMA(C2:C13) tai =SUM(C2:C13) ohjelman kielen mukaan.","Valitse kuukausi-, tuotanto- ja kulutussarake ja lisää ryhmitelty pylväskaavio.","Anna kuvaajalle otsikko ja akseleille nimet yksiköineen (kWh). Tarkista, että selite erottaa tuotannon ja kulutuksen.","Kirjoita kuvaajan alle, minä kuukausina tuotanto ylittää kulutuksen ja miksi."]},{"tyyppi":"ansa","otsikko":"Ansa 1: prosentti suoraan kaavaan","sisalto":"Jos sijoitat hyötysuhteeksi 20 etkä 0,20, tulos on sata kertaa liian suuri: 25 m²:n katto tuottaisi toukokuussa 82 500 kWh, enemmän kuin talo käyttää seitsemässä vuodessa. Tarkista suuruusluokka: tuotanto on aina pienempi kuin paneeleille osuva säteilyenergia."},{"tyyppi":"ansa","otsikko":"Ansa 2: kW ja kWh sekaisin","sisalto":"Paneeliston teho ilmoitetaan kilowatteina (kW): se kertoo, kuinka nopeasti paneelit tuottavat sähköenergiaa kirkkaassa auringonpaisteessa. Energia ilmoitetaan kilowattitunteina (kWh), ja se on teho kerrottuna ajalla. Kuukauden tai vuoden tuotanto on aina energiaa, siis kWh."},{"tyyppi":"ansa","otsikko":"Ansa 3: vuoden keskiarvo peittää vuodenajat","sisalto":"\"Paneelit kattavat 44 % kulutuksesta\" pitää paikkansa vuoden summana, mutta ei yhdessäkään kuussa: kesällä kattavuus on yli 100 %, talvella muutama prosentti. Laske kattavuus aina myös kuukausittain, ennen kuin teet johtopäätöksiä."},{"tyyppi":"ansa","otsikko":"Ansa 4: kesän ylijäämä ei lämmitä talvea","sisalto":"Ylituotannon kilowattitunteja ei voi vähentää talven vajeesta, jos niitä ei ole varastoitu. Kotiakku tyhjenee vuorokaudessa, ja kesän ylituotanto myydään tai käytetään heti. Talven vaje katetaan verkosta ostetulla sähköllä."},{"tyyppi":"kappale","otsikko":"Turvallisesti","sisalto":"Paneelit tuottavat jännitettä aina, kun niihin osuu valoa, eikä niitä voi kytkeä pois päältä kuten pistorasiaa. Sarjaan kytkettyjen paneelien jännite voi olla satoja voltteja, joten asennukset ja korjaukset kuuluvat sähköalan ammattilaisille. Katolle ei kiivetä ilman putoamissuojausta. Koulussa käytetään vain pieniä pienjännitepaneeleja, eikä aurinkoon katsota suoraan."},{"tyyppi":"muistilappu","otsikko":"Muista nämä","kohdat":["Tuotanto E = H · A · η, yksikkö kWh. Hyötysuhde desimaalina (20 % = 0,20).","Tuotanto on aina pienempi kuin paneeleille osuva säteilyenergia H · A.","Kattavuus = tuotanto / kulutus · 100 %: laske vuodelle ja kuukausille.","Suomessa aurinkosähköä syntyy eniten kesällä, kun kulutus on pienimmillään, ja vähiten talvella.","Ylituotanto: myynti verkkoon, akku (vuorokauden tasaus) tai käyttö heti, esimerkiksi käyttöveden lämmitys.","Epävarmuus: lumi, varjot, pilvisyys, kulma ja ilmansuunta, kuumuus, lika ja invertterin häviöt.","1 kWh = 3,6 MJ = 3 600 kJ."]}],"harjoitusryhmat":[{"id":"tuotto","nimi":"Tuotanto kuukaudessa","info":"E = H · A · η. Hyötysuhde desimaalina. Vastaa lukuarvolla kysytyssä yksikössä. Talot ja luvut ovat keksittyjä."},{"id":"vuosi","nimi":"Vuosi ja kattavuus","info":"Kattavuus = tuotanto / kulutus · 100 %. Ylituotanto = tuotanto − kulutus."},{"id":"arvio","nimi":"Ylituotanto ja epävarmuus","info":"Veden c = 4,2 kJ/(kg · °C), 1 L vettä ≈ 1 kg, 1 kWh = 3 600 kJ."}],"ryhmanimet":{"tuotto":"Tuotanto kuukaudessa","vuosi":"Vuosi ja kattavuus","arvio":"Ylituotanto ja epävarmuus"},"harjoitukset":[{"id":"H01","ryhma":"tuotto","tyyppi":"luku","kysymys":"Lahtisen talon (keksitty) katolla on 20 m² paneeleja, joiden hyötysuhde on 20 %. Toukokuussa säteilyenergia on 150 kWh/m². Montako kilowattituntia paneelit tuottavat toukokuussa?","vastaus":600,"vinkki":"E = H · A · η, η = 0,20.","selitys":"150 kWh/m² · 20 m² · 0,20 = 600 kWh."},{"id":"H02","ryhma":"tuotto","tyyppi":"luku","kysymys":"Kirjoita hyötysuhde 18 % desimaalilukuna.","vastaus":0.18,"vinkki":"Jaa luvulla 100.","selitys":"18 % = 18 / 100 = 0,18."},{"id":"H03","ryhma":"tuotto","tyyppi":"luku","kysymys":"Montako kilowattituntia säteilyenergiaa osuu toukokuussa Lahtisen koko paneelialaan (20 m², 150 kWh/m²)?","vastaus":3000,"vinkki":"H · A.","selitys":"150 kWh/m² · 20 m² = 3 000 kWh."},{"id":"H04","ryhma":"tuotto","tyyppi":"luku","kysymys":"Lahtisen paneeleille osui toukokuussa 3 000 kWh säteilyenergiaa, ja ne tuottivat 600 kWh sähköä. Montako kilowattituntia ei muuttunut sähköksi?","vastaus":2400,"vinkki":"Erotus.","selitys":"3 000 kWh − 600 kWh = 2 400 kWh muuttui lämmöksi tai heijastui."},{"id":"H05","ryhma":"tuotto","tyyppi":"luku","kysymys":"Muunna 600 kWh megajouleiksi (1 kWh = 3,6 MJ).","vastaus":2160,"vinkki":"Kerro luvulla 3,6.","selitys":"600 · 3,6 MJ = 2 160 MJ."},{"id":"H06","ryhma":"tuotto","tyyppi":"monivalinta","kysymys":"Miksi aurinkopaneelit tuottavat Suomessa kesällä paljon enemmän kuin talvella?","vastaus":0,"vinkki":"Mieti auringon korkeutta ja päivän pituutta.","selitys":"Kesällä aurinko on korkealla ja päivä pitkä. Maa on itse asiassa lähimpänä Aurinkoa tammikuussa, ja kuumuus pienentää paneelin hyötysuhdetta.","vaihtoehdot":["Kesällä aurinko on korkealla ja päivä on pitkä.","Maa on kesällä lähempänä Aurinkoa.","Paneelin hyötysuhde kasvaa, kun paneeli kuumenee."]},{"id":"H07","ryhma":"tuotto","tyyppi":"luku","kysymys":"Säteilyenergia on kesäkuussa 160 kWh/m² ja joulukuussa 8 kWh/m². Kuinka monta kertaa suurempi on kesäkuun tuotanto samoilla paneeleilla?","vastaus":20,"vinkki":"Pinta-ala ja hyötysuhde ovat samat, joten vertaa säteilyä.","selitys":"160 / 8 = 20."},{"id":"H08","ryhma":"vuosi","tyyppi":"luku","kysymys":"Vuoden säteilyenergioiden summa on 1 000 kWh/m². Paneeleja on 20 m², ja hyötysuhde on 20 %. Montako kilowattituntia paneelit tuottavat vuodessa?","vastaus":4000,"vinkki":"Kerro summa kertoimella A · η.","selitys":"1 000 · 20 · 0,20 = 4 000 kWh."},{"id":"H09","ryhma":"vuosi","tyyppi":"luku","kysymys":"Paneelit tuottavat vuodessa 4 000 kWh, ja talo kuluttaa 12 500 kWh. Montako prosenttia kulutuksesta paneelit kattavat vuositasolla?","vastaus":32,"vinkki":"Tuotanto / kulutus · 100 %.","selitys":"4 000 / 12 500 · 100 % = 32 %."},{"id":"H10","ryhma":"vuosi","tyyppi":"luku","kysymys":"Lue tuotanto ja kulutus (kWh):\nhuhtikuu 500 ja 800\ntoukokuu 640 ja 600\nkesäkuu 680 ja 450\nheinäkuu 660 ja 430\nelokuu 520 ja 540\nsyyskuu 330 ja 650\n\nMonenako kuukautena tuotanto on suurempi kuin kulutus?","vastaus":3,"vinkki":"Vertaa kuukausi kerrallaan.","selitys":"Touko-, kesä- ja heinäkuussa tuotanto on suurempi. Elokuussa 520 < 540."},{"id":"H11","ryhma":"vuosi","tyyppi":"luku","kysymys":"Laske edellisen tehtävän kesäkuun ylituotanto. Montako kWh?","vastaus":230,"vinkki":"Tuotanto − kulutus.","selitys":"680 kWh − 450 kWh = 230 kWh."},{"id":"H12","ryhma":"vuosi","tyyppi":"luku","kysymys":"Joulukuussa paneelit tuottavat 24 kWh, ja talo kuluttaa 1 600 kWh. Montako prosenttia kulutuksesta paneelit kattavat joulukuussa?","vastaus":1.5,"vinkki":"Tuotanto / kulutus · 100 %.","selitys":"24 / 1 600 · 100 % = 1,5 %."},{"id":"H13","ryhma":"vuosi","tyyppi":"monivalinta","kysymys":"Paneelit tuottavat vuodessa 40 % talon kulutuksesta. Mikä päätelmä on oikea?","vastaus":0,"vinkki":"Ajattele vuodenaikoja.","selitys":"Vuoden summa peittää vuodenajat: kesällä tuotanto voi ylittää kulutuksen, talvella se on lähes nolla.","vaihtoehdot":["Kesällä tuotanto voi ylittää kulutuksen, mutta talvella paneelit tuottavat vain vähän.","Paneelit kattavat joka kuukausi 40 % kulutuksesta.","Paneelit tuottavat talvella eniten, koska silloin kulutus on suurin."]},{"id":"H14","ryhma":"vuosi","tyyppi":"luku","kysymys":"Paneeliston huipputeho on 5 kW. Jos se toimisi täydellä teholla 3 tuntia, montako kilowattituntia se tuottaisi?","vastaus":15,"vinkki":"Energia = teho · aika.","selitys":"5 kW · 3 h = 15 kWh."},{"id":"H15","ryhma":"arvio","tyyppi":"luku","kysymys":"Kesäpäivänä ylituotantoa on 18 kWh. Tyhjä kotiakku ottaa vastaan 10 kWh. Montako kWh jää myytäväksi verkkoon?","vastaus":8,"vinkki":"Vähennä akkuun mahtuva energia.","selitys":"18 kWh − 10 kWh = 8 kWh."},{"id":"H16","ryhma":"arvio","tyyppi":"luku","kysymys":"Ylituotannolla lämmitetään 100 litraa vettä 10 °C:sta 70 °C:seen. Montako kilowattituntia energiaa tarvitaan? (c = 4,2 kJ/(kg · °C))","vastaus":7,"vinkki":"Q = c · m · ΔT kilojouleina, sitten jaa luvulla 3 600.","selitys":"Q = 4,2 · 100 · 60 = 25 200 kJ = 25 200 / 3 600 kWh = 7 kWh."},{"id":"H17","ryhma":"arvio","tyyppi":"luku","kysymys":"Lumi peittää paneelit tammi- ja helmikuun. Laskelman mukaan tuotanto olisi tammikuussa 40 kWh ja helmikuussa 120 kWh. Montako kWh tuotantoa menetetään?","vastaus":160,"vinkki":"Laske yhteen.","selitys":"40 kWh + 120 kWh = 160 kWh."},{"id":"H18","ryhma":"arvio","tyyppi":"luku","kysymys":"Puun varjo pienentää kesäkuun 900 kWh:n tuotantoa 15 %. Montako kWh menetetään?","vastaus":135,"vinkki":"15 % = 0,15.","selitys":"0,15 · 900 kWh = 135 kWh."},{"id":"H19","ryhma":"arvio","tyyppi":"monivalinta","kysymys":"Mikä ratkaisu käyttää ylituotannon talossa itse ja varastoi sen energiaksi myöhempää käyttöä varten?","vastaus":0,"vinkki":"Mieti, mihin energia jää.","selitys":"Lämminvesivaraajassa sähköenergia varastoituu veden lämpöenergiaksi. Verkkoon myyty sähkö käytetään muualla, ja peitetyt paneelit eivät tuota mitään.","vaihtoehdot":["Lämminvesivaraajan lämmittäminen päivällä.","Sähkön myynti verkkoon.","Paneelien peittäminen kesäksi."]},{"id":"H20","ryhma":"arvio","tyyppi":"luku","kysymys":"Lue tekijät.\n1. Lumi peittää paneelit.\n2. Kesä on taulukon keskiarvoa pilvisempi.\n3. Talon sähkönkulutus pienenee.\n4. Paneelit asennetaan pohjoiseen viettävälle katolle.\n\nMontako tekijöistä pienentää paneelien tuotantoa laskelmaan verrattuna?","vastaus":3,"vinkki":"Kulutus ei vaikuta tuotantoon.","selitys":"Tekijät 1, 2 ja 4 pienentävät tuotantoa. Kulutuksen muutos ei muuta tuotantoa."}],"tulostus":{"sivuja":4,"sarakkeita":2,"sanalliset_sarakkeita":1,"apuviivoja":4,"sivunvaihto_ennen":null},"opettajalle":{"kesto":"2 · 45 min","huomiot":["Muoto: koeperustainen, jossa taulukkolaskentaohjelmalla tehty kuvaaja havainnoidaan erikseen. Kartan näyttö alkaa sanalla Saan, joten muoto ratkaistiin osaa_kun-kohdan mukaan: tuotannon laskeminen tulona oikeissa yksiköissä, kattavuus ja ylituotanto ovat yksikäsitteisesti tarkistettavia (kokeessa 16 lukutehtävää), ja kuvaajan päättely, ylituotannon ratkaisu ja epävarmuustekijät ovat kokeen sanallisissa tehtävissä 14, 15 ja 19. Taito on suoritettu, kun koe on hyväksytty ja kuvaaja on havainnoitu hyväksytyksi.","Kuvaajan havainnointi (tuntirungon 1. tunti, Koivulan tiedot opetustekstin taulukosta; kaikkien kohtien pitää täyttyä): 1) tuotanto on laskettu kaavalla, jossa pinta-ala ja hyötysuhde (desimaalina) ovat omissa soluissaan tai kaavassa; 2) kuukausien tuotannot ja vuoden summa ovat oikein (5 125 kWh); 3) kaavio on ryhmitelty pylväs- tai viivakaavio, jossa tuotanto ja kulutus erottuvat selitteestä; 4) kuvaajalla on otsikko ja akseleilla nimi ja yksikkö (kWh); 5) oppilas kirjoittaa kuvaajan alle, minä kuukausina tuotanto ylittää kulutuksen (touko–elokuu). Työ tehdään itse, vaikka koneita olisi parille yksi. Varamuoto (jos koneita ei ole): kuvaaja ruutupaperille samoista luvuista.","Mittaritehtävät ovat 8, 14, 15 ja 19. Niiden pitää olla oikein. Tehtävä 8 on oikein, kun vuoden tuotanto on laskettu tulona säteilyenergia · pinta-ala · hyötysuhde (desimaalina) ja yksikkö on kWh. Tehtävä 14 on oikein, kun vastaus kertoo tuotannon olevan suurimmillaan kesällä ja kulutuksen talvella, nimeää kattavat kuukaudet (tai niiden määrän ja ajankohdan) ja selittää, että vuoden summa peittää vuodenaikojen eron. Tehtävä 15 on oikein, kun vähintään kaksi ratkaisua on perusteltu energian muuttumisella, varastoitumisella tai siirtymisellä verkkoon (pelkkä \"myydään\" ilman perustelua tai \"kesän sähkö akkuun talveksi\" on väärin). Tehtävä 19 on oikein, kun kolme tekijää on nimetty ja vaikutuksen suunta on oikein.","Mikä kelpaa: vastaus ilman yksikköä tai väärässä yksikössä on väärin. Hyötysuhteen sijoittaminen prosenttilukuna (tulos 100-kertainen) on väärin. Tehtävässä 10 hyväksytään kokonaisluku, tehtävissä 13 ja 16 yksi desimaali ohjeen mukaan. Tehtävät 7, 11 ja 20 vastataan luvulla. Tehtävän 20 avain: tuotantoa pienentävät A 1, 3, 5; B 1, 2, 3, 4; C 1, 3, 5; D 1, 5; E 1, 3, 5 (kulutuksen muutos ei muuta tuotantoa; puhdistus ja aurinkoinen vuosi eivät pienennä). Sanallisissa tehtävissä hyväksytään mikä tahansa oikea muotoilu.","Turvallisuus: katolle ei kiivetä, eikä oppilaan kodin paneeleja tai sähkölaitteita tutkita. Jos tunnilla käytetään pieniä pienjännitepaneeleja, niihin ei kytketä mitään verkkojännitteistä, eikä aurinkoon katsota suoraan. Opetustekstissä kerrotaan, että sarjaan kytkettyjen paneelien jännite voi olla satoja voltteja ja asennukset kuuluvat ammattilaisille. Oppilaan kodin sähkönkulutusta, sähkölaskua tai talotyyppiä ei kysytä; kaikki talot ovat keksittyjä.","Tarkistettavat asiatiedot: kuukausittaiset säteilyenergiat ovat keksittyjä, pyöristettyjä arvoja, joiden suuruusluokka on tarkoitettu vastaamaan Etelä-Suomessa etelään kallistettua pintaa (vuodessa noin 1 000 kWh/m²). Jos haluat käyttää todellisia lukuja, ne saa esimerkiksi EU:n PVGIS-työkalusta (https://re.jrc.ec.europa.eu/pvg_tools/) tai Ilmatieteen laitokselta (https://www.ilmatieteenlaitos.fi). Paneelin hyötysuhde noin 20 %, veden ominaislämpökapasiteetti 4,2 kJ/(kg · °C), 1 kWh = 3,6 MJ. Väite \"Maa on lähimpänä Aurinkoa tammikuussa\" (harjoitus H06) pitää paikkansa (periheli alkuvuodesta). Laskelma ei sisällä invertterin ja johtojen häviöitä; tämä mainitaan epävarmuustekijänä.","Rajaus: sähkön hinta, takaisinmaksuaika, verot ja tuet jätetään pois, koska kartta ei niitä vaadi ja ne vaihtelevat. Kilowattitunnin käsite ja sähköteho ovat ydintaidossa FY9-SAH-05 (Kilowattitunnin hinta), aurinkopaneelin energiaketju taidossa FY9-ENE-01 (Voimalan energiaketju) ja Q = c · m · ΔT 8. luokan taidossa FY8-ENE-03 (Lämpö vai lämpötila). Taulukkolaskennan perusteet ovat matematiikan taidossa MAT8-OHJ-01."]},"virhesanakirja":[{"virhe":"Sijoittaa hyötysuhteen prosenttilukuna (20) eikä desimaalina (0,20)","tehtava":"tuotto (1–2), vuosi (8), harjoitukset H01–H02","mita_kertoo":"Prosentin ja desimaaliluvun yhteys ei ole käytössä, eikä tuloksen suuruusluokkaa tarkisteta.","mita_tehda":"Kertaa ansa 1. Vertaa tulosta paneeleille osuvaan säteilyenergiaan: tuotanto ei voi olla sitä suurempi."},{"virhe":"Ilmoittaa tuotannon kilowatteina tai neliömetreinä","tehtava":"tuotto (1–3), vuosi (8), harjoitus H14","mita_kertoo":"Tehon ja energian ero tai yksiköiden supistuminen (kWh/m² · m²) ei ole hallussa.","mita_tehda":"Kirjoita yksiköt sijoitukseen ja supista. Kertaa ansa 2: teho kW, energia kWh."},{"virhe":"Päättelee vuoden kattavuudesta, että paneelit kattavat saman osuuden joka kuukausi","tehtava":"vuosi (13, 14), harjoitus H13","mita_kertoo":"Kokonaissumman ja jakauman ero ei hahmotu; kuvaajaa ei lueta kuukausittain.","mita_tehda":"Kertaa ansa 3 ja kuva Koivulan tuotannosta ja kulutuksesta. Laske tammikuun ja kesäkuun kattavuus ja vertaa vuoden lukuun."},{"virhe":"Ehdottaa kesän ylituotannon siirtämistä talveen kotiakulla","tehtava":"arvio (15), harjoitukset H15, H19","mita_kertoo":"Energiamäärien suuruusluokat (vuorokausi vs. vuodenaika) eivät ole käytössä.","mita_tehda":"Kertaa ansa 4 ja kappale \"Mitä kesän ylituotannolle?\". Vertaa akun 10 kWh kesän ylituotantoon satoina kilowattitunteina."},{"virhe":"Käyttää veden lämmityslaskussa loppulämpötilaa ΔT:n sijaan tai unohtaa muuntaa kilojoulet kilowattitunneiksi","tehtava":"arvio (16), harjoitus H16","mita_kertoo":"8. luokan lämpöenergian kaava ja energian yksikkömuunnos eivät ole varmoja.","mita_tehda":"Laske ΔT ensin erikseen. Muista 1 kWh = 3 600 kJ. Tarkista: 100 litran lämmitys vie muutamia kilowattitunteja, ei tuhansia."},{"virhe":"Luettelee epävarmuustekijöiksi asioita, jotka eivät vaikuta tuotantoon (esim. kulutuksen kasvu)","tehtava":"arvio (19, 20), harjoitus H20","mita_kertoo":"Tuotannon ja kulutuksen tekijät sekoittuvat, eikä vaikutuksen suuntaa arvioida.","mita_tehda":"Kertaa kappale \"Miksi laskelma on epävarma\". Kysy jokaisesta tekijästä: muuttaako se säteilyä H, alaa A vai hyötysuhdetta η?"}],"tuntirunko":{"kesto":"2 · 45 min","sanottava_aaneen":"Aurinkopaneelien tuotanto on säteilyenergia kertaa pinta-ala kertaa hyötysuhde. Suomessa aurinkosähköä syntyy eniten kesällä, kun sitä tarvitaan vähiten, joten tuotanto ja kulutus on verrattava kuukausittain eikä vain vuoden summana.","vaiheet":[{"aika":"5 min","otsikko":"Aloitus: myyjän lupaus (1. tunti)","sisalto":"Johdannon väite: paneelit tuottavat lähes puolet talon sähköstä. Pitääkö se paikkansa tammikuussa? Kirjataan arvaukset."},{"aika":"15 min","otsikko":"E = H · A · η","sisalto":"Kaava, yksiköt, toukokuun esimerkki ja ansat 1 ja 2. Harjoitusryhmä Tuotanto kuukaudessa alkaa."},{"aika":"25 min","otsikko":"Kuvaaja taulukkolaskentaohjelmalla","sisalto":"Jokainen tekee Koivulan taulukosta tuotantolaskennan ja ryhmitellyn pylväskaavion ohjeen mukaan ja kirjoittaa kuvaajan alle, minä kuukausina tuotanto ylittää kulutuksen. Havainnoi viisi kohtaa (opettajan huomiot). Varamuoto: ruutupaperi."},{"aika":"15 min","otsikko":"Kesä, talvi ja ylituotanto (2. tunti)","sisalto":"Verrataan kuvaajia ja alun arvauksia. Kappaleet kesästä ja talvesta, ylituotannosta ja epävarmuudesta. Ansat 3 ja 4. Harjoitusryhmät Vuosi ja kattavuus sekä Ylituotanto ja epävarmuus tehdään itsenäisesti."},{"aika":"30 min","otsikko":"Koe","sisalto":"Koe A–E, laskin sallittu. Tehtävät 8, 14, 15 ja 19 ovat mittaritehtäviä. Jos aika ei riitä, koe jatkuu J5:n uusintanäyttötunnilla."}],"tarvikkeet":"Tietokoneet tai tabletit, joissa on taulukkolaskentaohjelma (yksi oppilasta kohden tai vuorotellen), Koivulan taulukko opetustekstistä, laskimet, ruutupaperia varamuotoon, kokeet A–E."},"huoltajalle":{"mista_on_kyse":"Nuori laskee keksityn omakotitalon aurinkopaneelien tuottaman sähköenergian kuukausittain auringon säteilyenergiasta, paneelien pinta-alasta ja hyötysuhteesta, tekee taulukkolaskentaohjelmalla kuvaajan tuotannosta ja kulutuksesta ja päättelee, miksi Suomessa aurinkosähköä syntyy eniten kesällä, kun sitä tarvitaan vähiten.","kotona":["Kysykää, miksi aurinkopaneelit tuottavat Suomessa kesällä paljon enemmän kuin talvella.","Pyytäkää selittämään, mitä eroa on kilowatilla ja kilowattitunnilla.","Kysykää, mitä kesän ylimääräiselle sähkölle voi tehdä ja miksi kotiakku ei riitä siirtämään kesän sähköä talveen.","Jos näette mainoksen, joka lupaa paneelien kattavan suuren osan sähköstä, kysykää, mitä luku tarkoittaa tammikuussa."],"milloin_huolestua":"Taito on haastetaito: se on vapaaehtoinen eikä vaikuta päättötodistukseen. Jos nuori on kiinnostunut aiheesta mutta laskut tuottavat vaikeuksia, kannattaa kerrata sähköenergian ydintaito Kilowattitunnin hinta."},"ulkoiset":{},"valmis_teksti":"Osaat laskea aurinkopaneelien tuotannon säteilyenergiasta, pinta-alasta ja hyötysuhteesta, verrata sitä kulutukseen kuukausittain ja perustella, mitä kesän ylituotannolle kannattaa tehdä ja miksi laskelma on epävarma. Tämä haastetaito on nyt näytetty.","kokeet":[{"id":"A","nimi":"Koe A","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin näkyviin kaava tai lasku, sijoitus yksiköineen ja vastaus lukuarvona ja yksikkönä. Sijoita hyötysuhde desimaalilukuna. Vastaus ilman yksikköä on väärin.\nKäytä tehtävissä 1–13 ja 17–18 tehtävän 1 taulukkoa. Kun kysytään monenako, vastaa luvulla. Tehtävissä 6, 14, 15 ja 19 vastaa kokonaisin virkkein.\nTalot ja luvut ovat keksittyjä. Säteilyenergiat ovat pyöristettyjä Etelä-Suomen suuruusluokan arvoja.","tehtavat":[{"nro":1,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Keksityn Ahosen talon katolla on 30 m² aurinkopaneeleja, joiden hyötysuhde on 20 %. Taulukossa on kuukausittainen auringon säteilyenergia neliömetriä kohden ja talon sähkönkulutus.\ntammikuu: säteily 10 kWh/m², kulutus 1 400 kWh\nhelmikuu: säteily 30 kWh/m², kulutus 1 250 kWh\nmaaliskuu: säteily 80 kWh/m², kulutus 1 100 kWh\nhuhtikuu: säteily 120 kWh/m², kulutus 800 kWh\ntoukokuu: säteily 160 kWh/m², kulutus 550 kWh\nkesäkuu: säteily 170 kWh/m², kulutus 450 kWh\nheinäkuu: säteily 160 kWh/m², kulutus 450 kWh\nelokuu: säteily 125 kWh/m², kulutus 500 kWh\nsyyskuu: säteily 80 kWh/m², kulutus 650 kWh\nlokakuu: säteily 35 kWh/m², kulutus 900 kWh\nmarraskuu: säteily 10 kWh/m², kulutus 1 150 kWh\njoulukuu: säteily 5 kWh/m², kulutus 1 350 kWh\n\nLaske paneelien tuotanto tammikuussa.","vastaus":"60 kWh"},{"nro":2,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Laske paneelien tuotanto kesäkuussa.","vastaus":"1 020 kWh"},{"nro":3,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Laske, montako kilowattituntia auringon säteilyenergiaa osuu koko paneelialaan kesäkuussa.","vastaus":"5 100 kWh"},{"nro":4,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Montako kilowattituntia kesäkuussa paneeleille osuneesta säteilyenergiasta ei muutu sähköksi?","vastaus":"4 080 kWh"},{"nro":5,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Muunna kesäkuun tuotanto megajouleiksi (1 kWh = 3,6 MJ).","vastaus":"3 672 MJ"},{"nro":6,"ryhma":"tuotto","tyyppi":"sanallinen","kysymys":"Miksi kesäkuussa paneeleille osuu moninkertaisesti enemmän säteilyenergiaa kuin joulukuussa? Selitä fysiikan avulla.","vastaus":"Malliesimerkki: Kesäkuussa aurinko paistaa korkealta ja päivä on pitkä, joten säteilyä tulee monta tuntia ja se osuu paneeliin jyrkemmin. Joulukuussa aurinko on matalalla ja vain muutaman tunnin taivaalla: matalalta tuleva säteily jakautuu suuremmalle alalle ja kulkee pidemmän matkan ilmakehässä, ja lumi voi peittää paneelit."},{"nro":7,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Kuinka monta kertaa suurempi on kesäkuun tuotanto kuin joulukuun tuotanto?","vastaus":"34"},{"nro":8,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske paneelien tuotanto koko vuonna.","vastaus":"5 910 kWh"},{"nro":9,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske talon sähkönkulutus koko vuonna.","vastaus":"10 550 kWh"},{"nro":10,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Montako prosenttia vuoden kulutuksesta paneelit tuottavat? Pyöristä kokonaisiksi prosenteiksi.","vastaus":"56 %"},{"nro":11,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Monenako kuukautena paneelien tuotanto on suurempi kuin talon kulutus?","vastaus":4},{"nro":12,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske toukokuun ylituotanto (tuotanto − kulutus).","vastaus":"410 kWh"},{"nro":13,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Montako prosenttia joulukuun kulutuksesta paneelit kattavat? Pyöristä yhden desimaalin tarkkuudella.","vastaus":"2,2 %"},{"nro":14,"ryhma":"vuosi","tyyppi":"sanallinen","kysymys":"Talon asukas tekee taulukkolaskentaohjelmalla ryhmitellyn pylväskaavion tuotannosta ja kulutuksesta kuukausittain. Kuvaile, miltä kaavio näyttää, ja päättele, minä kuukausina paneelit kattavat kulutuksen ja minä eivät. Miksi vuoden kattavuusprosentti ei kerro tätä?","vastaus":"Malliesimerkki: Tuotannon pylväät ovat korkeimmillaan kesällä ja lähes nolla talvella, kulutuksen pylväät päinvastoin korkeimmillaan talvella. Paneelit kattavat kulutuksen niinä 4 kuukautena, joina tuotanto on suurempi (toukokuu, kesäkuu, heinäkuu, elokuu); muina kuukausina, erityisesti talvella, eivät. Vuoden kattavuus 56 % on summa, joka peittää sen, että kesällä tuotetaan yli tarpeen ja talvella lähes ei mitään."},{"nro":15,"ryhma":"arvio","tyyppi":"sanallinen","kysymys":"Mitä talon kannattaisi tehdä kesän ylituotannolle? Ehdota kaksi ratkaisua ja perustele ne fysiikan avulla (energian muuttuminen tai varastoituminen).","vastaus":"Malliesimerkki: 1) Lämminvesivaraaja lämmitetään päivällä, jolloin sähköenergia varastoituu veden lämpöenergiaksi ja sitä käytetään illalla. 2) Ylimääräinen sähkö myydään sähköverkkoon, jolloin muut kuluttajat käyttävät sen. Myös akku käy: sähköenergia varastoituu kemialliseksi energiaksi ja tasaa päivän ja yön eroa, mutta ei siirrä kesän energiaa talveen."},{"nro":16,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Ylituotannolla lämmitetään 200 litraa vettä 10 °C:sta 55 °C:seen. Veden c = 4,2 kJ/(kg · °C), ja 1 litra vettä on 1 kg. Montako kilowattituntia energiaa tarvitaan? Pyöristä yhden desimaalin tarkkuudella (1 kWh = 3 600 kJ).","vastaus":"10,5 kWh"},{"nro":17,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Lumi peittää paneelit tammi- ja helmikuun ajan. Montako kilowattituntia vuoden laskelmasta menetetään?","vastaus":"240 kWh"},{"nro":18,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Pihan puu varjostaa paneeleja kesä-, heinä- ja elokuussa ja pienentää niiden tuotantoa 10 %. Montako kilowattituntia menetetään?","vastaus":"273 kWh"},{"nro":19,"ryhma":"arvio","tyyppi":"sanallinen","kysymys":"Nimeä kolme tekijää, jotka tekevät laskelmasta epävarman, ja kerro, pienentääkö vai suurentaako kukin todellista tuotantoa laskelmaan verrattuna.","vastaus":"Malliesimerkki: Lumi peittää paneelit talvella (pienentää). Puiden tai rakennusten varjot (pienentää). Pilvisyys vaihtelee vuosittain: pilvinen kesä pienentää, aurinkoinen suurentaa. Lisäksi paneelien kulma ja ilmansuunta, kuumuus, lika ja invertterin häviöt pienentävät tuotantoa."},{"nro":20,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Lue tekijät.\n1. Uusi naapuritalo varjostaa osan katosta.\n2. Vuosi on taulukon keskiarvoa aurinkoisempi.\n3. Paneelit asennetaan pohjoiseen viettävälle lappeelle.\n4. Talon sähkönkulutus kasvaa.\n5. Siitepöly ja lika kerääntyvät paneeleille.\n\nMontako tekijöistä pienentää paneelien tuotantoa laskelmaan verrattuna?","vastaus":3}]},{"id":"B","nimi":"Koe B","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin näkyviin kaava tai lasku, sijoitus yksiköineen ja vastaus lukuarvona ja yksikkönä. Sijoita hyötysuhde desimaalilukuna. Vastaus ilman yksikköä on väärin.\nKäytä tehtävissä 1–13 ja 17–18 tehtävän 1 taulukkoa. Kun kysytään monenako, vastaa luvulla. Tehtävissä 6, 14, 15 ja 19 vastaa kokonaisin virkkein.\nTalot ja luvut ovat keksittyjä. Säteilyenergiat ovat pyöristettyjä Etelä-Suomen suuruusluokan arvoja.","tehtavat":[{"nro":1,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Keksityn Berglundin talon katolla on 20 m² aurinkopaneeleja, joiden hyötysuhde on 22 %. Taulukossa on kuukausittainen auringon säteilyenergia neliömetriä kohden ja talon sähkönkulutus.\ntammikuu: säteily 15 kWh/m², kulutus 1 100 kWh\nhelmikuu: säteily 40 kWh/m², kulutus 1 000 kWh\nmaaliskuu: säteily 90 kWh/m², kulutus 900 kWh\nhuhtikuu: säteily 130 kWh/m², kulutus 650 kWh\ntoukokuu: säteily 170 kWh/m², kulutus 450 kWh\nkesäkuu: säteily 165 kWh/m², kulutus 350 kWh\nheinäkuu: säteily 165 kWh/m², kulutus 330 kWh\nelokuu: säteily 135 kWh/m², kulutus 400 kWh\nsyyskuu: säteily 90 kWh/m², kulutus 550 kWh\nlokakuu: säteily 45 kWh/m², kulutus 750 kWh\nmarraskuu: säteily 15 kWh/m², kulutus 950 kWh\njoulukuu: säteily 5 kWh/m², kulutus 1 050 kWh\n\nLaske paneelien tuotanto tammikuussa.","vastaus":"66 kWh"},{"nro":2,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Laske paneelien tuotanto kesäkuussa.","vastaus":"726 kWh"},{"nro":3,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Laske, montako kilowattituntia auringon säteilyenergiaa osuu koko paneelialaan kesäkuussa.","vastaus":"3 300 kWh"},{"nro":4,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Montako kilowattituntia kesäkuussa paneeleille osuneesta säteilyenergiasta ei muutu sähköksi?","vastaus":"2 574 kWh"},{"nro":5,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Muunna kesäkuun tuotanto megajouleiksi (1 kWh = 3,6 MJ).","vastaus":"2 613,6 MJ"},{"nro":6,"ryhma":"tuotto","tyyppi":"sanallinen","kysymys":"Miksi kesäkuussa paneeleille osuu moninkertaisesti enemmän säteilyenergiaa kuin joulukuussa? Selitä fysiikan avulla.","vastaus":"Malliesimerkki: Kesäkuussa aurinko paistaa korkealta ja päivä on pitkä, joten säteilyä tulee monta tuntia ja se osuu paneeliin jyrkemmin. Joulukuussa aurinko on matalalla ja vain muutaman tunnin taivaalla: matalalta tuleva säteily jakautuu suuremmalle alalle ja kulkee pidemmän matkan ilmakehässä, ja lumi voi peittää paneelit."},{"nro":7,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Kuinka monta kertaa suurempi on kesäkuun tuotanto kuin joulukuun tuotanto?","vastaus":"33"},{"nro":8,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske paneelien tuotanto koko vuonna.","vastaus":"4 686 kWh"},{"nro":9,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske talon sähkönkulutus koko vuonna.","vastaus":"8 480 kWh"},{"nro":10,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Montako prosenttia vuoden kulutuksesta paneelit tuottavat? Pyöristä kokonaisiksi prosenteiksi.","vastaus":"55 %"},{"nro":11,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Monenako kuukautena paneelien tuotanto on suurempi kuin talon kulutus?","vastaus":4},{"nro":12,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske toukokuun ylituotanto (tuotanto − kulutus).","vastaus":"298 kWh"},{"nro":13,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Montako prosenttia joulukuun kulutuksesta paneelit kattavat? Pyöristä yhden desimaalin tarkkuudella.","vastaus":"2,1 %"},{"nro":14,"ryhma":"vuosi","tyyppi":"sanallinen","kysymys":"Talon asukas tekee taulukkolaskentaohjelmalla ryhmitellyn pylväskaavion tuotannosta ja kulutuksesta kuukausittain. Kuvaile, miltä kaavio näyttää, ja päättele, minä kuukausina paneelit kattavat kulutuksen ja minä eivät. Miksi vuoden kattavuusprosentti ei kerro tätä?","vastaus":"Malliesimerkki: Tuotannon pylväät ovat korkeimmillaan kesällä ja lähes nolla talvella, kulutuksen pylväät päinvastoin korkeimmillaan talvella. Paneelit kattavat kulutuksen niinä 4 kuukautena, joina tuotanto on suurempi (toukokuu, kesäkuu, heinäkuu, elokuu); muina kuukausina, erityisesti talvella, eivät. Vuoden kattavuus 55 % on summa, joka peittää sen, että kesällä tuotetaan yli tarpeen ja talvella lähes ei mitään."},{"nro":15,"ryhma":"arvio","tyyppi":"sanallinen","kysymys":"Mitä talon kannattaisi tehdä kesän ylituotannolle? Ehdota kaksi ratkaisua ja perustele ne fysiikan avulla (energian muuttuminen tai varastoituminen).","vastaus":"Malliesimerkki: 1) Lämminvesivaraaja lämmitetään päivällä, jolloin sähköenergia varastoituu veden lämpöenergiaksi ja sitä käytetään illalla. 2) Ylimääräinen sähkö myydään sähköverkkoon, jolloin muut kuluttajat käyttävät sen. Myös akku käy: sähköenergia varastoituu kemialliseksi energiaksi ja tasaa päivän ja yön eroa, mutta ei siirrä kesän energiaa talveen."},{"nro":16,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Ylituotannolla lämmitetään 300 litraa vettä 15 °C:sta 55 °C:seen. Veden c = 4,2 kJ/(kg · °C), ja 1 litra vettä on 1 kg. Montako kilowattituntia energiaa tarvitaan? Pyöristä yhden desimaalin tarkkuudella (1 kWh = 3 600 kJ).","vastaus":"14,0 kWh"},{"nro":17,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Lumi peittää paneelit tammi- ja helmikuun ajan. Montako kilowattituntia vuoden laskelmasta menetetään?","vastaus":"242 kWh"},{"nro":18,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Pihan puu varjostaa paneeleja kesä-, heinä- ja elokuussa ja pienentää niiden tuotantoa 20 %. Montako kilowattituntia menetetään?","vastaus":"409,2 kWh"},{"nro":19,"ryhma":"arvio","tyyppi":"sanallinen","kysymys":"Nimeä kolme tekijää, jotka tekevät laskelmasta epävarman, ja kerro, pienentääkö vai suurentaako kukin todellista tuotantoa laskelmaan verrattuna.","vastaus":"Malliesimerkki: Lumi peittää paneelit talvella (pienentää). Puiden tai rakennusten varjot (pienentää). Pilvisyys vaihtelee vuosittain: pilvinen kesä pienentää, aurinkoinen suurentaa. Lisäksi paneelien kulma ja ilmansuunta, kuumuus, lika ja invertterin häviöt pienentävät tuotantoa."},{"nro":20,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Lue tekijät.\n1. Lumi peittää paneelit maaliskuussa.\n2. Paneelien pinta likaantuu siitepölystä.\n3. Pihan koivu kasvaa ja varjostaa kattoa.\n4. Kesä on taulukon keskiarvoa pilvisempi.\n5. Talon lämmitys vaihdetaan maalämpöön.\n\nMontako tekijöistä pienentää paneelien tuotantoa laskelmaan verrattuna?","vastaus":4}]},{"id":"C","nimi":"Koe C","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin näkyviin kaava tai lasku, sijoitus yksiköineen ja vastaus lukuarvona ja yksikkönä. Sijoita hyötysuhde desimaalilukuna. Vastaus ilman yksikköä on väärin.\nKäytä tehtävissä 1–13 ja 17–18 tehtävän 1 taulukkoa. Kun kysytään monenako, vastaa luvulla. Tehtävissä 6, 14, 15 ja 19 vastaa kokonaisin virkkein.\nTalot ja luvut ovat keksittyjä. Säteilyenergiat ovat pyöristettyjä Etelä-Suomen suuruusluokan arvoja.","tehtavat":[{"nro":1,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Keksityn Castrénin talon katolla on 40 m² aurinkopaneeleja, joiden hyötysuhde on 18 %. Taulukossa on kuukausittainen auringon säteilyenergia neliömetriä kohden ja talon sähkönkulutus.\ntammikuu: säteily 10 kWh/m², kulutus 1 600 kWh\nhelmikuu: säteily 32 kWh/m², kulutus 1 450 kWh\nmaaliskuu: säteily 82 kWh/m², kulutus 1 300 kWh\nhuhtikuu: säteily 128 kWh/m², kulutus 950 kWh\ntoukokuu: säteily 162 kWh/m², kulutus 700 kWh\nkesäkuu: säteily 160 kWh/m², kulutus 520 kWh\nheinäkuu: säteily 168 kWh/m², kulutus 500 kWh\nelokuu: säteily 128 kWh/m², kulutus 560 kWh\nsyyskuu: säteily 82 kWh/m², kulutus 750 kWh\nlokakuu: säteily 42 kWh/m², kulutus 1 050 kWh\nmarraskuu: säteily 10 kWh/m², kulutus 1 350 kWh\njoulukuu: säteily 5 kWh/m², kulutus 1 580 kWh\n\nLaske paneelien tuotanto tammikuussa.","vastaus":"72 kWh"},{"nro":2,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Laske paneelien tuotanto kesäkuussa.","vastaus":"1 152 kWh"},{"nro":3,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Laske, montako kilowattituntia auringon säteilyenergiaa osuu koko paneelialaan kesäkuussa.","vastaus":"6 400 kWh"},{"nro":4,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Montako kilowattituntia kesäkuussa paneeleille osuneesta säteilyenergiasta ei muutu sähköksi?","vastaus":"5 248 kWh"},{"nro":5,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Muunna kesäkuun tuotanto megajouleiksi (1 kWh = 3,6 MJ).","vastaus":"4 147,2 MJ"},{"nro":6,"ryhma":"tuotto","tyyppi":"sanallinen","kysymys":"Miksi kesäkuussa paneeleille osuu moninkertaisesti enemmän säteilyenergiaa kuin joulukuussa? Selitä fysiikan avulla.","vastaus":"Malliesimerkki: Kesäkuussa aurinko paistaa korkealta ja päivä on pitkä, joten säteilyä tulee monta tuntia ja se osuu paneeliin jyrkemmin. Joulukuussa aurinko on matalalla ja vain muutaman tunnin taivaalla: matalalta tuleva säteily jakautuu suuremmalle alalle ja kulkee pidemmän matkan ilmakehässä, ja lumi voi peittää paneelit."},{"nro":7,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Kuinka monta kertaa suurempi on kesäkuun tuotanto kuin joulukuun tuotanto?","vastaus":"32"},{"nro":8,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske paneelien tuotanto koko vuonna.","vastaus":"7 264,8 kWh"},{"nro":9,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske talon sähkönkulutus koko vuonna.","vastaus":"12 310 kWh"},{"nro":10,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Montako prosenttia vuoden kulutuksesta paneelit tuottavat? Pyöristä kokonaisiksi prosenteiksi.","vastaus":"59 %"},{"nro":11,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Monenako kuukautena paneelien tuotanto on suurempi kuin talon kulutus?","vastaus":4},{"nro":12,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske toukokuun ylituotanto (tuotanto − kulutus).","vastaus":"466,4 kWh"},{"nro":13,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Montako prosenttia joulukuun kulutuksesta paneelit kattavat? Pyöristä yhden desimaalin tarkkuudella.","vastaus":"2,3 %"},{"nro":14,"ryhma":"vuosi","tyyppi":"sanallinen","kysymys":"Talon asukas tekee taulukkolaskentaohjelmalla ryhmitellyn pylväskaavion tuotannosta ja kulutuksesta kuukausittain. Kuvaile, miltä kaavio näyttää, ja päättele, minä kuukausina paneelit kattavat kulutuksen ja minä eivät. Miksi vuoden kattavuusprosentti ei kerro tätä?","vastaus":"Malliesimerkki: Tuotannon pylväät ovat korkeimmillaan kesällä ja lähes nolla talvella, kulutuksen pylväät päinvastoin korkeimmillaan talvella. Paneelit kattavat kulutuksen niinä 4 kuukautena, joina tuotanto on suurempi (toukokuu, kesäkuu, heinäkuu, elokuu); muina kuukausina, erityisesti talvella, eivät. Vuoden kattavuus 59 % on summa, joka peittää sen, että kesällä tuotetaan yli tarpeen ja talvella lähes ei mitään."},{"nro":15,"ryhma":"arvio","tyyppi":"sanallinen","kysymys":"Mitä talon kannattaisi tehdä kesän ylituotannolle? Ehdota kaksi ratkaisua ja perustele ne fysiikan avulla (energian muuttuminen tai varastoituminen).","vastaus":"Malliesimerkki: 1) Lämminvesivaraaja lämmitetään päivällä, jolloin sähköenergia varastoituu veden lämpöenergiaksi ja sitä käytetään illalla. 2) Ylimääräinen sähkö myydään sähköverkkoon, jolloin muut kuluttajat käyttävät sen. Myös akku käy: sähköenergia varastoituu kemialliseksi energiaksi ja tasaa päivän ja yön eroa, mutta ei siirrä kesän energiaa talveen."},{"nro":16,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Ylituotannolla lämmitetään 240 litraa vettä 15 °C:sta 60 °C:seen. Veden c = 4,2 kJ/(kg · °C), ja 1 litra vettä on 1 kg. Montako kilowattituntia energiaa tarvitaan? Pyöristä yhden desimaalin tarkkuudella (1 kWh = 3 600 kJ).","vastaus":"12,6 kWh"},{"nro":17,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Lumi peittää paneelit tammi- ja helmikuun ajan. Montako kilowattituntia vuoden laskelmasta menetetään?","vastaus":"302,4 kWh"},{"nro":18,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Pihan puu varjostaa paneeleja kesä-, heinä- ja elokuussa ja pienentää niiden tuotantoa 10 %. Montako kilowattituntia menetetään?","vastaus":"328,32 kWh"},{"nro":19,"ryhma":"arvio","tyyppi":"sanallinen","kysymys":"Nimeä kolme tekijää, jotka tekevät laskelmasta epävarman, ja kerro, pienentääkö vai suurentaako kukin todellista tuotantoa laskelmaan verrattuna.","vastaus":"Malliesimerkki: Lumi peittää paneelit talvella (pienentää). Puiden tai rakennusten varjot (pienentää). Pilvisyys vaihtelee vuosittain: pilvinen kesä pienentää, aurinkoinen suurentaa. Lisäksi paneelien kulma ja ilmansuunta, kuumuus, lika ja invertterin häviöt pienentävät tuotantoa."},{"nro":20,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Lue tekijät.\n1. Paneelit kuumenevat helteellä.\n2. Talon sähkönkulutus pienenee.\n3. Paneelit asennetaan lähes pystysuoraan pohjoisseinälle.\n4. Vuosi on taulukon keskiarvoa aurinkoisempi.\n5. Lumi jää paneelien päälle helmikuussa.\n\nMontako tekijöistä pienentää paneelien tuotantoa laskelmaan verrattuna?","vastaus":3}]},{"id":"D","nimi":"Koe D","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin näkyviin kaava tai lasku, sijoitus yksiköineen ja vastaus lukuarvona ja yksikkönä. Sijoita hyötysuhde desimaalilukuna. Vastaus ilman yksikköä on väärin.\nKäytä tehtävissä 1–13 ja 17–18 tehtävän 1 taulukkoa. Kun kysytään monenako, vastaa luvulla. Tehtävissä 6, 14, 15 ja 19 vastaa kokonaisin virkkein.\nTalot ja luvut ovat keksittyjä. Säteilyenergiat ovat pyöristettyjä Etelä-Suomen suuruusluokan arvoja.","tehtavat":[{"nro":1,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Keksityn Dahlin talon katolla on 25 m² aurinkopaneeleja, joiden hyötysuhde on 21 %. Taulukossa on kuukausittainen auringon säteilyenergia neliömetriä kohden ja talon sähkönkulutus.\ntammikuu: säteily 12 kWh/m², kulutus 1 300 kWh\nhelmikuu: säteily 40 kWh/m², kulutus 1 150 kWh\nmaaliskuu: säteily 80 kWh/m², kulutus 1 000 kWh\nhuhtikuu: säteily 130 kWh/m², kulutus 750 kWh\ntoukokuu: säteily 160 kWh/m², kulutus 500 kWh\nkesäkuu: säteily 170 kWh/m², kulutus 400 kWh\nheinäkuu: säteily 160 kWh/m², kulutus 380 kWh\nelokuu: säteily 130 kWh/m², kulutus 450 kWh\nsyyskuu: säteily 80 kWh/m², kulutus 600 kWh\nlokakuu: säteily 40 kWh/m², kulutus 850 kWh\nmarraskuu: säteily 12 kWh/m², kulutus 1 100 kWh\njoulukuu: säteily 4 kWh/m², kulutus 1 250 kWh\n\nLaske paneelien tuotanto tammikuussa.","vastaus":"63 kWh"},{"nro":2,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Laske paneelien tuotanto kesäkuussa.","vastaus":"892,5 kWh"},{"nro":3,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Laske, montako kilowattituntia auringon säteilyenergiaa osuu koko paneelialaan kesäkuussa.","vastaus":"4 250 kWh"},{"nro":4,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Montako kilowattituntia kesäkuussa paneeleille osuneesta säteilyenergiasta ei muutu sähköksi?","vastaus":"3 357,5 kWh"},{"nro":5,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Muunna kesäkuun tuotanto megajouleiksi (1 kWh = 3,6 MJ).","vastaus":"3 213 MJ"},{"nro":6,"ryhma":"tuotto","tyyppi":"sanallinen","kysymys":"Miksi kesäkuussa paneeleille osuu moninkertaisesti enemmän säteilyenergiaa kuin joulukuussa? Selitä fysiikan avulla.","vastaus":"Malliesimerkki: Kesäkuussa aurinko paistaa korkealta ja päivä on pitkä, joten säteilyä tulee monta tuntia ja se osuu paneeliin jyrkemmin. Joulukuussa aurinko on matalalla ja vain muutaman tunnin taivaalla: matalalta tuleva säteily jakautuu suuremmalle alalle ja kulkee pidemmän matkan ilmakehässä, ja lumi voi peittää paneelit."},{"nro":7,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Kuinka monta kertaa suurempi on kesäkuun tuotanto kuin joulukuun tuotanto?","vastaus":"42,5"},{"nro":8,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske paneelien tuotanto koko vuonna.","vastaus":"5 344,5 kWh"},{"nro":9,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske talon sähkönkulutus koko vuonna.","vastaus":"9 730 kWh"},{"nro":10,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Montako prosenttia vuoden kulutuksesta paneelit tuottavat? Pyöristä kokonaisiksi prosenteiksi.","vastaus":"55 %"},{"nro":11,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Monenako kuukautena paneelien tuotanto on suurempi kuin talon kulutus?","vastaus":4},{"nro":12,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske toukokuun ylituotanto (tuotanto − kulutus).","vastaus":"340 kWh"},{"nro":13,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Montako prosenttia joulukuun kulutuksesta paneelit kattavat? Pyöristä yhden desimaalin tarkkuudella.","vastaus":"1,7 %"},{"nro":14,"ryhma":"vuosi","tyyppi":"sanallinen","kysymys":"Talon asukas tekee taulukkolaskentaohjelmalla ryhmitellyn pylväskaavion tuotannosta ja kulutuksesta kuukausittain. Kuvaile, miltä kaavio näyttää, ja päättele, minä kuukausina paneelit kattavat kulutuksen ja minä eivät. Miksi vuoden kattavuusprosentti ei kerro tätä?","vastaus":"Malliesimerkki: Tuotannon pylväät ovat korkeimmillaan kesällä ja lähes nolla talvella, kulutuksen pylväät päinvastoin korkeimmillaan talvella. Paneelit kattavat kulutuksen niinä 4 kuukautena, joina tuotanto on suurempi (toukokuu, kesäkuu, heinäkuu, elokuu); muina kuukausina, erityisesti talvella, eivät. Vuoden kattavuus 55 % on summa, joka peittää sen, että kesällä tuotetaan yli tarpeen ja talvella lähes ei mitään."},{"nro":15,"ryhma":"arvio","tyyppi":"sanallinen","kysymys":"Mitä talon kannattaisi tehdä kesän ylituotannolle? Ehdota kaksi ratkaisua ja perustele ne fysiikan avulla (energian muuttuminen tai varastoituminen).","vastaus":"Malliesimerkki: 1) Lämminvesivaraaja lämmitetään päivällä, jolloin sähköenergia varastoituu veden lämpöenergiaksi ja sitä käytetään illalla. 2) Ylimääräinen sähkö myydään sähköverkkoon, jolloin muut kuluttajat käyttävät sen. Myös akku käy: sähköenergia varastoituu kemialliseksi energiaksi ja tasaa päivän ja yön eroa, mutta ei siirrä kesän energiaa talveen."},{"nro":16,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Ylituotannolla lämmitetään 300 litraa vettä 10 °C:sta 60 °C:seen. Veden c = 4,2 kJ/(kg · °C), ja 1 litra vettä on 1 kg. Montako kilowattituntia energiaa tarvitaan? Pyöristä yhden desimaalin tarkkuudella (1 kWh = 3 600 kJ).","vastaus":"17,5 kWh"},{"nro":17,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Lumi peittää paneelit tammi- ja helmikuun ajan. Montako kilowattituntia vuoden laskelmasta menetetään?","vastaus":"273 kWh"},{"nro":18,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Pihan puu varjostaa paneeleja kesä-, heinä- ja elokuussa ja pienentää niiden tuotantoa 20 %. Montako kilowattituntia menetetään?","vastaus":"483 kWh"},{"nro":19,"ryhma":"arvio","tyyppi":"sanallinen","kysymys":"Nimeä kolme tekijää, jotka tekevät laskelmasta epävarman, ja kerro, pienentääkö vai suurentaako kukin todellista tuotantoa laskelmaan verrattuna.","vastaus":"Malliesimerkki: Lumi peittää paneelit talvella (pienentää). Puiden tai rakennusten varjot (pienentää). Pilvisyys vaihtelee vuosittain: pilvinen kesä pienentää, aurinkoinen suurentaa. Lisäksi paneelien kulma ja ilmansuunta, kuumuus, lika ja invertterin häviöt pienentävät tuotantoa."},{"nro":20,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Lue tekijät.\n1. Savupiippu varjostaa osaa paneeleista.\n2. Paneelit puhdistetaan liasta keväällä.\n3. Kesä on tavallista aurinkoisempi.\n4. Talon asukkaat hankkivat sähköauton.\n5. Lumi peittää paneelit tammikuussa.\n\nMontako tekijöistä pienentää paneelien tuotantoa laskelmaan verrattuna?","vastaus":2}]},{"id":"E","nimi":"Koe E","johdanto_otsikko":"Näin vastaat","johdanto":"Saat käyttää laskinta. Kirjoita laskutehtäviin näkyviin kaava tai lasku, sijoitus yksiköineen ja vastaus lukuarvona ja yksikkönä. Sijoita hyötysuhde desimaalilukuna. Vastaus ilman yksikköä on väärin.\nKäytä tehtävissä 1–13 ja 17–18 tehtävän 1 taulukkoa. Kun kysytään monenako, vastaa luvulla. Tehtävissä 6, 14, 15 ja 19 vastaa kokonaisin virkkein.\nTalot ja luvut ovat keksittyjä. Säteilyenergiat ovat pyöristettyjä Etelä-Suomen suuruusluokan arvoja.","tehtavat":[{"nro":1,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Keksityn Eskolan talon katolla on 35 m² aurinkopaneeleja, joiden hyötysuhde on 20 %. Taulukossa on kuukausittainen auringon säteilyenergia neliömetriä kohden ja talon sähkönkulutus.\ntammikuu: säteily 10 kWh/m², kulutus 1 500 kWh\nhelmikuu: säteily 35 kWh/m², kulutus 1 350 kWh\nmaaliskuu: säteily 90 kWh/m², kulutus 1 200 kWh\nhuhtikuu: säteily 125 kWh/m², kulutus 850 kWh\ntoukokuu: säteily 165 kWh/m², kulutus 600 kWh\nkesäkuu: säteily 170 kWh/m², kulutus 480 kWh\nheinäkuu: säteily 160 kWh/m², kulutus 460 kWh\nelokuu: säteily 125 kWh/m², kulutus 520 kWh\nsyyskuu: säteily 85 kWh/m², kulutus 700 kWh\nlokakuu: säteily 40 kWh/m², kulutus 950 kWh\nmarraskuu: säteily 10 kWh/m², kulutus 1 250 kWh\njoulukuu: säteily 5 kWh/m², kulutus 1 450 kWh\n\nLaske paneelien tuotanto tammikuussa.","vastaus":"70 kWh"},{"nro":2,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Laske paneelien tuotanto kesäkuussa.","vastaus":"1 190 kWh"},{"nro":3,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Laske, montako kilowattituntia auringon säteilyenergiaa osuu koko paneelialaan kesäkuussa.","vastaus":"5 950 kWh"},{"nro":4,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Montako kilowattituntia kesäkuussa paneeleille osuneesta säteilyenergiasta ei muutu sähköksi?","vastaus":"4 760 kWh"},{"nro":5,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Muunna kesäkuun tuotanto megajouleiksi (1 kWh = 3,6 MJ).","vastaus":"4 284 MJ"},{"nro":6,"ryhma":"tuotto","tyyppi":"sanallinen","kysymys":"Miksi kesäkuussa paneeleille osuu moninkertaisesti enemmän säteilyenergiaa kuin joulukuussa? Selitä fysiikan avulla.","vastaus":"Malliesimerkki: Kesäkuussa aurinko paistaa korkealta ja päivä on pitkä, joten säteilyä tulee monta tuntia ja se osuu paneeliin jyrkemmin. Joulukuussa aurinko on matalalla ja vain muutaman tunnin taivaalla: matalalta tuleva säteily jakautuu suuremmalle alalle ja kulkee pidemmän matkan ilmakehässä, ja lumi voi peittää paneelit."},{"nro":7,"ryhma":"tuotto","tyyppi":"lasku","kysymys":"Kuinka monta kertaa suurempi on kesäkuun tuotanto kuin joulukuun tuotanto?","vastaus":"34"},{"nro":8,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske paneelien tuotanto koko vuonna.","vastaus":"7 140 kWh"},{"nro":9,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske talon sähkönkulutus koko vuonna.","vastaus":"11 310 kWh"},{"nro":10,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Montako prosenttia vuoden kulutuksesta paneelit tuottavat? Pyöristä kokonaisiksi prosenteiksi.","vastaus":"63 %"},{"nro":11,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Monenako kuukautena paneelien tuotanto on suurempi kuin talon kulutus?","vastaus":5},{"nro":12,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Laske toukokuun ylituotanto (tuotanto − kulutus).","vastaus":"555 kWh"},{"nro":13,"ryhma":"vuosi","tyyppi":"lasku","kysymys":"Montako prosenttia joulukuun kulutuksesta paneelit kattavat? Pyöristä yhden desimaalin tarkkuudella.","vastaus":"2,4 %"},{"nro":14,"ryhma":"vuosi","tyyppi":"sanallinen","kysymys":"Talon asukas tekee taulukkolaskentaohjelmalla ryhmitellyn pylväskaavion tuotannosta ja kulutuksesta kuukausittain. Kuvaile, miltä kaavio näyttää, ja päättele, minä kuukausina paneelit kattavat kulutuksen ja minä eivät. Miksi vuoden kattavuusprosentti ei kerro tätä?","vastaus":"Malliesimerkki: Tuotannon pylväät ovat korkeimmillaan kesällä ja lähes nolla talvella, kulutuksen pylväät päinvastoin korkeimmillaan talvella. Paneelit kattavat kulutuksen niinä 5 kuukautena, joina tuotanto on suurempi (huhtikuu, toukokuu, kesäkuu, heinäkuu, elokuu); muina kuukausina, erityisesti talvella, eivät. Vuoden kattavuus 63 % on summa, joka peittää sen, että kesällä tuotetaan yli tarpeen ja talvella lähes ei mitään."},{"nro":15,"ryhma":"arvio","tyyppi":"sanallinen","kysymys":"Mitä talon kannattaisi tehdä kesän ylituotannolle? Ehdota kaksi ratkaisua ja perustele ne fysiikan avulla (energian muuttuminen tai varastoituminen).","vastaus":"Malliesimerkki: 1) Lämminvesivaraaja lämmitetään päivällä, jolloin sähköenergia varastoituu veden lämpöenergiaksi ja sitä käytetään illalla. 2) Ylimääräinen sähkö myydään sähköverkkoon, jolloin muut kuluttajat käyttävät sen. Myös akku käy: sähköenergia varastoituu kemialliseksi energiaksi ja tasaa päivän ja yön eroa, mutta ei siirrä kesän energiaa talveen."},{"nro":16,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Ylituotannolla lämmitetään 160 litraa vettä 15 °C:sta 65 °C:seen. Veden c = 4,2 kJ/(kg · °C), ja 1 litra vettä on 1 kg. Montako kilowattituntia energiaa tarvitaan? Pyöristä yhden desimaalin tarkkuudella (1 kWh = 3 600 kJ).","vastaus":"9,3 kWh"},{"nro":17,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Lumi peittää paneelit tammi- ja helmikuun ajan. Montako kilowattituntia vuoden laskelmasta menetetään?","vastaus":"315 kWh"},{"nro":18,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Pihan puu varjostaa paneeleja kesä-, heinä- ja elokuussa ja pienentää niiden tuotantoa 10 %. Montako kilowattituntia menetetään?","vastaus":"318,5 kWh"},{"nro":19,"ryhma":"arvio","tyyppi":"sanallinen","kysymys":"Nimeä kolme tekijää, jotka tekevät laskelmasta epävarman, ja kerro, pienentääkö vai suurentaako kukin todellista tuotantoa laskelmaan verrattuna.","vastaus":"Malliesimerkki: Lumi peittää paneelit talvella (pienentää). Puiden tai rakennusten varjot (pienentää). Pilvisyys vaihtelee vuosittain: pilvinen kesä pienentää, aurinkoinen suurentaa. Lisäksi paneelien kulma ja ilmansuunta, kuumuus, lika ja invertterin häviöt pienentävät tuotantoa."},{"nro":20,"ryhma":"arvio","tyyppi":"lasku","kysymys":"Lue tekijät.\n1. Paneelit asennetaan itään viettävälle lappeelle etelälappeen sijaan.\n2. Talon kulutus kasvaa talvella.\n3. Naapurin uusi kerrostalo varjostaa kattoa iltapäivisin.\n4. Vuosi on tavallista aurinkoisempi.\n5. Paneeleille kertyy likaa ja siitepölyä.\n\nMontako tekijöistä pienentää paneelien tuotantoa laskelmaan verrattuna?","vastaus":3}]}]};
+/* Kokeen osio-otsikot: ryhmanimet on kirjoitettu nimenomaan koetta varten
+   (esim. "Laske ilman sulkeita"), harjoitusryhmien nimet ovat oppilaan sivun
+   otsikoita ja toimivat varalla. Näyttötaidoilla kumpaakaan ei ole. */
+const RN = Object.assign(
+  Object.fromEntries((D.harjoitusryhmat||[]).map(r=>[r.id, r.nimi])),
+  D.ryhmanimet || {});
+
+document.getElementById("eyebrow").textContent = D.eyebrow + " · " + D.tavoite_id + " · opettajan sivu";
+document.getElementById("otsikko").textContent = D.otsikko;
+document.getElementById("johdanto").textContent =
+  D.kuvaus + " Tällä sivulla on tuntirunko, arviointikriteerit ja virheiden sanakirja" +
+  (D.kokeet && D.kokeet.length ? ", sekä " + D.kokeet.length + " tulostettavaa koetta vastausavaimineen."
+   : D.lukukokeet ? ", sekä " + D.lukukokeet.tekstit.length + " tulostettavaa lukutekstiä ja kirjauslomake."
+   : ". Tämä taito arvioidaan tekemällä, ei paperikokeella — koe-osiota ei siksi ole.") +
+  " Oppilas ei näe tätä sivua.";
+const ol=document.getElementById("oppilaslinkki");
+if(D.oppilas_url) ol.href=D.oppilas_url; else ol.remove();
+
+/* tuntirunko */
+(function(){ const k = String(D.tuntirunko.kesto); const m = k.match(/^(\d+)\s*·/);
+  const sanat = {2:"Kaksi",3:"Kolme",4:"Neljä",5:"Viisi"};
+  document.getElementById("kesto").textContent = m ? (sanat[m[1]] || m[1]) + " oppituntia, " + k + "." : "Yksi oppitunti, " + k + "."; })();
+
+const huomiot = (D.opettajalle && D.opettajalle.huomiot) || [];
+if(huomiot.length){
+  document.getElementById("opeHuomiot").innerHTML = huomiot.map(h=>`<li>${h}</li>`).join("");
+} else {
+  document.getElementById("huomiotlohko").style.display = "none";
+}
+document.getElementById("sanottava").textContent = D.tuntirunko.sanottava_aaneen;
+document.getElementById("vaiheet").innerHTML = D.tuntirunko.vaiheet.map(v=>
+  `<div class="vaihe"><span class="aika">${v.aika}</span>
+   <div><h4>${v.otsikko}</h4><p>${v.sisalto}</p></div></div>`).join("");
+document.getElementById("tarvikkeet").textContent = "Tarvikkeet: " + D.tuntirunko.tarvikkeet;
+
+/* kriteerit */
+document.getElementById("naytto").textContent = D.naytto;
+document.getElementById("osaakun").textContent = D.osaa_kun;
+document.getElementById("ops").textContent =
+  `Perusteiden tavoitteet ${D.ops.T.join(", ")} · sisältöalueet ${D.ops.S.join(", ")}`;
+
+/* virhesanakirja (kirjallisissa taidoissa) tai havainnointikriteerit (näyttötaidoissa) */
+if(D.havainnointikriteerit && D.havainnointikriteerit.length){
+  document.getElementById("virheotsikko").textContent = "Havainnointikriteerit";
+  document.getElementById("virheohje").textContent =
+    "Tätä taitoa ei arvioida paperikokeella vaan tekemällä. Nämä ovat kohdat, joita opettaja tarkkailee suorituksen aikana.";
+  document.getElementById("virheet").innerHTML = D.havainnointikriteerit.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+} else {
+  document.getElementById("virheet").innerHTML = D.virhesanakirja.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+}
+
+/* kokeet */
+const TUL = Object.assign(
+  {sarakkeita:2, sanalliset_sarakkeita:2, apuviivoja:1, sivuja:1, sivunvaihto_ennen:null}, D.tulostus||{});
+const VIIVAT = "<i></i>".repeat(Math.max(1, TUL.apuviivoja));
+
+function tehtava(t){
+  return `<div class="teht"><div class="rivi"><span class="nro">${t.nro}.</span><span class="kys">${t.kysymys}</span></div>
+    <span class="tila">${VIIVAT}</span></div>`;
+}
+/* Sanalliset tehtävät tarvitsevat leveämmän palstan kuin pelkät laskut, joten
+   ryhmän sisällä peräkkäiset samantyyppiset tehtävät kootaan omaksi ruudukokseen. */
+function ruudukot(tehtavat){
+  if(TUL.sanalliset_sarakkeita === TUL.sarakkeita)
+    return `<div class="tehtavat">${tehtavat.map(tehtava).join("")}</div>`;
+  const jonot=[];
+  tehtavat.forEach(t=>{
+    const san = t.tyyppi === "sanallinen";
+    const viim = jonot[jonot.length-1];
+    if(viim && viim.san === san) viim.lista.push(t);
+    else jonot.push({san, lista:[t]});
+  });
+  return jonot.map(j=>
+    `<div class="tehtavat${j.san?" sanalliset":""}">${j.lista.map(tehtava).join("")}</div>`).join("");
+}
+
+/* ---------- lukukokeet ----------
+   Ääneen lukemisen sujuvuuden seuranta. Jokaisesta tekstistä tulostuu kaksi
+   sivua: oppilaan kappale ilman merkintöjä ja opettajan kappale, jossa joka
+   kymmenennen sanan kohdalla on juokseva sanaluku. Näin opettaja voi merkitä
+   pysäytyskohdan eikä joudu laskemaan sanoja jälkikäteen.
+   Tämä osio EI päädy oppilaan sivulle: lukukokeet ei ole OPPILAAN_KENTAT-listalla. */
+const LK = D.lukukokeet;
+if(LK){
+  const sanoiksi = s => s.split(/\s+/).filter(Boolean);
+
+  function oppilaanKappale(teksti){
+    return `<div class="lukuteksti">${teksti}</div>`;
+  }
+  function opettajanKappale(teksti){
+    const sanat = sanoiksi(teksti);
+    return `<div class="lukuteksti ope">${sanat.map((s,i)=>
+      (i+1) % 10 === 0 ? `${s}<span class="sanamerkki">${i+1}</span>` : s).join(" ")}</div>`;
+  }
+
+  document.getElementById("lukukokeet").innerHTML = LK.tekstit.map(x=>{
+    const n = sanoiksi(x.teksti).length;
+    return `<section class="lukukoe" id="luku-${x.id}">
+      <div class="koe-head"><h3>${x.nimi}</h3>
+        <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${n} sanaa</span>
+        <button type="button" class="btn ghost tulosta-luku noprint" data-luku="${x.id}">Tulosta tämä</button></div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Oppilaan kappale · luettavaksi ääneen</div>
+        <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span></div>
+        ${oppilaanKappale(x.teksti)}
+      </div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Opettajan kappale · sanaluku joka kymmenennen sanan kohdalla</div>
+        <div class="kentat"><span>Nimi</span><span>Päivämäärä</span><span>Oikein luetut sanat ___ / ${n}</span></div>
+        ${opettajanKappale(x.teksti)}
+      </div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("lukuohjeet").innerHTML =
+    `<section class="blk"><h2>Näin mittaus tehdään</h2><ol>${
+      LK.ohje.map(o=>`<li>${o}</li>`).join("")}</ol></section>`;
+
+  const va = LK.viiteasteikko;
+  document.getElementById("kirjauslomake").innerHTML =
+    `<section class="blk"><h2>Kirjauslomake</h2>
+      <p class="ali">${LK.kirjaus_ohje}</p>
+      <table class="kirjaus"><thead><tr>
+        <th>Ajankohta</th><th>Päivämäärä</th><th>Teksti</th>
+        <th>Oikein luetut sanat</th><th>Sanaa minuutissa</th><th>Huomiot</th>
+      </tr></thead><tbody>${
+        ["Syksy","Talvi","Kevät"].map(a=>
+          `<tr><td>${a}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}
+      </tbody></table></section>` +
+    (va ? `<div class="viiteasteikko"><h4>${va.otsikko}</h4>${
+        va.selite.map(s=>`<p>${s}</p>`).join("")}
+      ${va.rivit && va.rivit.length ? `<table class="kirjaus"><thead><tr>${
+        va.sarakkeet.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${
+        va.rivit.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <p class="lahde">${va.lahde}</p></div>` : "");
+
+  document.getElementById("lukutoolbar").style.display = "";
+  document.getElementById("lukuohje").textContent =
+    `${LK.tekstit.length} lukutekstiä: kolme lukuvuoden mittauspisteisiin ja kaksi varalle. ` +
+    `Jokaisesta tulostuu oppilaan kappale ja opettajan kappale sanalukuineen. Lukuaika on ` +
+    `${LK.kesto_sekuntia} sekuntia, ja tulos on oikein luettujen sanojen määrä.`;
+
+  document.getElementById("tulostaLuku").addEventListener("click", ()=> tulosta(["vain-luku"]));
+  document.querySelectorAll(".tulosta-luku").forEach(b=> b.addEventListener("click", ()=>{
+    const el = document.getElementById("luku-" + b.dataset.luku);
+    el.classList.add("valittu");
+    tulosta(["vain-yksi"], ()=> el.classList.remove("valittu"));
+  }));
+}
+
+document.getElementById("kokeet").innerHTML = (D.kokeet||[]).map(k=>{
+  const ryhmat=[...new Set(k.tehtavat.map(t=>t.ryhma))];
+  return `<section class="koe" id="koe-${k.id}"
+      style="--sar:${TUL.sarakkeita}; --sar-san:${TUL.sanalliset_sarakkeita}">
+    <div class="koe-head"><h3>${k.nimi}</h3>
+      <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${k.tehtavat.length} tehtävää</span>
+      <button type="button" class="btn ghost tulosta noprint" data-koe="${k.id}">Tulosta tämä</button></div>
+    <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span><span>Pisteet ___ / ${k.tehtavat.length}</span></div>
+    ${k.johdanto ? `<div class="koejohdanto">${k.johdanto_otsikko ? `<h4>${k.johdanto_otsikko}</h4>` : ""}${
+        k.johdanto.split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("")}</div>` : ""}
+    ${ryhmat.map(r=>`<div class="osio${r===TUL.sivunvaihto_ennen?" sivunvaihto":""}">${RN[r]||r}</div>
+      ${ruudukot(k.tehtavat.filter(t=>t.ryhma===r))}`).join("")}
+  </section>`;
+}).join("");
+
+if(!D.kokeet || !D.kokeet.length){
+  document.getElementById("koetoolbar").style.display="none";
+  document.getElementById("koeohje").style.display="none";
+  document.getElementById("avaimet").style.display="none";
+} else {
+  document.getElementById("koeohje").textContent =
+    `Viisi keskenään samantasoista koetta, kussakin ${D.kokeet[0].tehtavat.length} tehtävää. Sama osiojakauma ja samat ` +
+    `sudenkuopat, eri luvut. Yksikään tehtävä ei toistu harjoituksista eikä toisesta kokeesta. ` +
+    (TUL.sivuja === 1
+      ? "Koe tulostuu yhdelle A4:lle niin, että tehtävän alle jää tilaa laskea kynällä."
+      : `Koe tulostuu ${TUL.sivuja} A4-sivulle, ja jokaisen tehtävän alla on ${TUL.apuviivoja} apuviivaa laskemista varten.`) +
+    ` Oletusraja: taito merkitään osatuksi, kun vähintään ${Math.ceil(0.8*D.kokeet[0].tehtavat.length)}/${D.kokeet[0].tehtavat.length} tehtävää on oikein ja opettajan huomioissa taidon mittariksi nimetyt tehtävät ovat oikein. Koulu voi muuttaa rajaa.`;
+}
+
+document.getElementById("avainlista").innerHTML = (D.kokeet||[]).map(k=>
+  `<div class="avain"><h3>Vastaukset · ${k.nimi}</h3><ol>${
+    k.tehtavat.map(t=>`<li><b>${t.nro}.</b> ${t.kasikirjoitus ? `<span class="kasik">Lue ääneen kahdesti: <i>${t.kasikirjoitus}</i></span><br>` : ""}${
+      /* Murtolukutaidoissa vastausavain on merkkijono ("5/7"): se tulostetaan
+         sellaisenaan, vain luvut muotoillaan suomalaisittain. */
+      typeof t.vastaus === "number" ? t.vastaus.toLocaleString("fi-FI",{maximumFractionDigits:10}) : t.vastaus
+    }</li>`).join("")}</ol></div>`).join("");
+
+/* tulostus */
+function tulosta(luokat, jalkeen){
+  luokat.forEach(l=>document.body.classList.add(l));
+  window.print();
+  setTimeout(()=>{luokat.forEach(l=>document.body.classList.remove(l)); if(jalkeen) jalkeen();},400);
+}
+document.querySelectorAll(".tulosta").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById("koe-"+b.dataset.koe);
+  el.classList.add("valittu");
+  tulosta(["vain-yksi"], ()=>el.classList.remove("valittu"));
+}));
+document.getElementById("tulostaKaikki").addEventListener("click",()=>window.print());
+document.getElementById("tulostaOhje").addEventListener("click",()=>tulosta(["tulosta-ohje"]));
+</script>

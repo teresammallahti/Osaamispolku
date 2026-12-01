@@ -1,0 +1,619 @@
+<title>Alustatyön punnitus · opettajan sivu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#EFF2F5; --surface:#FFFFFF; --surface-2:#F7F9FB;
+  --grid:#DCE3EA; --line:#C9D3DC;
+  --ink:#15222C; --ink-2:#4E626F; --ink-3:#7E8F9B;
+  --core:#1B5A9E; --core-soft:#E4EDF6;
+  --strong:#1F6E5C; --strong-soft:#E1F0EB;
+  --chal:#9A6A16; --chal-soft:#F6EDDC;
+  --alert:#A33A2B; --alert-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(21,34,44,.06), 0 8px 24px -12px rgba(21,34,44,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+    --grid:#22303A; --line:#2E3E4A;
+    --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+    --core:#7FB2E4; --core-soft:#16303F;
+    --strong:#77CDB4; --strong-soft:#123028;
+    --chal:#E0B267; --chal-soft:#33270F;
+    --alert:#E8907F; --alert-soft:#3A1E19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+  --grid:#22303A; --line:#2E3E4A;
+  --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+  --core:#7FB2E4; --core-soft:#16303F;
+  --strong:#77CDB4; --strong-soft:#123028;
+  --chal:#E0B267; --chal-soft:#33270F;
+  --alert:#E8907F; --alert-soft:#3A1E19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; line-height:1.6;
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+.wrap{max-width:880px; margin:0 auto; padding:28px 20px 90px}
+h1,h2,h3{font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif; text-wrap:balance}
+
+header.top{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 5px}
+header.top h1{margin:0; font-size:29px; font-weight:700; letter-spacing:-.015em}
+header.top p{margin:6px 0 0; color:var(--ink-2); font-size:14.5px; max-width:68ch}
+.oppilaslinkki{display:inline-block; margin-top:13px; font-size:13.5px; padding:7px 14px; border-radius:7px;
+  border:1px solid var(--core); color:var(--core); text-decoration:none}
+.oppilaslinkki:hover{background:var(--core-soft)}
+
+section.blk{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:20px 24px; margin-top:16px; box-shadow:var(--shadow)}
+section.blk > h2{margin:0 0 4px; font-size:19px; font-weight:600}
+section.blk > .ali{margin:0 0 16px; color:var(--ink-2); font-size:13.5px}
+
+/* tuntirunko */
+.saatava{background:var(--core-soft); border-left:3px solid var(--core); border-radius:7px;
+  padding:13px 17px; margin-bottom:18px}
+.saatava .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--core); display:block; margin-bottom:3px}
+.saatava p{margin:0; font-size:15.5px; font-weight:500}
+.vaiheet{display:grid; gap:14px}
+.vaihe{display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:start}
+.vaihe .aika{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:4px 0; text-align:center}
+.vaihe h4{margin:0 0 2px; font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:600}
+.vaihe p{margin:0; font-size:14px; color:var(--ink-2)}
+.tarvikkeet{margin:16px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+/* kriteerit */
+.krit{display:grid; grid-template-columns:auto 1fr; gap:8px 18px; margin:0; font-size:14.5px}
+.krit dt{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.krit dd{margin:0}
+
+/* opettajan huomiot harjoituksista */
+.huomiot{margin:0; padding-left:19px; font-size:14.5px; color:var(--ink-2)}
+.huomiot li{margin-bottom:9px}
+.huomiot li:last-child{margin-bottom:0}
+
+/* virhesanakirja */
+.virhe{border:1px solid var(--line); border-left:3px solid var(--alert); border-radius:8px;
+  padding:14px 17px; margin-bottom:10px; background:var(--surface-2)}
+.virhe:last-child{margin-bottom:0}
+.virhe .otsa{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; margin-bottom:8px}
+.virhe .koodi{font-family:"IBM Plex Mono",monospace; font-size:15px; font-weight:500; color:var(--alert)}
+.virhe .missa{font-size:12px; color:var(--ink-3)}
+.virhe dl{display:grid; grid-template-columns:auto 1fr; gap:5px 16px; margin:0; font-size:14px}
+.virhe dt{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.virhe dd{margin:0; color:var(--ink-2)}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:26px 0 4px}
+.toolbar h2{margin:0 auto 0 0; font-size:19px; font-weight:600}
+.btn{font:inherit; font-size:13.5px; padding:8px 16px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--core); background:var(--core); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+
+/* koe */
+.koe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.koe-head{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline;
+  border-bottom:2px solid var(--ink); padding-bottom:10px}
+.koe-head h3{margin:0; font-size:20px; font-weight:700}
+.koe-head .taito{font-size:13.5px; color:var(--ink-2)}
+.koe-head .tulosta{margin-left:auto}
+.kasik{display:inline-block; font-size:13px; color:var(--ink-2); margin:2px 0 3px}
+.kasik i{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink)}
+.kentat{display:flex; flex-wrap:wrap; gap:22px; margin:14px 0 16px; font-size:13.5px; color:var(--ink-2)}
+.kentat span{border-bottom:1px solid var(--line); min-width:145px; padding-bottom:3px}
+.koejohdanto{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:12px 16px; margin:0 0 16px; background:var(--surface-2)}
+.koejohdanto h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.koejohdanto p{margin:0 0 8px; font-size:14.5px; line-height:1.6}
+.koejohdanto p:last-child{margin-bottom:0}
+/* lukukokeet: ääneen lukemisen sujuvuuden seuranta */
+.lukukoe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.lukukoe .koe-head{border-bottom:2px solid var(--ink)}
+.kappale-otsikko{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:18px 0 8px;
+  border-bottom:1px solid var(--line); padding-bottom:4px}
+.lukuteksti{font-size:16px; line-height:2.0; max-width:62ch; hyphens:none}
+.lukuteksti.ope{font-size:14.5px; line-height:2.2; max-width:66ch}
+.sanamerkki{font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--ink-3);
+  vertical-align:super; margin:0 2px 0 1px; user-select:none}
+.kirjaus{width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px}
+.kirjaus th{text-align:left; font-weight:600; font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--line); padding:6px 8px}
+.kirjaus td{border-bottom:1px solid var(--line); padding:14px 8px; color:var(--ink-3)}
+.viiteasteikko{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:14px 18px; margin-top:14px; background:var(--surface-2)}
+.viiteasteikko h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.viiteasteikko p{margin:0 0 8px; font-size:13.5px; line-height:1.6; color:var(--ink-2); max-width:72ch}
+.viiteasteikko .lahde{font-size:12px; color:var(--ink-3)}
+.osio{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px}
+.tehtavat{display:grid; grid-template-columns:repeat(var(--sar,2),1fr); gap:10px 24px}
+.tehtavat.sanalliset{grid-template-columns:repeat(var(--sar-san,2),1fr)}
+.teht{break-inside:avoid}
+.teht .rivi{display:flex; gap:8px; align-items:baseline; font-size:14.5px}
+/* Koetehtävään voi kuulua luettavaa aineistoa (esim. pieni taulukko), jonka
+   rivit on erotettu rivinvaihdoilla. Tulostettavassa kokeessa niiden on
+   säilyttävä riveinä, muuten taulukko valuu yhdeksi rivipötköksi. */
+.teht .kys{white-space:pre-line}
+.teht .nro{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); min-width:1.8em; text-align:right}
+.teht .tila{display:block; margin-left:26px; margin-top:4px}
+.teht .tila i{display:block; border-bottom:1px solid var(--line); height:15px}
+.teht .tila i + i{display:none}   /* ruudulla vain yksi viiva, tulosteessa kaikki */
+
+.avain{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px;
+  margin-top:12px; box-shadow:var(--shadow)}
+.avain h3{margin:0 0 12px; font-size:17px; font-weight:600}
+.avain ol{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:5px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:13.5px; font-variant-numeric:tabular-nums}
+.avain li{display:flex; gap:8px}
+.avain li b{color:var(--ink-3); font-weight:400; min-width:2em; text-align:right}
+
+@media (max-width:640px){
+  .wrap{padding:16px 13px 70px}
+  .tehtavat, .tehtavat.sanalliset{grid-template-columns:1fr}
+  .avain ol{grid-template-columns:repeat(2,1fr)}
+  .vaihe{grid-template-columns:1fr; gap:5px}
+  .vaihe .aika{justify-self:start; padding:3px 12px}
+}
+
+/* ---------------- TULOSTUS ---------------- */
+@media print{
+  @page{size:A4; margin:10mm}
+  body{background:#fff !important; background-image:none !important; color:#000;
+       font-size:11pt; line-height:1.35}
+  .wrap{max-width:none; padding:0}
+  .noprint, header.top{display:none !important}
+  section.blk, .koe, .avain{border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+
+  /* oletus: tulostetaan kokeet ja avaimet */
+  body:not(.tulosta-ohje) #ohjeet{display:none !important}
+  body.tulosta-ohje #kokeet, body.tulosta-ohje #avaimet{display:none !important}
+  body.vain-yksi .koe:not(.valittu){display:none !important}
+  body.vain-yksi #avaimet, body.vain-yksi #ohjeet{display:none !important}
+
+  /* Sivunvaihto tehdään ENNEN lohkoa, ei sen jälkeen: break-after jättää
+     viimeisen tekstin perään tyhjän sivun, ja yhtä koetta tulostettaessa
+     tyhjiä tuli yhtä monta kuin sivuja. Selain ohittaa break-before:n
+     ensimmäisen tulostuvan laatikon edellä, joten tyhjiä ei synny. */
+  .lukukoe{break-before:page; border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+  .lukukoe:first-of-type{break-before:auto}
+  .lukukoe .lukusivu + .lukusivu{break-before:page}
+  /* Oppilaan kappale mahtuu yhdelle A4:lle: kesken lukemista tuleva sivunvaihto
+     katkaisee mittauksen. Riviväli on silti väljä, koska rivilläpysyminen on osa
+     luettavuutta. Opettajan kappale on tiiviimpi, koska siihen vain merkitään. */
+  .lukuteksti{font-size:12.5pt; line-height:1.72; max-width:none}
+  .lukuteksti.ope{font-size:10.5pt; line-height:1.62; max-width:none}
+  .sanamerkki{font-size:8pt; color:#555}
+  body.vain-yksi .lukukoe:not(.valittu){display:none !important}
+  body.vain-yksi #kirjauslomake, body.vain-yksi #lukuohjeet{display:none !important}
+  /* vain-luku: pelkät lukutekstit ja kirjauslomake, ei tuntirunkoa */
+  body.vain-luku #ohjeet, body.vain-luku #kokeet, body.vain-luku #avaimet{display:none !important}
+  body.vain-luku section.blk:not(#lukuohjeet section.blk):not(#kirjauslomake section.blk){display:none !important}
+  .koe{break-after:page}
+  .koe:last-of-type{break-after:auto}
+  .avain{break-before:page}
+
+  .koe-head{border-bottom:1.2pt solid #000; padding-bottom:4pt}
+  .koe-head h3{font-size:15pt}
+  .koe-head .taito{font-size:9.5pt}
+  .kentat{margin:6pt 0 7pt; gap:16pt; font-size:9.5pt}
+  .kentat span{border-bottom:.5pt solid #000; color:#000; min-width:98pt; padding-bottom:2pt}
+  .koejohdanto{border:.5pt solid #666; border-left:1.5pt solid #000; border-radius:0; background:none;
+    padding:4mm 5mm; margin:0 0 4mm; break-inside:avoid}
+  .koejohdanto h4{font-size:10.5pt; margin:0 0 2mm}
+  .koejohdanto p{font-size:10.5pt; line-height:1.5; margin:0 0 2mm; color:#000}
+  .osio{color:#000; border-bottom:.5pt solid #aaa; margin:4pt 0 2pt; font-size:8pt; padding-bottom:1.5pt;
+        break-after:avoid}
+  .osio.sivunvaihto{break-before:page; margin-top:0}
+  .tehtavat{gap:0 6mm}
+  .teht{padding-bottom:4mm}
+  .teht .rivi{font-size:11pt}
+  .teht .nro{color:#000; font-size:9.5pt}
+  .teht .tila{margin-left:18pt; margin-top:1.5mm}
+  .teht .tila i, .teht .tila i + i{display:block; border-bottom:.4pt solid #c4c4c4; height:7.3mm}
+  .tehtavat.sanalliset .teht .tila i{height:11mm}
+
+  .avain h3{font-size:12.5pt; margin-bottom:8pt}
+  .avain ol{font-size:10.5pt; gap:4pt 16pt}
+
+  /* tuntirunko + virhesanakirja tulostettuna */
+  section.blk{break-inside:avoid; margin-bottom:10pt}
+  section.blk > h2{font-size:14pt; margin-bottom:6pt}
+  .saatava{background:#f2f2f2; border-left:2pt solid #000; padding:7pt 10pt; margin-bottom:10pt}
+  .saatava .lbl{color:#000}
+  .vaihe .aika{border:.5pt solid #999; color:#000}
+  .virhe{background:#fff; border:.5pt solid #999; border-left:2pt solid #000; margin-bottom:7pt; padding:8pt 11pt}
+  .virhe .koodi{color:#000}
+}
+/*VIS{*/
+:root{--rl:14px}
+/* visualisoinnit (vis.css) */
+figure.vis{margin:22px 0}
+.vis .ohje{margin:0 0 12px; font-size:14.5px; color:var(--ink-2)}
+.vis-kuva{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.vis-svg{display:block; max-width:100%; height:auto; margin:4px 0}
+.vis-teksti{margin:10px 0 0; font-size:14px; color:var(--ink-2); white-space:pre-line}
+.vis-svg .v-t{font:500 13px "IBM Plex Sans",system-ui,sans-serif; fill:var(--ink)}
+.vis-svg .v-t.pieni{font-size:11.5px; fill:var(--ink-2)}
+.vis-svg .v-t.vahva{font-weight:600; fill:var(--core)}
+.vis-svg .v-t.kello{font-size:11px; fill:var(--ink-2)}
+.vis-svg .v-t.hyppy{font-size:12.5px; fill:var(--strong); font-weight:600}
+.vis-svg .v-t.akseli{font-style:italic; fill:var(--ink-2)}
+.vis-svg .v-t.kayra.v1{fill:var(--core)} .vis-svg .v-t.kayra.v2{fill:var(--strong)} .vis-svg .v-t.kayra.v3{fill:var(--chal)}
+.vis-svg .v-akseli{stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-nuoli{fill:var(--ink-2)}
+.vis-svg .v-tikki{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-tikki.pieni{stroke:var(--ink-3); stroke-width:1}
+.vis-svg .v-apu{stroke:var(--grid); stroke-width:1}
+.vis-svg .v-merkki{fill:var(--core); stroke:var(--surface); stroke-width:2}
+.vis-svg .v-hyppy{fill:none; stroke:var(--strong); stroke-width:2}
+.vis-svg .v-hyppy-k{fill:var(--strong)}
+.vis-svg .v-sata rect,.vis-svg .v-kymppi rect,.vis-svg .v-ykkonen{fill:var(--core-soft); stroke:var(--core); stroke-width:1}
+.vis-svg .v-kymppi rect{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ykkonen{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-kehys{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-piste{fill:var(--core)}
+.vis-svg .v-piste.pois{fill:var(--core-soft); stroke:var(--core); stroke-dasharray:2 2}
+.vis-svg .v-rasti{stroke:var(--alert); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tyhja{fill:none; stroke:var(--line); stroke-width:1.2}
+.vis-svg .v-ruutu{fill:var(--surface); stroke:var(--line); stroke-width:1}
+.vis-svg .v-ruutu.v1,.vis-svg .v-osa.v1{fill:var(--core-soft); stroke:var(--core)}
+.vis-svg .v-ruutu.v2{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ruutu.v3{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-osa{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-osa.v1{fill:var(--core); fill-opacity:.35}
+.vis-svg .v-osa-jana{stroke:var(--core); stroke-width:6; stroke-linecap:round}
+.vis-svg .v-kello{fill:var(--surface); stroke:var(--ink); stroke-width:2.2}
+.vis-svg .v-viisari{stroke:var(--core); stroke-width:3; stroke-linecap:round}
+.vis-svg .v-viisari.tunti{stroke:var(--ink); stroke-width:5}
+.vis-svg .v-napa{fill:var(--ink)}
+.vis-svg .v-kayra{fill:none; stroke-width:2.4} .vis-svg .v-kayra.v1{stroke:var(--core)} .vis-svg .v-kayra.v2{stroke:var(--strong)} .vis-svg .v-kayra.v3{stroke:var(--chal)}
+.vis-svg .v-jana{stroke:var(--ink); stroke-width:2}
+.vis-svg .v-monikulmio{fill:var(--core); fill-opacity:.15; stroke:var(--core); stroke-width:2}
+.vis-svg .v-pylvas{fill:var(--core); fill-opacity:.75} .vis-svg .v-pylvas.v2{fill:var(--chal)}
+/* ruutulasku: ruutupaperi */
+.rl{--rl:32px}
+.rl-paperi{overflow-x:auto; padding:6px 2px 4px}
+.rl-ruudut{display:grid; width:max-content; background:var(--surface);
+  border-top:1px solid var(--grid); border-left:1px solid var(--grid)}
+.rl-r{width:var(--rl); height:var(--rl); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  display:grid; place-items:center; position:relative;
+  font:500 19px/1 "IBM Plex Mono",ui-monospace,monospace; color:var(--ink); font-variant-numeric:tabular-nums}
+.rl-r.pv0{background:color-mix(in srgb, var(--core-soft) 55%, transparent)}
+.rl-r.pv1{background:color-mix(in srgb, var(--strong-soft) 55%, transparent)}
+.rl-r.pv2{background:color-mix(in srgb, var(--chal-soft) 55%, transparent)}
+.rl-r.ots{font:600 11px/1 "IBM Plex Mono",monospace; color:var(--ink-3)}
+.rl-r.merkki{font-weight:600; color:var(--ink-2)}
+.rl-r.viiva{border-bottom:2.5px solid var(--ink)}
+.rl-r.muisti,.rl-r.laina{font-size:12.5px; color:var(--alert); place-items:end center; padding-bottom:3px}
+.rl-r.laina{color:var(--chal); font-weight:600}
+.rl-r.vanha{color:var(--ink-3); text-decoration:line-through}
+.rl-r.yli{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:2px}
+.rl-r.nolla{color:var(--chal); font-weight:600}
+.rl-r.taytto{color:var(--ink-3)}
+.rl-r.osam{color:var(--core); font-weight:600}
+.rl-r.pudotus{color:var(--strong); font-weight:600}
+.rl-r.jakaja{font-weight:600}
+.rl-r.kulma-y{border-top:2.5px solid var(--ink)}
+.rl-r.kulma-v{border-right:2.5px solid var(--ink)}
+.rl-r.pilkku::after{content:","; position:absolute; right:-4px; bottom:2px; font-size:19px; color:var(--ink)}
+.rl-r.nyt{outline:2.5px solid var(--core); outline-offset:-3px; border-radius:3px; background:var(--core-soft)}
+.rl-selite{min-height:3.2em; margin:10px 0 8px; font-size:15px}
+.rl-ohjaus{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rl-laskuri{font:500 12.5px "IBM Plex Mono",monospace; color:var(--ink-3); padding:0 6px}
+@media (max-width:520px){ .rl{--rl:27px} .rl-r{font-size:16px} }
+@media print{ .rl-ohjaus{display:none} .rl-r.nyt{outline:none; background:none} }
+/* kartat (tee_kartta.js) */
+.vis-svg .v-meri{fill:color-mix(in srgb, var(--core-soft) 70%, var(--surface))}
+.vis-svg .v-maa{fill:var(--surface-2); stroke:var(--ink-3); stroke-width:.6}
+.vis-svg .v-maa.v1{fill:var(--core); fill-opacity:.45; stroke:var(--core)}
+.vis-svg .v-maa.v2{fill:var(--strong); fill-opacity:.45; stroke:var(--strong)}
+.vis-svg .v-maa.v3{fill:var(--chal); fill-opacity:.5; stroke:var(--chal)}
+.vis-svg .v-t.meri{fill:var(--core); font-style:italic}
+/* nuotit */
+.vis-svg .v-viivasto{stroke:var(--ink-2); stroke-width:1.2}
+.vis-svg .v-nuotti{fill:var(--ink); stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-nuotti.tyhja{fill:var(--surface)}
+.vis-svg .v-varsi{stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-palkki{fill:var(--ink)}
+.vis-svg .v-tahtiviiva{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-avain{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tauko{fill:var(--ink); stroke:var(--ink); stroke-width:1.5}
+/*}VIS*/
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="otsikko"></h1>
+    <p id="johdanto"></p>
+    <a class="oppilaslinkki" id="oppilaslinkki" target="_blank" rel="noopener">Katso oppilaan sivu →</a>
+  </header>
+
+  <div id="ohjeet">
+    <section class="blk">
+      <h2>Tuntirunko</h2>
+      <p class="ali" id="kesto"></p>
+      <div class="saatava">
+        <span class="lbl">Yksi asia, joka pitää sanoa ääneen</span>
+        <p id="sanottava"></p>
+      </div>
+      <div class="vaiheet" id="vaiheet"></div>
+      <p class="tarvikkeet" id="tarvikkeet"></p>
+    </section>
+
+    <section class="blk" id="huomiotlohko">
+      <h2>Mitä kannattaa katsoa harjoituksista</h2>
+      <p class="ali">Nämä kohdat erottavat ymmärtämisen ulkoa osaamisesta. Kierrä ja katso juuri ne.</p>
+      <ul class="huomiot" id="opeHuomiot"></ul>
+    </section>
+
+    <section class="blk">
+      <h2>Milloin taito on osattu</h2>
+      <p class="ali">Nämä ovat osaamistavoitteen omat kriteerit. Koe on niiden todentamista varten, ei niiden korvike.</p>
+      <dl class="krit">
+        <dt>Näyttö</dt><dd id="naytto"></dd>
+        <dt>Osaa kun</dt><dd id="osaakun"></dd>
+        <dt>OPS</dt><dd id="ops"></dd>
+      </dl>
+    </section>
+
+    <section class="blk">
+      <h2 id="virheotsikko">Virheiden sanakirja</h2>
+      <p class="ali" id="virheohje">Yleisimmät väärät vastaukset ja se, mitä kukin niistä kertoo. Väärä vastaus on diagnoosi, ei pelkkä virhe.</p>
+      <div id="virheet"></div>
+    </section>
+  </div>
+
+  <div class="toolbar noprint" id="koetoolbar">
+    <h2>Kokeet</h2>
+    <button type="button" class="btn ghost" id="tulostaOhje">Tulosta tuntirunko ja virheet</button>
+    <button type="button" class="btn" id="tulostaKaikki">Tulosta kaikki kokeet + vastaukset</button>
+  </div>
+  <p class="ali noprint" id="koeohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:70ch"></p>
+
+  <div class="toolbar noprint" id="lukutoolbar" style="display:none">
+    <h2>Lukukokeet</h2>
+    <button type="button" class="btn" id="tulostaLuku">Tulosta kaikki lukukokeet</button>
+  </div>
+  <p class="ali noprint" id="lukuohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:74ch"></p>
+  <div id="lukuohjeet"></div>
+  <div id="lukukokeet"></div>
+  <div id="kirjauslomake"></div>
+
+  <div id="kokeet"></div>
+
+  <div id="avaimet">
+    <div class="toolbar noprint"><h2>Vastausavaimet</h2></div>
+    <div id="avainlista"></div>
+  </div>
+
+</div>
+
+<script>
+const D = {"tavoite_id":"YH9-TYO-07","oppiaine":"YH","vuosiluokka":9,"taitoalue":"TYO","jakso":"J2","taso":"haaste","otsikko":"Alustatyön punnitus","kuvaus":"Osaan analysoida työelämän uusia muotoja, kuten alustatyötä ja kevytyrittäjyyttä, ja arvioida niiden merkitystä yksilölle ja yhteiskunnalle.","versio":"0.1","paivitetty":"2026-11-22","ops":{"T":["T5","T2"],"S":["S1","S4"]},"eyebrow":"Yhteiskuntaoppi · 9. luokka","ikoni":"vertailu","naytto":"Saan aineiston keksitystä ruokalähettipalvelusta: kahden lähetin kertomukset (opiskelija, jolle joustava työ sopii, ja lähetti, jolle tulot ovat ainoa toimeentulo), palvelun ehdot (lähetti toimii itsenäisenä yrittäjänä, ei palkallista lomaa, vakuutukset omalla vastuulla) sekä kuvauksen keskustelusta, pitäisikö lähettejä pitää työsuhteisina. Kirjoitan analyysin: miten alustatyö sijoittuu palkkatyön ja yrittäjyyden väliin, keitä se hyödyttää ja miten (lähetti, asiakas, ravintola, alustayritys, yhteiskunta), mitä riskejä siihen liittyy ja millä perusteilla eri osapuolet puolustavat kantojaan. En ota kantaa siihen, miten asia pitäisi säätää, vaan arvioin perustelut.","osaa_kun":"Analyysissä on vähintään neljän osapuolen näkökulma, ja jokaisesta sekä hyöty että riski. Selitän työsuhteen ja itsenäisen yrittäjyyden eron sosiaaliturvan ja työehtojen kannalta ja arvioin, miksi sama järjestely voi sopia yhdelle ja olla toiselle huono. Kuvaan kummankin kannan perustelut tasapuolisesti.","teksti":[{"tyyppi":"johdanto","sisalto":"Keksityn kotipalvelusovellus Apurin kautta voi tilata siivouksen, ikkunanpesun tai pihatyön. Samaa sovellusta käyttää kaksi tekijää. 21-vuotias Elias opiskelee ja siivoaa muutamana viikonloppuna kuussa, kun opinnoilta jää aikaa. 44-vuotias Marjut tekee keikkoja kuutena päivänä viikossa, koska ne ovat hänen ainoa tulonsa. Ehdot ja korvaus keikasta ovat molemmille samat. Elias sanoo: ”Parempaa sivutyötä en ole löytänyt.” Marjut sanoo: ”Kun selkä kipeytyi, tulot loppuivat siihen päivään.” Kumpikin kuvaa samaa järjestelyä omasta tilanteestaan. Tässä taidossa analysoit työelämän uusia muotoja, kuten alustatyötä ja kevytyrittäjyyttä: miten ne sijoittuvat palkkatyön ja yrittäjyyden väliin, keitä ne hyödyttävät, mitä riskejä niihin liittyy ja millä perusteilla niistä kiistellään. Et ota kantaa siihen, miten asia pitäisi säätää, vaan arvioit perusteluja."},{"tyyppi":"kappale","otsikko":"Työsuhde, yrittäjyys ja niiden välimaasto","sisalto":"Työsuhde syntyy, kun ihminen tekee sopimuksen perusteella työtä toiselle, työnantajalle, ja saa siitä palkkaa tai muuta vastiketta, ja työnantaja johtaa ja valvoo työtä. Nämä tunnusmerkit ovat työsopimuslain 1 luvun 1 §:ssä. Työsuhteessa työntekijää suojaavat työlainsäädäntö ja työehtosopimus: työaika, vähimmäispalkka, vuosiloma, sairausajan palkka ja lakisääteinen tapaturmavakuutus. Yrittäjä taas myy tuotteitaan tai palvelujaan omaan lukuunsa, päättää itse työstään ja hinnoistaan ja kantaa taloudellisen riskin. Alustatyössä digitaalinen alusta, yleensä sovellus, välittää työkeikkoja tekijöiden ja asiakkaiden välillä. Alustan ehdoissa tekijä on usein itsenäinen yrittäjä, mutta alusta voi silti päättää hinnan, asettaa säännöt ja sulkea tekijän tilin. Siksi alustatyö sijoittuu palkkatyön ja yrittäjyyden väliin. Työoikeudessa ratkaisee se, miten työ tosiasiassa tehdään, eikä se, miksi sopimusta kutsutaan."},{"tyyppi":"kuva","otsikko":"Alustatyö palkkatyön ja yrittäjyyden välissä","svg":"<svg viewBox=\"0 0 640 300\" role=\"img\" aria-label=\"Jana: vasemmalla työsuhde, oikealla itsenäinen yrittäjyys, keskellä alustatyö. Työsuhteessa työnantaja johtaa työtä ja kantaa riskin, työntekijällä on lakisääteinen suoja. Yrittäjä päättää itse ja kantaa riskin. Alustatyössä tekijä päättää, milloin tekee keikkoja, mutta alusta päättää hinnan ja säännöt, ja tekijä kantaa riskin.\"><line class=\"v-akseli\" x1=\"40\" y1=\"70\" x2=\"600\" y2=\"70\"/><line class=\"v-akseli\" x1=\"320.0\" y1=\"70.0\" x2=\"604.0\" y2=\"70.0\"/><polygon class=\"v-nuoli\" points=\"612.0,70.0 604.0,66.0 604.0,74.0\"/><line class=\"v-akseli\" x1=\"320.0\" y1=\"70.0\" x2=\"36.0\" y2=\"70.0\"/><polygon class=\"v-nuoli\" points=\"28.0,70.0 36.0,74.0 36.0,66.0\"/><circle class=\"v-merkki\" cx=\"90\" cy=\"70\" r=\"7\"/><text class=\"v-t vahva\" x=\"90\" y=\"40\" text-anchor=\"middle\" style=\"font-size:14px\">Työsuhde</text><circle class=\"v-merkki\" cx=\"320\" cy=\"70\" r=\"7\"/><text class=\"v-t vahva\" x=\"320\" y=\"40\" text-anchor=\"middle\" style=\"font-size:14px\">Alustatyö</text><circle class=\"v-merkki\" cx=\"550\" cy=\"70\" r=\"7\"/><text class=\"v-t vahva\" x=\"550\" y=\"40\" text-anchor=\"middle\" style=\"font-size:14px\">Yrittäjyys</text><rect class=\"v-osa v1\" x=\"10\" y=\"100\" width=\"200\" height=\"190\" rx=\"8\"/><text class=\"v-t\" x=\"110\" y=\"126\" text-anchor=\"middle\" style=\"font-size:12.5px\">työnantaja johtaa ja</text><text class=\"v-t\" x=\"110\" y=\"150\" text-anchor=\"middle\" style=\"font-size:12.5px\">valvoo työtä</text><text class=\"v-t\" x=\"110\" y=\"174\" text-anchor=\"middle\" style=\"font-size:12.5px\">palkka työajalta</text><text class=\"v-t\" x=\"110\" y=\"198\" text-anchor=\"middle\" style=\"font-size:12.5px\">vuosiloma, sairausajan</text><text class=\"v-t\" x=\"110\" y=\"222\" text-anchor=\"middle\" style=\"font-size:12.5px\">palkka, tapaturmavakuutus</text><text class=\"v-t\" x=\"110\" y=\"246\" text-anchor=\"middle\" style=\"font-size:12.5px\">työnantaja kantaa</text><text class=\"v-t\" x=\"110\" y=\"270\" text-anchor=\"middle\" style=\"font-size:12.5px\">taloudellisen riskin</text><rect class=\"v-osa v3\" x=\"220\" y=\"100\" width=\"200\" height=\"190\" rx=\"8\"/><text class=\"v-t\" x=\"320\" y=\"126\" text-anchor=\"middle\" style=\"font-size:12.5px\">tekijä päättää, milloin</text><text class=\"v-t\" x=\"320\" y=\"150\" text-anchor=\"middle\" style=\"font-size:12.5px\">kirjautuu töihin</text><text class=\"v-t\" x=\"320\" y=\"174\" text-anchor=\"middle\" style=\"font-size:12.5px\">alusta päättää hinnan</text><text class=\"v-t\" x=\"320\" y=\"198\" text-anchor=\"middle\" style=\"font-size:12.5px\">ja säännöt</text><text class=\"v-t\" x=\"320\" y=\"222\" text-anchor=\"middle\" style=\"font-size:12.5px\">ei palkallista lomaa</text><text class=\"v-t\" x=\"320\" y=\"246\" text-anchor=\"middle\" style=\"font-size:12.5px\">vakuutukset omalla vastuulla</text><text class=\"v-t\" x=\"320\" y=\"270\" text-anchor=\"middle\" style=\"font-size:12.5px\">tekijä kantaa riskin</text><rect class=\"v-osa v2\" x=\"430\" y=\"100\" width=\"200\" height=\"190\" rx=\"8\"/><text class=\"v-t\" x=\"530\" y=\"126\" text-anchor=\"middle\" style=\"font-size:12.5px\">yrittäjä päättää työstä</text><text class=\"v-t\" x=\"530\" y=\"150\" text-anchor=\"middle\" style=\"font-size:12.5px\">ja hinnoista</text><text class=\"v-t\" x=\"530\" y=\"174\" text-anchor=\"middle\" style=\"font-size:12.5px\">tulo = myynti − kulut</text><text class=\"v-t\" x=\"530\" y=\"198\" text-anchor=\"middle\" style=\"font-size:12.5px\">ei palkallista lomaa</text><text class=\"v-t\" x=\"530\" y=\"222\" text-anchor=\"middle\" style=\"font-size:12.5px\">YEL ja vakuutukset</text><text class=\"v-t\" x=\"530\" y=\"246\" text-anchor=\"middle\" style=\"font-size:12.5px\">itse hoidettavina</text><text class=\"v-t\" x=\"530\" y=\"270\" text-anchor=\"middle\" style=\"font-size:12.5px\">yrittäjä kantaa riskin</text></svg>","teksti":"Alustatyössä on piirteitä kummastakin päästä: tekijä päättää, milloin tekee keikkoja, mutta alusta päättää hinnan ja säännöt. Riskin kantaa tekijä."},{"tyyppi":"kappale","otsikko":"Kevytyrittäjyys","sisalto":"Kevytyrittäjä myy työtään ilman omaa yritystä ja y-tunnusta. Hän laskuttaa asiakasta laskutuspalvelun kautta, ja laskutuspalvelu perii siitä palkkion. Laskutuspalvelu hoitaa laskutuksen ja tilittää verot. Kevytyrittäjä ei ole laskutuspalvelun työntekijä: hänellä ei ole työsuhteen suojaa, vaan hän vastaa itse vakuutuksistaan ja eläketurvastaan kuten yrittäjä. Kevytyrittäjyys sopii esimerkiksi satunnaiseen keikkatyöhön, koska yritystä ei tarvitse perustaa. Myös alustatyön tekijä voi toimia kevytyrittäjänä tai toiminimellä."},{"tyyppi":"taulukko","otsikko":"Sama työ kahdella tavalla","otsikkorivi":["Näkökulma","Työsuhteessa (siivousyrityksen työntekijä)","Alustatyössä yrittäjänä (Apurin tekijä)"],"rivit":[["Kuka päättää työajasta","työnantaja työvuorolistassa sopimuksen ja työehtosopimuksen rajoissa","tekijä päättää, milloin kirjautuu ja ottaako keikan"],["Korvaus","vähintään työehtosopimuksen palkka työtunneilta","alustan määräämä korvaus keikasta; odotusajalta ei makseta"],["Kulut (välineet, matkat, puhelin)","työnantaja maksaa työvälineet","tekijä maksaa itse, ja ne vähennetään tuloista"],["Vuosiloma","palkallinen vuosiloma vuosilomalain mukaan","ei palkallista lomaa: loman ajalta ei tule tuloa"],["Sairastuminen","palkka sairausajalta työsopimuslain ja työehtosopimuksen mukaan, sitten Kelan päiväraha","ei palkkaa; Kelan sairauspäiväraha omavastuuajan jälkeen"],["Tapaturma työssä","työnantajan lakisääteinen tapaturmavakuutus","vakuutus omalla vastuulla ja omalla kustannuksella"],["Eläketurva","työnantaja vakuuttaa (TyEL)","tekijä ottaa itse YEL-vakuutuksen, kun laissa säädetyt ehdot täyttyvät"],["Taloudellinen riski","työnantaja kantaa; työntekijän turvana irtisanomisaika ja työttömyysturva","tekijä kantaa: jos keikkoja ei ole, tuloa ei ole"]]},{"tyyppi":"kappale","otsikko":"Kenen näkökulmasta? Osapuolet ja niiden hyödyt ja riskit","sisalto":"Alustatyöllä on enemmän kuin kaksi osapuolta. Tekijä saa joustavaa työtä ja pääsee töihin ilman työhaastattelua, mutta kantaa tulojen vaihtelun, kulut ja sosiaaliturvan aukot. Asiakas saa palvelun helposti ja usein edullisesti, mutta hänen kotonaan työskentelee ihminen, jonka vakuutusturvasta hän ei tiedä. Alustayritys saa palkkion jokaisesta keikasta ja voi kasvaa ilman työnantajan kuluja, mutta sen maine ja toimintamalli ovat alttiita arvostelulle ja lainsäädännön muutoksille. Kilpaileva yritys, jonka työntekijät ovat työsuhteessa, maksaa työnantajamaksut ja voi siksi joutua hinnoittelemaan kalliimmin. Yhteiskunta saa uusia työpaikkoja ja verotuloja, mutta jos tekijät eivät vakuuta itseään, eläke- ja sosiaaliturvan kustannukset voivat myöhemmin siirtyä yhteisesti maksettaviksi. Sama piirre voi olla yhdelle osapuolelle hyöty ja toiselle riski: alustan alhainen kustannustaso on asiakkaalle edullinen hinta ja kilpailijalle haaste."},{"tyyppi":"kuva","otsikko":"Apurin osapuolet","svg":"<svg viewBox=\"0 0 640 330\" role=\"img\" aria-label=\"Osapuolikaavio: keskellä alustayritys. Asiakas tilaa ja maksaa alustalle. Alusta välittää keikan tekijälle ja maksaa korvauksen, josta se on vähentänyt palkkionsa. Tekijä tekee työn asiakkaalle. Kilpaileva siivousyritys ja yhteiskunta ovat ulommalla kehällä: yhteiskunta saa veroja ja maksaa sosiaaliturvaa.\"><rect class=\"v-osa v3\" x=\"245\" y=\"140\" width=\"150\" height=\"52\" rx=\"8\"/><text class=\"v-t vahva\" x=\"320.0\" y=\"162\" text-anchor=\"middle\" style=\"font-size:13.5px\">Alustayritys</text><text class=\"v-t\" x=\"320.0\" y=\"180\" text-anchor=\"middle\" style=\"font-size:11.5px\">sovellus, säännöt, palkkio</text><rect class=\"v-osa v1\" x=\"20\" y=\"20\" width=\"150\" height=\"52\" rx=\"8\"/><text class=\"v-t vahva\" x=\"95.0\" y=\"42\" text-anchor=\"middle\" style=\"font-size:13.5px\">Asiakas</text><text class=\"v-t\" x=\"95.0\" y=\"60\" text-anchor=\"middle\" style=\"font-size:11.5px\">kotitalous</text><rect class=\"v-osa v2\" x=\"470\" y=\"20\" width=\"150\" height=\"52\" rx=\"8\"/><text class=\"v-t vahva\" x=\"545.0\" y=\"42\" text-anchor=\"middle\" style=\"font-size:13.5px\">Tekijä</text><text class=\"v-t\" x=\"545.0\" y=\"60\" text-anchor=\"middle\" style=\"font-size:11.5px\">itsenäinen yrittäjä</text><rect class=\"v-osa\" x=\"20\" y=\"262\" width=\"150\" height=\"52\" rx=\"8\"/><text class=\"v-t vahva\" x=\"95.0\" y=\"284\" text-anchor=\"middle\" style=\"font-size:13.5px\">Siivousyritys</text><text class=\"v-t\" x=\"95.0\" y=\"302\" text-anchor=\"middle\" style=\"font-size:11.5px\">työntekijät työsuhteessa</text><rect class=\"v-osa\" x=\"470\" y=\"262\" width=\"150\" height=\"52\" rx=\"8\"/><text class=\"v-t vahva\" x=\"545.0\" y=\"284\" text-anchor=\"middle\" style=\"font-size:13.5px\">Yhteiskunta</text><text class=\"v-t\" x=\"545.0\" y=\"302\" text-anchor=\"middle\" style=\"font-size:11.5px\">verot ja sosiaaliturva</text><line class=\"v-akseli\" x1=\"120.0\" y1=\"72.0\" x2=\"262.7\" y2=\"136.7\"/><polygon class=\"v-nuoli\" points=\"270.0,140.0 264.4,133.1 261.1,140.3\"/><text class=\"v-t pieni\" x=\"140\" y=\"120\" text-anchor=\"end\" style=\"font-size:11.5px\">tilaus ja maksu</text><line class=\"v-akseli\" x1=\"370.0\" y1=\"140.0\" x2=\"512.7\" y2=\"75.3\"/><polygon class=\"v-nuoli\" points=\"520.0,72.0 511.1,71.7 514.4,78.9\"/><text class=\"v-t pieni\" x=\"540\" y=\"120\" text-anchor=\"end\" style=\"font-size:11.5px\">keikka ja korvaus</text><text class=\"v-t pieni\" x=\"540\" y=\"135\" text-anchor=\"end\" style=\"font-size:11.5px\">(miinus palkkio)</text><line class=\"v-akseli\" x1=\"470.0\" y1=\"40.0\" x2=\"178.0\" y2=\"40.0\"/><polygon class=\"v-nuoli\" points=\"170.0,40.0 178.0,44.0 178.0,36.0\"/><text class=\"v-t pieni\" x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"font-size:11.5px\">työ tehdään asiakkaan kotona</text><line class=\"v-apu\" x1=\"170\" y1=\"288\" x2=\"245\" y2=\"180\"/><text class=\"v-t pieni\" x=\"150\" y=\"230\" text-anchor=\"end\" style=\"font-size:11.5px\">kilpailee</text><text class=\"v-t pieni\" x=\"150\" y=\"245\" text-anchor=\"end\" style=\"font-size:11.5px\">asiakkaista</text><line class=\"v-apu\" x1=\"395\" y1=\"180\" x2=\"470\" y2=\"288\"/><line class=\"v-apu\" x1=\"545\" y1=\"72\" x2=\"545\" y2=\"262\"/><text class=\"v-t pieni\" x=\"555\" y=\"170\" text-anchor=\"start\" style=\"font-size:11.5px\">verot,</text><text class=\"v-t pieni\" x=\"555\" y=\"185\" text-anchor=\"start\" style=\"font-size:11.5px\">YEL-maksut,</text><text class=\"v-t pieni\" x=\"555\" y=\"200\" text-anchor=\"start\" style=\"font-size:11.5px\">sosiaaliturva</text><text class=\"v-t pieni\" x=\"440\" y=\"240\" text-anchor=\"end\" style=\"font-size:11.5px\">verot</text></svg>","teksti":"Raha kulkee asiakkaalta alustalle ja alustalta tekijälle, ja alusta pitää palkkionsa. Kilpaileva yritys ja yhteiskunta eivät ole mukana kaupassa, mutta alustatyö vaikuttaa niihinkin."},{"tyyppi":"taulukko","otsikko":"Esimerkki: Apurin osapuolet","otsikkorivi":["Osapuoli","Hyöty","Riski"],"rivit":[["Tekijä (Elias, Marjut)","voi valita työpäivänsä; sivutulo opintojen ohella","ei sairausajan palkkaa eikä lomaa; kulut ja vakuutukset itse"],["Asiakas","palvelun saa sovelluksesta muutamalla napautuksella","epävarmuus siitä, onko tekijä vakuutettu, jos jotain sattuu"],["Alustayritys","palkkio jokaisesta keikasta ilman työnantajan kuluja","tekijöiden vaihtuvuus; sääntelyn muutos voi muuttaa toimintamallin"],["Kilpaileva siivousyritys","voi erottua työsuhteisilla, perehdytetyillä työntekijöillä","hintakilpailu, kun sen kulut ovat suuremmat"],["Yhteiskunta","uusia töitä, verotuloja, palveluja kotitalouksille","puutteellinen eläketurva voi myöhemmin lisätä perusturvan menoja"]]},{"tyyppi":"kappale","otsikko":"Miksi sama järjestely sopii yhdelle ja on toiselle huono","sisalto":"Eliakselle Apurin keikat ovat sivutuloa. Hän saa opintotukea, eikä yksi sairas viikko kaada hänen talouttaan. Joustavuus on hänelle tärkeintä, ja turvan puute ei juuri haittaa. Marjutille keikat ovat ainoa toimeentulo. Hänelle sairastuminen, kalliit työvälineet tai korvauksen lasku merkitsevät suoraan tulojen menetystä, eikä hänelle kerry palkallista lomaa. Arviointi riippuu siis siitä, onko työ sivutuloa vai pääasiallinen toimeentulo, onko tekijällä muuta turvaa ja kuinka paljon hän on riippuvainen yhdestä alustasta. Analyysissa ei riitä sanoa, että alustatyö on hyvää tai huonoa: pitää kertoa, kenelle ja missä tilanteessa."},{"tyyppi":"kappale","otsikko":"Kiista: työsuhde vai yrittäjyys?","sisalto":"Alustatyöstä kiistellään Suomessa ja muualla Euroopassa: pitäisikö tekijöitä pitää työntekijöinä vai yrittäjinä? Kysymystä on käsitelty viranomaisissa, tuomioistuimissa ja EU:n lainsäädännössä. Työsuhteen puolesta esitetään esimerkiksi, että alusta ohjaa työtä (määrää hinnan, arvioi tekijöitä ja voi sulkea tilin), että moni tekijä on taloudellisesti riippuvainen yhdestä alustasta ja että yritysten pitäisi kilpailla samoilla säännöillä. Yrittäjyyden puolesta esitetään esimerkiksi, että tekijä päättää itse, milloin ja tekeekö hän töitä, että hän voi käyttää samaan aikaan useita alustoja ja että työsuhde voisi viedä joustavuuden, jota moni tekijä arvostaa, tai vähentää keikkojen määrää. Kiistan osapuolia ovat esimerkiksi tekijät, alustayritykset, ammattiliitot ja yrittäjäjärjestöt."},{"tyyppi":"saanto","otsikko":"Näin arvioit perusteluja ottamatta itse kantaa","askeleet":["Kirjoita kunkin kannan perustelut samassa muodossa ja yhtä tarkasti. Kumpaakaan kantaa ei saa esittää heikoimmassa muodossaan.","Erota tosiasiaväite ja arvoväite. ”Moni tekijä tekee keikkoja alle kymmenen tuntia viikossa” on tosiasiaväite, jonka voi tarkistaa aineistosta. ”Joustavuus on tärkeämpää kuin turva” on arvoväite, josta voi olla eri mieltä.","Arvioi, mihin perustelu nojaa: aineistoon, yhden tekijän kokemukseen vai yleistykseen. Yhden ihmisen tarina ei kerro kaikista.","Kerro, kenen etua kukin perustelu painottaa. Hyvä analyysi näyttää, että kummallakin kannalla on painavia perusteita, ja kertoo, mistä erimielisyys johtuu.","Jätä oma kanta säätämiseen pois. Voit todeta, mikä perustelu nojaa aineistoon vahvemmin, mutta et päätä, miten laki pitäisi kirjoittaa."]},{"tyyppi":"saanto","otsikko":"Näin rakennat alustatyön analyysin","askeleet":["Sijoita työ: kuka päättää työajasta, kuka hinnasta, kuka kantaa riskin ja millainen sosiaaliturva tekijällä on. Vertaa työsuhteeseen ja yrittäjyyteen.","Käy läpi vähintään neljä osapuolta ja kirjoita jokaiselle sekä hyöty että riski.","Selitä, miksi sama järjestely sopii yhdelle tekijälle ja on toiselle huono. Käytä aineiston henkilöitä ja heidän tilannettaan.","Kuvaa kiistan kannat tasapuolisesti ja arvioi niiden perusteluja."]},{"tyyppi":"ansa","otsikko":"Ansa 1: sopimuksen nimi ratkaisee","sisalto":"”Sopimuksessa lukee yrittäjä, joten asia on selvä.” Ei ole. Työsuhteen tunnusmerkit arvioidaan sen mukaan, miten työ tosiasiassa tehdään: kuka johtaa ja valvoo työtä, kuka päättää hinnasta ja kuka kantaa riskin. Siksi alustatyöstä voidaan ylipäätään kiistellä."},{"tyyppi":"ansa","otsikko":"Ansa 2: yksi osapuoli, yksi puoli","sisalto":"”Alusta hyötyy, tekijä kärsii.” Tämä on vain kaksi osapuolta ja kummastakin yksi puoli. Myös alustalla on riskejä, ja tekijä saa myös hyötyjä. Lisäksi asiakas, kilpailevat yritykset ja yhteiskunta jäävät pois. Tarkista lopuksi: onko jokaisella osapuolella sekä hyöty että riski?"},{"tyyppi":"ansa","otsikko":"Ansa 3: ”yrittäjällä ei ole mitään turvaa”","sisalto":"Yrittäjä voi saada Kelan sairauspäivärahaa, ja hänelle kertyy eläkettä YEL-vakuutuksesta. Ero on siinä, että hänen on hoidettava vakuuttaminen itse ja maksettava se itse ja että sairausajan palkkaa ja palkallista lomaa ei ole. Kirjoita ero täsmällisesti: mikä puuttuu, mikä on omalla vastuulla."},{"tyyppi":"ansa","otsikko":"Ansa 4: analyysi muuttuu mielipidekirjoitukseksi","sisalto":"”Lakia pitää muuttaa niin, että kaikki lähetit ovat työsuhteessa.” Tämä on kannanotto, ei analyysi. Näytössä arvioidaan, miten esität ja punnitset kummankin kannan perusteluja, ei sitä, kumpaa kantaa kannatat."},{"tyyppi":"muistilappu","otsikko":"Muista nämä","kohdat":["Työsuhde: työtä toiselle, palkkaa vastaan, työnantajan johdon ja valvonnan alaisena. Ratkaisee se, miten työ tosiasiassa tehdään.","Alustatyö on välimaastossa: tekijä valitsee, milloin tekee, alusta päättää hinnan ja säännöt, tekijä kantaa riskin.","Kevytyrittäjä laskuttaa laskutuspalvelun kautta ilman omaa yritystä; hän ei ole työsuhteessa.","Vähintään neljä osapuolta, jokaiselle hyöty ja riski.","Sama järjestely sopii eri tavoin sivutuloa hankkivalle ja sille, jolle se on ainoa toimeentulo.","Kummankin kannan perustelut tasapuolisesti; oma kanta säätämiseen jää pois."]}],"kokeet":[],"havainnointikriteerit":[{"virhe":"Analyysissa on alle neljä osapuolta, tai osapuolelta puuttuu joko hyöty tai riski (esimerkiksi alustalle pelkkä hyöty ja lähetille pelkkä riski).","tehtava":"2) Keitä alustatyö hyödyttää ja mitä riskejä siihen liittyy","mita_kertoo":"Oppilas näkee asetelman kahden osapuolen vastakkainasetteluna eikä vielä hahmota, että vaikutukset ulottuvat asiakkaaseen, ravintolaan ja yhteiskuntaan. Tämä on taidon ydinkohta.","mita_tehda":"Palaa ansaan 2 ja kuvaan Apurin osapuolet. Pyydä täyttämään taulukko osapuoli – hyöty – riski aineiston viidelle osapuolelle ja tarkistamaan, että jokaisessa rivissä on kumpikin sarake."},{"virhe":"Työsuhteen ja yrittäjyyden ero puuttuu tai on virheellinen: esimerkiksi ”yrittäjällä ei ole mitään turvaa” tai ”työsuhteessa ei ole riskiä”, tai ero kerrotaan vain yleisesti (”yrittäjä on vapaampi”) ilman sosiaaliturvaa ja työehtoja.","tehtava":"1) Miten alustatyö sijoittuu palkkatyön ja yrittäjyyden väliin","mita_kertoo":"Oppilas tuntee käsitteet nimeltä, mutta ei vielä erittele niiden eroa sosiaaliturvan (loma, sairausajan palkka, vakuutukset, eläke) ja työehtojen (vähimmäispalkka, työaika) kannalta.","mita_tehda":"Taulukko Sama työ kahdella tavalla ja ansa 3. Pyydä nimeämään kolme asiaa, jotka työsuhteessa hoitaa työnantaja ja jotka alustatyön tekijä hoitaa itse, ja kertomaan, mitä niistä puuttuu kokonaan."},{"virhe":"Alustatyö sijoitetaan pelkän sopimuksen sanamuodon perusteella (”se on yrittäjyyttä, koska ehdoissa lukee niin”), eikä alustan ohjausvaltaa (hinta, säännöt, tilin sulkeminen) huomata.","tehtava":"1) Miten alustatyö sijoittuu palkkatyön ja yrittäjyyden väliin","mita_kertoo":"Oppilas ei vielä erota sopimuksen nimeä ja työn tosiasiallista järjestämistä, joten hän ei ymmärrä, miksi asiasta ylipäätään kiistellään.","mita_tehda":"Ansa 1 ja kuva Alustatyö palkkatyön ja yrittäjyyden välissä. Pyydä etsimään aineiston ehdoista kaksi piirrettä, jotka muistuttavat yrittäjyyttä, ja kaksi, jotka muistuttavat työsuhdetta."},{"virhe":"Analyysi ei selitä, miksi sama järjestely sopii yhdelle lähetille ja on toiselle huono, tai selitys ei nojaa lähettien tilanteeseen (sivutulo vai ainoa toimeentulo, muu turva, riippuvuus yhdestä alustasta).","tehtava":"1–2) Lähettien kertomukset","mita_kertoo":"Oppilas arvioi järjestelyä yleisenä hyvänä tai huonona eikä vielä näe, että arvio riippuu yksilön tilanteesta. Tämä on taidon toinen ydinkohta.","mita_tehda":"Kappale Miksi sama järjestely sopii yhdelle ja on toiselle huono. Pyydä vertaamaan lähettejä kolmella kysymyksellä: onko työ sivutuloa vai ainoa toimeentulo, onko muuta turvaa, voiko valita, milloin tekee."},{"virhe":"Kiistan kannat kuvataan epätasapuolisesti: toisen kannan perustelut ovat yksityiskohtaisia ja toinen esitetään yhdellä lauseella tai pilkaten, tai perusteluja ei arvioida (vain luetellaan).","tehtava":"3) Millä perusteilla eri osapuolet puolustavat kantojaan","mita_kertoo":"Oppilas ei vielä osaa käsitellä kiistakysymystä tasapuolisesti ja erottaa perustelun laatua omasta mieltymyksestään.","mita_tehda":"Saanto Näin arvioit perusteluja. Pyydä kirjoittamaan kummastakin kannasta kaksi perustelua, merkitsemään kustakin, onko se tosiasia- vai arvoväite, ja kertomaan, mihin aineiston kohtaan se nojaa."},{"virhe":"Analyysi päättyy kannanottoon siitä, miten asia pitäisi säätää (”lain pitää…”), tai oppilas arvioi kantoja oman mielipiteensä perusteella eikä perustelujen laadun mukaan.","tehtava":"3) Perustelujen arviointi","mita_kertoo":"Oppilas sekoittaa analyysin ja mielipidekirjoituksen. Näytössä ei arvioida kantaa, mutta kannanotto korvaa usein perustelujen punninnan.","mita_tehda":"Ansa 4. Pyydä muuttamaan kannanotto muotoon ”Kannan X puolesta puhuu…, kannan Y puolesta…; erimielisyys johtuu siitä, että…”. Oppilaan omaa mielipidettä ei arvioida eikä siitä kysytä."}],"opettajalle":{"kesto":"2 · 45 min","huomiot":["Muoto: havainnointitaito. Kartan näyttö alkaa \"Saan aineiston…\" ja jatkuu \"Kirjoitan analyysin\": tuotos on perusteltu teksti, jota ei voi rinnakkaistaa viideksi yksikäsitteiseksi koeversioksi. Siksi kokeita ei ole; analyysi arvioidaan kuudella kriteerillä.","Taito on näytetty, kun (1) analyysissa on vähintään neljän osapuolen näkökulma ja jokaisesta sekä hyöty että riski; (2) oppilas selittää työsuhteen ja itsenäisen yrittäjyyden eron sosiaaliturvan (loma, sairausajan palkka, tapaturmavakuutus, eläke) ja työehtojen (vähimmäispalkka, työaika, kuka päättää hinnasta) kannalta; (3) hän arvioi Oonan ja Jarkon tilanteen avulla, miksi sama järjestely voi sopia yhdelle ja olla toiselle huono; (4) kummankin kannan perustelut on kuvattu tasapuolisesti. Kannanotto säätämiseen ei hylkää näyttöä sellaisenaan, jos perustelut on muuten punnittu, mutta oppilaan omaa kantaa ei arvioida eikä siitä kysytä. Hyväksytään mikä tahansa oikea muotoilu; tekstin pituus ei ole kriteeri.","<p><b>Näyttötehtävä oppilaalle (tulosta).</b> Aineisto on keksitty. Palvelu, henkilöt ja kaupunki ovat keksittyjä; ehdot muistuttavat todellisten ruokalähettipalvelujen ehtoja, mutta eivät ole minkään yrityksen ehdot.</p><p><b>Aineisto 1. Keksitty ruokalähettipalvelu Kiito</b><br>Asiakas tilaa ruokaa ravintolasta Kiidon sovelluksella. Kiito välittää tilauksen ravintolalle ja lähetille ja perii ravintolalta palkkion jokaisesta tilauksesta sekä asiakkaalta toimitusmaksun.</p><p><b>Aineisto 2. Lähettien kertomukset</b></p><ul><li><b>Oona, 19</b>, opiskelee ammattikorkeakoulussa ja ajaa polkupyörällä 8–12 tuntia viikossa. ”Valitsen itse illat, jolloin ajan, ja tentin alla en aja ollenkaan. Saan opintotukea, joten Kiidon tulot ovat lisää. En ole koskaan miettinyt vakuutuksia.”</li><li><b>Jarkko, 38</b>, ajaa autolla 45–50 tuntia viikossa, ja Kiito on hänen ainoa tulonlähteensä. ”Polttoaine ja auton huollot maksan itse. Viime talvena olin kaksi viikkoa sairaana enkä saanut mitään. Kun Kiito laski toimituskorvausta, en voinut neuvotella, vaan joko ajoin tai en.”</li></ul><p><b>Aineisto 3. Ote Kiidon lähettiehdoista</b></p><ul><li>Lähetti toimii itsenäisenä yrittäjänä (toiminimi tai kevytyrittäjyys). Kiito ei ole lähetin työnantaja.</li><li>Lähetti päättää itse, milloin kirjautuu sovellukseen, ja voi kieltäytyä tilauksesta. Lähetti saa käyttää myös muita palveluja.</li><li>Kiito määrää toimituskorvauksen (perusmaksu ja matkaan perustuva osa) ja voi muuttaa sitä ilmoittamalla siitä sovelluksessa.</li><li>Lähetille ei makseta palkallista lomaa eikä sairausajan palkkaa. Tapaturmavakuutus, eläkevakuutus ja välineet ovat lähetin omalla vastuulla.</li><li>Kiito voi sulkea lähetin tilin, jos asiakasarviot jäävät toistuvasti alle palvelun rajan tai lähetti rikkoo ehtoja.</li></ul><p><b>Aineisto 4. Keskustelu (keksitty uutiskooste)</b></p><ul><li>Lähettien yhdistyksen edustaja: ”Kiito päättää hinnan, arvioi lähettejä ja voi sulkea tilin. Se on johtamista ja valvontaa. Monelle lähetille tämä on päätyö, ja heillä pitäisi olla työsuhteen turva.”</li><li>Kiidon edustaja: ”Lähetit arvostavat sitä, että voivat päättää työajastaan itse ja ajaa useammalle palvelulle. Työsuhteessa työvuorot pitäisi suunnitella etukäteen, ja keikkoja olisi tarjolla vähemmän.”</li><li>Ravintoloitsija: ”Kotiinkuljetus on tuonut meille uusia asiakkaita. Kiidon palkkio on kuitenkin iso osa annoksen hinnasta.”</li><li>Siivous- ja kuljetusalan yrittäjä: ”Meidän kuljettajamme ovat työsuhteessa, ja maksamme työnantajamaksut. Kilpailemme eri säännöillä.”</li></ul><p><b>Tehtävä.</b> Kirjoita analyysi (noin 1–2 sivua), jossa</p><ol><li>selität, miten Kiidon lähettityö sijoittuu palkkatyön ja yrittäjyyden väliin, ja erittelet työsuhteen ja itsenäisen yrittäjyyden eron sosiaaliturvan ja työehtojen kannalta</li><li>erittelet, keitä alustatyö hyödyttää ja miten ja mitä riskejä siihen liittyy: lähetti, asiakas, ravintola, alustayritys ja yhteiskunta (vähintään neljä osapuolta, jokaiselle hyöty ja riski)</li><li>selität Oonan ja Jarkon avulla, miksi sama järjestely voi sopia yhdelle ja olla toiselle huono</li><li>kuvaat, millä perusteilla eri osapuolet puolustavat kantojaan siihen, pitäisikö lähettejä pitää työsuhteisina, ja arvioit perusteluja. Älä ota kantaa siihen, miten asia pitäisi säätää.</li></ol>","Malliratkaisu (tiivistetty; muitakin hyviä vastauksia on). Sijoittuminen: lähetti päättää työajasta ja saa käyttää muita palveluja (yrittäjän piirteitä), mutta Kiito määrää korvauksen, arvioi lähettejä ja voi sulkea tilin (työnantajan johtoa ja valvontaa muistuttavia piirteitä); riski on lähetillä. Ero: työsuhteessa vähimmäispalkka työehtosopimuksesta, palkallinen vuosiloma, sairausajan palkka, työnantajan tapaturmavakuutus ja TyEL; yrittäjänä ei palkallista lomaa eikä sairausajan palkkaa, vakuutukset ja YEL itse, kulut itse, hinta alustan määräämä. Osapuolet: lähetti – jousto / tulojen vaihtelu ja turvan puute; asiakas – helppous / hinta sisältää toimitusmaksun, epäselvä vastuu, jos jotain sattuu; ravintola – uudet asiakkaat / palkkio pienentää katetta; Kiito – palkkiotulot ilman työnantajan kuluja / maine ja sääntelyriski, lähettien vaihtuvuus; yhteiskunta – työtä ja verotuloja, palveluja / puutteellinen eläketurva voi lisätä perusturvan menoja, kilpailu eri säännöillä. Oona: sivutulo, opintotuki, jousto tärkein. Jarkko: ainoa tulo, kulut ja sairastuminen kaatavat toimeentulon, ei neuvotteluvoimaa. Kannat: työsuhteen puolesta johto ja valvonta, taloudellinen riippuvuus, tasapuolinen kilpailu; yrittäjyyden puolesta vapaus valita työaika ja kieltäytyä, useat alustat, joustavuuden ja keikkojen määrän menetys. Arviointi: esimerkiksi ”monelle päätyö” on tosiasiaväite, jonka paikkansapitävyys vaatisi tilastoa; ”lähetit arvostavat joustoa” pätee aineistossa Oonaan.","Herkkä aihe ja rajaus: alustatyön asema on ajankohtainen poliittinen kiistakysymys. Opettaja ei esitä omaa kantaansa eikä arvota puolueita tai järjestöjä. Oppilaan tai perheen työtilannetta, tuloja tai omaa alustatyötä ei kysytä; jos oppilas kertoo omasta kokemuksestaan vapaaehtoisesti, se ei kuulu arvioitavaan aineistoon. Kiito, Apuri ja kaikki henkilöt ovat keksittyjä; oikeita yrityksiä ei nimetä. Läpäisy ei riipu parista: analyysi kirjoitetaan yksin.","Jatkumo: palkkatyön ja yrittäjyyden vertailu (TyEL, YEL, loma, sairastaminen) on taidossa YH9-TYO-02, ja tässä se oletetaan tunnetuksi; työsopimuksen ehdot ja nuoren työntekijän oikeudet ovat taidossa YH9-TYO-03. Uutta tässä ovat välimuodot (alustatyö, kevytyrittäjyys), osapuolianalyysi ja kiistakysymyksen perustelujen arviointi (T2).","Tarkistettavat asiatiedot: (1) työsuhteen tunnusmerkit, työsopimuslaki 55/2001, 1 luku 1 § (https://www.finlex.fi/fi/laki/ajantasa/2001/20010055), ja periaate, että sopimuksen nimi ei ratkaise (työ- ja elinkeinoministeriön ohjeet, https://tem.fi/tyosuhteen-tunnusmerkit); (2) kevytyrittäjän asema: laskutuspalvelu tilittää ennakonpidätyksen ja arvonlisäveron ja perii palkkion, kevytyrittäjä ei ole työsuhteessa (Verohallinto, https://www.vero.fi/henkiloasiakkaat/verokortti-ja-veroilmoitus/tulot/ansiotulot/kevytyrittaja/); YEL-velvollisuus koskee kevytyrittäjää samoin ehdoin kuin muuta yrittäjää (https://www.elakeuudistus.fi tai https://www.tyoelake.fi); (3) yrittäjän Kelan sairauspäivärahan omavastuuaika ja yrittäjän tapaturmavakuutuksen vapaaehtoisuus (https://www.kela.fi/sairauspaivaraha-yrittajat); (4) alustatyön oikeudellinen tilanne Suomessa: ruokalähettien asemaa koskevat työneuvoston lausunto ja aluehallintoviraston (vuodesta 2026 Lupa- ja valvontaviraston?) ja hallintotuomioistuinten ratkaisut sekä EU:n alustatyödirektiivi (EU) 2024/2831 ja sen kansallinen täytäntöönpano, jonka määräaika on joulukuussa 2026 (https://eur-lex.europa.eu/eli/dir/2024/2831/oj). Oppilaan tekstissä vain yleinen maininta, että asiaa on käsitelty viranomaisissa, tuomioistuimissa ja EU:n lainsäädännössä; tarkista ajantasainen tilanne ennen opetusta, jos sitä käsitellään tunnilla."]},"tuntirunko":{"kesto":"2 · 45 min","sanottava_aaneen":"Alustatyössä sovellus välittää keikkoja, ja tekijä on usein yrittäjä, vaikka alusta päättää hinnan. Tänään selvitämme, keitä tämä hyödyttää ja mitä riskejä siihen liittyy, ja harjoittelemme kiistakysymyksen käsittelyä: kuvaamme molempien kantojen perustelut ja arvioimme niitä. Kenenkään omaa kantaa tai omaa työtilannetta ei kysytä.","tarvikkeet":"Näyttötehtävä tulosteena (Kiidon aineisto), kirjoitusvälineet tai tietokone.","vaiheet":[{"aika":"10 min","otsikko":"1. tunti: Aloitus","sisalto":"Lukekaa johdanto. Kysy: kumpi on oikeassa, Elias vai Marjut? Ohjaa huomaamaan, että kumpikin kuvaa omaa tilannettaan."},{"aika":"15 min","otsikko":"Kolme työn muotoa","sisalto":"Kappaleet Työsuhde, yrittäjyys ja niiden välimaasto sekä Kevytyrittäjyys, kuva ja taulukko Sama työ kahdella tavalla, ansat 1 ja 3. Kertaa YH9-TYO-02:sta TyEL ja YEL."},{"aika":"20 min","otsikko":"Osapuolet","sisalto":"Kappale osapuolista, kuva ja taulukko Apurin osapuolet, ansa 2. Parit keksivät kuudennen osapuolen (esimerkiksi laskutuspalvelu tai vakuutusyhtiö) ja kirjoittavat sille hyödyn ja riskin."},{"aika":"15 min","otsikko":"2. tunti: Kiistakysymys","sisalto":"Kappaleet Miksi sama järjestely sopii… ja Kiista, saanto Näin arvioit perusteluja, ansa 4. Luokka lajittelee taululle muutaman väitteen tosiasia- ja arvoväitteiksi."},{"aika":"30 min","otsikko":"Näyttö: analyysi","sisalto":"Oppilaat kirjoittavat analyysin Kiidon aineistosta itsenäisesti. Havainnoi kuudella kriteerillä. Kestoa ei mitata: kesken jäänyt työ viimeistellään seuraavalla tunnilla."}]},"huoltajalle":{"mista_on_kyse":"Nuori opettelee analysoimaan työelämän uusia muotoja, kuten sovellusten kautta tehtävää alustatyötä (esimerkiksi ruokalähetit) ja kevytyrittäjyyttä. Hän erittelee, miten ne eroavat työsuhteesta ja yrittäjyydestä sosiaaliturvan ja työehtojen kannalta, keitä ne hyödyttävät ja mitä riskejä niihin liittyy, ja kuvaa tasapuolisesti, millä perusteilla alustatyön asemasta kiistellään. Nuoren omaa kantaa ei arvioida, ja aineisto on keksitty.","kotona":["Kysykää nuorelta, mitä eroa on sillä, onko ruokalähetti työsuhteessa vai yrittäjä, ja mitä sairastuminen merkitsee kummassakin tapauksessa.","Kun näette ruokalähetin tai keikkatyöstä kertovan uutisen, miettikää yhdessä, keitä palvelu hyödyttää: tekijää, asiakasta, ravintolaa, alustaa vai yhteiskuntaa.","Pyytäkää nuorta kertomaan yhden kiistakysymyksen kummankin kannan perustelut niin, että kumpikin kuulostaa reilulta."],"milloin_huolestua":"Jos nuori ei erota työsuhdetta ja yrittäjyyttä vielä taidon YH9-TYO-02 jälkeenkään tai jos kiistakysymysten käsittely tuntuu hänestä vaikealta, ottakaa yhteyttä yhteiskuntaopin opettajaan. Taito on haastetason taito: sitä ei vaadita luokalta siirtymiseen, ja näytön voi uusia."},"ulkoiset":{},"valmis_teksti":"Analysoit alustatyötä usean osapuolen näkökulmasta, erotat työsuhteen ja yrittäjyyden turvan ja punnitset kiistakysymyksen perusteluja tasapuolisesti. Alustatyön punnitus on näytetty."};
+/* Kokeen osio-otsikot: ryhmanimet on kirjoitettu nimenomaan koetta varten
+   (esim. "Laske ilman sulkeita"), harjoitusryhmien nimet ovat oppilaan sivun
+   otsikoita ja toimivat varalla. Näyttötaidoilla kumpaakaan ei ole. */
+const RN = Object.assign(
+  Object.fromEntries((D.harjoitusryhmat||[]).map(r=>[r.id, r.nimi])),
+  D.ryhmanimet || {});
+
+document.getElementById("eyebrow").textContent = D.eyebrow + " · " + D.tavoite_id + " · opettajan sivu";
+document.getElementById("otsikko").textContent = D.otsikko;
+document.getElementById("johdanto").textContent =
+  D.kuvaus + " Tällä sivulla on tuntirunko, arviointikriteerit ja virheiden sanakirja" +
+  (D.kokeet && D.kokeet.length ? ", sekä " + D.kokeet.length + " tulostettavaa koetta vastausavaimineen."
+   : D.lukukokeet ? ", sekä " + D.lukukokeet.tekstit.length + " tulostettavaa lukutekstiä ja kirjauslomake."
+   : ". Tämä taito arvioidaan tekemällä, ei paperikokeella — koe-osiota ei siksi ole.") +
+  " Oppilas ei näe tätä sivua.";
+const ol=document.getElementById("oppilaslinkki");
+if(D.oppilas_url) ol.href=D.oppilas_url; else ol.remove();
+
+/* tuntirunko */
+(function(){ const k = String(D.tuntirunko.kesto); const m = k.match(/^(\d+)\s*·/);
+  const sanat = {2:"Kaksi",3:"Kolme",4:"Neljä",5:"Viisi"};
+  document.getElementById("kesto").textContent = m ? (sanat[m[1]] || m[1]) + " oppituntia, " + k + "." : "Yksi oppitunti, " + k + "."; })();
+
+const huomiot = (D.opettajalle && D.opettajalle.huomiot) || [];
+if(huomiot.length){
+  document.getElementById("opeHuomiot").innerHTML = huomiot.map(h=>`<li>${h}</li>`).join("");
+} else {
+  document.getElementById("huomiotlohko").style.display = "none";
+}
+document.getElementById("sanottava").textContent = D.tuntirunko.sanottava_aaneen;
+document.getElementById("vaiheet").innerHTML = D.tuntirunko.vaiheet.map(v=>
+  `<div class="vaihe"><span class="aika">${v.aika}</span>
+   <div><h4>${v.otsikko}</h4><p>${v.sisalto}</p></div></div>`).join("");
+document.getElementById("tarvikkeet").textContent = "Tarvikkeet: " + D.tuntirunko.tarvikkeet;
+
+/* kriteerit */
+document.getElementById("naytto").textContent = D.naytto;
+document.getElementById("osaakun").textContent = D.osaa_kun;
+document.getElementById("ops").textContent =
+  `Perusteiden tavoitteet ${D.ops.T.join(", ")} · sisältöalueet ${D.ops.S.join(", ")}`;
+
+/* virhesanakirja (kirjallisissa taidoissa) tai havainnointikriteerit (näyttötaidoissa) */
+if(D.havainnointikriteerit && D.havainnointikriteerit.length){
+  document.getElementById("virheotsikko").textContent = "Havainnointikriteerit";
+  document.getElementById("virheohje").textContent =
+    "Tätä taitoa ei arvioida paperikokeella vaan tekemällä. Nämä ovat kohdat, joita opettaja tarkkailee suorituksen aikana.";
+  document.getElementById("virheet").innerHTML = D.havainnointikriteerit.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+} else {
+  document.getElementById("virheet").innerHTML = D.virhesanakirja.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+}
+
+/* kokeet */
+const TUL = Object.assign(
+  {sarakkeita:2, sanalliset_sarakkeita:2, apuviivoja:1, sivuja:1, sivunvaihto_ennen:null}, D.tulostus||{});
+const VIIVAT = "<i></i>".repeat(Math.max(1, TUL.apuviivoja));
+
+function tehtava(t){
+  return `<div class="teht"><div class="rivi"><span class="nro">${t.nro}.</span><span class="kys">${t.kysymys}</span></div>
+    <span class="tila">${VIIVAT}</span></div>`;
+}
+/* Sanalliset tehtävät tarvitsevat leveämmän palstan kuin pelkät laskut, joten
+   ryhmän sisällä peräkkäiset samantyyppiset tehtävät kootaan omaksi ruudukokseen. */
+function ruudukot(tehtavat){
+  if(TUL.sanalliset_sarakkeita === TUL.sarakkeita)
+    return `<div class="tehtavat">${tehtavat.map(tehtava).join("")}</div>`;
+  const jonot=[];
+  tehtavat.forEach(t=>{
+    const san = t.tyyppi === "sanallinen";
+    const viim = jonot[jonot.length-1];
+    if(viim && viim.san === san) viim.lista.push(t);
+    else jonot.push({san, lista:[t]});
+  });
+  return jonot.map(j=>
+    `<div class="tehtavat${j.san?" sanalliset":""}">${j.lista.map(tehtava).join("")}</div>`).join("");
+}
+
+/* ---------- lukukokeet ----------
+   Ääneen lukemisen sujuvuuden seuranta. Jokaisesta tekstistä tulostuu kaksi
+   sivua: oppilaan kappale ilman merkintöjä ja opettajan kappale, jossa joka
+   kymmenennen sanan kohdalla on juokseva sanaluku. Näin opettaja voi merkitä
+   pysäytyskohdan eikä joudu laskemaan sanoja jälkikäteen.
+   Tämä osio EI päädy oppilaan sivulle: lukukokeet ei ole OPPILAAN_KENTAT-listalla. */
+const LK = D.lukukokeet;
+if(LK){
+  const sanoiksi = s => s.split(/\s+/).filter(Boolean);
+
+  function oppilaanKappale(teksti){
+    return `<div class="lukuteksti">${teksti}</div>`;
+  }
+  function opettajanKappale(teksti){
+    const sanat = sanoiksi(teksti);
+    return `<div class="lukuteksti ope">${sanat.map((s,i)=>
+      (i+1) % 10 === 0 ? `${s}<span class="sanamerkki">${i+1}</span>` : s).join(" ")}</div>`;
+  }
+
+  document.getElementById("lukukokeet").innerHTML = LK.tekstit.map(x=>{
+    const n = sanoiksi(x.teksti).length;
+    return `<section class="lukukoe" id="luku-${x.id}">
+      <div class="koe-head"><h3>${x.nimi}</h3>
+        <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${n} sanaa</span>
+        <button type="button" class="btn ghost tulosta-luku noprint" data-luku="${x.id}">Tulosta tämä</button></div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Oppilaan kappale · luettavaksi ääneen</div>
+        <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span></div>
+        ${oppilaanKappale(x.teksti)}
+      </div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Opettajan kappale · sanaluku joka kymmenennen sanan kohdalla</div>
+        <div class="kentat"><span>Nimi</span><span>Päivämäärä</span><span>Oikein luetut sanat ___ / ${n}</span></div>
+        ${opettajanKappale(x.teksti)}
+      </div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("lukuohjeet").innerHTML =
+    `<section class="blk"><h2>Näin mittaus tehdään</h2><ol>${
+      LK.ohje.map(o=>`<li>${o}</li>`).join("")}</ol></section>`;
+
+  const va = LK.viiteasteikko;
+  document.getElementById("kirjauslomake").innerHTML =
+    `<section class="blk"><h2>Kirjauslomake</h2>
+      <p class="ali">${LK.kirjaus_ohje}</p>
+      <table class="kirjaus"><thead><tr>
+        <th>Ajankohta</th><th>Päivämäärä</th><th>Teksti</th>
+        <th>Oikein luetut sanat</th><th>Sanaa minuutissa</th><th>Huomiot</th>
+      </tr></thead><tbody>${
+        ["Syksy","Talvi","Kevät"].map(a=>
+          `<tr><td>${a}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}
+      </tbody></table></section>` +
+    (va ? `<div class="viiteasteikko"><h4>${va.otsikko}</h4>${
+        va.selite.map(s=>`<p>${s}</p>`).join("")}
+      ${va.rivit && va.rivit.length ? `<table class="kirjaus"><thead><tr>${
+        va.sarakkeet.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${
+        va.rivit.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <p class="lahde">${va.lahde}</p></div>` : "");
+
+  document.getElementById("lukutoolbar").style.display = "";
+  document.getElementById("lukuohje").textContent =
+    `${LK.tekstit.length} lukutekstiä: kolme lukuvuoden mittauspisteisiin ja kaksi varalle. ` +
+    `Jokaisesta tulostuu oppilaan kappale ja opettajan kappale sanalukuineen. Lukuaika on ` +
+    `${LK.kesto_sekuntia} sekuntia, ja tulos on oikein luettujen sanojen määrä.`;
+
+  document.getElementById("tulostaLuku").addEventListener("click", ()=> tulosta(["vain-luku"]));
+  document.querySelectorAll(".tulosta-luku").forEach(b=> b.addEventListener("click", ()=>{
+    const el = document.getElementById("luku-" + b.dataset.luku);
+    el.classList.add("valittu");
+    tulosta(["vain-yksi"], ()=> el.classList.remove("valittu"));
+  }));
+}
+
+document.getElementById("kokeet").innerHTML = (D.kokeet||[]).map(k=>{
+  const ryhmat=[...new Set(k.tehtavat.map(t=>t.ryhma))];
+  return `<section class="koe" id="koe-${k.id}"
+      style="--sar:${TUL.sarakkeita}; --sar-san:${TUL.sanalliset_sarakkeita}">
+    <div class="koe-head"><h3>${k.nimi}</h3>
+      <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${k.tehtavat.length} tehtävää</span>
+      <button type="button" class="btn ghost tulosta noprint" data-koe="${k.id}">Tulosta tämä</button></div>
+    <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span><span>Pisteet ___ / ${k.tehtavat.length}</span></div>
+    ${k.johdanto ? `<div class="koejohdanto">${k.johdanto_otsikko ? `<h4>${k.johdanto_otsikko}</h4>` : ""}${
+        k.johdanto.split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("")}</div>` : ""}
+    ${ryhmat.map(r=>`<div class="osio${r===TUL.sivunvaihto_ennen?" sivunvaihto":""}">${RN[r]||r}</div>
+      ${ruudukot(k.tehtavat.filter(t=>t.ryhma===r))}`).join("")}
+  </section>`;
+}).join("");
+
+if(!D.kokeet || !D.kokeet.length){
+  document.getElementById("koetoolbar").style.display="none";
+  document.getElementById("koeohje").style.display="none";
+  document.getElementById("avaimet").style.display="none";
+} else {
+  document.getElementById("koeohje").textContent =
+    `Viisi keskenään samantasoista koetta, kussakin ${D.kokeet[0].tehtavat.length} tehtävää. Sama osiojakauma ja samat ` +
+    `sudenkuopat, eri luvut. Yksikään tehtävä ei toistu harjoituksista eikä toisesta kokeesta. ` +
+    (TUL.sivuja === 1
+      ? "Koe tulostuu yhdelle A4:lle niin, että tehtävän alle jää tilaa laskea kynällä."
+      : `Koe tulostuu ${TUL.sivuja} A4-sivulle, ja jokaisen tehtävän alla on ${TUL.apuviivoja} apuviivaa laskemista varten.`) +
+    ` Oletusraja: taito merkitään osatuksi, kun vähintään ${Math.ceil(0.8*D.kokeet[0].tehtavat.length)}/${D.kokeet[0].tehtavat.length} tehtävää on oikein ja opettajan huomioissa taidon mittariksi nimetyt tehtävät ovat oikein. Koulu voi muuttaa rajaa.`;
+}
+
+document.getElementById("avainlista").innerHTML = (D.kokeet||[]).map(k=>
+  `<div class="avain"><h3>Vastaukset · ${k.nimi}</h3><ol>${
+    k.tehtavat.map(t=>`<li><b>${t.nro}.</b> ${t.kasikirjoitus ? `<span class="kasik">Lue ääneen kahdesti: <i>${t.kasikirjoitus}</i></span><br>` : ""}${
+      /* Murtolukutaidoissa vastausavain on merkkijono ("5/7"): se tulostetaan
+         sellaisenaan, vain luvut muotoillaan suomalaisittain. */
+      typeof t.vastaus === "number" ? t.vastaus.toLocaleString("fi-FI",{maximumFractionDigits:10}) : t.vastaus
+    }</li>`).join("")}</ol></div>`).join("");
+
+/* tulostus */
+function tulosta(luokat, jalkeen){
+  luokat.forEach(l=>document.body.classList.add(l));
+  window.print();
+  setTimeout(()=>{luokat.forEach(l=>document.body.classList.remove(l)); if(jalkeen) jalkeen();},400);
+}
+document.querySelectorAll(".tulosta").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById("koe-"+b.dataset.koe);
+  el.classList.add("valittu");
+  tulosta(["vain-yksi"], ()=>el.classList.remove("valittu"));
+}));
+document.getElementById("tulostaKaikki").addEventListener("click",()=>window.print());
+document.getElementById("tulostaOhje").addEventListener("click",()=>tulosta(["tulosta-ohje"]));
+</script>

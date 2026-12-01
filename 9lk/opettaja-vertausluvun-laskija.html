@@ -1,0 +1,619 @@
+<title>Vertausluvun laskija · opettajan sivu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#EFF2F5; --surface:#FFFFFF; --surface-2:#F7F9FB;
+  --grid:#DCE3EA; --line:#C9D3DC;
+  --ink:#15222C; --ink-2:#4E626F; --ink-3:#7E8F9B;
+  --core:#1B5A9E; --core-soft:#E4EDF6;
+  --strong:#1F6E5C; --strong-soft:#E1F0EB;
+  --chal:#9A6A16; --chal-soft:#F6EDDC;
+  --alert:#A33A2B; --alert-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(21,34,44,.06), 0 8px 24px -12px rgba(21,34,44,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+    --grid:#22303A; --line:#2E3E4A;
+    --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+    --core:#7FB2E4; --core-soft:#16303F;
+    --strong:#77CDB4; --strong-soft:#123028;
+    --chal:#E0B267; --chal-soft:#33270F;
+    --alert:#E8907F; --alert-soft:#3A1E19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+  --grid:#22303A; --line:#2E3E4A;
+  --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+  --core:#7FB2E4; --core-soft:#16303F;
+  --strong:#77CDB4; --strong-soft:#123028;
+  --chal:#E0B267; --chal-soft:#33270F;
+  --alert:#E8907F; --alert-soft:#3A1E19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; line-height:1.6;
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+.wrap{max-width:880px; margin:0 auto; padding:28px 20px 90px}
+h1,h2,h3{font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif; text-wrap:balance}
+
+header.top{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 5px}
+header.top h1{margin:0; font-size:29px; font-weight:700; letter-spacing:-.015em}
+header.top p{margin:6px 0 0; color:var(--ink-2); font-size:14.5px; max-width:68ch}
+.oppilaslinkki{display:inline-block; margin-top:13px; font-size:13.5px; padding:7px 14px; border-radius:7px;
+  border:1px solid var(--core); color:var(--core); text-decoration:none}
+.oppilaslinkki:hover{background:var(--core-soft)}
+
+section.blk{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:20px 24px; margin-top:16px; box-shadow:var(--shadow)}
+section.blk > h2{margin:0 0 4px; font-size:19px; font-weight:600}
+section.blk > .ali{margin:0 0 16px; color:var(--ink-2); font-size:13.5px}
+
+/* tuntirunko */
+.saatava{background:var(--core-soft); border-left:3px solid var(--core); border-radius:7px;
+  padding:13px 17px; margin-bottom:18px}
+.saatava .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--core); display:block; margin-bottom:3px}
+.saatava p{margin:0; font-size:15.5px; font-weight:500}
+.vaiheet{display:grid; gap:14px}
+.vaihe{display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:start}
+.vaihe .aika{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:4px 0; text-align:center}
+.vaihe h4{margin:0 0 2px; font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:600}
+.vaihe p{margin:0; font-size:14px; color:var(--ink-2)}
+.tarvikkeet{margin:16px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+/* kriteerit */
+.krit{display:grid; grid-template-columns:auto 1fr; gap:8px 18px; margin:0; font-size:14.5px}
+.krit dt{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.krit dd{margin:0}
+
+/* opettajan huomiot harjoituksista */
+.huomiot{margin:0; padding-left:19px; font-size:14.5px; color:var(--ink-2)}
+.huomiot li{margin-bottom:9px}
+.huomiot li:last-child{margin-bottom:0}
+
+/* virhesanakirja */
+.virhe{border:1px solid var(--line); border-left:3px solid var(--alert); border-radius:8px;
+  padding:14px 17px; margin-bottom:10px; background:var(--surface-2)}
+.virhe:last-child{margin-bottom:0}
+.virhe .otsa{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; margin-bottom:8px}
+.virhe .koodi{font-family:"IBM Plex Mono",monospace; font-size:15px; font-weight:500; color:var(--alert)}
+.virhe .missa{font-size:12px; color:var(--ink-3)}
+.virhe dl{display:grid; grid-template-columns:auto 1fr; gap:5px 16px; margin:0; font-size:14px}
+.virhe dt{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.virhe dd{margin:0; color:var(--ink-2)}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:26px 0 4px}
+.toolbar h2{margin:0 auto 0 0; font-size:19px; font-weight:600}
+.btn{font:inherit; font-size:13.5px; padding:8px 16px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--core); background:var(--core); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+
+/* koe */
+.koe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.koe-head{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline;
+  border-bottom:2px solid var(--ink); padding-bottom:10px}
+.koe-head h3{margin:0; font-size:20px; font-weight:700}
+.koe-head .taito{font-size:13.5px; color:var(--ink-2)}
+.koe-head .tulosta{margin-left:auto}
+.kasik{display:inline-block; font-size:13px; color:var(--ink-2); margin:2px 0 3px}
+.kasik i{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink)}
+.kentat{display:flex; flex-wrap:wrap; gap:22px; margin:14px 0 16px; font-size:13.5px; color:var(--ink-2)}
+.kentat span{border-bottom:1px solid var(--line); min-width:145px; padding-bottom:3px}
+.koejohdanto{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:12px 16px; margin:0 0 16px; background:var(--surface-2)}
+.koejohdanto h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.koejohdanto p{margin:0 0 8px; font-size:14.5px; line-height:1.6}
+.koejohdanto p:last-child{margin-bottom:0}
+/* lukukokeet: ääneen lukemisen sujuvuuden seuranta */
+.lukukoe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.lukukoe .koe-head{border-bottom:2px solid var(--ink)}
+.kappale-otsikko{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:18px 0 8px;
+  border-bottom:1px solid var(--line); padding-bottom:4px}
+.lukuteksti{font-size:16px; line-height:2.0; max-width:62ch; hyphens:none}
+.lukuteksti.ope{font-size:14.5px; line-height:2.2; max-width:66ch}
+.sanamerkki{font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--ink-3);
+  vertical-align:super; margin:0 2px 0 1px; user-select:none}
+.kirjaus{width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px}
+.kirjaus th{text-align:left; font-weight:600; font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--line); padding:6px 8px}
+.kirjaus td{border-bottom:1px solid var(--line); padding:14px 8px; color:var(--ink-3)}
+.viiteasteikko{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:14px 18px; margin-top:14px; background:var(--surface-2)}
+.viiteasteikko h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.viiteasteikko p{margin:0 0 8px; font-size:13.5px; line-height:1.6; color:var(--ink-2); max-width:72ch}
+.viiteasteikko .lahde{font-size:12px; color:var(--ink-3)}
+.osio{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px}
+.tehtavat{display:grid; grid-template-columns:repeat(var(--sar,2),1fr); gap:10px 24px}
+.tehtavat.sanalliset{grid-template-columns:repeat(var(--sar-san,2),1fr)}
+.teht{break-inside:avoid}
+.teht .rivi{display:flex; gap:8px; align-items:baseline; font-size:14.5px}
+/* Koetehtävään voi kuulua luettavaa aineistoa (esim. pieni taulukko), jonka
+   rivit on erotettu rivinvaihdoilla. Tulostettavassa kokeessa niiden on
+   säilyttävä riveinä, muuten taulukko valuu yhdeksi rivipötköksi. */
+.teht .kys{white-space:pre-line}
+.teht .nro{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); min-width:1.8em; text-align:right}
+.teht .tila{display:block; margin-left:26px; margin-top:4px}
+.teht .tila i{display:block; border-bottom:1px solid var(--line); height:15px}
+.teht .tila i + i{display:none}   /* ruudulla vain yksi viiva, tulosteessa kaikki */
+
+.avain{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px;
+  margin-top:12px; box-shadow:var(--shadow)}
+.avain h3{margin:0 0 12px; font-size:17px; font-weight:600}
+.avain ol{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:5px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:13.5px; font-variant-numeric:tabular-nums}
+.avain li{display:flex; gap:8px}
+.avain li b{color:var(--ink-3); font-weight:400; min-width:2em; text-align:right}
+
+@media (max-width:640px){
+  .wrap{padding:16px 13px 70px}
+  .tehtavat, .tehtavat.sanalliset{grid-template-columns:1fr}
+  .avain ol{grid-template-columns:repeat(2,1fr)}
+  .vaihe{grid-template-columns:1fr; gap:5px}
+  .vaihe .aika{justify-self:start; padding:3px 12px}
+}
+
+/* ---------------- TULOSTUS ---------------- */
+@media print{
+  @page{size:A4; margin:10mm}
+  body{background:#fff !important; background-image:none !important; color:#000;
+       font-size:11pt; line-height:1.35}
+  .wrap{max-width:none; padding:0}
+  .noprint, header.top{display:none !important}
+  section.blk, .koe, .avain{border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+
+  /* oletus: tulostetaan kokeet ja avaimet */
+  body:not(.tulosta-ohje) #ohjeet{display:none !important}
+  body.tulosta-ohje #kokeet, body.tulosta-ohje #avaimet{display:none !important}
+  body.vain-yksi .koe:not(.valittu){display:none !important}
+  body.vain-yksi #avaimet, body.vain-yksi #ohjeet{display:none !important}
+
+  /* Sivunvaihto tehdään ENNEN lohkoa, ei sen jälkeen: break-after jättää
+     viimeisen tekstin perään tyhjän sivun, ja yhtä koetta tulostettaessa
+     tyhjiä tuli yhtä monta kuin sivuja. Selain ohittaa break-before:n
+     ensimmäisen tulostuvan laatikon edellä, joten tyhjiä ei synny. */
+  .lukukoe{break-before:page; border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+  .lukukoe:first-of-type{break-before:auto}
+  .lukukoe .lukusivu + .lukusivu{break-before:page}
+  /* Oppilaan kappale mahtuu yhdelle A4:lle: kesken lukemista tuleva sivunvaihto
+     katkaisee mittauksen. Riviväli on silti väljä, koska rivilläpysyminen on osa
+     luettavuutta. Opettajan kappale on tiiviimpi, koska siihen vain merkitään. */
+  .lukuteksti{font-size:12.5pt; line-height:1.72; max-width:none}
+  .lukuteksti.ope{font-size:10.5pt; line-height:1.62; max-width:none}
+  .sanamerkki{font-size:8pt; color:#555}
+  body.vain-yksi .lukukoe:not(.valittu){display:none !important}
+  body.vain-yksi #kirjauslomake, body.vain-yksi #lukuohjeet{display:none !important}
+  /* vain-luku: pelkät lukutekstit ja kirjauslomake, ei tuntirunkoa */
+  body.vain-luku #ohjeet, body.vain-luku #kokeet, body.vain-luku #avaimet{display:none !important}
+  body.vain-luku section.blk:not(#lukuohjeet section.blk):not(#kirjauslomake section.blk){display:none !important}
+  .koe{break-after:page}
+  .koe:last-of-type{break-after:auto}
+  .avain{break-before:page}
+
+  .koe-head{border-bottom:1.2pt solid #000; padding-bottom:4pt}
+  .koe-head h3{font-size:15pt}
+  .koe-head .taito{font-size:9.5pt}
+  .kentat{margin:6pt 0 7pt; gap:16pt; font-size:9.5pt}
+  .kentat span{border-bottom:.5pt solid #000; color:#000; min-width:98pt; padding-bottom:2pt}
+  .koejohdanto{border:.5pt solid #666; border-left:1.5pt solid #000; border-radius:0; background:none;
+    padding:4mm 5mm; margin:0 0 4mm; break-inside:avoid}
+  .koejohdanto h4{font-size:10.5pt; margin:0 0 2mm}
+  .koejohdanto p{font-size:10.5pt; line-height:1.5; margin:0 0 2mm; color:#000}
+  .osio{color:#000; border-bottom:.5pt solid #aaa; margin:4pt 0 2pt; font-size:8pt; padding-bottom:1.5pt;
+        break-after:avoid}
+  .osio.sivunvaihto{break-before:page; margin-top:0}
+  .tehtavat{gap:0 6mm}
+  .teht{padding-bottom:4mm}
+  .teht .rivi{font-size:11pt}
+  .teht .nro{color:#000; font-size:9.5pt}
+  .teht .tila{margin-left:18pt; margin-top:1.5mm}
+  .teht .tila i, .teht .tila i + i{display:block; border-bottom:.4pt solid #c4c4c4; height:7.3mm}
+  .tehtavat.sanalliset .teht .tila i{height:11mm}
+
+  .avain h3{font-size:12.5pt; margin-bottom:8pt}
+  .avain ol{font-size:10.5pt; gap:4pt 16pt}
+
+  /* tuntirunko + virhesanakirja tulostettuna */
+  section.blk{break-inside:avoid; margin-bottom:10pt}
+  section.blk > h2{font-size:14pt; margin-bottom:6pt}
+  .saatava{background:#f2f2f2; border-left:2pt solid #000; padding:7pt 10pt; margin-bottom:10pt}
+  .saatava .lbl{color:#000}
+  .vaihe .aika{border:.5pt solid #999; color:#000}
+  .virhe{background:#fff; border:.5pt solid #999; border-left:2pt solid #000; margin-bottom:7pt; padding:8pt 11pt}
+  .virhe .koodi{color:#000}
+}
+/*VIS{*/
+:root{--rl:14px}
+/* visualisoinnit (vis.css) */
+figure.vis{margin:22px 0}
+.vis .ohje{margin:0 0 12px; font-size:14.5px; color:var(--ink-2)}
+.vis-kuva{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.vis-svg{display:block; max-width:100%; height:auto; margin:4px 0}
+.vis-teksti{margin:10px 0 0; font-size:14px; color:var(--ink-2); white-space:pre-line}
+.vis-svg .v-t{font:500 13px "IBM Plex Sans",system-ui,sans-serif; fill:var(--ink)}
+.vis-svg .v-t.pieni{font-size:11.5px; fill:var(--ink-2)}
+.vis-svg .v-t.vahva{font-weight:600; fill:var(--core)}
+.vis-svg .v-t.kello{font-size:11px; fill:var(--ink-2)}
+.vis-svg .v-t.hyppy{font-size:12.5px; fill:var(--strong); font-weight:600}
+.vis-svg .v-t.akseli{font-style:italic; fill:var(--ink-2)}
+.vis-svg .v-t.kayra.v1{fill:var(--core)} .vis-svg .v-t.kayra.v2{fill:var(--strong)} .vis-svg .v-t.kayra.v3{fill:var(--chal)}
+.vis-svg .v-akseli{stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-nuoli{fill:var(--ink-2)}
+.vis-svg .v-tikki{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-tikki.pieni{stroke:var(--ink-3); stroke-width:1}
+.vis-svg .v-apu{stroke:var(--grid); stroke-width:1}
+.vis-svg .v-merkki{fill:var(--core); stroke:var(--surface); stroke-width:2}
+.vis-svg .v-hyppy{fill:none; stroke:var(--strong); stroke-width:2}
+.vis-svg .v-hyppy-k{fill:var(--strong)}
+.vis-svg .v-sata rect,.vis-svg .v-kymppi rect,.vis-svg .v-ykkonen{fill:var(--core-soft); stroke:var(--core); stroke-width:1}
+.vis-svg .v-kymppi rect{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ykkonen{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-kehys{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-piste{fill:var(--core)}
+.vis-svg .v-piste.pois{fill:var(--core-soft); stroke:var(--core); stroke-dasharray:2 2}
+.vis-svg .v-rasti{stroke:var(--alert); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tyhja{fill:none; stroke:var(--line); stroke-width:1.2}
+.vis-svg .v-ruutu{fill:var(--surface); stroke:var(--line); stroke-width:1}
+.vis-svg .v-ruutu.v1,.vis-svg .v-osa.v1{fill:var(--core-soft); stroke:var(--core)}
+.vis-svg .v-ruutu.v2{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ruutu.v3{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-osa{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-osa.v1{fill:var(--core); fill-opacity:.35}
+.vis-svg .v-osa-jana{stroke:var(--core); stroke-width:6; stroke-linecap:round}
+.vis-svg .v-kello{fill:var(--surface); stroke:var(--ink); stroke-width:2.2}
+.vis-svg .v-viisari{stroke:var(--core); stroke-width:3; stroke-linecap:round}
+.vis-svg .v-viisari.tunti{stroke:var(--ink); stroke-width:5}
+.vis-svg .v-napa{fill:var(--ink)}
+.vis-svg .v-kayra{fill:none; stroke-width:2.4} .vis-svg .v-kayra.v1{stroke:var(--core)} .vis-svg .v-kayra.v2{stroke:var(--strong)} .vis-svg .v-kayra.v3{stroke:var(--chal)}
+.vis-svg .v-jana{stroke:var(--ink); stroke-width:2}
+.vis-svg .v-monikulmio{fill:var(--core); fill-opacity:.15; stroke:var(--core); stroke-width:2}
+.vis-svg .v-pylvas{fill:var(--core); fill-opacity:.75} .vis-svg .v-pylvas.v2{fill:var(--chal)}
+/* ruutulasku: ruutupaperi */
+.rl{--rl:32px}
+.rl-paperi{overflow-x:auto; padding:6px 2px 4px}
+.rl-ruudut{display:grid; width:max-content; background:var(--surface);
+  border-top:1px solid var(--grid); border-left:1px solid var(--grid)}
+.rl-r{width:var(--rl); height:var(--rl); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  display:grid; place-items:center; position:relative;
+  font:500 19px/1 "IBM Plex Mono",ui-monospace,monospace; color:var(--ink); font-variant-numeric:tabular-nums}
+.rl-r.pv0{background:color-mix(in srgb, var(--core-soft) 55%, transparent)}
+.rl-r.pv1{background:color-mix(in srgb, var(--strong-soft) 55%, transparent)}
+.rl-r.pv2{background:color-mix(in srgb, var(--chal-soft) 55%, transparent)}
+.rl-r.ots{font:600 11px/1 "IBM Plex Mono",monospace; color:var(--ink-3)}
+.rl-r.merkki{font-weight:600; color:var(--ink-2)}
+.rl-r.viiva{border-bottom:2.5px solid var(--ink)}
+.rl-r.muisti,.rl-r.laina{font-size:12.5px; color:var(--alert); place-items:end center; padding-bottom:3px}
+.rl-r.laina{color:var(--chal); font-weight:600}
+.rl-r.vanha{color:var(--ink-3); text-decoration:line-through}
+.rl-r.yli{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:2px}
+.rl-r.nolla{color:var(--chal); font-weight:600}
+.rl-r.taytto{color:var(--ink-3)}
+.rl-r.osam{color:var(--core); font-weight:600}
+.rl-r.pudotus{color:var(--strong); font-weight:600}
+.rl-r.jakaja{font-weight:600}
+.rl-r.kulma-y{border-top:2.5px solid var(--ink)}
+.rl-r.kulma-v{border-right:2.5px solid var(--ink)}
+.rl-r.pilkku::after{content:","; position:absolute; right:-4px; bottom:2px; font-size:19px; color:var(--ink)}
+.rl-r.nyt{outline:2.5px solid var(--core); outline-offset:-3px; border-radius:3px; background:var(--core-soft)}
+.rl-selite{min-height:3.2em; margin:10px 0 8px; font-size:15px}
+.rl-ohjaus{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rl-laskuri{font:500 12.5px "IBM Plex Mono",monospace; color:var(--ink-3); padding:0 6px}
+@media (max-width:520px){ .rl{--rl:27px} .rl-r{font-size:16px} }
+@media print{ .rl-ohjaus{display:none} .rl-r.nyt{outline:none; background:none} }
+/* kartat (tee_kartta.js) */
+.vis-svg .v-meri{fill:color-mix(in srgb, var(--core-soft) 70%, var(--surface))}
+.vis-svg .v-maa{fill:var(--surface-2); stroke:var(--ink-3); stroke-width:.6}
+.vis-svg .v-maa.v1{fill:var(--core); fill-opacity:.45; stroke:var(--core)}
+.vis-svg .v-maa.v2{fill:var(--strong); fill-opacity:.45; stroke:var(--strong)}
+.vis-svg .v-maa.v3{fill:var(--chal); fill-opacity:.5; stroke:var(--chal)}
+.vis-svg .v-t.meri{fill:var(--core); font-style:italic}
+/* nuotit */
+.vis-svg .v-viivasto{stroke:var(--ink-2); stroke-width:1.2}
+.vis-svg .v-nuotti{fill:var(--ink); stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-nuotti.tyhja{fill:var(--surface)}
+.vis-svg .v-varsi{stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-palkki{fill:var(--ink)}
+.vis-svg .v-tahtiviiva{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-avain{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tauko{fill:var(--ink); stroke:var(--ink); stroke-width:1.5}
+/*}VIS*/
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="otsikko"></h1>
+    <p id="johdanto"></p>
+    <a class="oppilaslinkki" id="oppilaslinkki" target="_blank" rel="noopener">Katso oppilaan sivu →</a>
+  </header>
+
+  <div id="ohjeet">
+    <section class="blk">
+      <h2>Tuntirunko</h2>
+      <p class="ali" id="kesto"></p>
+      <div class="saatava">
+        <span class="lbl">Yksi asia, joka pitää sanoa ääneen</span>
+        <p id="sanottava"></p>
+      </div>
+      <div class="vaiheet" id="vaiheet"></div>
+      <p class="tarvikkeet" id="tarvikkeet"></p>
+    </section>
+
+    <section class="blk" id="huomiotlohko">
+      <h2>Mitä kannattaa katsoa harjoituksista</h2>
+      <p class="ali">Nämä kohdat erottavat ymmärtämisen ulkoa osaamisesta. Kierrä ja katso juuri ne.</p>
+      <ul class="huomiot" id="opeHuomiot"></ul>
+    </section>
+
+    <section class="blk">
+      <h2>Milloin taito on osattu</h2>
+      <p class="ali">Nämä ovat osaamistavoitteen omat kriteerit. Koe on niiden todentamista varten, ei niiden korvike.</p>
+      <dl class="krit">
+        <dt>Näyttö</dt><dd id="naytto"></dd>
+        <dt>Osaa kun</dt><dd id="osaakun"></dd>
+        <dt>OPS</dt><dd id="ops"></dd>
+      </dl>
+    </section>
+
+    <section class="blk">
+      <h2 id="virheotsikko">Virheiden sanakirja</h2>
+      <p class="ali" id="virheohje">Yleisimmät väärät vastaukset ja se, mitä kukin niistä kertoo. Väärä vastaus on diagnoosi, ei pelkkä virhe.</p>
+      <div id="virheet"></div>
+    </section>
+  </div>
+
+  <div class="toolbar noprint" id="koetoolbar">
+    <h2>Kokeet</h2>
+    <button type="button" class="btn ghost" id="tulostaOhje">Tulosta tuntirunko ja virheet</button>
+    <button type="button" class="btn" id="tulostaKaikki">Tulosta kaikki kokeet + vastaukset</button>
+  </div>
+  <p class="ali noprint" id="koeohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:70ch"></p>
+
+  <div class="toolbar noprint" id="lukutoolbar" style="display:none">
+    <h2>Lukukokeet</h2>
+    <button type="button" class="btn" id="tulostaLuku">Tulosta kaikki lukukokeet</button>
+  </div>
+  <p class="ali noprint" id="lukuohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:74ch"></p>
+  <div id="lukuohjeet"></div>
+  <div id="lukukokeet"></div>
+  <div id="kirjauslomake"></div>
+
+  <div id="kokeet"></div>
+
+  <div id="avaimet">
+    <div class="toolbar noprint"><h2>Vastausavaimet</h2></div>
+    <div id="avainlista"></div>
+  </div>
+
+</div>
+
+<script>
+const D = {"tavoite_id":"YH9-DEM-07","oppiaine":"YH","vuosiluokka":9,"taitoalue":"DEM","jakso":"J5","taso":"vahvistava","otsikko":"Vertausluvun laskija","kuvaus":"Osaan selittää, miten eduskuntavaalien suhteellinen vaalitapa toimii, ja laskea keksitystä vaalituloksesta, ketkä tulevat valituiksi.","versio":"0.1","paivitetty":"2026-11-22","ops":{"T":["T7"],"S":["S2"]},"eyebrow":"Yhteiskuntaoppi · 9. luokka","ikoni":"vertailu","naytto":"Paperikoe, laskin sallittu. Keksitystä Kuusiniemen vaalipiiristä valitaan viisi edustajaa. Ehdokaslistat ovat Lista A (yhteensä 12 000 ääntä), Lista B (9 000 ääntä) ja Lista C (5 000 ääntä), ja saan jokaisen listan ehdokkaiden henkilökohtaiset äänet (Listan C eniten ääniä saanut ehdokas sai 2 100 ääntä, Listan A kolmanneksi eniten ääniä saanut 2 800 ääntä). 1) Lasken d'Hondtin menetelmällä vertausluvut ja paikkajaon. 2) Kerron, ketkä ehdokkaat valitaan, ja selitän, miksi Listan C ehdokas tuli valituksi pienemmällä äänimäärällä kuin Listan A valitsematta jäänyt ehdokas. 3) Erittelen suhteellisen vaalitavan yhden vahvuuden ja yhden ongelman verrattuna enemmistövaaliin, jossa jokaisesta vaalipiiristä valitaan yksi edustaja. Listat ja ehdokkaat ovat keksittyjä eivätkä vastaa todellisia puolueita.","osaa_kun":"Vertausluvut ja paikkajako ovat oikein (Lista A 2, Lista B 2, Lista C 1). Selitän, että ensin ratkaistaan listan saamat paikat listan yhteenlasketun äänimäärän mukaan ja vasta sitten ehdokkaiden järjestys henkilökohtaisten äänten mukaan. Vahvuus ja ongelma ovat asiallisia (esim. pienetkin ryhmät saavat edustusta; pienessä vaalipiirissä paikan saamiseen tarvitaan suuri osuus äänistä).","teksti":[{"tyyppi":"johdanto","sisalto":"Vaali-illan tulospalvelussa ruudulla näkyy kummallinen tulos: ehdokas, joka sai vaalipiirissään 2 300 ääntä, jää ulos, mutta toinen pääsee eduskuntaan 1 600 äänellä. Virhe? Ei, vaan suhteellinen vaalitapa toimii juuri näin. Kun tiedät, miten vertausluvut lasketaan, osaat itse laskea keksitystä vaalituloksesta, ketkä tulevat valituiksi, ja arvioida, mitä hyvää ja mitä ongelmallista tavassa on. Kaikki tämän taidon listat ja ehdokkaat ovat keksittyjä eivätkä vastaa todellisia puolueita."},{"tyyppi":"kappale","otsikko":"Eduskuntavaalien perusasiat","sisalto":"Eduskuntaan valitaan 200 kansanedustajaa neljän vuoden vaalikaudeksi. Äänioikeus on jokaisella Suomen kansalaisella, joka täyttää 18 vuotta viimeistään vaalipäivänä. Suomi on jaettu vaalipiireihin, ja paikat jaetaan vaalipiireille niissä asuvien Suomen kansalaisten määrän mukaan: suuresta vaalipiiristä valitaan paljon edustajia, pienestä vähän. Ahvenanmaa on oma vaalipiirinsä, josta valitaan yksi edustaja. Äänestäjä äänestää oman vaalipiirinsä ehdokasta kirjoittamalla äänestyslippuun ehdokkaan numeron. Perustuslain mukaan vaalit ovat välittömät ja suhteelliset."},{"tyyppi":"kappale","otsikko":"Käsitteet: ehdokaslista, henkilökohtainen ääni ja vertausluku","sisalto":"Puolue tai valitsijayhdistys asettaa vaalipiirissä ehdokkaansa yhdelle ehdokaslistalle. Kun äänestät ehdokasta, äänesi lasketaan kahteen kertaan: se on ehdokkaan henkilökohtainen ääni, ja samalla se kasvattaa koko listan yhteenlaskettua äänimäärää. Listan sisällä ehdokkaat järjestetään henkilökohtaisten äänten mukaan. Sen jälkeen jokaiselle ehdokkaalle lasketaan vertausluku: listan yhteenlaskettu äänimäärä jaetaan ehdokkaan sijalla listan sisällä. Listan eniten ääniä saanut saa koko listan äänimäärän, toinen puolet, kolmas kolmanneksen, neljäs neljänneksen ja niin edelleen. Lopuksi vaalipiirin kaikkien listojen vertausluvut asetetaan suuruusjärjestykseen, ja paikat menevät suurimmille vertausluvuille. Tätä laskutapaa kutsutaan d'Hondtin menetelmäksi."},{"tyyppi":"saanto","otsikko":"Näin lasket, ketkä valitaan","askeleet":["Laske jokaisen listan ehdokkaiden henkilökohtaiset äänet yhteen: saat listan äänimäärän.","Järjestä ehdokkaat listan sisällä henkilökohtaisten äänten mukaan: eniten ääniä saanut on sijalla 1.","Laske vertausluku: listan äänimäärä ÷ ehdokkaan sija listalla (÷ 1, ÷ 2, ÷ 3 …).","Kirjoita kaikkien listojen vertausluvut yhteen luetteloon suurimmasta pienimpään.","Paikat saavat ne ehdokkaat, joiden vertausluvut ovat suurimmat. Jos paikkoja on neljä, valitaan neljä suurinta vertauslukua.","Tarkista lopuksi: listan paikkamäärä = montako listan vertauslukua on valittujen joukossa."]},{"tyyppi":"taulukko","otsikko":"Esimerkki: keksitty Laaksolan vaalipiiri, neljä paikkaa. Lista K 10 000 ääntä (Mäntylä 3 400, Grön 2 600, Kotila 2 300, Riihi 1 700), lista L 7 000 ääntä (Saarela 2 900, Heikkilä 2 200, Nordin 1 900), lista M 4 000 ääntä (Mäki 1 600, Aaltonen 1 400, Pursiainen 1 000)","otsikkorivi":["Vertausluku","Lista","Ehdokas","Sija listalla","Lasku"],"rivit":[["10 000","Lista K","Mäntylä (3 400 ääntä)","1.","10 000 ÷ 1"],["7 000","Lista L","Saarela (2 900 ääntä)","1.","7 000 ÷ 1"],["5 000","Lista K","Grön (2 600 ääntä)","2.","10 000 ÷ 2"],["4 000","Lista M","Mäki (1 600 ääntä)","1.","4 000 ÷ 1"],["3 500","Lista L","Heikkilä (2 200 ääntä)","2.","7 000 ÷ 2"],["3 333,3","Lista K","Kotila (2 300 ääntä)","3.","10 000 ÷ 3"],["2 500","Lista K","Riihi (1 700 ääntä)","4.","10 000 ÷ 4"]]},{"tyyppi":"pylvaat","otsikko":"Laaksolan seitsemän suurinta vertauslukua","pylvaat":[{"nimi":"K1","arvo":10000,"korosta":true},{"nimi":"L1","arvo":7000,"korosta":true},{"nimi":"K2","arvo":5000,"korosta":true},{"nimi":"M1","arvo":4000,"korosta":true},{"nimi":"L2","arvo":3500},{"nimi":"K3","arvo":3333},{"nimi":"K4","arvo":2500}],"yksikko":"","teksti":"Korostetut neljä pylvästä saavat paikan: K1 Mäntylä, L1 Saarela, K2 Grön ja M1 Mäki. Raja kulkee neljännen ja viidennen vertausluvun välissä."},{"tyyppi":"kappale","otsikko":"Miksi 1 600 ääntä riitti ja 2 300 ei?","sisalto":"Laaksolassa lista K saa kaksi paikkaa, L yhden ja M yhden. Listan M Mäki sai vain 1 600 henkilökohtaista ääntä, mutta hän on listansa ensimmäinen, joten hänen vertauslukunsa on koko listan äänimäärä, 4 000. Listan K Kotila sai 2 300 ääntä, mutta hän on listansa kolmas, joten hänen vertauslukunsa on 10 000 ÷ 3 ≈ 3 333. Se jää neljännen paikan rajan alle. Ensin ratkaistaan siis, montako paikkaa lista saa, ja vasta sitten, ketkä listan ehdokkaista ne saavat. Kotilasta tulee listan K ensimmäinen varaedustaja: jos joku listan K valituista luopuu paikastaan, hänen tilalleen nousee listan seuraava ehdokas."},{"tyyppi":"kappale","otsikko":"Suhteellinen vaali ja enemmistövaali","sisalto":"Suhteellisessa vaalitavassa paikat jaetaan listoille suunnilleen äänten suhteessa. Enemmistövaalissa jokaisesta vaalipiiristä valitaan yksi edustaja, ja paikan saa eniten ääniä saanut ehdokas. Esimerkiksi Ison-Britannian parlamentin alahuoneen vaaleissa käytetään enemmistövaalia. Enemmistövaali on yksinkertainen ja jokaisella alueella on oma edustaja, mutta kaikki muille kuin voittajalle annetut äänet jäävät ilman edustajaa, ja pienet ryhmät jäävät helposti kokonaan ulos. Suhteellisessa vaalissa pienemmätkin ryhmät saavat edustusta, mutta äänestäjä ei voi päättää, ketä muita hänen äänensä listan kautta auttaa, ja edustajia valitaan samasta alueesta useita eri listoilta. Kumpikin tapa on käytössä demokratioissa; tavan valinta on poliittinen päätös, jossa painotetaan eri asioita."},{"tyyppi":"kuva","otsikko":"Sama äänijakauma kahdella vaalitavalla","svg":"<svg viewBox=\"0 0 600 250\" role=\"img\" aria-label=\"Kaavio: sama keksitty äänijakauma kahdella vaalitavalla. Lista K sai 48 prosenttia, lista L 33 prosenttia ja lista M 19 prosenttia äänistä. Suhteellisessa vaalissa neljästä paikasta K saa kaksi, L yhden ja M yhden. Enemmistövaalissa, jossa valitaan yksi edustaja, K saa ainoan paikan ja 52 prosenttia äänistä jää ilman edustajaa.\"><text class=\"v-t vahva\" x=\"10\" y=\"22\" style=\"font-size:14px\">Äänet (Laaksola, 21 000 ääntä)</text><rect class=\"v-osa v1\" x=\"10\" y=\"32\" width=\"276\" height=\"34\"/><text class=\"v-t\" x=\"148\" y=\"54\" text-anchor=\"middle\" style=\"font-size:13px\">K 48 %</text><rect class=\"v-osa\" x=\"286\" y=\"32\" width=\"193\" height=\"34\"/><text class=\"v-t\" x=\"383\" y=\"54\" text-anchor=\"middle\" style=\"font-size:13px\">L 33 %</text><rect class=\"v-osa v1\" x=\"480\" y=\"32\" width=\"110\" height=\"34\"/><text class=\"v-t\" x=\"535\" y=\"54\" text-anchor=\"middle\" style=\"font-size:13px\">M 19 %</text><text class=\"v-t vahva\" x=\"10\" y=\"100\" style=\"font-size:14px\">Suhteellinen vaali: neljä paikkaa</text><rect class=\"v-osa v1\" x=\"10\" y=\"110\" width=\"60\" height=\"34\" rx=\"6\"/><text class=\"v-t\" x=\"40\" y=\"132\" text-anchor=\"middle\" style=\"font-size:13px\">K</text><rect class=\"v-osa v1\" x=\"80\" y=\"110\" width=\"60\" height=\"34\" rx=\"6\"/><text class=\"v-t\" x=\"110\" y=\"132\" text-anchor=\"middle\" style=\"font-size:13px\">K</text><rect class=\"v-osa\" x=\"150\" y=\"110\" width=\"60\" height=\"34\" rx=\"6\"/><text class=\"v-t\" x=\"180\" y=\"132\" text-anchor=\"middle\" style=\"font-size:13px\">L</text><rect class=\"v-osa v1\" x=\"220\" y=\"110\" width=\"60\" height=\"34\" rx=\"6\"/><text class=\"v-t\" x=\"250\" y=\"132\" text-anchor=\"middle\" style=\"font-size:13px\">M</text><text class=\"v-t pieni\" x=\"300\" y=\"132\" style=\"font-size:12px\">K 2, L 1, M 1: paikat suunnilleen äänten suhteessa</text><text class=\"v-t vahva\" x=\"10\" y=\"180\" style=\"font-size:14px\">Enemmistövaali: yksi paikka</text><rect class=\"v-osa v1\" x=\"10\" y=\"190\" width=\"60\" height=\"34\" rx=\"6\"/><text class=\"v-t\" x=\"40\" y=\"212\" text-anchor=\"middle\" style=\"font-size:13px\">K</text><text class=\"v-t pieni\" x=\"90\" y=\"212\" style=\"font-size:12px\">L:n ja M:n äänet (52 %) jäävät ilman edustajaa</text></svg>","teksti":"Laaksolan äänet ilman henkilökohtaisia ääniä. Suhteellisessa vaalissa kaikki kolme listaa saavat paikan, enemmistövaalissa vain suurin."},{"tyyppi":"kappale","otsikko":"Piilevä äänikynnys: vaalipiirin koko vaikuttaa","sisalto":"Suomessa ei ole laissa säädettyä äänikynnystä, mutta pienessä vaalipiirissä paikan saamiseen tarvitaan suuri osuus äänistä. Tätä kutsutaan piileväksi äänikynnykseksi. Nyrkkisääntö: jos lista saa yli 100 ÷ (paikkojen määrä + 1) prosenttia vaalipiirin äänistä, se saa varmasti vähintään yhden paikan. Kun valitaan 19 edustajaa, yli 5 prosenttia riittää varmasti; kun valitaan 7, tarvitaan yli 12,5 prosenttia; ja kun valitaan yksi, tarvitaan yli 50 prosenttia. Pienempikin osuus voi riittää, jos äänet jakautuvat monelle listalle, mutta varmaa se ei ole. Siksi samanlainen kannatus tuottaa paikan helpommin suuressa kuin pienessä vaalipiirissä."},{"tyyppi":"ansa","otsikko":"Ansa 1: eniten ääniä saanut pääsee aina läpi","sisalto":"Ei pääse. Ehdokkaan henkilökohtaiset äänet ratkaisevat vain järjestyksen oman listan sisällä. Jos lista saa vähän ääniä suhteessa siihen, kuinka moni sen ehdokas sai paljon ääniä, osa jää ulos, vaikka toisen listan ykkönen pääsee läpi pienemmällä äänimäärällä."},{"tyyppi":"ansa","otsikko":"Ansa 2: vertausluku lasketaan ehdokkaan omista äänistä","sisalto":"\"Kotilan vertausluku on 2 300 ÷ 3.\" Väärin. Vertausluku lasketaan aina listan yhteenlasketusta äänimäärästä: 10 000 ÷ 3. Ehdokkaan omat äänet kertovat vain, monennelle sijalle hän listalla sijoittuu."},{"tyyppi":"ansa","otsikko":"Ansa 3: paikat jaetaan prosenttien mukaan pyöristämällä","sisalto":"\"Lista sai 48 % äänistä, joten se saa 48 % neljästä paikasta eli kaksi.\" Tulos voi joskus osua oikein, mutta menetelmä on väärä. Paikat jaetaan aina vertauslukujen järjestyksessä. Prosenteilla voit vain verrata jälkikäteen, kuinka hyvin paikkojen osuus vastaa äänten osuutta."},{"tyyppi":"muistilappu","otsikko":"Muista nämä","kohdat":["200 kansanedustajaa, vaalikausi neljä vuotta, äänioikeus 18 vuotta täyttäneillä Suomen kansalaisilla.","Ääni menee ehdokkaalle ja samalla hänen listalleen.","Vertausluku = listan äänimäärä ÷ ehdokkaan sija listalla.","Paikat suurimmille vertausluvuille. Ensin listan paikat, sitten ehdokkaat listan sisällä.","Enemmistövaali: yksi paikka, eniten ääniä saanut voittaa, muut äänet jäävät ilman edustajaa.","Piilevä äänikynnys: mitä vähemmän paikkoja, sitä suurempi ääniosuus tarvitaan."]}],"harjoitusryhmat":[{"id":"perus","nimi":"Vaalitavan perusasiat","info":"200 edustajaa, neljän vuoden kausi, äänioikeus 18 vuotta. Ääni menee ehdokkaalle ja hänen listalleen."},{"id":"vertaus","nimi":"Vertausluvut ja paikkajako","info":"Vertausluku = listan äänimäärä ÷ sija listalla. Paikat suurimmille vertausluvuille."},{"id":"vertailu","nimi":"Suhteellinen vaali ja enemmistövaali","info":"Enemmistövaalissa voittaja vie paikan. Varma paikka: yli 100 ÷ (paikat + 1) prosenttia äänistä."}],"harjoitukset":[{"id":"H01","ryhma":"perus","kysymys":"Montako kansanedustajaa eduskuntaan valitaan?","vastaus":200,"vinkki":"Luku on kirjattu perustuslakiin.","selitys":"Eduskuntaan valitaan 200 kansanedustajaa."},{"id":"H02","ryhma":"perus","kysymys":"Kansanedustajat valitaan vuonna 2031. Minä vuonna seuraavat varsinaiset eduskuntavaalit pidetään, jos eduskuntaa ei hajoteta ennenaikaisesti?","vastaus":2035,"vinkki":"Vaalikausi on neljä vuotta.","selitys":"Vaalikausi on neljä vuotta: 2031 + 4 = 2035."},{"id":"H03","ryhma":"perus","kysymys":"Keksitty nuori Elina täyttää 18 vuotta kaksi päivää eduskuntavaalien vaalipäivän jälkeen. Hän on Suomen kansalainen.\n\nMontako ääntä hän saa antaa näissä eduskuntavaaleissa?","vastaus":0,"vinkki":"Äänioikeus edellyttää, että 18 vuotta täyttyy viimeistään vaalipäivänä.","selitys":"Elina ei ole vielä täyttänyt 18 vuotta vaalipäivänä, joten hän ei saa äänestää näissä vaaleissa. Vastaus on 0."},{"id":"H04","ryhma":"perus","kysymys":"Mitä tarkoittaa, että eduskuntavaalit ovat suhteelliset?","vastaus":1,"vinkki":"Mieti, miten paikat jakautuvat listoille.","selitys":"Suhteellisessa vaalissa paikat jaetaan listoille suunnilleen niiden saamien äänten suhteessa. Kaikki ehdokkaat eivät pääse läpi, eikä äänimäärä yksin ratkaise.","tyyppi":"monivalinta","vaihtoehdot":["Jokainen ehdokas saa paikkoja suhteessa omiin henkilökohtaisiin ääniinsä.","Paikat jaetaan ehdokaslistoille suunnilleen listojen saamien äänten suhteessa.","Eniten ääniä saaneet 200 ehdokasta koko maasta valitaan eduskuntaan."]},{"id":"H05","ryhma":"perus","kysymys":"Väitteitä eduskuntavaaleista:\n1. Ääni lasketaan sekä ehdokkaalle että hänen ehdokaslistalleen.\n2. Äänestäjä voi äänestää minkä tahansa vaalipiirin ehdokasta.\n3. Listan sisällä ehdokkaat järjestetään henkilökohtaisten äänten mukaan.\n4. Ahvenanmaalta valitaan yksi kansanedustaja.\n\nMontako väitteistä on totta?","vastaus":3,"vinkki":"Tarkista erityisesti, kenen ehdokkaita äänestäjä voi äänestää.","selitys":"Väitteet 1, 3 ja 4 ovat totta. Äänestäjä äänestää oman vaalipiirinsä ehdokasta, joten väite 2 on väärin."},{"id":"H06","ryhma":"perus","kysymys":"Paikkojen jaon vaiheet ovat sekaisin:\n1. Lasketaan jokaiselle ehdokkaalle vertausluku.\n2. Lasketaan listan ehdokkaiden äänet yhteen.\n3. Järjestetään ehdokkaat listan sisällä henkilökohtaisten äänten mukaan.\n4. Paikat annetaan suurimmille vertausluvuille.\n\nMonesko vaihe on oikeassa järjestyksessä kolmas?","vastaus":1,"vinkki":"Vertausluvun laskemiseen tarvitaan sekä listan äänimäärä että ehdokkaan sija.","selitys":"Oikea järjestys on 2, 3, 1, 4: listan äänet, sijat listalla, vertausluvut ja lopuksi paikat. Kolmas on vaihe 1."},{"id":"H07","ryhma":"vertaus","kysymys":"Lista sai yhteensä 8 400 ääntä.\n\nMikä on listan kolmanneksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":2800,"vinkki":"Jaa listan äänimäärä ehdokkaan sijalla.","selitys":"8 400 ÷ 3 = 2 800."},{"id":"H08","ryhma":"vertaus","kysymys":"Lista sai yhteensä 7 500 ääntä. Sen neljänneksi eniten ääniä saanut ehdokas sai 1 100 henkilökohtaista ääntä.\n\nMikä on hänen vertauslukunsa?","vastaus":1875,"vinkki":"Ehdokkaan omat äänet eivät ole jaettava.","selitys":"Vertausluku lasketaan listan äänistä: 7 500 ÷ 4 = 1 875. Ehdokkaan oma äänimäärä 1 100 vain kertoo, että hän on listalla neljäs."},{"id":"H09","ryhma":"vertaus","kysymys":"Keksitystä vaalipiiristä valitaan kolme edustajaa. Lista P sai 6 000 ääntä, lista Q 4 000 ääntä ja lista R 1 500 ääntä.\n\nMontako paikkaa lista P saa?","vastaus":2,"vinkki":"Laske vertausluvut: P 6 000, 3 000, 2 000 …; Q 4 000, 2 000 …; R 1 500 …","selitys":"Kolme suurinta vertauslukua ovat 6 000 (P), 4 000 (Q) ja 3 000 (P). Lista P saa kaksi paikkaa."},{"id":"H10","ryhma":"vertaus","kysymys":"Sama vaalipiiri kuin edellisessä tehtävässä: kolme paikkaa, lista P 6 000 ääntä, lista Q 4 000 ääntä, lista R 1 500 ääntä.\n\nMikä on suurin vertausluku, jolla ehdokas jää valitsematta?","vastaus":2000,"vinkki":"Kirjoita vertausluvut suuruusjärjestykseen. Neljäs on suurin ulos jäävä.","selitys":"Järjestys: 6 000, 4 000, 3 000, 2 000 (P:n kolmas ja Q:n toinen ovat molemmat 2 000), 1 500. Suurin valitsematta jäävä vertausluku on 2 000."},{"id":"H11","ryhma":"vertaus","kysymys":"Keksitystä vaalipiiristä valitaan neljä edustajaa. Lista X sai 9 000 ääntä, lista Y 5 000 ääntä ja lista Z 2 800 ääntä.\n\nMontako paikkaa lista Z saa?","vastaus":0,"vinkki":"Laske listan X kolme ensimmäistä vertauslukua.","selitys":"Vertausluvut: X 9 000, 4 500, 3 000; Y 5 000, 2 500; Z 2 800. Neljä suurinta: 9 000, 5 000, 4 500 ja 3 000. Listan Z 2 800 jää ulos, joten Z saa 0 paikkaa."},{"id":"H12","ryhma":"vertaus","kysymys":"Lista saa kaksi paikkaa. Listan ehdokkaiden henkilökohtaiset äänet: Aarnio 900, Berg 2 100, Koskela 1 400, Nieminen 1 500.\n\nMontako henkilökohtaista ääntä sai listan valituista se, joka sai vähemmän ääniä?","vastaus":1500,"vinkki":"Listan paikat menevät listan sisällä eniten ääniä saaneille.","selitys":"Listan järjestys: Berg 2 100, Nieminen 1 500, Koskela 1 400, Aarnio 900. Kaksi paikkaa saavat Berg ja Nieminen. Vähemmän ääniä sai Nieminen, 1 500."},{"id":"H13","ryhma":"vertaus","kysymys":"Saarinen sai 1 200 henkilökohtaista ääntä ja tuli valituksi. Toisen listan Pelkonen sai 2 000 ääntä ja jäi ulos. Mikä selittää tuloksen?","vastaus":2,"vinkki":"Mieti, missä järjestyksessä paikkajako tehdään.","selitys":"Ensin ratkaistaan listojen paikat listojen äänimäärien mukaan. Saarisen lista sai yhden paikan, ja hän oli sen ykkönen. Pelkosen listan paikat menivät listan ehdokkaille, jotka saivat häntä enemmän ääniä.","tyyppi":"monivalinta","vaihtoehdot":["Saarisen äänet laskettiin kahteen kertaan, Pelkosen vain kerran.","Vaalipiirissä oli virhe, ja tulos pitää laskea uudelleen.","Saarinen oli listansa eniten ääniä saanut, ja hänen listansa sai paikan; Pelkosen listan paikat menivät listan sisällä häntä enemmän ääniä saaneille."]},{"id":"H14","ryhma":"vertaus","kysymys":"Listan toiseksi eniten ääniä saaneen ehdokkaan vertausluku on 3 400.\n\nMontako ääntä lista sai yhteensä?","vastaus":6800,"vinkki":"Vertausluku = listan äänet ÷ 2. Tee käänteinen lasku.","selitys":"Listan äänet = 3 400 × 2 = 6 800."},{"id":"H15","ryhma":"vertailu","kysymys":"Keksitystä vaalipiiristä valitaan yksi edustaja enemmistövaalilla. Ehdokkaat saivat 4 000, 3 500 ja 2 500 ääntä.\n\nKuinka monta prosenttia äänistä annettiin ehdokkaille, jotka eivät tule valituiksi?","vastaus":60,"vinkki":"Laske ensin kaikki äänet yhteen.","selitys":"Ääniä on 10 000. Valitsematta jääneet saivat 3 500 + 2 500 = 6 000 ääntä eli 60 %."},{"id":"H16","ryhma":"vertailu","kysymys":"Vaalipiiristä valitaan yhdeksän edustajaa.\n\nYli kuinka monta prosenttia äänistä listan on saatava, jotta se saa nyrkkisäännön mukaan varmasti vähintään yhden paikan?","vastaus":10,"vinkki":"100 ÷ (paikkojen määrä + 1).","selitys":"100 ÷ (9 + 1) = 10. Yli 10 prosentin osuus takaa vähintään yhden paikan."},{"id":"H17","ryhma":"vertailu","kysymys":"Vaalipiiristä valitaan 24 edustajaa.\n\nYli kuinka monta prosenttia äänistä listan on saatava, jotta se saa nyrkkisäännön mukaan varmasti vähintään yhden paikan?","vastaus":4,"vinkki":"100 ÷ (24 + 1).","selitys":"100 ÷ 25 = 4. Yli 4 prosentin osuus takaa paikan."},{"id":"H18","ryhma":"vertailu","kysymys":"Keksitystä vaalipiiristä valitaan viisi edustajaa. Lista R sai 9 000 ääntä, lista S 7 000 ääntä ja lista T 4 000 ääntä. Lista R saa kaksi paikkaa.\n\nKuinka monta prosenttia äänistä lista R sai?","vastaus":45,"vinkki":"Kaikkia ääniä on 20 000.","selitys":"9 000 ÷ 20 000 = 0,45 eli 45 %. Lista saa 2 paikkaa viidestä eli 40 % paikoista, joten osuudet ovat lähellä toisiaan mutta eivät samat."},{"id":"H19","ryhma":"vertailu","kysymys":"Mikä seuraavista on suhteellisen vaalitavan vahvuus enemmistövaaliin verrattuna?","vastaus":0,"vinkki":"Mieti, mitä tapahtuu pienemmille ryhmille kummassakin tavassa.","selitys":"Suhteellisessa vaalissa paikat jakautuvat suunnilleen äänten suhteessa, joten pienemmätkin ryhmät saavat edustusta. Toinen vaihtoehto kuvaa enemmistövaalin piirrettä, ja kolmas ei pidä: suhteellisessa vaalissakin moni ääni annetaan ehdokkaalle, joka ei tule valituksi.","tyyppi":"monivalinta","vaihtoehdot":["Myös pienemmät ryhmät saavat edustajia suunnilleen kannatuksensa mukaan.","Jokaisella vaalipiirillä on täsmälleen yksi oma edustaja.","Jokainen ehdokas, jota on äänestetty, tulee valituksi."]},{"id":"H20","ryhma":"vertailu","kysymys":"Väitteitä vaalitavoista:\n1. Enemmistövaalissa voittajan ei tarvitse saada yli puolta äänistä, riittää että hän saa eniten.\n2. Pienessä vaalipiirissä paikan saamiseen tarvitaan suurempi ääniosuus kuin suuressa.\n3. Suomen eduskuntavaaleissa on laissa säädetty viiden prosentin äänikynnys.\n4. Suhteellisessa vaalissa äänestäjän ääni voi auttaa listan toista ehdokasta paikalle.\n\nMontako väitteistä on totta?","vastaus":3,"vinkki":"Suomessa äänikynnys on piilevä.","selitys":"Väitteet 1, 2 ja 4 ovat totta. Suomessa ei ole laissa säädettyä äänikynnystä; kynnys on piilevä ja riippuu vaalipiirin paikkamäärästä."}],"ryhmanimet":{"perus":"Käsitteet","vertaus":"Vertausluvut, paikkajako ja valitut","vertailu":"Vaalitapojen vertailu"},"tulostus":{"sivuja":4,"sarakkeita":2,"sanalliset_sarakkeita":1,"apuviivoja":6,"sivunvaihto_ennen":17},"kokeet":[{"id":"A","nimi":"Koe A","johdanto_otsikko":"Näin vastaat","johdanto":"Kirjoita tehtäviin 1–7 ja 10–16 vastaukseksi luku. Laskinta saa käyttää. Kirjoita vertausluvut kokonaislukuina ja prosentit kokonaisluvuiksi pyöristettyinä. Tehtävässä 8 kirjoita jokaisen listan paikkamäärä ja tehtävässä 9 valittujen ehdokkaiden nimet. Näytä laskusi tehtävissä 2–7 ja 13–15. Tehtäviin 17–20 vastaa kokonaisin virkkein.\n\nAineisto. Keksitystä Kuusiniemen vaalipiiristä valitaan eduskuntavaaleissa viisi kansanedustajaa. Listat ja ehdokkaat ovat keksittyjä eivätkä vastaa todellisia puolueita. Ehdokkaiden henkilökohtaiset äänet:\nLista A (yhteensä 12 000 ääntä): Aho 4 100; Lind 3 100; Rinne 2 800; Saari 2 000\nLista B (yhteensä 9 000 ääntä): Vuori 3 900; Kallio 2 600; Mäkelä 1 500; Heino 1 000\nLista C (yhteensä 5 000 ääntä): Laine 2 100; Ström 1 700; Peltola 1 200","tehtavat":[{"nro":1,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako ääntä vaalipiirissä annettiin kaikille listoille yhteensä?","vastaus":26000},{"nro":2,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan A toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":6000},{"nro":3,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan A kolmanneksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":4000},{"nro":4,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan B toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":4500},{"nro":5,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan C toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":2500},{"nro":6,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on pienin vertausluku, jolla ehdokas tulee valituksi?","vastaus":4500},{"nro":7,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on suurin vertausluku, jolla ehdokas jää valitsematta?","vastaus":4000},{"nro":8,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako paikkaa kukin lista saa? Kirjoita vastaus muodossa A _, B _, C _.","vastaus":"A 2, B 2, C 1"},{"nro":9,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Ketkä viisi ehdokasta valitaan kansanedustajiksi? Kirjoita nimet.","vastaus":"Aho, Kallio, Laine, Lind, Vuori"},{"nro":10,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako henkilökohtaista ääntä sai se valituksi tullut ehdokas, jolla oli valituista vähiten ääniä?","vastaus":2100},{"nro":11,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako valitsematta jäänyttä ehdokasta sai enemmän henkilökohtaisia ääniä kuin tehtävän 10 ehdokas?","vastaus":1},{"nro":12,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Listan A ensimmäinen varaedustaja on listan A eniten ääniä saanut valitsematta jäänyt ehdokas. Montako henkilökohtaista ääntä hän sai?","vastaus":2800},{"nro":13,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Kuinka monta prosenttia kaikista äänistä lista C sai?","vastaus":19},{"nro":14,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Kuinka monta prosenttia vaalipiirin viidestä paikasta lista C sai?","vastaus":20},{"nro":15,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Oletetaan, että vaalipiiristä valittaisiin enemmistövaalilla yksi edustaja: jokaisella listalla olisi yksi ehdokas, jokainen äänestäjä äänestäisi oman listansa ehdokasta ja eniten ääniä saanut valittaisiin. Kuinka monta prosenttia kaikista äänistä annettaisiin ehdokkaille, jotka eivät tule valituiksi?","vastaus":54},{"nro":16,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Oletetaan, että vaalipiiristä valittaisiin viiden sijaan kolme edustajaa ja äänet olisivat samat. Montako paikkaa lista A saisi?","vastaus":2},{"nro":17,"ryhma":"vertaus","tyyppi":"sanallinen","kysymys":"Yksi valituista ehdokkaista sai vähemmän henkilökohtaisia ääniä kuin eräs valitsematta jäänyt ehdokas (vertaa tehtäviin 10 ja 11). Nimeä valituksi tullut ehdokas ja yksi tällainen valitsematta jäänyt ehdokas. Selitä vaalitavan vaiheiden avulla, miksi näin kävi.","vastaus":"Malliesimerkki: Valituksi tuli Laine (lista C), ja esimerkiksi Rinne (lista A) jäi valitsematta suuremmalla äänimäärällä. Suhteellisessa vaalitavassa ratkaistaan ensin, montako paikkaa kukin lista saa listan yhteenlasketun äänimäärän perusteella, ja vasta sen jälkeen listan sisällä, ketkä listan ehdokkaista valitaan henkilökohtaisten äänten järjestyksessä. Lista C sai 5 000 ääntä, joten sen eniten ääniä saaneen ehdokkaan vertausluku on 5 000, ja se riitti yhteen paikkaan. Rinne oli oman listansa sisäisessä järjestyksessä niin alhaalla, että hänen vertausluvukseen tuli vain 4 000. Hänen listansa paikat menivät listan eniten ääniä saaneille. Siksi pienemmällä henkilökohtaisella äänimäärällä voi tulla valituksi, jos oma lista saa paljon ääniä suhteessa ehdokkaiden määrään."},{"nro":18,"ryhma":"vertailu","tyyppi":"sanallinen","kysymys":"Erittele yksi suhteellisen vaalitavan vahvuus ja yksi ongelma verrattuna enemmistövaaliin, jossa jokaisesta vaalipiiristä valitaan yksi edustaja. Perustele kumpikin.","vastaus":"Malliesimerkki: Vahvuus: suhteellisessa vaalitavassa paikat jakautuvat listoille suunnilleen äänten suhteessa, joten myös pienemmät ryhmät saavat edustusta ja harvempi ääni jää vaikuttamatta lopputulokseen. Enemmistövaalissa kaikki muille kuin voittajalle annetut äänet jäävät ilman edustajaa. Ongelma: pienessä vaalipiirissä paikan saamiseen tarvitaan suuri osuus äänistä, joten pienen ryhmän kannattajien äänet eivät välttämättä tuota yhtään paikkaa (piilevä äänikynnys). Lisäksi äänestäjä voi tahtomattaan auttaa listansa toista ehdokasta, koska ääni lasketaan myös listalle."},{"nro":19,"ryhma":"perus","tyyppi":"sanallinen","kysymys":"Selitä käsitteet vaalipiiri, ehdokaslista ja vertausluku. Kerro, miten vertausluku lasketaan.","vastaus":"Malliesimerkki: Vaalipiiri on alue, jonka äänestäjät äänestävät oman alueensa ehdokkaita ja josta valitaan tietty määrä kansanedustajia. Ehdokaslista on puolueen tai valitsijayhdistyksen ehdokkaiden joukko vaalipiirissä; ääni annetaan ehdokkaalle ja lasketaan samalla hänen listalleen. Vertausluku saadaan jakamalla listan yhteenlaskettu äänimäärä ehdokkaan sijalla listan sisäisessä järjestyksessä: eniten ääniä saanut saa koko listan äänimäärän, toinen puolet, kolmas kolmanneksen ja niin edelleen. Paikat menevät vaalipiirin suurimmille vertausluvuille."},{"nro":20,"ryhma":"vertailu","tyyppi":"sanallinen","kysymys":"Tehtävässä 16 paikkoja on kolme ja äänet ovat samat kuin aineistossa. Vertaa listan C tulosta kolmella ja viidellä paikalla ja selitä, miksi paikkojen määrä vaikuttaa siihen, kuinka suuri ääniosuus tarvitaan paikan saamiseen.","vastaus":"Malliesimerkki: Kun paikkoja on vähemmän, suurimpia vertauslukuja otetaan vähemmän, joten pienimmän valituksi tulevan vertausluvun raja nousee. Viidellä paikalla listan C vertausluku 5 000 riitti, mutta kolmella paikalla kolme suurempaa vertauslukua (listojen A ja B) vievät kaikki paikat. Pienessä vaalipiirissä paikan saamiseen tarvitaan siis suurempi osuus äänistä; tätä kutsutaan piileväksi äänikynnykseksi."}]},{"id":"B","nimi":"Koe B","johdanto_otsikko":"Näin vastaat","johdanto":"Kirjoita tehtäviin 1–7 ja 10–16 vastaukseksi luku. Laskinta saa käyttää. Kirjoita vertausluvut kokonaislukuina ja prosentit kokonaisluvuiksi pyöristettyinä. Tehtävässä 8 kirjoita jokaisen listan paikkamäärä ja tehtävässä 9 valittujen ehdokkaiden nimet. Näytä laskusi tehtävissä 2–7 ja 13–15. Tehtäviin 17–20 vastaa kokonaisin virkkein.\n\nAineisto. Keksitystä Järvikylän vaalipiiristä valitaan eduskuntavaaleissa viisi kansanedustajaa. Listat ja ehdokkaat ovat keksittyjä eivätkä vastaa todellisia puolueita. Ehdokkaiden henkilökohtaiset äänet:\nLista A (yhteensä 15 000 ääntä): Kivelä 5 200; Ojala 3 600; Berg 3 300; Hakala 2 900\nLista B (yhteensä 8 400 ääntä): Nurmi 3 000; Salo 2 700; Lehto 1 600; Rautio 1 100\nLista C (yhteensä 6 000 ääntä): Koivu 2 400; Halme 2 000; Sundell 1 600","tehtavat":[{"nro":1,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako ääntä vaalipiirissä annettiin kaikille listoille yhteensä?","vastaus":29400},{"nro":2,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan A toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":7500},{"nro":3,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan A kolmanneksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":5000},{"nro":4,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan B toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":4200},{"nro":5,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan C toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":3000},{"nro":6,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on pienin vertausluku, jolla ehdokas tulee valituksi?","vastaus":5000},{"nro":7,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on suurin vertausluku, jolla ehdokas jää valitsematta?","vastaus":4200},{"nro":8,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako paikkaa kukin lista saa? Kirjoita vastaus muodossa A _, B _, C _.","vastaus":"A 3, B 1, C 1"},{"nro":9,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Ketkä viisi ehdokasta valitaan kansanedustajiksi? Kirjoita nimet.","vastaus":"Berg, Kivelä, Koivu, Nurmi, Ojala"},{"nro":10,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako henkilökohtaista ääntä sai se valituksi tullut ehdokas, jolla oli valituista vähiten ääniä?","vastaus":2400},{"nro":11,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako valitsematta jäänyttä ehdokasta sai enemmän henkilökohtaisia ääniä kuin tehtävän 10 ehdokas?","vastaus":2},{"nro":12,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Listan A ensimmäinen varaedustaja on listan A eniten ääniä saanut valitsematta jäänyt ehdokas. Montako henkilökohtaista ääntä hän sai?","vastaus":2900},{"nro":13,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Kuinka monta prosenttia kaikista äänistä lista A sai?","vastaus":51},{"nro":14,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Kuinka monta prosenttia vaalipiirin viidestä paikasta lista A sai?","vastaus":60},{"nro":15,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Oletetaan, että vaalipiiristä valittaisiin enemmistövaalilla yksi edustaja: jokaisella listalla olisi yksi ehdokas, jokainen äänestäjä äänestäisi oman listansa ehdokasta ja eniten ääniä saanut valittaisiin. Kuinka monta prosenttia kaikista äänistä annettaisiin ehdokkaille, jotka eivät tule valituiksi?","vastaus":49},{"nro":16,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Oletetaan, että vaalipiiristä valittaisiin viiden sijaan kolme edustajaa ja äänet olisivat samat. Montako paikkaa lista C saisi?","vastaus":0},{"nro":17,"ryhma":"vertaus","tyyppi":"sanallinen","kysymys":"Yksi valituista ehdokkaista sai vähemmän henkilökohtaisia ääniä kuin eräs valitsematta jäänyt ehdokas (vertaa tehtäviin 10 ja 11). Nimeä valituksi tullut ehdokas ja yksi tällainen valitsematta jäänyt ehdokas. Selitä vaalitavan vaiheiden avulla, miksi näin kävi.","vastaus":"Malliesimerkki: Valituksi tuli Koivu (lista C), ja esimerkiksi Hakala (lista A) jäi valitsematta suuremmalla äänimäärällä. Suhteellisessa vaalitavassa ratkaistaan ensin, montako paikkaa kukin lista saa listan yhteenlasketun äänimäärän perusteella, ja vasta sen jälkeen listan sisällä, ketkä listan ehdokkaista valitaan henkilökohtaisten äänten järjestyksessä. Lista C sai 6 000 ääntä, joten sen eniten ääniä saaneen ehdokkaan vertausluku on 6 000, ja se riitti yhteen paikkaan. Hakala oli oman listansa sisäisessä järjestyksessä niin alhaalla, että hänen vertausluvukseen tuli vain 3 750. Hänen listansa paikat menivät listan eniten ääniä saaneille. Siksi pienemmällä henkilökohtaisella äänimäärällä voi tulla valituksi, jos oma lista saa paljon ääniä suhteessa ehdokkaiden määrään."},{"nro":18,"ryhma":"vertailu","tyyppi":"sanallinen","kysymys":"Erittele yksi suhteellisen vaalitavan vahvuus ja yksi ongelma verrattuna enemmistövaaliin, jossa jokaisesta vaalipiiristä valitaan yksi edustaja. Perustele kumpikin.","vastaus":"Malliesimerkki: Vahvuus: suhteellisessa vaalitavassa paikat jakautuvat listoille suunnilleen äänten suhteessa, joten myös pienemmät ryhmät saavat edustusta ja harvempi ääni jää vaikuttamatta lopputulokseen. Enemmistövaalissa kaikki muille kuin voittajalle annetut äänet jäävät ilman edustajaa. Ongelma: pienessä vaalipiirissä paikan saamiseen tarvitaan suuri osuus äänistä, joten pienen ryhmän kannattajien äänet eivät välttämättä tuota yhtään paikkaa (piilevä äänikynnys). Lisäksi äänestäjä voi tahtomattaan auttaa listansa toista ehdokasta, koska ääni lasketaan myös listalle."},{"nro":19,"ryhma":"perus","tyyppi":"sanallinen","kysymys":"Selitä käsitteet vaalipiiri, ehdokaslista ja vertausluku. Kerro, miten vertausluku lasketaan.","vastaus":"Malliesimerkki: Vaalipiiri on alue, jonka äänestäjät äänestävät oman alueensa ehdokkaita ja josta valitaan tietty määrä kansanedustajia. Ehdokaslista on puolueen tai valitsijayhdistyksen ehdokkaiden joukko vaalipiirissä; ääni annetaan ehdokkaalle ja lasketaan samalla hänen listalleen. Vertausluku saadaan jakamalla listan yhteenlaskettu äänimäärä ehdokkaan sijalla listan sisäisessä järjestyksessä: eniten ääniä saanut saa koko listan äänimäärän, toinen puolet, kolmas kolmanneksen ja niin edelleen. Paikat menevät vaalipiirin suurimmille vertausluvuille."},{"nro":20,"ryhma":"vertailu","tyyppi":"sanallinen","kysymys":"Tehtävässä 16 paikkoja on kolme ja äänet ovat samat kuin aineistossa. Vertaa listan C tulosta kolmella ja viidellä paikalla ja selitä, miksi paikkojen määrä vaikuttaa siihen, kuinka suuri ääniosuus tarvitaan paikan saamiseen.","vastaus":"Malliesimerkki: Kun paikkoja on vähemmän, suurimpia vertauslukuja otetaan vähemmän, joten pienimmän valituksi tulevan vertausluvun raja nousee. Viidellä paikalla listan C vertausluku 6 000 riitti, mutta kolmella paikalla kolme suurempaa vertauslukua (listojen A ja B) vievät kaikki paikat. Pienessä vaalipiirissä paikan saamiseen tarvitaan siis suurempi osuus äänistä; tätä kutsutaan piileväksi äänikynnykseksi."}]},{"id":"C","nimi":"Koe C","johdanto_otsikko":"Näin vastaat","johdanto":"Kirjoita tehtäviin 1–7 ja 10–16 vastaukseksi luku. Laskinta saa käyttää. Kirjoita vertausluvut kokonaislukuina ja prosentit kokonaisluvuiksi pyöristettyinä. Tehtävässä 8 kirjoita jokaisen listan paikkamäärä ja tehtävässä 9 valittujen ehdokkaiden nimet. Näytä laskusi tehtävissä 2–7 ja 13–15. Tehtäviin 17–20 vastaa kokonaisin virkkein.\n\nAineisto. Keksitystä Harjulan vaalipiiristä valitaan eduskuntavaaleissa viisi kansanedustajaa. Listat ja ehdokkaat ovat keksittyjä eivätkä vastaa todellisia puolueita. Ehdokkaiden henkilökohtaiset äänet:\nLista A (yhteensä 13 200 ääntä): Lampi 4 400; Wikman 3 500; Toivola 3 000; Kaski 2 300\nLista B (yhteensä 10 800 ääntä): Honka 4 200; Valli 2 900; Raita 2 200; Ek 1 500\nLista C (yhteensä 4 800 ääntä): Paju 1 900; Viita 1 600; Aalto 1 300","tehtavat":[{"nro":1,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako ääntä vaalipiirissä annettiin kaikille listoille yhteensä?","vastaus":28800},{"nro":2,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan A toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":6600},{"nro":3,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan A kolmanneksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":4400},{"nro":4,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan B toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":5400},{"nro":5,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan C toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":2400},{"nro":6,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on pienin vertausluku, jolla ehdokas tulee valituksi?","vastaus":4800},{"nro":7,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on suurin vertausluku, jolla ehdokas jää valitsematta?","vastaus":4400},{"nro":8,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako paikkaa kukin lista saa? Kirjoita vastaus muodossa A _, B _, C _.","vastaus":"A 2, B 2, C 1"},{"nro":9,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Ketkä viisi ehdokasta valitaan kansanedustajiksi? Kirjoita nimet.","vastaus":"Honka, Lampi, Paju, Valli, Wikman"},{"nro":10,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako henkilökohtaista ääntä sai se valituksi tullut ehdokas, jolla oli valituista vähiten ääniä?","vastaus":1900},{"nro":11,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako valitsematta jäänyttä ehdokasta sai enemmän henkilökohtaisia ääniä kuin tehtävän 10 ehdokas?","vastaus":3},{"nro":12,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Listan A ensimmäinen varaedustaja on listan A eniten ääniä saanut valitsematta jäänyt ehdokas. Montako henkilökohtaista ääntä hän sai?","vastaus":3000},{"nro":13,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Kuinka monta prosenttia kaikista äänistä lista A sai?","vastaus":46},{"nro":14,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Kuinka monta prosenttia vaalipiirin viidestä paikasta lista A sai?","vastaus":40},{"nro":15,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Oletetaan, että vaalipiiristä valittaisiin enemmistövaalilla yksi edustaja: jokaisella listalla olisi yksi ehdokas, jokainen äänestäjä äänestäisi oman listansa ehdokasta ja eniten ääniä saanut valittaisiin. Kuinka monta prosenttia kaikista äänistä annettaisiin ehdokkaille, jotka eivät tule valituiksi?","vastaus":54},{"nro":16,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Oletetaan, että vaalipiiristä valittaisiin viiden sijaan kolme edustajaa ja äänet olisivat samat. Montako paikkaa lista B saisi?","vastaus":1},{"nro":17,"ryhma":"vertaus","tyyppi":"sanallinen","kysymys":"Yksi valituista ehdokkaista sai vähemmän henkilökohtaisia ääniä kuin eräs valitsematta jäänyt ehdokas (vertaa tehtäviin 10 ja 11). Nimeä valituksi tullut ehdokas ja yksi tällainen valitsematta jäänyt ehdokas. Selitä vaalitavan vaiheiden avulla, miksi näin kävi.","vastaus":"Malliesimerkki: Valituksi tuli Paju (lista C), ja esimerkiksi Toivola (lista A) jäi valitsematta suuremmalla äänimäärällä. Suhteellisessa vaalitavassa ratkaistaan ensin, montako paikkaa kukin lista saa listan yhteenlasketun äänimäärän perusteella, ja vasta sen jälkeen listan sisällä, ketkä listan ehdokkaista valitaan henkilökohtaisten äänten järjestyksessä. Lista C sai 4 800 ääntä, joten sen eniten ääniä saaneen ehdokkaan vertausluku on 4 800, ja se riitti yhteen paikkaan. Toivola oli oman listansa sisäisessä järjestyksessä niin alhaalla, että hänen vertausluvukseen tuli vain 4 400. Hänen listansa paikat menivät listan eniten ääniä saaneille. Siksi pienemmällä henkilökohtaisella äänimäärällä voi tulla valituksi, jos oma lista saa paljon ääniä suhteessa ehdokkaiden määrään."},{"nro":18,"ryhma":"vertailu","tyyppi":"sanallinen","kysymys":"Erittele yksi suhteellisen vaalitavan vahvuus ja yksi ongelma verrattuna enemmistövaaliin, jossa jokaisesta vaalipiiristä valitaan yksi edustaja. Perustele kumpikin.","vastaus":"Malliesimerkki: Vahvuus: suhteellisessa vaalitavassa paikat jakautuvat listoille suunnilleen äänten suhteessa, joten myös pienemmät ryhmät saavat edustusta ja harvempi ääni jää vaikuttamatta lopputulokseen. Enemmistövaalissa kaikki muille kuin voittajalle annetut äänet jäävät ilman edustajaa. Ongelma: pienessä vaalipiirissä paikan saamiseen tarvitaan suuri osuus äänistä, joten pienen ryhmän kannattajien äänet eivät välttämättä tuota yhtään paikkaa (piilevä äänikynnys). Lisäksi äänestäjä voi tahtomattaan auttaa listansa toista ehdokasta, koska ääni lasketaan myös listalle."},{"nro":19,"ryhma":"perus","tyyppi":"sanallinen","kysymys":"Selitä käsitteet vaalipiiri, ehdokaslista ja vertausluku. Kerro, miten vertausluku lasketaan.","vastaus":"Malliesimerkki: Vaalipiiri on alue, jonka äänestäjät äänestävät oman alueensa ehdokkaita ja josta valitaan tietty määrä kansanedustajia. Ehdokaslista on puolueen tai valitsijayhdistyksen ehdokkaiden joukko vaalipiirissä; ääni annetaan ehdokkaalle ja lasketaan samalla hänen listalleen. Vertausluku saadaan jakamalla listan yhteenlaskettu äänimäärä ehdokkaan sijalla listan sisäisessä järjestyksessä: eniten ääniä saanut saa koko listan äänimäärän, toinen puolet, kolmas kolmanneksen ja niin edelleen. Paikat menevät vaalipiirin suurimmille vertausluvuille."},{"nro":20,"ryhma":"vertailu","tyyppi":"sanallinen","kysymys":"Tehtävässä 16 paikkoja on kolme ja äänet ovat samat kuin aineistossa. Vertaa listan C tulosta kolmella ja viidellä paikalla ja selitä, miksi paikkojen määrä vaikuttaa siihen, kuinka suuri ääniosuus tarvitaan paikan saamiseen.","vastaus":"Malliesimerkki: Kun paikkoja on vähemmän, suurimpia vertauslukuja otetaan vähemmän, joten pienimmän valituksi tulevan vertausluvun raja nousee. Viidellä paikalla listan C vertausluku 4 800 riitti, mutta kolmella paikalla kolme suurempaa vertauslukua (listojen A ja B) vievät kaikki paikat. Pienessä vaalipiirissä paikan saamiseen tarvitaan siis suurempi osuus äänistä; tätä kutsutaan piileväksi äänikynnykseksi."}]},{"id":"D","nimi":"Koe D","johdanto_otsikko":"Näin vastaat","johdanto":"Kirjoita tehtäviin 1–7 ja 10–16 vastaukseksi luku. Laskinta saa käyttää. Kirjoita vertausluvut kokonaislukuina ja prosentit kokonaisluvuiksi pyöristettyinä. Tehtävässä 8 kirjoita jokaisen listan paikkamäärä ja tehtävässä 9 valittujen ehdokkaiden nimet. Näytä laskusi tehtävissä 2–7 ja 13–15. Tehtäviin 17–20 vastaa kokonaisin virkkein.\n\nAineisto. Keksitystä Koskelan vaalipiiristä valitaan eduskuntavaaleissa viisi kansanedustajaa. Listat ja ehdokkaat ovat keksittyjä eivätkä vastaa todellisia puolueita. Ehdokkaiden henkilökohtaiset äänet:\nLista A (yhteensä 14 400 ääntä): Lahti 5 000; Holm 3 800; Kuusi 3 200; Rask 2 400\nLista B (yhteensä 7 800 ääntä): Mattila 3 300; Kurki 2 100; Ranta 1 500; Sjöberg 900\nLista C (yhteensä 6 600 ääntä): Tammi 2 300; Hirvi 2 200; Pihlaja 2 100","tehtavat":[{"nro":1,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako ääntä vaalipiirissä annettiin kaikille listoille yhteensä?","vastaus":28800},{"nro":2,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan A toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":7200},{"nro":3,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan A kolmanneksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":4800},{"nro":4,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan B toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":3900},{"nro":5,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan C toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":3300},{"nro":6,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on pienin vertausluku, jolla ehdokas tulee valituksi?","vastaus":4800},{"nro":7,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on suurin vertausluku, jolla ehdokas jää valitsematta?","vastaus":3900},{"nro":8,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako paikkaa kukin lista saa? Kirjoita vastaus muodossa A _, B _, C _.","vastaus":"A 3, B 1, C 1"},{"nro":9,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Ketkä viisi ehdokasta valitaan kansanedustajiksi? Kirjoita nimet.","vastaus":"Holm, Kuusi, Lahti, Mattila, Tammi"},{"nro":10,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako henkilökohtaista ääntä sai se valituksi tullut ehdokas, jolla oli valituista vähiten ääniä?","vastaus":2300},{"nro":11,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako valitsematta jäänyttä ehdokasta sai enemmän henkilökohtaisia ääniä kuin tehtävän 10 ehdokas?","vastaus":1},{"nro":12,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Listan A ensimmäinen varaedustaja on listan A eniten ääniä saanut valitsematta jäänyt ehdokas. Montako henkilökohtaista ääntä hän sai?","vastaus":2400},{"nro":13,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Kuinka monta prosenttia kaikista äänistä lista C sai?","vastaus":23},{"nro":14,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Kuinka monta prosenttia vaalipiirin viidestä paikasta lista C sai?","vastaus":20},{"nro":15,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Oletetaan, että vaalipiiristä valittaisiin enemmistövaalilla yksi edustaja: jokaisella listalla olisi yksi ehdokas, jokainen äänestäjä äänestäisi oman listansa ehdokasta ja eniten ääniä saanut valittaisiin. Kuinka monta prosenttia kaikista äänistä annettaisiin ehdokkaille, jotka eivät tule valituiksi?","vastaus":50},{"nro":16,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Oletetaan, että vaalipiiristä valittaisiin viiden sijaan kolme edustajaa ja äänet olisivat samat. Montako paikkaa lista A saisi?","vastaus":2},{"nro":17,"ryhma":"vertaus","tyyppi":"sanallinen","kysymys":"Yksi valituista ehdokkaista sai vähemmän henkilökohtaisia ääniä kuin eräs valitsematta jäänyt ehdokas (vertaa tehtäviin 10 ja 11). Nimeä valituksi tullut ehdokas ja yksi tällainen valitsematta jäänyt ehdokas. Selitä vaalitavan vaiheiden avulla, miksi näin kävi.","vastaus":"Malliesimerkki: Valituksi tuli Tammi (lista C), ja esimerkiksi Rask (lista A) jäi valitsematta suuremmalla äänimäärällä. Suhteellisessa vaalitavassa ratkaistaan ensin, montako paikkaa kukin lista saa listan yhteenlasketun äänimäärän perusteella, ja vasta sen jälkeen listan sisällä, ketkä listan ehdokkaista valitaan henkilökohtaisten äänten järjestyksessä. Lista C sai 6 600 ääntä, joten sen eniten ääniä saaneen ehdokkaan vertausluku on 6 600, ja se riitti yhteen paikkaan. Rask oli oman listansa sisäisessä järjestyksessä niin alhaalla, että hänen vertausluvukseen tuli vain 3 600. Hänen listansa paikat menivät listan eniten ääniä saaneille. Siksi pienemmällä henkilökohtaisella äänimäärällä voi tulla valituksi, jos oma lista saa paljon ääniä suhteessa ehdokkaiden määrään."},{"nro":18,"ryhma":"vertailu","tyyppi":"sanallinen","kysymys":"Erittele yksi suhteellisen vaalitavan vahvuus ja yksi ongelma verrattuna enemmistövaaliin, jossa jokaisesta vaalipiiristä valitaan yksi edustaja. Perustele kumpikin.","vastaus":"Malliesimerkki: Vahvuus: suhteellisessa vaalitavassa paikat jakautuvat listoille suunnilleen äänten suhteessa, joten myös pienemmät ryhmät saavat edustusta ja harvempi ääni jää vaikuttamatta lopputulokseen. Enemmistövaalissa kaikki muille kuin voittajalle annetut äänet jäävät ilman edustajaa. Ongelma: pienessä vaalipiirissä paikan saamiseen tarvitaan suuri osuus äänistä, joten pienen ryhmän kannattajien äänet eivät välttämättä tuota yhtään paikkaa (piilevä äänikynnys). Lisäksi äänestäjä voi tahtomattaan auttaa listansa toista ehdokasta, koska ääni lasketaan myös listalle."},{"nro":19,"ryhma":"perus","tyyppi":"sanallinen","kysymys":"Selitä käsitteet vaalipiiri, ehdokaslista ja vertausluku. Kerro, miten vertausluku lasketaan.","vastaus":"Malliesimerkki: Vaalipiiri on alue, jonka äänestäjät äänestävät oman alueensa ehdokkaita ja josta valitaan tietty määrä kansanedustajia. Ehdokaslista on puolueen tai valitsijayhdistyksen ehdokkaiden joukko vaalipiirissä; ääni annetaan ehdokkaalle ja lasketaan samalla hänen listalleen. Vertausluku saadaan jakamalla listan yhteenlaskettu äänimäärä ehdokkaan sijalla listan sisäisessä järjestyksessä: eniten ääniä saanut saa koko listan äänimäärän, toinen puolet, kolmas kolmanneksen ja niin edelleen. Paikat menevät vaalipiirin suurimmille vertausluvuille."},{"nro":20,"ryhma":"vertailu","tyyppi":"sanallinen","kysymys":"Tehtävässä 16 paikkoja on kolme ja äänet ovat samat kuin aineistossa. Vertaa listan C tulosta kolmella ja viidellä paikalla ja selitä, miksi paikkojen määrä vaikuttaa siihen, kuinka suuri ääniosuus tarvitaan paikan saamiseen.","vastaus":"Malliesimerkki: Kun paikkoja on vähemmän, suurimpia vertauslukuja otetaan vähemmän, joten pienimmän valituksi tulevan vertausluvun raja nousee. Viidellä paikalla listan C vertausluku 6 600 riitti, mutta kolmella paikalla kolme suurempaa vertauslukua (listojen A ja B) vievät kaikki paikat. Pienessä vaalipiirissä paikan saamiseen tarvitaan siis suurempi osuus äänistä; tätä kutsutaan piileväksi äänikynnykseksi."}]},{"id":"E","nimi":"Koe E","johdanto_otsikko":"Näin vastaat","johdanto":"Kirjoita tehtäviin 1–7 ja 10–16 vastaukseksi luku. Laskinta saa käyttää. Kirjoita vertausluvut kokonaislukuina ja prosentit kokonaisluvuiksi pyöristettyinä. Tehtävässä 8 kirjoita jokaisen listan paikkamäärä ja tehtävässä 9 valittujen ehdokkaiden nimet. Näytä laskusi tehtävissä 2–7 ja 13–15. Tehtäviin 17–20 vastaa kokonaisin virkkein.\n\nAineisto. Keksitystä Kalliomaan vaalipiiristä valitaan eduskuntavaaleissa viisi kansanedustajaa. Listat ja ehdokkaat ovat keksittyjä eivätkä vastaa todellisia puolueita. Ehdokkaiden henkilökohtaiset äänet:\nLista A (yhteensä 10 800 ääntä): Niemi 3 700; Forsman 2 900; Leino 2 400; Oksa 1 800\nLista B (yhteensä 9 600 ääntä): Suvanto 3 400; Ahola 2 700; Lundqvist 2 100; Sirola 1 400\nLista C (yhteensä 4 400 ääntä): Haapa 1 700; Rauha 1 500; Ylönen 1 200","tehtavat":[{"nro":1,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako ääntä vaalipiirissä annettiin kaikille listoille yhteensä?","vastaus":24800},{"nro":2,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan A toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":5400},{"nro":3,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan A kolmanneksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":3600},{"nro":4,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan B toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":4800},{"nro":5,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on listan C toiseksi eniten ääniä saaneen ehdokkaan vertausluku?","vastaus":2200},{"nro":6,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on pienin vertausluku, jolla ehdokas tulee valituksi?","vastaus":4400},{"nro":7,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Mikä on suurin vertausluku, jolla ehdokas jää valitsematta?","vastaus":3600},{"nro":8,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako paikkaa kukin lista saa? Kirjoita vastaus muodossa A _, B _, C _.","vastaus":"A 2, B 2, C 1"},{"nro":9,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Ketkä viisi ehdokasta valitaan kansanedustajiksi? Kirjoita nimet.","vastaus":"Ahola, Forsman, Haapa, Niemi, Suvanto"},{"nro":10,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako henkilökohtaista ääntä sai se valituksi tullut ehdokas, jolla oli valituista vähiten ääniä?","vastaus":1700},{"nro":11,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Montako valitsematta jäänyttä ehdokasta sai enemmän henkilökohtaisia ääniä kuin tehtävän 10 ehdokas?","vastaus":3},{"nro":12,"ryhma":"vertaus","tyyppi":"lasku","kysymys":"Listan A ensimmäinen varaedustaja on listan A eniten ääniä saanut valitsematta jäänyt ehdokas. Montako henkilökohtaista ääntä hän sai?","vastaus":2400},{"nro":13,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Kuinka monta prosenttia kaikista äänistä lista A sai?","vastaus":44},{"nro":14,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Kuinka monta prosenttia vaalipiirin viidestä paikasta lista A sai?","vastaus":40},{"nro":15,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Oletetaan, että vaalipiiristä valittaisiin enemmistövaalilla yksi edustaja: jokaisella listalla olisi yksi ehdokas, jokainen äänestäjä äänestäisi oman listansa ehdokasta ja eniten ääniä saanut valittaisiin. Kuinka monta prosenttia kaikista äänistä annettaisiin ehdokkaille, jotka eivät tule valituiksi?","vastaus":56},{"nro":16,"ryhma":"vertailu","tyyppi":"lasku","kysymys":"Oletetaan, että vaalipiiristä valittaisiin viiden sijaan kolme edustajaa ja äänet olisivat samat. Montako paikkaa lista C saisi?","vastaus":0},{"nro":17,"ryhma":"vertaus","tyyppi":"sanallinen","kysymys":"Yksi valituista ehdokkaista sai vähemmän henkilökohtaisia ääniä kuin eräs valitsematta jäänyt ehdokas (vertaa tehtäviin 10 ja 11). Nimeä valituksi tullut ehdokas ja yksi tällainen valitsematta jäänyt ehdokas. Selitä vaalitavan vaiheiden avulla, miksi näin kävi.","vastaus":"Malliesimerkki: Valituksi tuli Haapa (lista C), ja esimerkiksi Leino (lista A) jäi valitsematta suuremmalla äänimäärällä. Suhteellisessa vaalitavassa ratkaistaan ensin, montako paikkaa kukin lista saa listan yhteenlasketun äänimäärän perusteella, ja vasta sen jälkeen listan sisällä, ketkä listan ehdokkaista valitaan henkilökohtaisten äänten järjestyksessä. Lista C sai 4 400 ääntä, joten sen eniten ääniä saaneen ehdokkaan vertausluku on 4 400, ja se riitti yhteen paikkaan. Leino oli oman listansa sisäisessä järjestyksessä niin alhaalla, että hänen vertausluvukseen tuli vain 3 600. Hänen listansa paikat menivät listan eniten ääniä saaneille. Siksi pienemmällä henkilökohtaisella äänimäärällä voi tulla valituksi, jos oma lista saa paljon ääniä suhteessa ehdokkaiden määrään."},{"nro":18,"ryhma":"vertailu","tyyppi":"sanallinen","kysymys":"Erittele yksi suhteellisen vaalitavan vahvuus ja yksi ongelma verrattuna enemmistövaaliin, jossa jokaisesta vaalipiiristä valitaan yksi edustaja. Perustele kumpikin.","vastaus":"Malliesimerkki: Vahvuus: suhteellisessa vaalitavassa paikat jakautuvat listoille suunnilleen äänten suhteessa, joten myös pienemmät ryhmät saavat edustusta ja harvempi ääni jää vaikuttamatta lopputulokseen. Enemmistövaalissa kaikki muille kuin voittajalle annetut äänet jäävät ilman edustajaa. Ongelma: pienessä vaalipiirissä paikan saamiseen tarvitaan suuri osuus äänistä, joten pienen ryhmän kannattajien äänet eivät välttämättä tuota yhtään paikkaa (piilevä äänikynnys). Lisäksi äänestäjä voi tahtomattaan auttaa listansa toista ehdokasta, koska ääni lasketaan myös listalle."},{"nro":19,"ryhma":"perus","tyyppi":"sanallinen","kysymys":"Selitä käsitteet vaalipiiri, ehdokaslista ja vertausluku. Kerro, miten vertausluku lasketaan.","vastaus":"Malliesimerkki: Vaalipiiri on alue, jonka äänestäjät äänestävät oman alueensa ehdokkaita ja josta valitaan tietty määrä kansanedustajia. Ehdokaslista on puolueen tai valitsijayhdistyksen ehdokkaiden joukko vaalipiirissä; ääni annetaan ehdokkaalle ja lasketaan samalla hänen listalleen. Vertausluku saadaan jakamalla listan yhteenlaskettu äänimäärä ehdokkaan sijalla listan sisäisessä järjestyksessä: eniten ääniä saanut saa koko listan äänimäärän, toinen puolet, kolmas kolmanneksen ja niin edelleen. Paikat menevät vaalipiirin suurimmille vertausluvuille."},{"nro":20,"ryhma":"vertailu","tyyppi":"sanallinen","kysymys":"Tehtävässä 16 paikkoja on kolme ja äänet ovat samat kuin aineistossa. Vertaa listan C tulosta kolmella ja viidellä paikalla ja selitä, miksi paikkojen määrä vaikuttaa siihen, kuinka suuri ääniosuus tarvitaan paikan saamiseen.","vastaus":"Malliesimerkki: Kun paikkoja on vähemmän, suurimpia vertauslukuja otetaan vähemmän, joten pienimmän valituksi tulevan vertausluvun raja nousee. Viidellä paikalla listan C vertausluku 4 400 riitti, mutta kolmella paikalla kolme suurempaa vertauslukua (listojen A ja B) vievät kaikki paikat. Pienessä vaalipiirissä paikan saamiseen tarvitaan siis suurempi osuus äänistä; tätä kutsutaan piileväksi äänikynnykseksi."}]}],"virhesanakirja":[{"virhe":"Laskee vertausluvun ehdokkaan omista äänistä: \"2 300 ÷ 3\"","tehtava":"vertausluvut (H07, H08; kokeen tehtävät 2–5)","mita_kertoo":"Oppilas ei vielä erota henkilökohtaista ääntä ja listan äänimäärää. Silloin koko paikkajako menee väärin.","mita_tehda":"Käy läpi ansa 2. Kirjoita taululle kaksi saraketta: \"Mitä jaetaan?\" (listan äänet) ja \"Millä jaetaan?\" (sija listalla, jonka henkilökohtaiset äänet ratkaisevat)."},{"virhe":"Jakaa paikat suoraan henkilökohtaisten äänten järjestyksessä koko vaalipiirissä","tehtava":"valitut ehdokkaat (H12, H13; kokeen tehtävät 8–11 ja 17)","mita_kertoo":"Oppilas ajattelee vaalia enemmistövaalina eikä ole sisäistänyt, että ensin ratkaistaan listojen paikat. Kriteeri vaatii juuri tämän vaiheistuksen selittämistä.","mita_tehda":"Laske Laaksolan esimerkki ensin väärällä tavalla (neljä suurinta henkilökohtaista äänimäärää) ja sitten oikein. Kysy: miksi tulokset eroavat?"},{"virhe":"Ottaa listalta vain yhden vertausluvun (koko listan äänimäärän) eikä laske toisia ja kolmansia sijoja","tehtava":"paikkajako (H09, H11; kokeen tehtävät 6–8)","mita_kertoo":"Oppilas tuntee periaatteen \"lista saa paikan äänimääränsä mukaan\" mutta ei ymmärrä, että suuri lista voi saada useita paikkoja.","mita_tehda":"Täytä taulukko, jossa jokaisesta listasta lasketaan vähintään yhtä monta vertauslukua kuin paikkoja on jaossa. Ympyröi suurimmat."},{"virhe":"Laskee paikkajaon prosenttiosuuksista pyöristämällä","tehtava":"paikkajako ja vertailu (H18; kokeen tehtävät 8, 13–14)","mita_kertoo":"Oppilas tietää, että vaali on suhteellinen, mutta ei tunne menetelmää. Pyöristys tuottaa joskus oikean tuloksen sattumalta.","mita_tehda":"Käy läpi ansa 3 ja näytä esimerkki, jossa prosenttien pyöristys antaa eri tuloksen kuin vertausluvut (esim. kolme listaa 40 %, 35 %, 25 % ja kaksi paikkaa)."},{"virhe":"Vertailussa vahvuus ja ongelma ovat saman asian kaksi puolta tai mielipiteitä (\"suhteellinen vaali on reilumpi\") ilman perustelua","tehtava":"vaalitapojen vertailu (H19, H20; kokeen tehtävät 18 ja 20)","mita_kertoo":"Oppilas osaa nimetä piirteitä mutta ei vielä perustele, mitä niistä seuraa edustukselle tai äänestäjälle.","mita_tehda":"Pyydä jokaiseen väitteeseen jatko \"…, koska …\" ja esimerkki Laaksolan luvuista. Muistuta, että vaalitavan valinta on arvokysymys: arvioidaan perusteluja, ei kantaa."},{"virhe":"Väittää, että Suomessa on laissa säädetty äänikynnys, tai ettei vaalipiirin koolla ole merkitystä","tehtava":"piilevä äänikynnys (H16, H17, H20; kokeen tehtävät 16 ja 20)","mita_kertoo":"Oppilas on kuullut muiden maiden äänikynnyksistä tai ei ole yhdistänyt paikkamäärää vertauslukujen rajaan.","mita_tehda":"Laske sama äänijakauma kolmella ja viidellä paikalla ja vertaa, missä raja kulkee. Laske nyrkkisääntö 100 ÷ (paikat + 1) muutamalle vaalipiirin koolle."}],"opettajalle":{"kesto":"3 · 45 min","huomiot":["Kesto: kaksi tuntia tekstiin ja harjoituksiin, kolmas koe ja purku. Taito on jakson J5 vahvistava taito. Edeltäjät: Kahdensadan sali (YH6-DEM-04: eduskunnan tehtävät, eduskuntavaalien perusasiat ja periaate \"ensin listan paikat, sitten ehdokkaat\" kahden paikan esimerkillä) ja Lain pitkä matka (YH9-DEM-01: valtiollinen päätöksenteko). Ero 6. luokkaan: nyt lasketaan d'Hondtin vertausluvut ja koko paikkajako itse, verrataan suhteellista vaalitapaa enemmistövaaliin ja käsitellään piilevä äänikynnys. Rajaus: vaalien merkitys demokratialle ja muut vaikuttamisen keinot ovat taidoissa YH9-DEM-03 ja YH9-DEM-08; vaaliliittoja ei käsitellä kokeessa (ks. alla).","Muoto: koeperustainen, koska kartan näyttö alkaa \"Paperikoe, laskin sallittu\". Kartan osat ovat kokeessa näin: 1) vertausluvut ja paikkajako tehtävät 1–8; 2) valitut ehdokkaat ja selitys tehtävät 9–12 ja 17; 3) vahvuus ja ongelma enemmistövaaliin verrattuna tehtävät 13–16 ja 18. Tehtävä 19 tarkistaa käsitteet ja tehtävä 20 piilevän äänikynnyksen. Tehtävät 1–7 ja 10–16 ovat lukuja (14 kpl), tehtävät 8 ja 9 yksikäsitteisiä (paikkajako, nimet), 17–20 sanallisia. Kartassa ei ole lukurajaa, joten käytetään oletusta.","Mittaritehtävät: 8 (paikkajako oikein), 9 (valitut ehdokkaat oikein), 17 (selitys: ensin listan paikat listan yhteenlasketun äänimäärän mukaan, sitten ehdokkaat listan sisällä henkilökohtaisten äänten järjestyksessä) ja 18 (yksi asiallinen vahvuus ja yksi asiallinen ongelma, kumpikin perusteltu).","Mikä kelpaa: vertausluvut ja prosentit kokonaislukuina; laskuvirheestä johtuva väärä luku on väärin, mutta jos tehtävän 6 tai 7 virhe johtuu aiemmasta laskuvirheestä, tehtävät 8–9 tarkistetaan opettajan harkinnalla oppilaan omista vertausluvuista vain, jos muuten menetelmä on näkyvästi oikein (kirjaa päätös). Tehtävä 9 on oikein vain, kun kaikki viisi nimeä ovat oikein (järjestys vapaa). Tehtävä 17 on väärin, jos selitys nojaa pelkästään henkilökohtaisiin ääniin tai sattumaan. Tehtävä 18: vahvuus esim. pienetkin ryhmät saavat edustusta, harvempi ääni hukkaan; ongelma esim. piilevä äänikynnys pienissä vaalipiireissä, ääni auttaa listan muita ehdokkaita, alueella ei ole yhtä \"omaa\" edustajaa. Pelkkä mielipide (\"reilumpi\") ilman perustelua on väärin. Hyväksy mikä tahansa oikea muotoilu, ei vain mallivastauksen sanamuotoa. Tehtävässä 17 oppilas nimeää itse ehdokkaat (listan C ykkönen ja jokin valitsematta jäänyt, jolla on enemmän ääniä); kysymys ei kerro nimiä, jotta se ei paljasta tehtävien 8–12 vastauksia. Jos paikkajako on laskettu väärin, tehtävä 17 arvioidaan selityksen periaatteesta. Tehtävässä 20 oppilas laskee itse, että lista C jää kolmella paikalla ilman paikkaa.","Koeaineisto: koe A käyttää kartan näytön lukuja (Kuusiniemi; listat 12 000, 9 000 ja 5 000 ääntä; paikkajako A 2, B 2, C 1; listan C ykkönen 2 100 ääntä, listan A kolmas 2 800 ääntä). Versiot B ja D tuottavat paikkajaon 3–1–1, versiot C ja E 2–2–1. Kaikissa versioissa listan C ykkönen tulee valituksi vähemmällä äänimäärällä kuin vähintään yksi valitsematta jäänyt (ansa 1), lista C jää kolmella paikalla ilman paikkaa (tehtävä 20; kolmella paikalla jako on aina A 2, B 1, C 0), ja lista A on suurin (tehtävä 15). Tehtävä 16 kysyy versioittain eri listaa (vastaukset 2, 0, 1, 2, 0) ja tehtävät 13–14 versioittain listaa C, A, A, C, A (paikkaosuus 20, 60, 40, 20, 40), jotta vastaus ei ole sama kaikissa versioissa. Vertausluvuissa ei ole tasatuloksia paikkojen rajalla. Opetustekstin Laaksola (4 paikkaa) ja harjoitusten luvut eivät toistu kokeissa.","Varamuoto: tehtävät 17–20 voi tehdä suullisesti opettajalle, jos kirjoittaminen estää osaamisen näyttämisen. Läpäisy ei riipu toisesta oppilaasta. Oppilaalta ei kysytä omia tai perheen poliittisia kantoja eikä äänestyskäyttäytymistä.","Puolueettomuus: listat ovat kirjaimia, ja kaikki nimet ovat keksittyjä; ne eivät vastaa todellisia puolueita. Vaalitapojen vertailussa arvioidaan perustelujen asiallisuutta, ei sitä, kumpaa tapaa oppilas pitää parempana. Mahdollisessa keskustelussa todellisista vaalituloksista käytä virallista lähdettä (oikeusministeriön vaalitulospalvelu https://tulospalvelu.vaalit.fi) ja käsittele kaikkia puolueita samalla tavalla.","Laajennus (ei kokeessa): vaaliliitossa puolueiden listat lasketaan vertauslukuja varten yhteen; tasatilanteet ratkaistaan arvalla; Ahvenanmaan yhden paikan vaalipiiri toimii käytännössä enemmistövaalin tavoin.","Tarkistettavat asiatiedot (yleisesti vakiintuneita, tarkista ennen käyttöä): eduskunnassa 200 edustajaa ja neljän vuoden vaalikausi (perustuslaki 24 §); vaalit välittömät ja suhteelliset, Ahvenanmaalta yksi edustaja, paikat vaalipiireille Suomen kansalaisten määrän mukaan (perustuslaki 25 §); äänioikeus 18 vuotta viimeistään vaalipäivänä (perustuslaki 14 §), https://www.finlex.fi/fi/laki/ajantasa/1999/19990731; vertausluvun laskutapa ja tasatilanteen arvonta (vaalilaki 714/1998, 88–89 §), https://www.finlex.fi/fi/laki/ajantasa/1998/19980714; vaalipiirejä 13 Ahvenanmaa mukaan lukien (vaalilaki 5 §; tarkista, ettei jakoa ole muutettu); eduskuntavaaleissa ei ole laissa säädettyä äänikynnystä; vaaliliittojen salliminen eduskuntavaaleissa (tarkista ajantasainen vaalilaki); Ison-Britannian alahuoneen vaaleissa käytetään enemmistövaalia (yhden edustajan vaalipiirit). Yleistietoa: https://vaalit.fi."]},"tuntirunko":{"kesto":"3 · 45 min","sanottava_aaneen":"Ääni menee kahteen paikkaan: ehdokkaalle ja hänen listalleen. Ensin lasketaan, montako paikkaa lista saa, ja vasta sitten, ketkä listalta pääsevät.","tarvikkeet":"Laskimet; Laaksolan esimerkkitaulukko näkyville; tyhjä vertauslukutaulukko monisteena; tulostetut kokeet.","vaiheet":[{"aika":"10 min","otsikko":"Aloitus (1. tunti)","sisalto":"Johdannon arvoitus: miksi 1 600 ääntä riitti ja 2 300 ei? Annetaan oppilaiden arvata, kirjataan arvaukset taululle."},{"aika":"20 min","otsikko":"Perusasiat ja vertausluku","sisalto":"Kappaleet perusasioista ja käsitteistä, sääntö. Lasketaan Laaksolan vertausluvut yhdessä tyhjään taulukkoon. Ansat 1 ja 2."},{"aika":"15 min","otsikko":"Harjoitukset H01–H08","sisalto":"Perusasiat ja vertausluvut. Tarkista, että jaettava on listan äänimäärä."},{"aika":"15 min","otsikko":"Paikkajako (2. tunti)","sisalto":"Harjoitukset H09–H14. Valmiit keksivät oman kolmen listan vaalipiirin ja laskevat sen paikkajaon pareittain (ei arvioida)."},{"aika":"15 min","otsikko":"Suhteellinen vaali ja enemmistövaali","sisalto":"Kappaleet ja kaavio, piilevä äänikynnys, ansa 3. Keskustelu: mitä kumpikin vaalitapa painottaa? Ei äänestetä parempaa tapaa."},{"aika":"15 min","otsikko":"Harjoitukset H15–H20","sisalto":"Vertailutehtävät. Kertaa muistilappu."},{"aika":"45 min","otsikko":"Koe (3. tunti)","sisalto":"Koe paperilla (versiot A–E), laskin sallittu. Kirjoittamisen kestoa ei mitata. Purku seuraavalla tunnilla virhesanakirjan avulla."}]},"huoltajalle":{"mista_on_kyse":"Nuori oppii, miten eduskuntavaalien suhteellinen vaalitapa toimii: miten ääni lasketaan sekä ehdokkaalle että listalle, miten vertausluvut lasketaan ja miten paikat jaetaan. Hän laskee keksitystä vaalituloksesta, ketkä tulevat valituiksi, ja vertaa suhteellista vaalitapaa enemmistövaaliin. Taito näytetään paperikokeella koulussa, laskin on sallittu.","kotona":["Kysy, miksi eniten ääniä saanut ehdokas ei aina pääse eduskuntaan.","Pyydä selittämään, mikä vertausluku on ja miten se lasketaan.","Kysy, mitä eroa on suhteellisella vaalilla ja enemmistövaalilla ja mitä hyvää ja huonoa kummassakin on.","Kun uutisissa puhutaan vaalituloksista, kysy, mitä tarkoittaa, että pienessä vaalipiirissä paikan saaminen on vaikeampaa."],"milloin_huolestua":"Tämä on vahvistava taito, joka ei ole siirtymisen edellytys. Jos nuori sekoittaa ehdokkaan omat äänet ja listan äänet vielä harjoitusten jälkeen, opettaja voi antaa lisäharjoituksia. Kokeen kirjoitustehtävät voi tehdä myös suullisesti."},"ulkoiset":{},"valmis_teksti":"Osaat laskea vertausluvut ja paikkajaon itse ja selittää, miksi vähemmällä äänimäärällä voi päästä eduskuntaan. Osaat myös verrata suhteellista vaalitapaa enemmistövaaliin perustellen."};
+/* Kokeen osio-otsikot: ryhmanimet on kirjoitettu nimenomaan koetta varten
+   (esim. "Laske ilman sulkeita"), harjoitusryhmien nimet ovat oppilaan sivun
+   otsikoita ja toimivat varalla. Näyttötaidoilla kumpaakaan ei ole. */
+const RN = Object.assign(
+  Object.fromEntries((D.harjoitusryhmat||[]).map(r=>[r.id, r.nimi])),
+  D.ryhmanimet || {});
+
+document.getElementById("eyebrow").textContent = D.eyebrow + " · " + D.tavoite_id + " · opettajan sivu";
+document.getElementById("otsikko").textContent = D.otsikko;
+document.getElementById("johdanto").textContent =
+  D.kuvaus + " Tällä sivulla on tuntirunko, arviointikriteerit ja virheiden sanakirja" +
+  (D.kokeet && D.kokeet.length ? ", sekä " + D.kokeet.length + " tulostettavaa koetta vastausavaimineen."
+   : D.lukukokeet ? ", sekä " + D.lukukokeet.tekstit.length + " tulostettavaa lukutekstiä ja kirjauslomake."
+   : ". Tämä taito arvioidaan tekemällä, ei paperikokeella — koe-osiota ei siksi ole.") +
+  " Oppilas ei näe tätä sivua.";
+const ol=document.getElementById("oppilaslinkki");
+if(D.oppilas_url) ol.href=D.oppilas_url; else ol.remove();
+
+/* tuntirunko */
+(function(){ const k = String(D.tuntirunko.kesto); const m = k.match(/^(\d+)\s*·/);
+  const sanat = {2:"Kaksi",3:"Kolme",4:"Neljä",5:"Viisi"};
+  document.getElementById("kesto").textContent = m ? (sanat[m[1]] || m[1]) + " oppituntia, " + k + "." : "Yksi oppitunti, " + k + "."; })();
+
+const huomiot = (D.opettajalle && D.opettajalle.huomiot) || [];
+if(huomiot.length){
+  document.getElementById("opeHuomiot").innerHTML = huomiot.map(h=>`<li>${h}</li>`).join("");
+} else {
+  document.getElementById("huomiotlohko").style.display = "none";
+}
+document.getElementById("sanottava").textContent = D.tuntirunko.sanottava_aaneen;
+document.getElementById("vaiheet").innerHTML = D.tuntirunko.vaiheet.map(v=>
+  `<div class="vaihe"><span class="aika">${v.aika}</span>
+   <div><h4>${v.otsikko}</h4><p>${v.sisalto}</p></div></div>`).join("");
+document.getElementById("tarvikkeet").textContent = "Tarvikkeet: " + D.tuntirunko.tarvikkeet;
+
+/* kriteerit */
+document.getElementById("naytto").textContent = D.naytto;
+document.getElementById("osaakun").textContent = D.osaa_kun;
+document.getElementById("ops").textContent =
+  `Perusteiden tavoitteet ${D.ops.T.join(", ")} · sisältöalueet ${D.ops.S.join(", ")}`;
+
+/* virhesanakirja (kirjallisissa taidoissa) tai havainnointikriteerit (näyttötaidoissa) */
+if(D.havainnointikriteerit && D.havainnointikriteerit.length){
+  document.getElementById("virheotsikko").textContent = "Havainnointikriteerit";
+  document.getElementById("virheohje").textContent =
+    "Tätä taitoa ei arvioida paperikokeella vaan tekemällä. Nämä ovat kohdat, joita opettaja tarkkailee suorituksen aikana.";
+  document.getElementById("virheet").innerHTML = D.havainnointikriteerit.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+} else {
+  document.getElementById("virheet").innerHTML = D.virhesanakirja.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+}
+
+/* kokeet */
+const TUL = Object.assign(
+  {sarakkeita:2, sanalliset_sarakkeita:2, apuviivoja:1, sivuja:1, sivunvaihto_ennen:null}, D.tulostus||{});
+const VIIVAT = "<i></i>".repeat(Math.max(1, TUL.apuviivoja));
+
+function tehtava(t){
+  return `<div class="teht"><div class="rivi"><span class="nro">${t.nro}.</span><span class="kys">${t.kysymys}</span></div>
+    <span class="tila">${VIIVAT}</span></div>`;
+}
+/* Sanalliset tehtävät tarvitsevat leveämmän palstan kuin pelkät laskut, joten
+   ryhmän sisällä peräkkäiset samantyyppiset tehtävät kootaan omaksi ruudukokseen. */
+function ruudukot(tehtavat){
+  if(TUL.sanalliset_sarakkeita === TUL.sarakkeita)
+    return `<div class="tehtavat">${tehtavat.map(tehtava).join("")}</div>`;
+  const jonot=[];
+  tehtavat.forEach(t=>{
+    const san = t.tyyppi === "sanallinen";
+    const viim = jonot[jonot.length-1];
+    if(viim && viim.san === san) viim.lista.push(t);
+    else jonot.push({san, lista:[t]});
+  });
+  return jonot.map(j=>
+    `<div class="tehtavat${j.san?" sanalliset":""}">${j.lista.map(tehtava).join("")}</div>`).join("");
+}
+
+/* ---------- lukukokeet ----------
+   Ääneen lukemisen sujuvuuden seuranta. Jokaisesta tekstistä tulostuu kaksi
+   sivua: oppilaan kappale ilman merkintöjä ja opettajan kappale, jossa joka
+   kymmenennen sanan kohdalla on juokseva sanaluku. Näin opettaja voi merkitä
+   pysäytyskohdan eikä joudu laskemaan sanoja jälkikäteen.
+   Tämä osio EI päädy oppilaan sivulle: lukukokeet ei ole OPPILAAN_KENTAT-listalla. */
+const LK = D.lukukokeet;
+if(LK){
+  const sanoiksi = s => s.split(/\s+/).filter(Boolean);
+
+  function oppilaanKappale(teksti){
+    return `<div class="lukuteksti">${teksti}</div>`;
+  }
+  function opettajanKappale(teksti){
+    const sanat = sanoiksi(teksti);
+    return `<div class="lukuteksti ope">${sanat.map((s,i)=>
+      (i+1) % 10 === 0 ? `${s}<span class="sanamerkki">${i+1}</span>` : s).join(" ")}</div>`;
+  }
+
+  document.getElementById("lukukokeet").innerHTML = LK.tekstit.map(x=>{
+    const n = sanoiksi(x.teksti).length;
+    return `<section class="lukukoe" id="luku-${x.id}">
+      <div class="koe-head"><h3>${x.nimi}</h3>
+        <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${n} sanaa</span>
+        <button type="button" class="btn ghost tulosta-luku noprint" data-luku="${x.id}">Tulosta tämä</button></div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Oppilaan kappale · luettavaksi ääneen</div>
+        <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span></div>
+        ${oppilaanKappale(x.teksti)}
+      </div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Opettajan kappale · sanaluku joka kymmenennen sanan kohdalla</div>
+        <div class="kentat"><span>Nimi</span><span>Päivämäärä</span><span>Oikein luetut sanat ___ / ${n}</span></div>
+        ${opettajanKappale(x.teksti)}
+      </div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("lukuohjeet").innerHTML =
+    `<section class="blk"><h2>Näin mittaus tehdään</h2><ol>${
+      LK.ohje.map(o=>`<li>${o}</li>`).join("")}</ol></section>`;
+
+  const va = LK.viiteasteikko;
+  document.getElementById("kirjauslomake").innerHTML =
+    `<section class="blk"><h2>Kirjauslomake</h2>
+      <p class="ali">${LK.kirjaus_ohje}</p>
+      <table class="kirjaus"><thead><tr>
+        <th>Ajankohta</th><th>Päivämäärä</th><th>Teksti</th>
+        <th>Oikein luetut sanat</th><th>Sanaa minuutissa</th><th>Huomiot</th>
+      </tr></thead><tbody>${
+        ["Syksy","Talvi","Kevät"].map(a=>
+          `<tr><td>${a}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}
+      </tbody></table></section>` +
+    (va ? `<div class="viiteasteikko"><h4>${va.otsikko}</h4>${
+        va.selite.map(s=>`<p>${s}</p>`).join("")}
+      ${va.rivit && va.rivit.length ? `<table class="kirjaus"><thead><tr>${
+        va.sarakkeet.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${
+        va.rivit.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <p class="lahde">${va.lahde}</p></div>` : "");
+
+  document.getElementById("lukutoolbar").style.display = "";
+  document.getElementById("lukuohje").textContent =
+    `${LK.tekstit.length} lukutekstiä: kolme lukuvuoden mittauspisteisiin ja kaksi varalle. ` +
+    `Jokaisesta tulostuu oppilaan kappale ja opettajan kappale sanalukuineen. Lukuaika on ` +
+    `${LK.kesto_sekuntia} sekuntia, ja tulos on oikein luettujen sanojen määrä.`;
+
+  document.getElementById("tulostaLuku").addEventListener("click", ()=> tulosta(["vain-luku"]));
+  document.querySelectorAll(".tulosta-luku").forEach(b=> b.addEventListener("click", ()=>{
+    const el = document.getElementById("luku-" + b.dataset.luku);
+    el.classList.add("valittu");
+    tulosta(["vain-yksi"], ()=> el.classList.remove("valittu"));
+  }));
+}
+
+document.getElementById("kokeet").innerHTML = (D.kokeet||[]).map(k=>{
+  const ryhmat=[...new Set(k.tehtavat.map(t=>t.ryhma))];
+  return `<section class="koe" id="koe-${k.id}"
+      style="--sar:${TUL.sarakkeita}; --sar-san:${TUL.sanalliset_sarakkeita}">
+    <div class="koe-head"><h3>${k.nimi}</h3>
+      <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${k.tehtavat.length} tehtävää</span>
+      <button type="button" class="btn ghost tulosta noprint" data-koe="${k.id}">Tulosta tämä</button></div>
+    <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span><span>Pisteet ___ / ${k.tehtavat.length}</span></div>
+    ${k.johdanto ? `<div class="koejohdanto">${k.johdanto_otsikko ? `<h4>${k.johdanto_otsikko}</h4>` : ""}${
+        k.johdanto.split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("")}</div>` : ""}
+    ${ryhmat.map(r=>`<div class="osio${r===TUL.sivunvaihto_ennen?" sivunvaihto":""}">${RN[r]||r}</div>
+      ${ruudukot(k.tehtavat.filter(t=>t.ryhma===r))}`).join("")}
+  </section>`;
+}).join("");
+
+if(!D.kokeet || !D.kokeet.length){
+  document.getElementById("koetoolbar").style.display="none";
+  document.getElementById("koeohje").style.display="none";
+  document.getElementById("avaimet").style.display="none";
+} else {
+  document.getElementById("koeohje").textContent =
+    `Viisi keskenään samantasoista koetta, kussakin ${D.kokeet[0].tehtavat.length} tehtävää. Sama osiojakauma ja samat ` +
+    `sudenkuopat, eri luvut. Yksikään tehtävä ei toistu harjoituksista eikä toisesta kokeesta. ` +
+    (TUL.sivuja === 1
+      ? "Koe tulostuu yhdelle A4:lle niin, että tehtävän alle jää tilaa laskea kynällä."
+      : `Koe tulostuu ${TUL.sivuja} A4-sivulle, ja jokaisen tehtävän alla on ${TUL.apuviivoja} apuviivaa laskemista varten.`) +
+    ` Oletusraja: taito merkitään osatuksi, kun vähintään ${Math.ceil(0.8*D.kokeet[0].tehtavat.length)}/${D.kokeet[0].tehtavat.length} tehtävää on oikein ja opettajan huomioissa taidon mittariksi nimetyt tehtävät ovat oikein. Koulu voi muuttaa rajaa.`;
+}
+
+document.getElementById("avainlista").innerHTML = (D.kokeet||[]).map(k=>
+  `<div class="avain"><h3>Vastaukset · ${k.nimi}</h3><ol>${
+    k.tehtavat.map(t=>`<li><b>${t.nro}.</b> ${t.kasikirjoitus ? `<span class="kasik">Lue ääneen kahdesti: <i>${t.kasikirjoitus}</i></span><br>` : ""}${
+      /* Murtolukutaidoissa vastausavain on merkkijono ("5/7"): se tulostetaan
+         sellaisenaan, vain luvut muotoillaan suomalaisittain. */
+      typeof t.vastaus === "number" ? t.vastaus.toLocaleString("fi-FI",{maximumFractionDigits:10}) : t.vastaus
+    }</li>`).join("")}</ol></div>`).join("");
+
+/* tulostus */
+function tulosta(luokat, jalkeen){
+  luokat.forEach(l=>document.body.classList.add(l));
+  window.print();
+  setTimeout(()=>{luokat.forEach(l=>document.body.classList.remove(l)); if(jalkeen) jalkeen();},400);
+}
+document.querySelectorAll(".tulosta").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById("koe-"+b.dataset.koe);
+  el.classList.add("valittu");
+  tulosta(["vain-yksi"], ()=>el.classList.remove("valittu"));
+}));
+document.getElementById("tulostaKaikki").addEventListener("click",()=>window.print());
+document.getElementById("tulostaOhje").addEventListener("click",()=>tulosta(["tulosta-ohje"]));
+</script>

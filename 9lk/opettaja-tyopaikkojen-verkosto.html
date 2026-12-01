@@ -1,0 +1,619 @@
+<title>Työpaikkojen verkosto · opettajan sivu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#EFF2F5; --surface:#FFFFFF; --surface-2:#F7F9FB;
+  --grid:#DCE3EA; --line:#C9D3DC;
+  --ink:#15222C; --ink-2:#4E626F; --ink-3:#7E8F9B;
+  --core:#1B5A9E; --core-soft:#E4EDF6;
+  --strong:#1F6E5C; --strong-soft:#E1F0EB;
+  --chal:#9A6A16; --chal-soft:#F6EDDC;
+  --alert:#A33A2B; --alert-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(21,34,44,.06), 0 8px 24px -12px rgba(21,34,44,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+    --grid:#22303A; --line:#2E3E4A;
+    --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+    --core:#7FB2E4; --core-soft:#16303F;
+    --strong:#77CDB4; --strong-soft:#123028;
+    --chal:#E0B267; --chal-soft:#33270F;
+    --alert:#E8907F; --alert-soft:#3A1E19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F161B; --surface:#18222A; --surface-2:#1D2830;
+  --grid:#22303A; --line:#2E3E4A;
+  --ink:#E8EFF4; --ink-2:#A3B4C0; --ink-3:#7A8B97;
+  --core:#7FB2E4; --core-soft:#16303F;
+  --strong:#77CDB4; --strong-soft:#123028;
+  --chal:#E0B267; --chal-soft:#33270F;
+  --alert:#E8907F; --alert-soft:#3A1E19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; line-height:1.6;
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+.wrap{max-width:880px; margin:0 auto; padding:28px 20px 90px}
+h1,h2,h3{font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif; text-wrap:balance}
+
+header.top{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 5px}
+header.top h1{margin:0; font-size:29px; font-weight:700; letter-spacing:-.015em}
+header.top p{margin:6px 0 0; color:var(--ink-2); font-size:14.5px; max-width:68ch}
+.oppilaslinkki{display:inline-block; margin-top:13px; font-size:13.5px; padding:7px 14px; border-radius:7px;
+  border:1px solid var(--core); color:var(--core); text-decoration:none}
+.oppilaslinkki:hover{background:var(--core-soft)}
+
+section.blk{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:20px 24px; margin-top:16px; box-shadow:var(--shadow)}
+section.blk > h2{margin:0 0 4px; font-size:19px; font-weight:600}
+section.blk > .ali{margin:0 0 16px; color:var(--ink-2); font-size:13.5px}
+
+/* tuntirunko */
+.saatava{background:var(--core-soft); border-left:3px solid var(--core); border-radius:7px;
+  padding:13px 17px; margin-bottom:18px}
+.saatava .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--core); display:block; margin-bottom:3px}
+.saatava p{margin:0; font-size:15.5px; font-weight:500}
+.vaiheet{display:grid; gap:14px}
+.vaihe{display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:start}
+.vaihe .aika{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:4px 0; text-align:center}
+.vaihe h4{margin:0 0 2px; font-family:"Familjen Grotesk",sans-serif; font-size:15px; font-weight:600}
+.vaihe p{margin:0; font-size:14px; color:var(--ink-2)}
+.tarvikkeet{margin:16px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+/* kriteerit */
+.krit{display:grid; grid-template-columns:auto 1fr; gap:8px 18px; margin:0; font-size:14.5px}
+.krit dt{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.krit dd{margin:0}
+
+/* opettajan huomiot harjoituksista */
+.huomiot{margin:0; padding-left:19px; font-size:14.5px; color:var(--ink-2)}
+.huomiot li{margin-bottom:9px}
+.huomiot li:last-child{margin-bottom:0}
+
+/* virhesanakirja */
+.virhe{border:1px solid var(--line); border-left:3px solid var(--alert); border-radius:8px;
+  padding:14px 17px; margin-bottom:10px; background:var(--surface-2)}
+.virhe:last-child{margin-bottom:0}
+.virhe .otsa{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; margin-bottom:8px}
+.virhe .koodi{font-family:"IBM Plex Mono",monospace; font-size:15px; font-weight:500; color:var(--alert)}
+.virhe .missa{font-size:12px; color:var(--ink-3)}
+.virhe dl{display:grid; grid-template-columns:auto 1fr; gap:5px 16px; margin:0; font-size:14px}
+.virhe dt{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:3px; white-space:nowrap}
+.virhe dd{margin:0; color:var(--ink-2)}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:26px 0 4px}
+.toolbar h2{margin:0 auto 0 0; font-size:19px; font-weight:600}
+.btn{font:inherit; font-size:13.5px; padding:8px 16px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--core); background:var(--core); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--core); outline-offset:2px}
+
+/* koe */
+.koe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.koe-head{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline;
+  border-bottom:2px solid var(--ink); padding-bottom:10px}
+.koe-head h3{margin:0; font-size:20px; font-weight:700}
+.koe-head .taito{font-size:13.5px; color:var(--ink-2)}
+.koe-head .tulosta{margin-left:auto}
+.kasik{display:inline-block; font-size:13px; color:var(--ink-2); margin:2px 0 3px}
+.kasik i{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink)}
+.kentat{display:flex; flex-wrap:wrap; gap:22px; margin:14px 0 16px; font-size:13.5px; color:var(--ink-2)}
+.kentat span{border-bottom:1px solid var(--line); min-width:145px; padding-bottom:3px}
+.koejohdanto{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:12px 16px; margin:0 0 16px; background:var(--surface-2)}
+.koejohdanto h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.koejohdanto p{margin:0 0 8px; font-size:14.5px; line-height:1.6}
+.koejohdanto p:last-child{margin-bottom:0}
+/* lukukokeet: ääneen lukemisen sujuvuuden seuranta */
+.lukukoe{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:22px 26px; margin-top:14px; box-shadow:var(--shadow)}
+.lukukoe .koe-head{border-bottom:2px solid var(--ink)}
+.kappale-otsikko{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:18px 0 8px;
+  border-bottom:1px solid var(--line); padding-bottom:4px}
+.lukuteksti{font-size:16px; line-height:2.0; max-width:62ch; hyphens:none}
+.lukuteksti.ope{font-size:14.5px; line-height:2.2; max-width:66ch}
+.sanamerkki{font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--ink-3);
+  vertical-align:super; margin:0 2px 0 1px; user-select:none}
+.kirjaus{width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px}
+.kirjaus th{text-align:left; font-weight:600; font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--line); padding:6px 8px}
+.kirjaus td{border-bottom:1px solid var(--line); padding:14px 8px; color:var(--ink-3)}
+.viiteasteikko{border:1px solid var(--line); border-left:3px solid var(--core); border-radius:8px;
+  padding:14px 18px; margin-top:14px; background:var(--surface-2)}
+.viiteasteikko h4{margin:0 0 6px; font-size:14.5px; font-weight:600}
+.viiteasteikko p{margin:0 0 8px; font-size:13.5px; line-height:1.6; color:var(--ink-2); max-width:72ch}
+.viiteasteikko .lahde{font-size:12px; color:var(--ink-3)}
+.osio{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px}
+.tehtavat{display:grid; grid-template-columns:repeat(var(--sar,2),1fr); gap:10px 24px}
+.tehtavat.sanalliset{grid-template-columns:repeat(var(--sar-san,2),1fr)}
+.teht{break-inside:avoid}
+.teht .rivi{display:flex; gap:8px; align-items:baseline; font-size:14.5px}
+/* Koetehtävään voi kuulua luettavaa aineistoa (esim. pieni taulukko), jonka
+   rivit on erotettu rivinvaihdoilla. Tulostettavassa kokeessa niiden on
+   säilyttävä riveinä, muuten taulukko valuu yhdeksi rivipötköksi. */
+.teht .kys{white-space:pre-line}
+.teht .nro{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); min-width:1.8em; text-align:right}
+.teht .tila{display:block; margin-left:26px; margin-top:4px}
+.teht .tila i{display:block; border-bottom:1px solid var(--line); height:15px}
+.teht .tila i + i{display:none}   /* ruudulla vain yksi viiva, tulosteessa kaikki */
+
+.avain{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px;
+  margin-top:12px; box-shadow:var(--shadow)}
+.avain h3{margin:0 0 12px; font-size:17px; font-weight:600}
+.avain ol{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:5px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:13.5px; font-variant-numeric:tabular-nums}
+.avain li{display:flex; gap:8px}
+.avain li b{color:var(--ink-3); font-weight:400; min-width:2em; text-align:right}
+
+@media (max-width:640px){
+  .wrap{padding:16px 13px 70px}
+  .tehtavat, .tehtavat.sanalliset{grid-template-columns:1fr}
+  .avain ol{grid-template-columns:repeat(2,1fr)}
+  .vaihe{grid-template-columns:1fr; gap:5px}
+  .vaihe .aika{justify-self:start; padding:3px 12px}
+}
+
+/* ---------------- TULOSTUS ---------------- */
+@media print{
+  @page{size:A4; margin:10mm}
+  body{background:#fff !important; background-image:none !important; color:#000;
+       font-size:11pt; line-height:1.35}
+  .wrap{max-width:none; padding:0}
+  .noprint, header.top{display:none !important}
+  section.blk, .koe, .avain{border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+
+  /* oletus: tulostetaan kokeet ja avaimet */
+  body:not(.tulosta-ohje) #ohjeet{display:none !important}
+  body.tulosta-ohje #kokeet, body.tulosta-ohje #avaimet{display:none !important}
+  body.vain-yksi .koe:not(.valittu){display:none !important}
+  body.vain-yksi #avaimet, body.vain-yksi #ohjeet{display:none !important}
+
+  /* Sivunvaihto tehdään ENNEN lohkoa, ei sen jälkeen: break-after jättää
+     viimeisen tekstin perään tyhjän sivun, ja yhtä koetta tulostettaessa
+     tyhjiä tuli yhtä monta kuin sivuja. Selain ohittaa break-before:n
+     ensimmäisen tulostuvan laatikon edellä, joten tyhjiä ei synny. */
+  .lukukoe{break-before:page; border:0; box-shadow:none; padding:0; margin:0; background:#fff}
+  .lukukoe:first-of-type{break-before:auto}
+  .lukukoe .lukusivu + .lukusivu{break-before:page}
+  /* Oppilaan kappale mahtuu yhdelle A4:lle: kesken lukemista tuleva sivunvaihto
+     katkaisee mittauksen. Riviväli on silti väljä, koska rivilläpysyminen on osa
+     luettavuutta. Opettajan kappale on tiiviimpi, koska siihen vain merkitään. */
+  .lukuteksti{font-size:12.5pt; line-height:1.72; max-width:none}
+  .lukuteksti.ope{font-size:10.5pt; line-height:1.62; max-width:none}
+  .sanamerkki{font-size:8pt; color:#555}
+  body.vain-yksi .lukukoe:not(.valittu){display:none !important}
+  body.vain-yksi #kirjauslomake, body.vain-yksi #lukuohjeet{display:none !important}
+  /* vain-luku: pelkät lukutekstit ja kirjauslomake, ei tuntirunkoa */
+  body.vain-luku #ohjeet, body.vain-luku #kokeet, body.vain-luku #avaimet{display:none !important}
+  body.vain-luku section.blk:not(#lukuohjeet section.blk):not(#kirjauslomake section.blk){display:none !important}
+  .koe{break-after:page}
+  .koe:last-of-type{break-after:auto}
+  .avain{break-before:page}
+
+  .koe-head{border-bottom:1.2pt solid #000; padding-bottom:4pt}
+  .koe-head h3{font-size:15pt}
+  .koe-head .taito{font-size:9.5pt}
+  .kentat{margin:6pt 0 7pt; gap:16pt; font-size:9.5pt}
+  .kentat span{border-bottom:.5pt solid #000; color:#000; min-width:98pt; padding-bottom:2pt}
+  .koejohdanto{border:.5pt solid #666; border-left:1.5pt solid #000; border-radius:0; background:none;
+    padding:4mm 5mm; margin:0 0 4mm; break-inside:avoid}
+  .koejohdanto h4{font-size:10.5pt; margin:0 0 2mm}
+  .koejohdanto p{font-size:10.5pt; line-height:1.5; margin:0 0 2mm; color:#000}
+  .osio{color:#000; border-bottom:.5pt solid #aaa; margin:4pt 0 2pt; font-size:8pt; padding-bottom:1.5pt;
+        break-after:avoid}
+  .osio.sivunvaihto{break-before:page; margin-top:0}
+  .tehtavat{gap:0 6mm}
+  .teht{padding-bottom:4mm}
+  .teht .rivi{font-size:11pt}
+  .teht .nro{color:#000; font-size:9.5pt}
+  .teht .tila{margin-left:18pt; margin-top:1.5mm}
+  .teht .tila i, .teht .tila i + i{display:block; border-bottom:.4pt solid #c4c4c4; height:7.3mm}
+  .tehtavat.sanalliset .teht .tila i{height:11mm}
+
+  .avain h3{font-size:12.5pt; margin-bottom:8pt}
+  .avain ol{font-size:10.5pt; gap:4pt 16pt}
+
+  /* tuntirunko + virhesanakirja tulostettuna */
+  section.blk{break-inside:avoid; margin-bottom:10pt}
+  section.blk > h2{font-size:14pt; margin-bottom:6pt}
+  .saatava{background:#f2f2f2; border-left:2pt solid #000; padding:7pt 10pt; margin-bottom:10pt}
+  .saatava .lbl{color:#000}
+  .vaihe .aika{border:.5pt solid #999; color:#000}
+  .virhe{background:#fff; border:.5pt solid #999; border-left:2pt solid #000; margin-bottom:7pt; padding:8pt 11pt}
+  .virhe .koodi{color:#000}
+}
+/*VIS{*/
+:root{--rl:14px}
+/* visualisoinnit (vis.css) */
+figure.vis{margin:22px 0}
+.vis .ohje{margin:0 0 12px; font-size:14.5px; color:var(--ink-2)}
+.vis-kuva{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.vis-svg{display:block; max-width:100%; height:auto; margin:4px 0}
+.vis-teksti{margin:10px 0 0; font-size:14px; color:var(--ink-2); white-space:pre-line}
+.vis-svg .v-t{font:500 13px "IBM Plex Sans",system-ui,sans-serif; fill:var(--ink)}
+.vis-svg .v-t.pieni{font-size:11.5px; fill:var(--ink-2)}
+.vis-svg .v-t.vahva{font-weight:600; fill:var(--core)}
+.vis-svg .v-t.kello{font-size:11px; fill:var(--ink-2)}
+.vis-svg .v-t.hyppy{font-size:12.5px; fill:var(--strong); font-weight:600}
+.vis-svg .v-t.akseli{font-style:italic; fill:var(--ink-2)}
+.vis-svg .v-t.kayra.v1{fill:var(--core)} .vis-svg .v-t.kayra.v2{fill:var(--strong)} .vis-svg .v-t.kayra.v3{fill:var(--chal)}
+.vis-svg .v-akseli{stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-nuoli{fill:var(--ink-2)}
+.vis-svg .v-tikki{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-tikki.pieni{stroke:var(--ink-3); stroke-width:1}
+.vis-svg .v-apu{stroke:var(--grid); stroke-width:1}
+.vis-svg .v-merkki{fill:var(--core); stroke:var(--surface); stroke-width:2}
+.vis-svg .v-hyppy{fill:none; stroke:var(--strong); stroke-width:2}
+.vis-svg .v-hyppy-k{fill:var(--strong)}
+.vis-svg .v-sata rect,.vis-svg .v-kymppi rect,.vis-svg .v-ykkonen{fill:var(--core-soft); stroke:var(--core); stroke-width:1}
+.vis-svg .v-kymppi rect{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ykkonen{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-kehys{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.6}
+.vis-svg .v-piste{fill:var(--core)}
+.vis-svg .v-piste.pois{fill:var(--core-soft); stroke:var(--core); stroke-dasharray:2 2}
+.vis-svg .v-rasti{stroke:var(--alert); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tyhja{fill:none; stroke:var(--line); stroke-width:1.2}
+.vis-svg .v-ruutu{fill:var(--surface); stroke:var(--line); stroke-width:1}
+.vis-svg .v-ruutu.v1,.vis-svg .v-osa.v1{fill:var(--core-soft); stroke:var(--core)}
+.vis-svg .v-ruutu.v2{fill:var(--strong-soft); stroke:var(--strong)}
+.vis-svg .v-ruutu.v3{fill:var(--chal-soft); stroke:var(--chal)}
+.vis-svg .v-osa{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-osa.v1{fill:var(--core); fill-opacity:.35}
+.vis-svg .v-osa-jana{stroke:var(--core); stroke-width:6; stroke-linecap:round}
+.vis-svg .v-kello{fill:var(--surface); stroke:var(--ink); stroke-width:2.2}
+.vis-svg .v-viisari{stroke:var(--core); stroke-width:3; stroke-linecap:round}
+.vis-svg .v-viisari.tunti{stroke:var(--ink); stroke-width:5}
+.vis-svg .v-napa{fill:var(--ink)}
+.vis-svg .v-kayra{fill:none; stroke-width:2.4} .vis-svg .v-kayra.v1{stroke:var(--core)} .vis-svg .v-kayra.v2{stroke:var(--strong)} .vis-svg .v-kayra.v3{stroke:var(--chal)}
+.vis-svg .v-jana{stroke:var(--ink); stroke-width:2}
+.vis-svg .v-monikulmio{fill:var(--core); fill-opacity:.15; stroke:var(--core); stroke-width:2}
+.vis-svg .v-pylvas{fill:var(--core); fill-opacity:.75} .vis-svg .v-pylvas.v2{fill:var(--chal)}
+/* ruutulasku: ruutupaperi */
+.rl{--rl:32px}
+.rl-paperi{overflow-x:auto; padding:6px 2px 4px}
+.rl-ruudut{display:grid; width:max-content; background:var(--surface);
+  border-top:1px solid var(--grid); border-left:1px solid var(--grid)}
+.rl-r{width:var(--rl); height:var(--rl); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  display:grid; place-items:center; position:relative;
+  font:500 19px/1 "IBM Plex Mono",ui-monospace,monospace; color:var(--ink); font-variant-numeric:tabular-nums}
+.rl-r.pv0{background:color-mix(in srgb, var(--core-soft) 55%, transparent)}
+.rl-r.pv1{background:color-mix(in srgb, var(--strong-soft) 55%, transparent)}
+.rl-r.pv2{background:color-mix(in srgb, var(--chal-soft) 55%, transparent)}
+.rl-r.ots{font:600 11px/1 "IBM Plex Mono",monospace; color:var(--ink-3)}
+.rl-r.merkki{font-weight:600; color:var(--ink-2)}
+.rl-r.viiva{border-bottom:2.5px solid var(--ink)}
+.rl-r.muisti,.rl-r.laina{font-size:12.5px; color:var(--alert); place-items:end center; padding-bottom:3px}
+.rl-r.laina{color:var(--chal); font-weight:600}
+.rl-r.vanha{color:var(--ink-3); text-decoration:line-through}
+.rl-r.yli{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:2px}
+.rl-r.nolla{color:var(--chal); font-weight:600}
+.rl-r.taytto{color:var(--ink-3)}
+.rl-r.osam{color:var(--core); font-weight:600}
+.rl-r.pudotus{color:var(--strong); font-weight:600}
+.rl-r.jakaja{font-weight:600}
+.rl-r.kulma-y{border-top:2.5px solid var(--ink)}
+.rl-r.kulma-v{border-right:2.5px solid var(--ink)}
+.rl-r.pilkku::after{content:","; position:absolute; right:-4px; bottom:2px; font-size:19px; color:var(--ink)}
+.rl-r.nyt{outline:2.5px solid var(--core); outline-offset:-3px; border-radius:3px; background:var(--core-soft)}
+.rl-selite{min-height:3.2em; margin:10px 0 8px; font-size:15px}
+.rl-ohjaus{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rl-laskuri{font:500 12.5px "IBM Plex Mono",monospace; color:var(--ink-3); padding:0 6px}
+@media (max-width:520px){ .rl{--rl:27px} .rl-r{font-size:16px} }
+@media print{ .rl-ohjaus{display:none} .rl-r.nyt{outline:none; background:none} }
+/* kartat (tee_kartta.js) */
+.vis-svg .v-meri{fill:color-mix(in srgb, var(--core-soft) 70%, var(--surface))}
+.vis-svg .v-maa{fill:var(--surface-2); stroke:var(--ink-3); stroke-width:.6}
+.vis-svg .v-maa.v1{fill:var(--core); fill-opacity:.45; stroke:var(--core)}
+.vis-svg .v-maa.v2{fill:var(--strong); fill-opacity:.45; stroke:var(--strong)}
+.vis-svg .v-maa.v3{fill:var(--chal); fill-opacity:.5; stroke:var(--chal)}
+.vis-svg .v-t.meri{fill:var(--core); font-style:italic}
+/* nuotit */
+.vis-svg .v-viivasto{stroke:var(--ink-2); stroke-width:1.2}
+.vis-svg .v-nuotti{fill:var(--ink); stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-nuotti.tyhja{fill:var(--surface)}
+.vis-svg .v-varsi{stroke:var(--ink); stroke-width:1.6}
+.vis-svg .v-palkki{fill:var(--ink)}
+.vis-svg .v-tahtiviiva{stroke:var(--ink-2); stroke-width:1.4}
+.vis-svg .v-avain{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round}
+.vis-svg .v-tauko{fill:var(--ink); stroke:var(--ink); stroke-width:1.5}
+/*}VIS*/
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="otsikko"></h1>
+    <p id="johdanto"></p>
+    <a class="oppilaslinkki" id="oppilaslinkki" target="_blank" rel="noopener">Katso oppilaan sivu →</a>
+  </header>
+
+  <div id="ohjeet">
+    <section class="blk">
+      <h2>Tuntirunko</h2>
+      <p class="ali" id="kesto"></p>
+      <div class="saatava">
+        <span class="lbl">Yksi asia, joka pitää sanoa ääneen</span>
+        <p id="sanottava"></p>
+      </div>
+      <div class="vaiheet" id="vaiheet"></div>
+      <p class="tarvikkeet" id="tarvikkeet"></p>
+    </section>
+
+    <section class="blk" id="huomiotlohko">
+      <h2>Mitä kannattaa katsoa harjoituksista</h2>
+      <p class="ali">Nämä kohdat erottavat ymmärtämisen ulkoa osaamisesta. Kierrä ja katso juuri ne.</p>
+      <ul class="huomiot" id="opeHuomiot"></ul>
+    </section>
+
+    <section class="blk">
+      <h2>Milloin taito on osattu</h2>
+      <p class="ali">Nämä ovat osaamistavoitteen omat kriteerit. Koe on niiden todentamista varten, ei niiden korvike.</p>
+      <dl class="krit">
+        <dt>Näyttö</dt><dd id="naytto"></dd>
+        <dt>Osaa kun</dt><dd id="osaakun"></dd>
+        <dt>OPS</dt><dd id="ops"></dd>
+      </dl>
+    </section>
+
+    <section class="blk">
+      <h2 id="virheotsikko">Virheiden sanakirja</h2>
+      <p class="ali" id="virheohje">Yleisimmät väärät vastaukset ja se, mitä kukin niistä kertoo. Väärä vastaus on diagnoosi, ei pelkkä virhe.</p>
+      <div id="virheet"></div>
+    </section>
+  </div>
+
+  <div class="toolbar noprint" id="koetoolbar">
+    <h2>Kokeet</h2>
+    <button type="button" class="btn ghost" id="tulostaOhje">Tulosta tuntirunko ja virheet</button>
+    <button type="button" class="btn" id="tulostaKaikki">Tulosta kaikki kokeet + vastaukset</button>
+  </div>
+  <p class="ali noprint" id="koeohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:70ch"></p>
+
+  <div class="toolbar noprint" id="lukutoolbar" style="display:none">
+    <h2>Lukukokeet</h2>
+    <button type="button" class="btn" id="tulostaLuku">Tulosta kaikki lukukokeet</button>
+  </div>
+  <p class="ali noprint" id="lukuohje" style="margin:0 0 4px; color:var(--ink-2); font-size:13.5px; max-width:74ch"></p>
+  <div id="lukuohjeet"></div>
+  <div id="lukukokeet"></div>
+  <div id="kirjauslomake"></div>
+
+  <div id="kokeet"></div>
+
+  <div id="avaimet">
+    <div class="toolbar noprint"><h2>Vastausavaimet</h2></div>
+    <div id="avainlista"></div>
+  </div>
+
+</div>
+
+<script>
+const D = {"tavoite_id":"YH9-TYO-01","oppiaine":"YH","vuosiluokka":9,"taitoalue":"TYO","jakso":"J2","taso":"ydin","otsikko":"Työpaikkojen verkosto","kuvaus":"Osaan eritellä palkkatyön ja yrittäjyyden asemaa ja merkitystä suomalaisessa yhteiskunnassa ja taloudessa.","versio":"0.1","paivitetty":"2026-11-22","ops":{"T":["T5"],"S":["S4","S1"]},"eyebrow":"Yhteiskuntaoppi · 9. luokka","ikoni":"tyokalu","naytto":"Paperikoe. Saan aineiston: opettajan antama ajantasainen tilasto palkansaajien ja yrittäjien määrästä Suomessa toimialoittain, luettelo Espoon suurimmista työnantajista (yksityinen ja julkinen sektori) ja keksitty uutinen 'Ohjelmistoyritys Kivikko Oy laajenee ja palkkaa 50 työntekijää Espooseen'. 1) Luen tilastosta, kuinka suuri osa työllisistä on palkansaajia ja kuinka suuri yrittäjiä ja millä toimialoilla yrittäjiä on suhteellisesti eniten. 2) Erittelen uutisen avulla vähintään neljä tapaa, joilla yrityksen kasvu vaikuttaa yhteiskuntaan. 3) Selitän, mitä työmarkkinajärjestöt ovat ja mitä työehtosopimus tarkoittaa palkansaajalle ja työnantajalle. 4) Selitän, miksi julkisen sektorin palkkatyö (esim. opettaja, sairaanhoitaja) rahoitetaan pääosin verovaroin ja miten se liittyy yksityisen sektorin työhön.","osaa_kun":"Luen tilastosta osuudet oikein. Erittelen vähintään neljä eri vaikutusta niin, että mukana on sekä talouden näkökulma (työpaikat, palkoista maksettavat verot, yhteisövero, alihankkijat) että palveluiden tai osaamisen näkökulma. Selitän oikein, että palkansaajia ja työnantajia edustavat järjestöt sopivat työehtosopimuksessa alan vähimmäispalkoista ja työehdoista. Selitän, että yksityisen sektorin työ ja yritykset tuottavat verotuloja, joilla julkiset palvelut ja niiden palkat rahoitetaan, ja että julkiset palvelut (esim. koulutus) ovat yritysten toiminnan edellytys. Ero 6. luokkaan (YH6-TAL-01, YH6-TAL-03): tarkastelen työtä ja yrittäjyyttä koko kansantalouden ja työmarkkinoiden tasolla.","teksti":[{"tyyppi":"johdanto","sisalto":"Keksitty uutinen: \"Leipomo Kaurakorpi Oy avaa Kalliolaan toisen tuotantolinjan ja palkkaa 24 uutta työntekijää.\" Uutinen kertoo yhdestä yrityksestä, mutta sen vaikutukset leviävät laajalle: uusille työntekijöille tulee palkka, jauhojen ja pakkausten toimittajat saavat tilauksia, lähikahvilan lounasmyynti kasvaa, ja kaupunki ja valtio saavat verotuloja, joilla maksetaan esimerkiksi opettajien ja sairaanhoitajien palkat. Tässä taidossa tarkastelet työtä ja yrittäjyyttä koko kansantalouden tasolla: luet tilastoa palkansaajista ja yrittäjistä, erittelet yrityksen kasvun vaikutuksia, selität, mitä työmarkkinajärjestöt ja työehtosopimukset ovat, ja selität, miten yksityinen ja julkinen sektori tarvitsevat toisiaan. Esimerkkien yritykset, kaupungit ja luvut ovat keksittyjä, ellei toisin mainita."},{"tyyppi":"kappale","otsikko":"Käsitteet: työllinen, palkansaaja ja yrittäjä","sisalto":"Työllinen on ihminen, joka tekee ansiotyötä. Työlliset jaetaan kahteen ryhmään. Palkansaaja tekee työtä toiselle, työnantajalle, joka maksaa hänelle palkkaa työsopimuksen perusteella. Yrittäjä tekee työtä omaan lukuunsa: hän omistaa yrityksen kokonaan tai osittain, ja hänen tulonsa syntyy siitä, mitä myynnistä jää kulujen jälkeen. Suomessa selvä enemmistö työllisistä, vajaat yhdeksän kymmenestä, on palkansaajia. Yrittäjien osuus vaihtelee paljon toimialoittain. Maa- ja metsätaloudessa suurin osa työllisistä on yrittäjiä, koska maatilat ovat yleensä perheyrityksiä. Teollisuudessa ja julkisissa palveluissa yrittäjiä on vähän, koska työ tehdään suurissa työpaikoissa. Ajantasaiset luvut julkaisee Tilastokeskus."},{"tyyppi":"taulukko","otsikko":"Esimerkki: työlliset toimialoittain keksityssä maassa (tuhatta henkeä)","otsikkorivi":["Toimiala","Palkansaajat","Yrittäjät","Työlliset yhteensä","Yrittäjien osuus"],"rivit":[["1. Maa-, metsä- ja kalatalous","20","30","50","60 %"],["2. Rakentaminen","160","40","200","20 %"],["3. Kauppa","225","25","250","10 %"],["4. Muut palvelut","455","45","500","9 %"],["Yhteensä","860","140","1 000","14 %"]]},{"tyyppi":"kappale","otsikko":"Lukumäärä ja osuus ovat eri asioita","sisalto":"Tilastosta voi lukea kahta asiaa. Lukumäärä kertoo, montako yrittäjää toimialalla on. Osuus kertoo, kuinka suuri osa toimialan työllisistä on yrittäjiä. Osuus lasketaan jakamalla osa kokonaisuudella: yrittäjien osuus = yrittäjät ÷ toimialan työlliset yhteensä. Esimerkkitaulukossa eniten yrittäjiä on riveillä 2 ja 4 (40 ja 45 tuhatta), mutta suurin osuus on maataloudessa: 30 ÷ 50 = 0,6 eli 60 %. Muissa palveluissa yrittäjiä on lukumääränä eniten, mutta niiden osuus on vain 45 ÷ 500 = 0,09 eli 9 %, koska toimialalla on paljon palkansaajia. Koko maan palkansaajien osuus on 860 ÷ 1 000 = 86 %. Kun luet tilastoa, katso aina, onko luku tuhansia henkiä vai prosentteja."},{"tyyppi":"pylvaat","otsikko":"Yrittäjien osuus toimialan työllisistä (esimerkkitaulukko)","pylvaat":[{"nimi":"Maatalous","arvo":60,"korosta":true},{"nimi":"Rakentaminen","arvo":20},{"nimi":"Kauppa","arvo":10},{"nimi":"Muut palvelut","arvo":9}],"yksikko":"%","teksti":"Pylväs näyttää osuuden, ei lukumäärää. Muissa palveluissa on lukumääränä eniten yrittäjiä, mutta pienin osuus."},{"tyyppi":"kappale","otsikko":"Kolme sektoria: kuka on työnantaja?","sisalto":"Työpaikat jaetaan sektoreihin työnantajan mukaan. Yksityisellä sektorilla työnantaja on yritys, esimerkiksi leipomo, ohjelmistoyritys tai yksityinen lääkäriasema. Julkisella sektorilla työnantaja on valtio, kunta tai hyvinvointialue: esimerkiksi poliisi on valtion palveluksessa, peruskoulun opettaja kunnan ja sairaanhoitaja usein hyvinvointialueen. Kolmannella sektorilla työnantaja on yhdistys tai säätiö, kuten urheiluseura. Sektori ratkaistaan työnantajasta, ei siitä, kuka palvelun lopulta maksaa: jos hyvinvointialue ostaa hoivapalvelua yksityiseltä yritykseltä, hoivakodin työntekijät ovat silti yksityisen sektorin palkansaajia."},{"tyyppi":"kappale","otsikko":"Kun yritys kasvaa: talouden näkökulma","sisalto":"Yrityksen kasvu vaikuttaa yhteiskuntaan monta reittiä. Ensinnäkin syntyy työpaikkoja, ja uudet työntekijät saavat palkkaa. Toiseksi palkoista maksetaan tuloveroa kunnalle ja valtiolle, ja työntekijät käyttävät palkkaansa ostoksiin, jolloin muidenkin yritysten myynti kasvaa. Kolmanneksi osakeyhtiö maksaa voitostaan yhteisöveroa, joka on Suomessa 20 prosenttia verotettavasta voitosta. Esimerkiksi jos Kaurakorven liikevaihto eli myynti on 5 miljoonaa euroa ja voitto 300 000 euroa, yhteisövero on 0,20 × 300 000 € = 60 000 €. Neljänneksi yritys ostaa raaka-aineita, laitteita ja palveluja muilta yrityksiltä, alihankkijoilta. Tilaukset voivat tuoda työtä myös niille. Näitä ketjuja kutsutaan kerrannaisvaikutuksiksi."},{"tyyppi":"kappale","otsikko":"Kun yritys kasvaa: palvelujen ja osaamisen näkökulma","sisalto":"Yrityksen merkitys ei ole vain rahassa. Yritys tuottaa tuotteita ja palveluja, joita ihmiset ja muut yritykset tarvitsevat, esimerkiksi uuden ajanvarausohjelman tai lähellä leivotun leivän. Työntekijät oppivat työssään uusia taitoja, ja osaaminen siirtyy muihin työpaikkoihin, kun ihmiset vaihtavat työtä. Yritys voi tarjota harjoittelu- ja TET-paikkoja ja tehdä yhteistyötä oppilaitosten kanssa. Kasvulla voi olla myös haittoja, kuten lisää liikennettä tai kilpailua työntekijöistä. Kun erittelet vaikutuksia, ota mukaan sekä talouden että palvelujen tai osaamisen näkökulma."},{"tyyppi":"kuva","otsikko":"Yhden yrityksen kasvu verkostona","svg":"<svg viewBox=\"0 0 600 320\" role=\"img\" aria-label=\"Kaavio: kasvava yritys maksaa työntekijöille palkkaa ja tilaa alihankkijoilta. Työntekijät maksavat palkastaan tuloveroa ja yritys voitostaan yhteisöveroa kunnalle ja valtiolle. Verotuloilla rahoitetaan julkisia palveluja, kuten kouluja, joista yritys saa osaavia työntekijöitä. Asiakkaat ostavat yrityksen tuotteita.\"><rect class=\"v-osa v1\" x=\"220\" y=\"20\" width=\"160\" height=\"52\" rx=\"6\"/><text class=\"v-t vahva\" x=\"300.0\" y=\"42.7\" text-anchor=\"middle\" style=\"font-size:12px\">Kasvava yritys</text><text class=\"v-t pieni\" x=\"300.0\" y=\"57.7\" text-anchor=\"middle\" style=\"font-size:11px\">tuotteet ja palvelut</text><rect class=\"v-osa\" x=\"20\" y=\"130\" width=\"150\" height=\"52\" rx=\"6\"/><text class=\"v-t vahva\" x=\"95.0\" y=\"152.7\" text-anchor=\"middle\" style=\"font-size:12px\">Työntekijät</text><text class=\"v-t pieni\" x=\"95.0\" y=\"167.7\" text-anchor=\"middle\" style=\"font-size:11px\">palkansaajat</text><rect class=\"v-osa\" x=\"430\" y=\"130\" width=\"150\" height=\"52\" rx=\"6\"/><text class=\"v-t vahva\" x=\"505.0\" y=\"152.7\" text-anchor=\"middle\" style=\"font-size:12px\">Alihankkijat ja</text><text class=\"v-t pieni\" x=\"505.0\" y=\"167.7\" text-anchor=\"middle\" style=\"font-size:11px\">lähipalvelut</text><rect class=\"v-osa\" x=\"20\" y=\"250\" width=\"150\" height=\"52\" rx=\"6\"/><text class=\"v-t vahva\" x=\"95.0\" y=\"272.7\" text-anchor=\"middle\" style=\"font-size:12px\">Kunta ja valtio</text><text class=\"v-t pieni\" x=\"95.0\" y=\"287.7\" text-anchor=\"middle\" style=\"font-size:11px\">verotulot</text><rect class=\"v-osa\" x=\"225\" y=\"250\" width=\"150\" height=\"52\" rx=\"6\"/><text class=\"v-t vahva\" x=\"300.0\" y=\"272.7\" text-anchor=\"middle\" style=\"font-size:12px\">Julkiset palvelut</text><text class=\"v-t pieni\" x=\"300.0\" y=\"287.7\" text-anchor=\"middle\" style=\"font-size:11px\">koulut, terveys</text><rect class=\"v-osa\" x=\"430\" y=\"250\" width=\"150\" height=\"52\" rx=\"6\"/><text class=\"v-t vahva\" x=\"505.0\" y=\"272.7\" text-anchor=\"middle\" style=\"font-size:12px\">Asiakkaat</text><text class=\"v-t pieni\" x=\"505.0\" y=\"287.7\" text-anchor=\"middle\" style=\"font-size:11px\">kotitaloudet, yritykset</text><line class=\"v-akseli\" x1=\"225.0\" y1=\"60.0\" x2=\"127.6\" y2=\"123.1\"/><polygon class=\"v-nuoli\" points=\"120.0,128.0 125.1,119.3 130.0,126.9\"/><text class=\"v-t pieni\" x=\"150.0\" y=\"88.0\" text-anchor=\"end\" style=\"font-size:10.5px\">palkat</text><line class=\"v-akseli\" x1=\"375.0\" y1=\"60.0\" x2=\"477.3\" y2=\"123.3\"/><polygon class=\"v-nuoli\" points=\"485.0,128.0 475.0,127.1 479.7,119.4\"/><text class=\"v-t pieni\" x=\"452.0\" y=\"88.0\" text-anchor=\"start\" style=\"font-size:10.5px\">tilaukset</text><line class=\"v-akseli\" x1=\"95.0\" y1=\"184.0\" x2=\"95.0\" y2=\"239.0\"/><polygon class=\"v-nuoli\" points=\"95.0,248.0 90.5,239.0 99.5,239.0\"/><text class=\"v-t pieni\" x=\"101.0\" y=\"220.0\" text-anchor=\"start\" style=\"font-size:10.5px\">tulovero</text><line class=\"v-akseli\" x1=\"255.0\" y1=\"74.0\" x2=\"145.0\" y2=\"240.5\"/><polygon class=\"v-nuoli\" points=\"140.0,248.0 141.2,238.0 148.7,243.0\"/><text class=\"v-t pieni\" x=\"220.0\" y=\"146.0\" text-anchor=\"start\" style=\"font-size:10.5px\">yhteisövero</text><text class=\"v-t pieni\" x=\"220.0\" y=\"158.0\" text-anchor=\"start\" style=\"font-size:10.5px\">voitosta</text><line class=\"v-akseli\" x1=\"172.0\" y1=\"276.0\" x2=\"214.0\" y2=\"276.0\"/><polygon class=\"v-nuoli\" points=\"223.0,276.0 214.0,280.5 214.0,271.5\"/><line class=\"v-akseli\" x1=\"300.0\" y1=\"248.0\" x2=\"300.0\" y2=\"85.0\"/><polygon class=\"v-nuoli\" points=\"300.0,76.0 304.5,85.0 295.5,85.0\"/><text class=\"v-t pieni\" x=\"306.0\" y=\"170.0\" text-anchor=\"start\" style=\"font-size:10.5px\">osaavat</text><text class=\"v-t pieni\" x=\"306.0\" y=\"182.0\" text-anchor=\"start\" style=\"font-size:10.5px\">työntekijät</text><line class=\"v-akseli\" x1=\"455.0\" y1=\"248.0\" x2=\"374.0\" y2=\"84.1\"/><polygon class=\"v-nuoli\" points=\"370.0,76.0 378.0,82.1 370.0,86.1\"/><text class=\"v-t pieni\" x=\"402.0\" y=\"170.0\" text-anchor=\"end\" style=\"font-size:10.5px\">ostot</text></svg>","teksti":"Nuolet näyttävät, mihin raha tai osaaminen kulkee. Ketju sulkeutuu: verotuloilla ylläpidetyistä kouluista yritys saa osaavia työntekijöitä."},{"tyyppi":"kappale","otsikko":"Työmarkkinat ja työmarkkinajärjestöt","sisalto":"Työmarkkinoilla kohtaavat työtä tarjoavat ihmiset ja työntekijöitä tarvitsevat työnantajat. Molemmilla on omat järjestönsä. Palkansaajat kuuluvat ammattiliittoihin, ja liitot kuuluvat keskusjärjestöihin: SAK, STTK ja Akava. Työnantajien järjestöjä ovat esimerkiksi yksityisellä sektorilla Elinkeinoelämän keskusliitto EK ja sen jäsenliitot, kunnissa ja hyvinvointialueilla KT ja valtiolla Valtion työmarkkinalaitos. Näitä palkansaajien ja työnantajien järjestöjä kutsutaan yhdessä työmarkkinajärjestöiksi."},{"tyyppi":"kappale","otsikko":"Työehtosopimus: alan vähimmäisehdot","sisalto":"Työehtosopimus (TES) on palkansaajaliiton ja työnantajaliiton sopimus, jossa sovitaan alan vähimmäispalkoista ja työehdoista, esimerkiksi palkankorotuksista, lomarahasta, työaikajärjestelyistä ja sairausajan palkasta. Suomessa ei ole lakiin kirjattua yleistä minimipalkkaa, vaan vähimmäispalkat tulevat työehtosopimuksista. Jos työehtosopimus on yleissitova, myös järjestöön kuulumattoman työnantajan on noudatettava sitä. Työsopimuksessa voi sopia paremmista ehdoista kuin työehtosopimuksessa, mutta ei huonommista. Palkansaajalle TES tarkoittaa, että vähimmäisehdot on turvattu eikä jokaisen tarvitse neuvotella niistä yksin. Työnantajalle TES tarkoittaa, että saman alan kilpailijoilla on samat vähimmäiskustannukset ja että sopimuksen voimassa ollessa sen ehdoista ei lakkoilla."},{"tyyppi":"kappale","otsikko":"Julkinen ja yksityinen sektori tarvitsevat toisiaan","sisalto":"Opettajan, sairaanhoitajan ja poliisin palkat maksetaan pääosin verovaroista, koska koulutus, terveydenhuolto ja turvallisuus ovat palveluja, jotka on päätetty järjestää kaikille yhteisesti. Kunnat keräävät kunnallisveroa, ja valtio rahoittaa kuntia valtionosuuksilla ja hyvinvointialueita pääosin, koska hyvinvointialueilla ei ole omaa verotusoikeutta. Verotulot syntyvät suurelta osin yksityisen sektorin työstä: palkansaajien tuloveroista, yritysten yhteisöverosta ja kulutuksen arvonlisäverosta. Myös julkisen sektorin työntekijät maksavat veroa. Toisaalta yritykset tarvitsevat julkisia palveluja: koulutetut työntekijät, terveydenhuollon, tiet ja oikeusjärjestyksen, jossa sopimukset pitävät. Kumpikaan sektori ei toimi ilman toista."},{"tyyppi":"saanto","otsikko":"Näin erittelet työn ja yrittäjyyden merkitystä","askeleet":["Tilasto: tarkista, ovatko luvut tuhansia henkiä vai prosentteja. Osuus = osa ÷ kokonaisuus.","Erota lukumäärä ja osuus: eniten yrittäjiä ei tarkoita suurinta yrittäjien osuutta.","Sektori: kysy, kuka on työnantaja (yritys, julkinen vai yhdistys), ei kuka palvelun maksaa.","Yrityksen kasvu: etsi talouden vaikutukset (työpaikat, tulovero, yhteisövero voitosta, alihankkijat, kulutus) ja palvelujen tai osaamisen vaikutukset (tuotteet, oppiminen, harjoittelupaikat).","Työehtosopimus: kerro, kuka sopii (palkansaaja- ja työnantajaliitto), mistä sovitaan (vähimmäispalkat ja työehdot) ja mitä se merkitsee kummallekin osapuolelle.","Julkinen sektori: selitä rahan reitti yksityisestä työstä verotuloihin ja palveluista takaisin yrityksille."]},{"tyyppi":"ansa","otsikko":"Ansa 1: eniten yrittäjiä = suurin yrittäjien osuus","sisalto":"\"Muissa palveluissa on 45 000 yrittäjää, joten siellä yrittäjien osuus on suurin.\" Ei ole. Osuus riippuu myös siitä, montako palkansaajaa toimialalla on. Laske aina yrittäjät ÷ toimialan kaikki työlliset."},{"tyyppi":"ansa","otsikko":"Ansa 2: yhteisövero liikevaihdosta","sisalto":"\"Yrityksen myynti on 5 miljoonaa euroa, joten yhteisövero on miljoona euroa.\" Väärin. Yhteisövero lasketaan verotettavasta voitosta, ei myynnistä. Myynnistä vähennetään ensin palkat, raaka-aineet, vuokrat ja muut kulut."},{"tyyppi":"ansa","otsikko":"Ansa 3: verovaroin maksettu palvelu = julkinen työnantaja","sisalto":"\"Hoivakodin maksaa hyvinvointialue, joten hoitajat ovat julkisen sektorin työntekijöitä.\" Ei välttämättä. Jos hoivakotia pitää yritys, työnantaja on yksityinen, vaikka palvelu maksetaan verovaroista."},{"tyyppi":"ansa","otsikko":"Ansa 4: TES on laki, tai se koskee vain liiton jäseniä","sisalto":"Työehtosopimus ei ole eduskunnan säätämä laki, vaan järjestöjen sopimus. Silti se voi koskea myös niitä, jotka eivät kuulu liittoon: yleissitovaa työehtosopimusta on noudatettava alan kaikissa työpaikoissa."},{"tyyppi":"muistilappu","otsikko":"Muista nämä","kohdat":["Palkansaaja tekee työtä työnantajalle, yrittäjä omaan lukuunsa. Suomessa vajaat yhdeksän kymmenestä työllisestä on palkansaajia.","Osuus = osa ÷ kokonaisuus. Lukumäärä ja osuus ovat eri asioita.","Sektori määräytyy työnantajasta: yksityinen (yritys), julkinen (valtio, kunta, hyvinvointialue), kolmas (yhdistys, säätiö).","Yrityksen kasvu: työpaikat, tulovero, yhteisövero 20 % voitosta, alihankkijat, kulutus sekä tuotteet, palvelut ja osaaminen.","TES: palkansaaja- ja työnantajaliiton sopimus alan vähimmäispalkoista ja työehdoista. Yleissitova TES koskee kaikkia alan työnantajia.","Yksityinen työ tuottaa verotuloja julkisille palveluille, ja julkiset palvelut ovat yritysten toiminnan edellytys."]}],"harjoitusryhmat":[{"id":"tilasto","nimi":"Tilasto: lukumäärä ja osuus","info":"Osuus = osa ÷ kokonaisuus. Eniten yrittäjiä ei tarkoita suurinta osuutta. Tarkista, ovatko luvut tuhansia vai prosentteja."},{"id":"kasvu","nimi":"Yrityksen kasvu ja sektorit","info":"Talous: työpaikat, tulovero, yhteisövero 20 % voitosta, alihankkijat, kulutus. Palvelut ja osaaminen: tuotteet, oppiminen, harjoittelupaikat. Sektori = työnantaja."},{"id":"sopimus","nimi":"Työmarkkinat ja julkinen sektori","info":"Palkansaajat: ammattiliitot, SAK, STTK, Akava. Työnantajat: EK ja sen liitot, KT, Valtion työmarkkinalaitos. TES = alan vähimmäispalkat ja työehdot."}],"harjoitukset":[{"id":"H01","ryhma":"tilasto","kysymys":"Kuljetusalalla on 180 tuhatta palkansaajaa ja 20 tuhatta yrittäjää.\n\nKuinka monta prosenttia kuljetusalan työllisistä on yrittäjiä?","vastaus":10,"vinkki":"Laske ensin työlliset yhteensä.","selitys":"Työllisiä on 180 + 20 = 200 tuhatta. Yrittäjien osuus on 20 ÷ 200 = 0,10 eli 10 %."},{"id":"H02","ryhma":"tilasto","kysymys":"Työlliset toimialoittain (tuhatta henkeä, keksitty aineisto):\n1. Kuljetus: palkansaajia 140, yrittäjiä 35\n2. Teollisuus: palkansaajia 380, yrittäjiä 20\n3. Muut palvelut: palkansaajia 720, yrittäjiä 80\n\nMonennellako toimialalla yrittäjien osuus toimialan työllisistä on suurin?","vastaus":1,"vinkki":"Laske jokaiselle riville yrittäjät ÷ (palkansaajat + yrittäjät).","selitys":"Osuudet: kuljetus 35 ÷ 175 = 20 %, teollisuus 20 ÷ 400 = 5 %, muut palvelut 80 ÷ 800 = 10 %. Suurin osuus on rivillä 1."},{"id":"H03","ryhma":"tilasto","kysymys":"Sama aineisto kuin edellisessä tehtävässä:\n1. Kuljetus: palkansaajia 140, yrittäjiä 35\n2. Teollisuus: palkansaajia 380, yrittäjiä 20\n3. Muut palvelut: palkansaajia 720, yrittäjiä 80\n\nMonennellako toimialalla on lukumääränä eniten yrittäjiä?","vastaus":3,"vinkki":"Nyt kysytään lukumäärää, ei osuutta.","selitys":"Muissa palveluissa on 80 tuhatta yrittäjää, enemmän kuin muilla. Osuus on silti suurin kuljetuksessa. Vastaus on 3."},{"id":"H04","ryhma":"tilasto","kysymys":"Keksityssä maassa on 2 400 tuhatta työllistä. Heistä 360 tuhatta on yrittäjiä.\n\nKuinka monta prosenttia työllisistä on palkansaajia?","vastaus":85,"vinkki":"Vähennä ensin yrittäjät työllisistä.","selitys":"Palkansaajia on 2 400 − 360 = 2 040 tuhatta. Osuus on 2 040 ÷ 2 400 = 0,85 eli 85 %."},{"id":"H05","ryhma":"tilasto","kysymys":"Uutisotsikko: \"Eniten yrittäjiä on palvelualoilla.\"\n\nMitä otsikosta voi päätellä?","vastaus":1,"vinkki":"Kertooko otsikko lukumäärästä vai osuudesta?","selitys":"Otsikko kertoo lukumäärästä. Palvelualoilla on paljon työllisiä, joten yrittäjiä voi olla paljon, vaikka heidän osuutensa olisi pieni. Siitä ei voi päätellä, että suurin osa palvelualojen työllisistä olisi yrittäjiä.","tyyppi":"monivalinta","vaihtoehdot":["Suurin osa palvelualojen työllisistä on yrittäjiä.","Palvelualoilla on yrittäjiä lukumääränä paljon, mutta heidän osuutensa alan työllisistä voi silti olla pieni.","Palvelualoilla ei ole palkansaajia lainkaan."]},{"id":"H06","ryhma":"tilasto","kysymys":"Rakennusalalla on 160 tuhatta työllistä. Heistä 25 % on yrittäjiä.\n\nMontako tuhatta yrittäjää rakennusalalla on?","vastaus":40,"vinkki":"25 % on neljäsosa.","selitys":"0,25 × 160 = 40 tuhatta yrittäjää."},{"id":"H07","ryhma":"tilasto","kysymys":"Toimialalla A on 90 tuhatta palkansaajaa ja 10 tuhatta yrittäjää. Toimialalla B on 40 tuhatta palkansaajaa ja 10 tuhatta yrittäjää.\n\nKuinka monta prosenttiyksikköä suurempi yrittäjien osuus on toimialalla B kuin toimialalla A?","vastaus":10,"vinkki":"Laske kummankin toimialan osuus ja vähennä ne toisistaan.","selitys":"A: 10 ÷ 100 = 10 %. B: 10 ÷ 50 = 20 %. Ero on 20 − 10 = 10 prosenttiyksikköä. Yrittäjiä on kummallakin yhtä paljon, mutta osuus on eri."},{"id":"H08","ryhma":"kasvu","kysymys":"Leipomo Kaurakorpi Oy palkkaa 24 uutta työntekijää. Heidän keskipalkkansa on 3 000 euroa kuukaudessa.\n\nMontako euroa palkkoja uusille työntekijöille maksetaan kuukaudessa yhteensä?","vastaus":72000,"vinkki":"Kerro työntekijöiden määrä keskipalkalla.","selitys":"24 × 3 000 € = 72 000 €."},{"id":"H09","ryhma":"kasvu","kysymys":"Kaurakorven liikevaihto oli 6 000 000 euroa ja verotettava voitto 400 000 euroa. Yhteisövero on 20 %.\n\nMontako euroa yhteisöveroa Kaurakorpi maksaa?","vastaus":80000,"vinkki":"Kumpi luku on veron pohja: myynti vai voitto?","selitys":"Yhteisövero lasketaan voitosta: 0,20 × 400 000 € = 80 000 €. Liikevaihto ei ole veron pohja."},{"id":"H10","ryhma":"kasvu","kysymys":"Vaikutuksia, kun Kaurakorpi kasvaa:\n1. Pakkausyritys saa lisää tilauksia.\n2. Uudet työntekijät maksavat palkastaan tuloveroa.\n3. Leipomo tarjoaa kaksi harjoittelupaikkaa ammattiopiston opiskelijoille.\n4. Leipomo maksaa voitostaan yhteisöveroa.\n5. Kaupungin asukkaat saavat lähellä leivottua leipää.\n\nMontako vaikutuksista kuvaa talouden näkökulmaa (työpaikat, verot, tilaukset tai kulutus)?","vastaus":3,"vinkki":"Kaksi kohdista kertoo osaamisesta tai palvelusta.","selitys":"Talouden näkökulma: 1, 2 ja 4. Kohta 3 on osaamisen ja kohta 5 palvelun näkökulma. Vastaus on 3."},{"id":"H11","ryhma":"kasvu","kysymys":"Työnantajia keksityssä Kalliolan kaupungissa:\n1. Kalliolan kaupunki\n2. Leipomo Kaurakorpi Oy\n3. Hyvinvointialue\n4. Kalliolan Pallo ry\n5. Lääkäriasema Terve Oy\n6. Poliisilaitos\n\nMontako työnantajista kuuluu yksityiseen sektoriin?","vastaus":2,"vinkki":"Yksityisellä sektorilla työnantaja on yritys.","selitys":"Yrityksiä ovat Kaurakorpi Oy ja Terve Oy. Kaupunki, hyvinvointialue ja poliisi ovat julkista sektoria ja Pallo ry kolmatta sektoria. Vastaus on 2."},{"id":"H12","ryhma":"kasvu","kysymys":"Yksityinen lääkäriasema Terve Oy myy hyvinvointialueelle hammashoitoa, ja hyvinvointialue maksaa sen verovaroilla.\n\nMihin sektoriin lääkäriaseman hammaslääkäri kuuluu työntekijänä?","vastaus":1,"vinkki":"Kuka maksaa hammaslääkärille palkan?","selitys":"Hammaslääkärin työnantaja on yritys, joten hän on yksityisen sektorin palkansaaja. Se, että palvelu maksetaan verovaroista, ei muuta työnantajaa.","tyyppi":"monivalinta","vaihtoehdot":["Julkiseen sektoriin, koska palvelu maksetaan verovaroista.","Yksityiseen sektoriin, koska työnantaja on yritys.","Kolmanteen sektoriin, koska työ on terveydenhuoltoa."]},{"id":"H13","ryhma":"kasvu","kysymys":"Kaurakorven 24 uutta työntekijää ostavat lounaan lähikahvilasta neljänä päivänä viikossa. Lounas maksaa 13 euroa.\n\nMontako euroa kahvilan myynti kasvaa viikossa?","vastaus":1248,"vinkki":"Laske lounaiden määrä ensin.","selitys":"24 × 4 = 96 lounasta. 96 × 13 € = 1 248 €. Tämä on kerrannaisvaikutus: yhden yrityksen kasvu lisää toisen yrityksen myyntiä."},{"id":"H14","ryhma":"kasvu","kysymys":"Uusien työntekijöiden palkat ovat yhteensä 72 000 euroa kuukaudessa. Oletetaan, että palkoista menee tuloveroina keskimäärin 25 %.\n\nMontako euroa tuloveroja kertyy kuukaudessa?","vastaus":18000,"vinkki":"25 % on neljäsosa.","selitys":"0,25 × 72 000 € = 18 000 €. Tulovero menee kunnalle ja valtiolle."},{"id":"H15","ryhma":"sopimus","kysymys":"Järjestöjä:\n1. SAK\n2. Elinkeinoelämän keskusliitto EK\n3. Akava\n4. Teknologiateollisuus ry\n5. STTK\n\nMontako järjestöistä edustaa palkansaajia?","vastaus":3,"vinkki":"Palkansaajien keskusjärjestöjä on kolme.","selitys":"SAK, Akava ja STTK ovat palkansaajien keskusjärjestöjä. EK ja Teknologiateollisuus edustavat työnantajia. Vastaus on 3."},{"id":"H16","ryhma":"sopimus","kysymys":"Väitteitä työehtosopimuksesta:\n1. Työehtosopimuksen tekevät palkansaajaliitto ja työnantajaliitto.\n2. Työehtosopimus on eduskunnan säätämä laki.\n3. Työehtosopimuksessa sovitaan alan vähimmäispalkoista.\n4. Työnantaja ei saa maksaa enempää kuin työehtosopimuksen palkka.\n\nMontako väitteistä on totta?","vastaus":2,"vinkki":"Tarkista, kuka sopimuksen tekee ja onko palkka vähimmäis- vai enimmäispalkka.","selitys":"Väitteet 1 ja 3 ovat totta. TES ei ole laki (2), ja se määrää vähimmäispalkan, ei enimmäispalkkaa (4). Vastaus on 2."},{"id":"H17","ryhma":"sopimus","kysymys":"Mitä tarkoittaa, että työehtosopimus on yleissitova?","vastaus":2,"vinkki":"Ketä yleissitova sopimus sitoo?","selitys":"Yleissitovaa työehtosopimusta on noudatettava myös niissä työpaikoissa, joiden työnantaja ei kuulu työnantajaliittoon.","tyyppi":"monivalinta","vaihtoehdot":["Sopimus koskee vain ammattiliittoon kuuluvia työntekijöitä.","Sopimus on voimassa koko Euroopan unionissa.","Sitä on noudatettava alan kaikissa työpaikoissa, myös jos työnantaja ei kuulu työnantajaliittoon."]},{"id":"H18","ryhma":"sopimus","kysymys":"Keksityn kaupungin tulot vuodessa:\nverotulot 520 miljoonaa euroa\nvaltionosuudet 200 miljoonaa euroa\nmyynti- ja maksutulot 80 miljoonaa euroa\n\nKuinka monta prosenttia kaupungin tuloista on sen omia verotuloja?","vastaus":65,"vinkki":"Laske ensin tulot yhteensä.","selitys":"Tulot yhteensä 520 + 200 + 80 = 800 miljoonaa euroa. 520 ÷ 800 = 0,65 eli 65 %."},{"id":"H19","ryhma":"sopimus","kysymys":"Lauseet ovat syy–seuraus-ketju sekaisin:\n1. Kaupunki maksaa verotuloilla lastentarhanopettajien palkat.\n2. Sovellusyritys kasvaa ja palkkaa uusia työntekijöitä.\n3. Vanhemmat voivat käydä töissä, koska lapsilla on päivähoitopaikka.\n4. Uudet työntekijät maksavat palkastaan kunnallisveroa.\n\nMonesko lause on ketjun ensimmäinen?","vastaus":2,"vinkki":"Mikä asia käynnistää muut?","selitys":"Ketju: yritys kasvaa (2) → työntekijät maksavat veroa (4) → kaupunki maksaa palkat (1) → vanhemmat voivat käydä töissä (3). Ensimmäinen on 2."},{"id":"H20","ryhma":"sopimus","kysymys":"Väitteitä:\n1. Myös julkisen sektorin työntekijät maksavat palkastaan tuloveroa.\n2. Hyvinvointialueet keräävät itse veroa asukkailtaan.\n3. Yritykset hyötyvät siitä, että koulut kouluttavat osaavia työntekijöitä.\n4. Yhteisöveroa maksetaan voitosta.\n\nMontako väitteistä on totta?","vastaus":3,"vinkki":"Tarkista erityisesti hyvinvointialueiden rahoitus.","selitys":"Väitteet 1, 3 ja 4 ovat totta. Hyvinvointialueilla ei ole verotusoikeutta, vaan valtio rahoittaa ne pääosin. Vastaus on 3."}],"ryhmanimet":{"tilasto":"Tilasto ja käsitteet","kasvu":"Yrityksen kasvu ja sektorit","sopimus":"Työmarkkinat ja julkinen sektori"},"tulostus":{"sivuja":6,"sarakkeita":2,"sanalliset_sarakkeita":1,"apuviivoja":6,"sivunvaihto_ennen":17},"kokeet":[{"id":"A","nimi":"Koe A","johdanto_otsikko":"Näin vastaat","johdanto":"Kirjoita tehtäviin 1–16 vastaukseksi luku. Kun tehtävä pyytää järjestystä, kirjoita numerot järjestyksessä pilkuin erotettuina. Prosentit kokonaislukuina. Tehtäviin 17–20 vastaa kokonaisin virkkein: pelkkä luettelo ei riitä, vaan selitä, miten asiat liittyvät toisiinsa. Laskinta saa käyttää.\n\nAineisto 1. Työlliset toimialoittain keksityssä maassa (tuhatta henkeä; keksitty harjoitusaineisto, joka on suuruusluokaltaan Suomen kaltainen):\n1. Teollisuus: palkansaajia 380, yrittäjiä 20\n2. Maa-, metsä- ja kalatalous: palkansaajia 40, yrittäjiä 60\n3. Kauppa: palkansaajia 270, yrittäjiä 30\n4. Rakentaminen: palkansaajia 150, yrittäjiä 50\n5. Terveys- ja sosiaalipalvelut: palkansaajia 460, yrittäjiä 40\n6. Muut palvelut: palkansaajia 900, yrittäjiä 100\n\nAineisto 2. Keksitty uutinen: \"Ohjelmistoyritys Kivikko Oy laajenee ja palkkaa 50 työntekijää Espooseen. Uusien työntekijöiden keskipalkka on 4 000 euroa kuukaudessa. Yritys ostaa toimitilojen siivouksen, palvelimet ja kirjanpidon muilta yrityksiltä ja tekee yhteistyötä ammattikorkeakoulun kanssa. Sen kehittämiä sovelluksia käyttävät kunnat, terveysasemat ja pienyritykset.\"","tehtavat":[{"nro":1,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Montako tuhatta työllistä maassa on yhteensä?","vastaus":2500},{"nro":2,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Kuinka monta prosenttia kaikista työllisistä on palkansaajia?","vastaus":88},{"nro":3,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Montako tuhatta yrittäjää maassa on yhteensä?","vastaus":300},{"nro":4,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Monennellako toimialalla yrittäjien osuus toimialan työllisistä on suurin?","vastaus":2},{"nro":5,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Monennellako toimialalla on lukumääränä eniten yrittäjiä?","vastaus":6},{"nro":6,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Kuinka monta prosenttia rakentamisen työllisistä on yrittäjiä?","vastaus":25},{"nro":7,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Katso aineistoa 2. Montako euroa Kivikko maksaa palkkoja uusille työntekijöilleen kuukaudessa yhteensä?","vastaus":200000},{"nro":8,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Toisen yrityksen uusien työntekijöiden palkat ovat yhteensä 180 000 euroa kuukaudessa. Oletetaan, että palkoista menee tuloveroina keskimäärin 30 %. Montako euroa tuloveroja kertyy kuukaudessa?","vastaus":54000},{"nro":9,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Kivikon liikevaihto on 15 000 000 euroa ja verotettava voitto 2 000 000 euroa. Yhteisövero on 20 %. Montako euroa yhteisöveroa Kivikko maksaa?","vastaus":400000},{"nro":10,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Toinen keksitty yritys, huonekalutehdas Honkala Oy, laajentaa tehdastaan. Laajentumisen vaikutuksia:\n1. Honkala maksaa voitostaan yhteisöveroa.\n2. Honkalan uusi säädettävä koulupulpetti sopii erikokoisille oppilaille.\n3. Saha saa Honkalalta suuren puutavaratilauksen.\n4. Honkalan työntekijät oppivat käyttämään uusia koneita ja vievät osaamisen myöhemmin muihin työpaikkoihin.\n5. Kunnat ja valtio saavat tuloveroja uusien työntekijöiden palkoista.\n6. Honkala ottaa harjoittelijoiksi ammattiopiston puualan opiskelijoita.\n\nMontako vaikutuksista kuvaa palvelujen tai osaamisen näkökulmaa (ei työpaikkoja, rahaa, veroja tai tilauksia)?","vastaus":3},{"nro":11,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Työnantajia keksityssä Rantalan kaupungissa:\n1. Rantalan kaupunki\n2. Kivikko Oy\n3. Rantalan Uimaseura ry\n4. Hyvinvointialue\n5. Hoivakoti Kotipiha Oy, joka myy palveluja hyvinvointialueelle\n6. Verohallinto\n\nMontako työnantajista kuuluu julkiseen sektoriin?","vastaus":3},{"nro":12,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Järjestöjä:\n1. Akava\n2. Elinkeinoelämän keskusliitto EK\n3. SAK\n4. KT (kuntien ja hyvinvointialueiden työnantaja)\n5. Palvelualojen ammattiliitto PAM\n6. Kaupan liitto\n\nMontako järjestöistä edustaa palkansaajia?","vastaus":3},{"nro":13,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Väitteitä:\n1. Työehtosopimus määrää, mikä on alan pienin sallittu palkka.\n2. Työehtosopimuksen säätää eduskunta.\n3. Järjestöön kuulumattomankin työnantajan on maksettava vähintään yleissitovan työehtosopimuksen mukaista palkkaa.\n4. Työsopimuksessa voi sopia huonommasta palkasta kuin työnantajaa sitova työehtosopimus määrää.\n5. Suomessa vähimmäispalkat tulevat pääosin työehtosopimuksista.\n\nMontako väitteistä on totta?","vastaus":3},{"nro":14,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Keksityn Rantalan kaupungin tulot vuodessa (miljoonaa euroa): verotulot 900, valtionosuudet 200, myynti- ja maksutulot 300, muut tulot 100. Kuinka monta prosenttia kaupungin tuloista on sen omia verotuloja?","vastaus":60},{"nro":15,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Lauseet ovat syy–seuraus-ketju sekaisin:\n1. Kaupunki maksaa verotuloilla uusien luokanopettajien palkat.\n2. Kivikko menestyy ja palkkaa lisää työntekijöitä.\n3. Kaupungin verotulot kasvavat.\n4. Työntekijät maksavat palkastaan kunnallisveroa.\n\nKirjoita numerot järjestykseen niin, että syy tulee ennen seurausta.","vastaus":"2, 4, 3, 1"},{"nro":16,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Väitteitä yksityisestä ja julkisesta sektorista:\n1. Myös sairaanhoitaja maksaa palkastaan tuloveroa.\n2. Yritykset tarvitsevat työntekijöitä, jotka on koulutettu verovaroin rahoitetuissa kouluissa.\n3. Hyvinvointialueet rahoitetaan pääosin valtion rahoituksella.\n4. Julkisen sektorin palkat maksetaan pääosin yritysten myyntituloista suoraan.\n5. Yhteisöveroa maksetaan liikevaihdosta.\n\nMontako väitteistä on totta?","vastaus":3},{"nro":17,"ryhma":"kasvu","tyyppi":"sanallinen","kysymys":"Erittele aineiston 2 avulla vähintään neljä tapaa, joilla Kivikon kasvu vaikuttaa yhteiskuntaan. Ota mukaan sekä talouden näkökulma että palvelujen tai osaamisen näkökulma, ja kerro jokaisesta, ketä vaikutus koskee.","vastaus":"Malliesimerkki: 1) Viisikymmentä ihmistä saa työpaikan ja palkan, jolla he elättävät itsensä. 2) Palkoista maksetaan tuloveroa kunnalle ja valtiolle, ja voitostaan Kivikko maksaa 20 prosentin yhteisöveroa, joten julkiset palvelut saavat rahoitusta. 3) Siivousyritys, palvelinten toimittaja ja kirjanpitotoimisto saavat tilauksia, ja työntekijät ostavat palkallaan palveluja lähialueelta, joten muidenkin yritysten myynti kasvaa. 4) Kivikon sovellukset helpottavat kuntien, terveysasemien ja pienyritysten työtä. 5) Yhteistyö ammattikorkeakoulun kanssa kasvattaa opiskelijoiden osaamista, ja työntekijöiden oppima osaaminen siirtyy myöhemmin muihinkin yrityksiin."},{"nro":18,"ryhma":"sopimus","tyyppi":"sanallinen","kysymys":"Selitä, mitä työmarkkinajärjestöt ovat ja mitä työehtosopimus tarkoittaa palkansaajalle ja työnantajalle.","vastaus":"Malliesimerkki: Työmarkkinajärjestöt ovat palkansaajien ja työnantajien järjestöjä. Palkansaajia edustavat ammattiliitot ja niiden keskusjärjestöt SAK, STTK ja Akava, työnantajia esimerkiksi EK ja sen jäsenliitot. Palkansaajaliitto ja työnantajaliitto sopivat työehtosopimuksessa alan vähimmäispalkoista ja työehdoista, kuten lomarahasta ja työajasta. Palkansaajalle se tarkoittaa, että vähimmäispalkka ja -ehdot on turvattu eikä niistä tarvitse neuvotella yksin. Työnantajalle se tarkoittaa, että kilpailijoilla on samat vähimmäiskustannukset ja että sopimuskaudella ehdoista ei lakkoilla."},{"nro":19,"ryhma":"sopimus","tyyppi":"sanallinen","kysymys":"Selitä, miksi julkisen sektorin palkkatyö, esimerkiksi opettajan tai sairaanhoitajan työ, rahoitetaan pääosin verovaroin ja miten se liittyy yksityisen sektorin työhön. Kerro yhteys molempiin suuntiin.","vastaus":"Malliesimerkki: Koulutus ja terveydenhuolto on päätetty järjestää kaikille yhteisesti, joten niistä ei peritä täyttä hintaa käyttäjiltä, vaan opettajien ja hoitajien palkat maksetaan verotuloista. Verotulot syntyvät suurelta osin yksityisen sektorin työstä: palkansaajat maksavat tuloveroa, yritykset yhteisöveroa voitostaan ja ostoksista maksetaan arvonlisäveroa. Toisaalta yritykset tarvitsevat julkisia palveluja: koulut kouluttavat niille osaavia työntekijöitä ja terveydenhuolto pitää työntekijät työkykyisinä. Siksi kumpikin sektori on toisen edellytys."},{"nro":20,"ryhma":"tilasto","tyyppi":"sanallinen","kysymys":"Selitä käsitteet palkansaaja, yrittäjä, julkinen sektori ja yksityinen sektori. Anna jokaisesta esimerkki, joka ei ole aineistossa 2.","vastaus":"Malliesimerkki: Palkansaaja tekee työtä työnantajalle ja saa siitä palkkaa työsopimuksen perusteella, esimerkiksi kaupan myyjä. Yrittäjä tekee työtä omaan lukuunsa ja hänen tulonsa syntyy myynnistä kulujen jälkeen, esimerkiksi oman kampaamon omistaja. Julkisella sektorilla työnantaja on valtio, kunta tai hyvinvointialue, esimerkiksi kunnan kirjasto. Yksityisellä sektorilla työnantaja on yritys, esimerkiksi rakennusliike."}]},{"id":"B","nimi":"Koe B","johdanto_otsikko":"Näin vastaat","johdanto":"Kirjoita tehtäviin 1–16 vastaukseksi luku. Kun tehtävä pyytää järjestystä, kirjoita numerot järjestyksessä pilkuin erotettuina. Prosentit kokonaislukuina. Tehtäviin 17–20 vastaa kokonaisin virkkein: pelkkä luettelo ei riitä, vaan selitä, miten asiat liittyvät toisiinsa. Laskinta saa käyttää.\n\nAineisto 1. Työlliset toimialoittain keksityssä maassa (tuhatta henkeä; keksitty harjoitusaineisto, joka on suuruusluokaltaan Suomen kaltainen):\n1. Maa-, metsä- ja kalatalous: palkansaajia 36, yrittäjiä 54\n2. Rakentaminen: palkansaajia 168, yrittäjiä 42\n3. Teollisuus: palkansaajia 342, yrittäjiä 18\n4. Muut palvelut: palkansaajia 925, yrittäjiä 75\n5. Kauppa: palkansaajia 252, yrittäjiä 28\n6. Terveys- ja sosiaalipalvelut: palkansaajia 437, yrittäjiä 23\n\nAineisto 2. Keksitty uutinen: \"Ohjelmistoyritys Kivikko Oy laajenee ja palkkaa 50 työntekijää Espooseen. Uusien työntekijöiden keskipalkka on 3 800 euroa kuukaudessa. Yritys ostaa toimitilojen siivouksen, palvelimet ja kirjanpidon muilta yrityksiltä ja tekee yhteistyötä ammattikorkeakoulun kanssa. Sen kehittämiä sovelluksia käyttävät kunnat, terveysasemat ja pienyritykset.\"","tehtavat":[{"nro":1,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Montako tuhatta työllistä maassa on yhteensä?","vastaus":2400},{"nro":2,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Kuinka monta prosenttia kaikista työllisistä on palkansaajia?","vastaus":90},{"nro":3,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Montako tuhatta yrittäjää maassa on yhteensä?","vastaus":240},{"nro":4,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Monennellako toimialalla yrittäjien osuus toimialan työllisistä on suurin?","vastaus":1},{"nro":5,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Monennellako toimialalla on lukumääränä eniten yrittäjiä?","vastaus":4},{"nro":6,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Kuinka monta prosenttia rakentamisen työllisistä on yrittäjiä?","vastaus":20},{"nro":7,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Katso aineistoa 2. Montako euroa Kivikko maksaa palkkoja uusille työntekijöilleen kuukaudessa yhteensä?","vastaus":190000},{"nro":8,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Toisen yrityksen uusien työntekijöiden palkat ovat yhteensä 200 000 euroa kuukaudessa. Oletetaan, että palkoista menee tuloveroina keskimäärin 25 %. Montako euroa tuloveroja kertyy kuukaudessa?","vastaus":50000},{"nro":9,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Kivikon liikevaihto on 12 000 000 euroa ja verotettava voitto 1 500 000 euroa. Yhteisövero on 20 %. Montako euroa yhteisöveroa Kivikko maksaa?","vastaus":300000},{"nro":10,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Toinen keksitty yritys, bussiyhtiö Reittiväylä Oy, laajentaa toimintaansa. Laajentumisen vaikutuksia:\n1. Reittiväylä kouluttaa kuljettajia sähköbussien käyttöön yhdessä ammattiopiston kanssa, ja opiskelijat pääsevät harjoittelemaan.\n2. Varikon viereisen kahvilan lounasmyynti kasvaa.\n3. Reittiväylän voitosta maksetaan yhteisöveroa.\n4. Uusi bussilinja helpottaa asukkaiden pääsyä terveysasemalle.\n5. Kolmekymmentä ihmistä saa työpaikan.\n\nMontako vaikutuksista kuvaa palvelujen tai osaamisen näkökulmaa (ei työpaikkoja, rahaa, veroja tai tilauksia)?","vastaus":2},{"nro":11,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Työnantajia keksityssä Rantalan kaupungissa:\n1. Kivikko Oy\n2. Puolustusvoimat\n3. Rantalan kaupunki\n4. Ateriapalvelu Ruokapiste Oy, joka myy kouluruokaa kaupungille\n5. Rantalan Partiolaiset ry\n\nMontako työnantajista kuuluu julkiseen sektoriin?","vastaus":2},{"nro":12,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Järjestöjä:\n1. Teollisuusliitto\n2. Valtion työmarkkinalaitos\n3. STTK\n4. Elinkeinoelämän keskusliitto EK\n5. Teknologiateollisuus ry\n\nMontako järjestöistä edustaa palkansaajia?","vastaus":2},{"nro":13,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Väitteitä:\n1. Työehtosopimuksen osapuolina ovat ammattiliitto ja työnantajaliitto.\n2. Työehtosopimus koskee aina vain ammattiliiton jäseniä.\n3. Työnantaja saa maksaa enemmän kuin työehtosopimuksen vähimmäispalkka.\n4. Suomessa on laissa säädetty kaikkia aloja koskeva minimipalkka.\n5. Työehtosopimuksessa voidaan sopia esimerkiksi lomarahasta.\n6. Työehtosopimus solmitaan aina jokaisen työntekijän kanssa erikseen.\n\nMontako väitteistä on totta?","vastaus":3},{"nro":14,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Keksityn Rantalan kaupungin tulot vuodessa (miljoonaa euroa): verotulot 780, valtionosuudet 180, myynti- ja maksutulot 180, muut tulot 60. Kuinka monta prosenttia kaupungin tuloista on sen omia verotuloja?","vastaus":65},{"nro":15,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Lauseet ovat syy–seuraus-ketju sekaisin:\n1. Uusien työntekijöiden palkoista kertyy tuloveroa valtiolle.\n2. Hyvinvointialue palkkaa valtion rahoituksella lisää hoitajia.\n3. Kivikko palkkaa 50 työntekijää.\n4. Valtion verotulot kasvavat, ja se voi rahoittaa hyvinvointialueita.\n\nKirjoita numerot järjestykseen niin, että syy tulee ennen seurausta.","vastaus":"3, 1, 4, 2"},{"nro":16,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Väitteitä yksityisestä ja julkisesta sektorista:\n1. Opettajan palkka maksetaan pääosin verovaroista.\n2. Hyvinvointialue voi päättää itse asukkaidensa veroprosentin.\n3. Yksityisen sektorin työntekijöiden tuloveroilla rahoitetaan julkisia palveluja.\n4. Yritykset eivät hyödy julkisista palveluista mitenkään.\n5. Toimiva oikeusjärjestys, jossa sopimukset pitävät, on yrityksille tärkeä.\n6. Kunnat saavat valtiolta valtionosuuksia.\n\nMontako väitteistä on totta?","vastaus":4},{"nro":17,"ryhma":"kasvu","tyyppi":"sanallinen","kysymys":"Erittele aineiston 2 avulla vähintään neljä tapaa, joilla Kivikon kasvu vaikuttaa yhteiskuntaan. Ota mukaan sekä talouden näkökulma että palvelujen tai osaamisen näkökulma, ja kerro jokaisesta, ketä vaikutus koskee.","vastaus":"Malliesimerkki: 1) Viisikymmentä ihmistä saa työpaikan ja palkan, jolla he elättävät itsensä. 2) Palkoista maksetaan tuloveroa kunnalle ja valtiolle, ja voitostaan Kivikko maksaa 20 prosentin yhteisöveroa, joten julkiset palvelut saavat rahoitusta. 3) Siivousyritys, palvelinten toimittaja ja kirjanpitotoimisto saavat tilauksia, ja työntekijät ostavat palkallaan palveluja lähialueelta, joten muidenkin yritysten myynti kasvaa. 4) Kivikon sovellukset helpottavat kuntien, terveysasemien ja pienyritysten työtä. 5) Yhteistyö ammattikorkeakoulun kanssa kasvattaa opiskelijoiden osaamista, ja työntekijöiden oppima osaaminen siirtyy myöhemmin muihinkin yrityksiin."},{"nro":18,"ryhma":"sopimus","tyyppi":"sanallinen","kysymys":"Selitä, mitä työmarkkinajärjestöt ovat ja mitä työehtosopimus tarkoittaa palkansaajalle ja työnantajalle.","vastaus":"Malliesimerkki: Työmarkkinajärjestöt ovat palkansaajien ja työnantajien järjestöjä. Palkansaajia edustavat ammattiliitot ja niiden keskusjärjestöt SAK, STTK ja Akava, työnantajia esimerkiksi EK ja sen jäsenliitot. Palkansaajaliitto ja työnantajaliitto sopivat työehtosopimuksessa alan vähimmäispalkoista ja työehdoista, kuten lomarahasta ja työajasta. Palkansaajalle se tarkoittaa, että vähimmäispalkka ja -ehdot on turvattu eikä niistä tarvitse neuvotella yksin. Työnantajalle se tarkoittaa, että kilpailijoilla on samat vähimmäiskustannukset ja että sopimuskaudella ehdoista ei lakkoilla."},{"nro":19,"ryhma":"sopimus","tyyppi":"sanallinen","kysymys":"Selitä, miksi julkisen sektorin palkkatyö, esimerkiksi opettajan tai sairaanhoitajan työ, rahoitetaan pääosin verovaroin ja miten se liittyy yksityisen sektorin työhön. Kerro yhteys molempiin suuntiin.","vastaus":"Malliesimerkki: Koulutus ja terveydenhuolto on päätetty järjestää kaikille yhteisesti, joten niistä ei peritä täyttä hintaa käyttäjiltä, vaan opettajien ja hoitajien palkat maksetaan verotuloista. Verotulot syntyvät suurelta osin yksityisen sektorin työstä: palkansaajat maksavat tuloveroa, yritykset yhteisöveroa voitostaan ja ostoksista maksetaan arvonlisäveroa. Toisaalta yritykset tarvitsevat julkisia palveluja: koulut kouluttavat niille osaavia työntekijöitä ja terveydenhuolto pitää työntekijät työkykyisinä. Siksi kumpikin sektori on toisen edellytys."},{"nro":20,"ryhma":"tilasto","tyyppi":"sanallinen","kysymys":"Selitä käsitteet palkansaaja, yrittäjä, julkinen sektori ja yksityinen sektori. Anna jokaisesta esimerkki, joka ei ole aineistossa 2.","vastaus":"Malliesimerkki: Palkansaaja tekee työtä työnantajalle ja saa siitä palkkaa työsopimuksen perusteella, esimerkiksi kaupan myyjä. Yrittäjä tekee työtä omaan lukuunsa ja hänen tulonsa syntyy myynnistä kulujen jälkeen, esimerkiksi oman kampaamon omistaja. Julkisella sektorilla työnantaja on valtio, kunta tai hyvinvointialue, esimerkiksi kunnan kirjasto. Yksityisellä sektorilla työnantaja on yritys, esimerkiksi rakennusliike."}]},{"id":"C","nimi":"Koe C","johdanto_otsikko":"Näin vastaat","johdanto":"Kirjoita tehtäviin 1–16 vastaukseksi luku. Kun tehtävä pyytää järjestystä, kirjoita numerot järjestyksessä pilkuin erotettuina. Prosentit kokonaislukuina. Tehtäviin 17–20 vastaa kokonaisin virkkein: pelkkä luettelo ei riitä, vaan selitä, miten asiat liittyvät toisiinsa. Laskinta saa käyttää.\n\nAineisto 1. Työlliset toimialoittain keksityssä maassa (tuhatta henkeä; keksitty harjoitusaineisto, joka on suuruusluokaltaan Suomen kaltainen):\n1. Kauppa: palkansaajia 288, yrittäjiä 32\n2. Terveys- ja sosiaalipalvelut: palkansaajia 475, yrittäjiä 25\n3. Muut palvelut: palkansaajia 949, yrittäjiä 91\n4. Maa-, metsä- ja kalatalous: palkansaajia 42, yrittäjiä 58\n5. Teollisuus: palkansaajia 380, yrittäjiä 20\n6. Rakentaminen: palkansaajia 180, yrittäjiä 60\n\nAineisto 2. Keksitty uutinen: \"Ohjelmistoyritys Kivikko Oy laajenee ja palkkaa 50 työntekijää Espooseen. Uusien työntekijöiden keskipalkka on 4 200 euroa kuukaudessa. Yritys ostaa toimitilojen siivouksen, palvelimet ja kirjanpidon muilta yrityksiltä ja tekee yhteistyötä ammattikorkeakoulun kanssa. Sen kehittämiä sovelluksia käyttävät kunnat, terveysasemat ja pienyritykset.\"","tehtavat":[{"nro":1,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Montako tuhatta työllistä maassa on yhteensä?","vastaus":2600},{"nro":2,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Kuinka monta prosenttia kaikista työllisistä on palkansaajia?","vastaus":89},{"nro":3,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Montako tuhatta yrittäjää maassa on yhteensä?","vastaus":286},{"nro":4,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Monennellako toimialalla yrittäjien osuus toimialan työllisistä on suurin?","vastaus":4},{"nro":5,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Monennellako toimialalla on lukumääränä eniten yrittäjiä?","vastaus":3},{"nro":6,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Kuinka monta prosenttia teollisuuden työllisistä on yrittäjiä?","vastaus":5},{"nro":7,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Katso aineistoa 2. Montako euroa Kivikko maksaa palkkoja uusille työntekijöilleen kuukaudessa yhteensä?","vastaus":210000},{"nro":8,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Toisen yrityksen uusien työntekijöiden palkat ovat yhteensä 160 000 euroa kuukaudessa. Oletetaan, että palkoista menee tuloveroina keskimäärin 30 %. Montako euroa tuloveroja kertyy kuukaudessa?","vastaus":48000},{"nro":9,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Kivikon liikevaihto on 18 000 000 euroa ja verotettava voitto 2 500 000 euroa. Yhteisövero on 20 %. Montako euroa yhteisöveroa Kivikko maksaa?","vastaus":500000},{"nro":10,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Toinen keksitty yritys, elintarvikeyritys Marjamäki Oy, laajentaa tehdastaan. Laajentumisen vaikutuksia:\n1. Marjamäki ostaa pakkauksia ja kuljetuksia toisilta yrityksiltä.\n2. Marjamäki tarjoaa yhdeksäsluokkalaisille TET-paikkoja.\n3. Työntekijöiden palkoista kertyy kunnallisveroa.\n4. Marjamäen gluteenittomat tuotteet helpottavat keliaakikkojen arkea.\n5. Marjamäen kokeneet työntekijät kouluttavat uusia, ja osaaminen leviää alalle.\n6. Tehdashallin vuokranantaja saa vuokratuloja.\n\nMontako vaikutuksista kuvaa palvelujen tai osaamisen näkökulmaa (ei työpaikkoja, rahaa, veroja tai tilauksia)?","vastaus":3},{"nro":11,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Työnantajia keksityssä Rantalan kaupungissa:\n1. Hyvinvointialue\n2. Kivikko Oy\n3. Siivous Kirkas Oy, joka siivoaa kaupungin kouluja\n4. Rantalan kaupunki\n5. Rantalan Taideyhdistys ry\n6. Poliisilaitos\n7. Rajavartiolaitos\n\nMontako työnantajista kuuluu julkiseen sektoriin?","vastaus":4},{"nro":12,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Järjestöjä:\n1. Akava\n2. Kaupan liitto\n3. SAK\n4. STTK\n5. Palvelualojen ammattiliitto PAM\n6. Elinkeinoelämän keskusliitto EK\n\nMontako järjestöistä edustaa palkansaajia?","vastaus":4},{"nro":13,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Väitteitä:\n1. Työehtosopimus määrää enimmäispalkan, jota suurempaa palkkaa ei saa maksaa.\n2. Työehtosopimuksessa sovitaan työehdoista, kuten työajasta ja sairausajan palkasta.\n3. Kun työehtosopimus on voimassa, sen sopimista asioista ei saa järjestää lakkoa.\n4. Työehtosopimuksen tekevät valtioneuvosto ja Kela.\n\nMontako väitteistä on totta?","vastaus":2},{"nro":14,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Keksityn Rantalan kaupungin tulot vuodessa (miljoonaa euroa): verotulot 1 100, valtionosuudet 400, myynti- ja maksutulot 350, muut tulot 150. Kuinka monta prosenttia kaupungin tuloista on sen omia verotuloja?","vastaus":55},{"nro":15,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Lauseet ovat syy–seuraus-ketju sekaisin:\n1. Kaupunki palkkaa verotuloilla lisää kirjastonhoitajia.\n2. Kivikon myynti ja voitto kasvavat.\n3. Kivikko maksaa voitostaan yhteisöveroa, josta osa menee kunnille.\n4. Kaupungin verotulot kasvavat.\n\nKirjoita numerot järjestykseen niin, että syy tulee ennen seurausta.","vastaus":"2, 3, 4, 1"},{"nro":16,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Väitteitä yksityisestä ja julkisesta sektorista:\n1. Kunta kerää kunnallisveroa asukkaidensa tuloista.\n2. Julkisen sektorin työntekijät eivät maksa veroa.\n3. Kun yrityksiä ja työpaikkoja syntyy, verotulot yleensä kasvavat.\n4. Yhteisövero on 20 prosenttia yrityksen verotettavasta voitosta.\n\nMontako väitteistä on totta?","vastaus":3},{"nro":17,"ryhma":"kasvu","tyyppi":"sanallinen","kysymys":"Erittele aineiston 2 avulla vähintään neljä tapaa, joilla Kivikon kasvu vaikuttaa yhteiskuntaan. Ota mukaan sekä talouden näkökulma että palvelujen tai osaamisen näkökulma, ja kerro jokaisesta, ketä vaikutus koskee.","vastaus":"Malliesimerkki: 1) Viisikymmentä ihmistä saa työpaikan ja palkan, jolla he elättävät itsensä. 2) Palkoista maksetaan tuloveroa kunnalle ja valtiolle, ja voitostaan Kivikko maksaa 20 prosentin yhteisöveroa, joten julkiset palvelut saavat rahoitusta. 3) Siivousyritys, palvelinten toimittaja ja kirjanpitotoimisto saavat tilauksia, ja työntekijät ostavat palkallaan palveluja lähialueelta, joten muidenkin yritysten myynti kasvaa. 4) Kivikon sovellukset helpottavat kuntien, terveysasemien ja pienyritysten työtä. 5) Yhteistyö ammattikorkeakoulun kanssa kasvattaa opiskelijoiden osaamista, ja työntekijöiden oppima osaaminen siirtyy myöhemmin muihinkin yrityksiin."},{"nro":18,"ryhma":"sopimus","tyyppi":"sanallinen","kysymys":"Selitä, mitä työmarkkinajärjestöt ovat ja mitä työehtosopimus tarkoittaa palkansaajalle ja työnantajalle.","vastaus":"Malliesimerkki: Työmarkkinajärjestöt ovat palkansaajien ja työnantajien järjestöjä. Palkansaajia edustavat ammattiliitot ja niiden keskusjärjestöt SAK, STTK ja Akava, työnantajia esimerkiksi EK ja sen jäsenliitot. Palkansaajaliitto ja työnantajaliitto sopivat työehtosopimuksessa alan vähimmäispalkoista ja työehdoista, kuten lomarahasta ja työajasta. Palkansaajalle se tarkoittaa, että vähimmäispalkka ja -ehdot on turvattu eikä niistä tarvitse neuvotella yksin. Työnantajalle se tarkoittaa, että kilpailijoilla on samat vähimmäiskustannukset ja että sopimuskaudella ehdoista ei lakkoilla."},{"nro":19,"ryhma":"sopimus","tyyppi":"sanallinen","kysymys":"Selitä, miksi julkisen sektorin palkkatyö, esimerkiksi opettajan tai sairaanhoitajan työ, rahoitetaan pääosin verovaroin ja miten se liittyy yksityisen sektorin työhön. Kerro yhteys molempiin suuntiin.","vastaus":"Malliesimerkki: Koulutus ja terveydenhuolto on päätetty järjestää kaikille yhteisesti, joten niistä ei peritä täyttä hintaa käyttäjiltä, vaan opettajien ja hoitajien palkat maksetaan verotuloista. Verotulot syntyvät suurelta osin yksityisen sektorin työstä: palkansaajat maksavat tuloveroa, yritykset yhteisöveroa voitostaan ja ostoksista maksetaan arvonlisäveroa. Toisaalta yritykset tarvitsevat julkisia palveluja: koulut kouluttavat niille osaavia työntekijöitä ja terveydenhuolto pitää työntekijät työkykyisinä. Siksi kumpikin sektori on toisen edellytys."},{"nro":20,"ryhma":"tilasto","tyyppi":"sanallinen","kysymys":"Selitä käsitteet palkansaaja, yrittäjä, julkinen sektori ja yksityinen sektori. Anna jokaisesta esimerkki, joka ei ole aineistossa 2.","vastaus":"Malliesimerkki: Palkansaaja tekee työtä työnantajalle ja saa siitä palkkaa työsopimuksen perusteella, esimerkiksi kaupan myyjä. Yrittäjä tekee työtä omaan lukuunsa ja hänen tulonsa syntyy myynnistä kulujen jälkeen, esimerkiksi oman kampaamon omistaja. Julkisella sektorilla työnantaja on valtio, kunta tai hyvinvointialue, esimerkiksi kunnan kirjasto. Yksityisellä sektorilla työnantaja on yritys, esimerkiksi rakennusliike."}]},{"id":"D","nimi":"Koe D","johdanto_otsikko":"Näin vastaat","johdanto":"Kirjoita tehtäviin 1–16 vastaukseksi luku. Kun tehtävä pyytää järjestystä, kirjoita numerot järjestyksessä pilkuin erotettuina. Prosentit kokonaislukuina. Tehtäviin 17–20 vastaa kokonaisin virkkein: pelkkä luettelo ei riitä, vaan selitä, miten asiat liittyvät toisiinsa. Laskinta saa käyttää.\n\nAineisto 1. Työlliset toimialoittain keksityssä maassa (tuhatta henkeä; keksitty harjoitusaineisto, joka on suuruusluokaltaan Suomen kaltainen):\n1. Rakentaminen: palkansaajia 165, yrittäjiä 55\n2. Muut palvelut: palkansaajia 745, yrittäjiä 110\n3. Maa-, metsä- ja kalatalous: palkansaajia 38, yrittäjiä 57\n4. Terveys- ja sosiaalipalvelut: palkansaajia 418, yrittäjiä 22\n5. Teollisuus: palkansaajia 323, yrittäjiä 17\n6. Kauppa: palkansaajia 225, yrittäjiä 25\n\nAineisto 2. Keksitty uutinen: \"Ohjelmistoyritys Kivikko Oy laajenee ja palkkaa 50 työntekijää Espooseen. Uusien työntekijöiden keskipalkka on 3 600 euroa kuukaudessa. Yritys ostaa toimitilojen siivouksen, palvelimet ja kirjanpidon muilta yrityksiltä ja tekee yhteistyötä ammattikorkeakoulun kanssa. Sen kehittämiä sovelluksia käyttävät kunnat, terveysasemat ja pienyritykset.\"","tehtavat":[{"nro":1,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Montako tuhatta työllistä maassa on yhteensä?","vastaus":2200},{"nro":2,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Kuinka monta prosenttia kaikista työllisistä on palkansaajia?","vastaus":87},{"nro":3,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Montako tuhatta yrittäjää maassa on yhteensä?","vastaus":286},{"nro":4,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Monennellako toimialalla yrittäjien osuus toimialan työllisistä on suurin?","vastaus":3},{"nro":5,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Monennellako toimialalla on lukumääränä eniten yrittäjiä?","vastaus":2},{"nro":6,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Kuinka monta prosenttia kaupan työllisistä on yrittäjiä?","vastaus":10},{"nro":7,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Katso aineistoa 2. Montako euroa Kivikko maksaa palkkoja uusille työntekijöilleen kuukaudessa yhteensä?","vastaus":180000},{"nro":8,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Toisen yrityksen uusien työntekijöiden palkat ovat yhteensä 220 000 euroa kuukaudessa. Oletetaan, että palkoista menee tuloveroina keskimäärin 25 %. Montako euroa tuloveroja kertyy kuukaudessa?","vastaus":55000},{"nro":9,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Kivikon liikevaihto on 10 000 000 euroa ja verotettava voitto 1 200 000 euroa. Yhteisövero on 20 %. Montako euroa yhteisöveroa Kivikko maksaa?","vastaus":240000},{"nro":10,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Toinen keksitty yritys, rakennusliike Kulmakivi Oy, laajentaa toimintaansa. Laajentumisen vaikutuksia:\n1. Kulmakiven työntekijät ostavat asuntoja ja palveluja paikkakunnalta.\n2. Kulmakivi maksaa voitostaan 20 prosentin yhteisöveron.\n3. Kulmakivi opettaa työmaillaan rakennusalan opiskelijoille työturvallisuutta.\n4. Uudet työntekijät maksavat tuloveroa.\n5. Kulmakiven rakentamiin esteettömiin asuntoihin pääsee pyörätuolilla.\n\nMontako vaikutuksista kuvaa palvelujen tai osaamisen näkökulmaa (ei työpaikkoja, rahaa, veroja tai tilauksia)?","vastaus":2},{"nro":11,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Työnantajia keksityssä Rantalan kaupungissa:\n1. Rantalan Shakkikerho ry\n2. Rantalan kaupunki\n3. Kivikko Oy\n4. Kotihoito Apuri Oy, jonka palvelut hyvinvointialue maksaa\n5. Hyvinvointialue\n\nMontako työnantajista kuuluu julkiseen sektoriin?","vastaus":2},{"nro":12,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Järjestöjä:\n1. KT (kuntien ja hyvinvointialueiden työnantaja)\n2. STTK\n3. Teknologiateollisuus ry\n4. Teollisuusliitto\n5. Valtion työmarkkinalaitos\n\nMontako järjestöistä edustaa palkansaajia?","vastaus":2},{"nro":13,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Väitteitä:\n1. Yleissitova työehtosopimus koskee alan kaikkia työnantajia.\n2. Alan vähimmäispalkka löytyy työehtosopimuksesta.\n3. Työnantaja ja työntekijä voivat sopia keskenään työehtosopimusta paremmasta palkasta.\n4. Työehtosopimus on presidentin vahvistama laki.\n5. Palkansaajan on neuvoteltava kaikki työehtonsa yksin, koska työehtosopimuksia ei ole.\n\nMontako väitteistä on totta?","vastaus":3},{"nro":14,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Keksityn Rantalan kaupungin tulot vuodessa (miljoonaa euroa): verotulot 840, valtionosuudet 210, myynti- ja maksutulot 280, muut tulot 70. Kuinka monta prosenttia kaupungin tuloista on sen omia verotuloja?","vastaus":60},{"nro":15,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Lauseet ovat syy–seuraus-ketju sekaisin:\n1. Työntekijät maksavat palkastaan kunnallisveroa.\n2. Kaupungin verotulot kasvavat.\n3. Kaupunki palkkaa verotuloilla lisää koulunkäynninohjaajia.\n4. Kivikko kasvaa ja palkkaa uusia työntekijöitä.\n\nKirjoita numerot järjestykseen niin, että syy tulee ennen seurausta.","vastaus":"4, 1, 2, 3"},{"nro":16,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Väitteitä yksityisestä ja julkisesta sektorista:\n1. Yritykset hyötyvät terveydenhuollosta, joka pitää työntekijät työkykyisinä.\n2. Hyvinvointialueilla on oma verotusoikeus.\n3. Ostoksiin sisältyvä arvonlisävero on valtion verotuloa.\n4. Poliisin palkka maksetaan verovaroista.\n5. Yksityisen sektorin työ ei vaikuta julkisen sektorin tuloihin.\n\nMontako väitteistä on totta?","vastaus":3},{"nro":17,"ryhma":"kasvu","tyyppi":"sanallinen","kysymys":"Erittele aineiston 2 avulla vähintään neljä tapaa, joilla Kivikon kasvu vaikuttaa yhteiskuntaan. Ota mukaan sekä talouden näkökulma että palvelujen tai osaamisen näkökulma, ja kerro jokaisesta, ketä vaikutus koskee.","vastaus":"Malliesimerkki: 1) Viisikymmentä ihmistä saa työpaikan ja palkan, jolla he elättävät itsensä. 2) Palkoista maksetaan tuloveroa kunnalle ja valtiolle, ja voitostaan Kivikko maksaa 20 prosentin yhteisöveroa, joten julkiset palvelut saavat rahoitusta. 3) Siivousyritys, palvelinten toimittaja ja kirjanpitotoimisto saavat tilauksia, ja työntekijät ostavat palkallaan palveluja lähialueelta, joten muidenkin yritysten myynti kasvaa. 4) Kivikon sovellukset helpottavat kuntien, terveysasemien ja pienyritysten työtä. 5) Yhteistyö ammattikorkeakoulun kanssa kasvattaa opiskelijoiden osaamista, ja työntekijöiden oppima osaaminen siirtyy myöhemmin muihinkin yrityksiin."},{"nro":18,"ryhma":"sopimus","tyyppi":"sanallinen","kysymys":"Selitä, mitä työmarkkinajärjestöt ovat ja mitä työehtosopimus tarkoittaa palkansaajalle ja työnantajalle.","vastaus":"Malliesimerkki: Työmarkkinajärjestöt ovat palkansaajien ja työnantajien järjestöjä. Palkansaajia edustavat ammattiliitot ja niiden keskusjärjestöt SAK, STTK ja Akava, työnantajia esimerkiksi EK ja sen jäsenliitot. Palkansaajaliitto ja työnantajaliitto sopivat työehtosopimuksessa alan vähimmäispalkoista ja työehdoista, kuten lomarahasta ja työajasta. Palkansaajalle se tarkoittaa, että vähimmäispalkka ja -ehdot on turvattu eikä niistä tarvitse neuvotella yksin. Työnantajalle se tarkoittaa, että kilpailijoilla on samat vähimmäiskustannukset ja että sopimuskaudella ehdoista ei lakkoilla."},{"nro":19,"ryhma":"sopimus","tyyppi":"sanallinen","kysymys":"Selitä, miksi julkisen sektorin palkkatyö, esimerkiksi opettajan tai sairaanhoitajan työ, rahoitetaan pääosin verovaroin ja miten se liittyy yksityisen sektorin työhön. Kerro yhteys molempiin suuntiin.","vastaus":"Malliesimerkki: Koulutus ja terveydenhuolto on päätetty järjestää kaikille yhteisesti, joten niistä ei peritä täyttä hintaa käyttäjiltä, vaan opettajien ja hoitajien palkat maksetaan verotuloista. Verotulot syntyvät suurelta osin yksityisen sektorin työstä: palkansaajat maksavat tuloveroa, yritykset yhteisöveroa voitostaan ja ostoksista maksetaan arvonlisäveroa. Toisaalta yritykset tarvitsevat julkisia palveluja: koulut kouluttavat niille osaavia työntekijöitä ja terveydenhuolto pitää työntekijät työkykyisinä. Siksi kumpikin sektori on toisen edellytys."},{"nro":20,"ryhma":"tilasto","tyyppi":"sanallinen","kysymys":"Selitä käsitteet palkansaaja, yrittäjä, julkinen sektori ja yksityinen sektori. Anna jokaisesta esimerkki, joka ei ole aineistossa 2.","vastaus":"Malliesimerkki: Palkansaaja tekee työtä työnantajalle ja saa siitä palkkaa työsopimuksen perusteella, esimerkiksi kaupan myyjä. Yrittäjä tekee työtä omaan lukuunsa ja hänen tulonsa syntyy myynnistä kulujen jälkeen, esimerkiksi oman kampaamon omistaja. Julkisella sektorilla työnantaja on valtio, kunta tai hyvinvointialue, esimerkiksi kunnan kirjasto. Yksityisellä sektorilla työnantaja on yritys, esimerkiksi rakennusliike."}]},{"id":"E","nimi":"Koe E","johdanto_otsikko":"Näin vastaat","johdanto":"Kirjoita tehtäviin 1–16 vastaukseksi luku. Kun tehtävä pyytää järjestystä, kirjoita numerot järjestyksessä pilkuin erotettuina. Prosentit kokonaislukuina. Tehtäviin 17–20 vastaa kokonaisin virkkein: pelkkä luettelo ei riitä, vaan selitä, miten asiat liittyvät toisiinsa. Laskinta saa käyttää.\n\nAineisto 1. Työlliset toimialoittain keksityssä maassa (tuhatta henkeä; keksitty harjoitusaineisto, joka on suuruusluokaltaan Suomen kaltainen):\n1. Terveys- ja sosiaalipalvelut: palkansaajia 456, yrittäjiä 24\n2. Kauppa: palkansaajia 243, yrittäjiä 27\n3. Rakentaminen: palkansaajia 150, yrittäjiä 50\n4. Teollisuus: palkansaajia 361, yrittäjiä 19\n5. Muut palvelut: palkansaajia 810, yrittäjiä 150\n6. Maa-, metsä- ja kalatalous: palkansaajia 44, yrittäjiä 66\n\nAineisto 2. Keksitty uutinen: \"Ohjelmistoyritys Kivikko Oy laajenee ja palkkaa 50 työntekijää Espooseen. Uusien työntekijöiden keskipalkka on 4 400 euroa kuukaudessa. Yritys ostaa toimitilojen siivouksen, palvelimet ja kirjanpidon muilta yrityksiltä ja tekee yhteistyötä ammattikorkeakoulun kanssa. Sen kehittämiä sovelluksia käyttävät kunnat, terveysasemat ja pienyritykset.\"","tehtavat":[{"nro":1,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Montako tuhatta työllistä maassa on yhteensä?","vastaus":2400},{"nro":2,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Kuinka monta prosenttia kaikista työllisistä on palkansaajia?","vastaus":86},{"nro":3,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Montako tuhatta yrittäjää maassa on yhteensä?","vastaus":336},{"nro":4,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Monennellako toimialalla yrittäjien osuus toimialan työllisistä on suurin?","vastaus":6},{"nro":5,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Monennellako toimialalla on lukumääränä eniten yrittäjiä?","vastaus":5},{"nro":6,"ryhma":"tilasto","tyyppi":"lasku","kysymys":"Katso aineistoa 1. Kuinka monta prosenttia terveys- ja sosiaalipalvelujen työllisistä on yrittäjiä?","vastaus":5},{"nro":7,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Katso aineistoa 2. Montako euroa Kivikko maksaa palkkoja uusille työntekijöilleen kuukaudessa yhteensä?","vastaus":220000},{"nro":8,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Toisen yrityksen uusien työntekijöiden palkat ovat yhteensä 240 000 euroa kuukaudessa. Oletetaan, että palkoista menee tuloveroina keskimäärin 30 %. Montako euroa tuloveroja kertyy kuukaudessa?","vastaus":72000},{"nro":9,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Kivikon liikevaihto on 20 000 000 euroa ja verotettava voitto 3 000 000 euroa. Yhteisövero on 20 %. Montako euroa yhteisöveroa Kivikko maksaa?","vastaus":600000},{"nro":10,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Toinen keksitty yritys, konepaja Rautaniemi Oy, laajentaa tehdastaan. Laajentumisen vaikutuksia:\n1. Rautaniemi kouluttaa työntekijänsä ohjelmoimaan hitsausrobotteja.\n2. Mainostoimisto saa Rautaniemeltä tilauksen.\n3. Rautaniemi maksaa yhteisöveroa voitostaan.\n4. Rautaniemen valmistama nostolaite helpottaa hoitajien työtä sairaaloissa.\n5. Rautaniemi ottaa harjoittelijoiksi ammattiopiston opiskelijoita.\n6. Palkoista kertyy tuloveroja.\n\nMontako vaikutuksista kuvaa palvelujen tai osaamisen näkökulmaa (ei työpaikkoja, rahaa, veroja tai tilauksia)?","vastaus":3},{"nro":11,"ryhma":"kasvu","tyyppi":"lasku","kysymys":"Työnantajia keksityssä Rantalan kaupungissa:\n1. Kivikko Oy\n2. Verohallinto\n3. Rantalan kaupunki\n4. Rakennus Perusta Oy\n5. Hyvinvointialue\n6. Lääkäriasema Hyvä Olo Oy, jolta hyvinvointialue ostaa leikkauksia\n7. Rantalan Lentopallo ry\n\nMontako työnantajista kuuluu julkiseen sektoriin?","vastaus":3},{"nro":12,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Järjestöjä:\n1. Palvelualojen ammattiliitto PAM\n2. Kaupan liitto\n3. Akava\n4. Elinkeinoelämän keskusliitto EK\n5. Teollisuusliitto\n6. SAK\n7. Valtion työmarkkinalaitos\n\nMontako järjestöistä edustaa palkansaajia?","vastaus":4},{"nro":13,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Väitteitä:\n1. Työehtosopimuksessa sovitaan palkankorotuksista.\n2. Ammattiliitto ja työnantajaliitto neuvottelevat työehtosopimuksen.\n3. Työehtosopimuksen ehdot ovat enimmäisehtoja: parempia ehtoja ei saa sopia.\n4. Suomen laissa ei ole kaikkia aloja koskevaa yhtä minimipalkkaa.\n5. Työehtosopimuksen tekee kunnanvaltuusto.\n\nMontako väitteistä on totta?","vastaus":3},{"nro":14,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Keksityn Rantalan kaupungin tulot vuodessa (miljoonaa euroa): verotulot 650, valtionosuudet 120, myynti- ja maksutulot 170, muut tulot 60. Kuinka monta prosenttia kaupungin tuloista on sen omia verotuloja?","vastaus":65},{"nro":15,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Lauseet ovat syy–seuraus-ketju sekaisin:\n1. Kivikko voittaa suuren tilauksen ja palkkaa lisää koodareita.\n2. Valtio palkkaa verotuloilla lisää poliiseja.\n3. Valtion verotulot kasvavat.\n4. Uusien työntekijöiden palkoista kertyy tuloveroa valtiolle.\n\nKirjoita numerot järjestykseen niin, että syy tulee ennen seurausta.","vastaus":"1, 4, 3, 2"},{"nro":16,"ryhma":"sopimus","tyyppi":"lasku","kysymys":"Väitteitä yksityisestä ja julkisesta sektorista:\n1. Tieverkko, jota ylläpidetään verovaroin, on yrityksille tärkeä kuljetusten vuoksi.\n2. Julkiset palvelut rahoitetaan pääosin yritysten lahjoituksilla.\n3. Palkansaajien tuloverot ovat merkittävä osa kuntien ja valtion tuloja.\n4. Valtio rahoittaa hyvinvointialueita, koska niillä ei ole omaa verotusoikeutta.\n5. Yhteisöveroa maksetaan yrityksen myynnistä ennen kulujen vähentämistä.\n6. Myös kunnan työntekijät maksavat tuloveroa.\n\nMontako väitteistä on totta?","vastaus":4},{"nro":17,"ryhma":"kasvu","tyyppi":"sanallinen","kysymys":"Erittele aineiston 2 avulla vähintään neljä tapaa, joilla Kivikon kasvu vaikuttaa yhteiskuntaan. Ota mukaan sekä talouden näkökulma että palvelujen tai osaamisen näkökulma, ja kerro jokaisesta, ketä vaikutus koskee.","vastaus":"Malliesimerkki: 1) Viisikymmentä ihmistä saa työpaikan ja palkan, jolla he elättävät itsensä. 2) Palkoista maksetaan tuloveroa kunnalle ja valtiolle, ja voitostaan Kivikko maksaa 20 prosentin yhteisöveroa, joten julkiset palvelut saavat rahoitusta. 3) Siivousyritys, palvelinten toimittaja ja kirjanpitotoimisto saavat tilauksia, ja työntekijät ostavat palkallaan palveluja lähialueelta, joten muidenkin yritysten myynti kasvaa. 4) Kivikon sovellukset helpottavat kuntien, terveysasemien ja pienyritysten työtä. 5) Yhteistyö ammattikorkeakoulun kanssa kasvattaa opiskelijoiden osaamista, ja työntekijöiden oppima osaaminen siirtyy myöhemmin muihinkin yrityksiin."},{"nro":18,"ryhma":"sopimus","tyyppi":"sanallinen","kysymys":"Selitä, mitä työmarkkinajärjestöt ovat ja mitä työehtosopimus tarkoittaa palkansaajalle ja työnantajalle.","vastaus":"Malliesimerkki: Työmarkkinajärjestöt ovat palkansaajien ja työnantajien järjestöjä. Palkansaajia edustavat ammattiliitot ja niiden keskusjärjestöt SAK, STTK ja Akava, työnantajia esimerkiksi EK ja sen jäsenliitot. Palkansaajaliitto ja työnantajaliitto sopivat työehtosopimuksessa alan vähimmäispalkoista ja työehdoista, kuten lomarahasta ja työajasta. Palkansaajalle se tarkoittaa, että vähimmäispalkka ja -ehdot on turvattu eikä niistä tarvitse neuvotella yksin. Työnantajalle se tarkoittaa, että kilpailijoilla on samat vähimmäiskustannukset ja että sopimuskaudella ehdoista ei lakkoilla."},{"nro":19,"ryhma":"sopimus","tyyppi":"sanallinen","kysymys":"Selitä, miksi julkisen sektorin palkkatyö, esimerkiksi opettajan tai sairaanhoitajan työ, rahoitetaan pääosin verovaroin ja miten se liittyy yksityisen sektorin työhön. Kerro yhteys molempiin suuntiin.","vastaus":"Malliesimerkki: Koulutus ja terveydenhuolto on päätetty järjestää kaikille yhteisesti, joten niistä ei peritä täyttä hintaa käyttäjiltä, vaan opettajien ja hoitajien palkat maksetaan verotuloista. Verotulot syntyvät suurelta osin yksityisen sektorin työstä: palkansaajat maksavat tuloveroa, yritykset yhteisöveroa voitostaan ja ostoksista maksetaan arvonlisäveroa. Toisaalta yritykset tarvitsevat julkisia palveluja: koulut kouluttavat niille osaavia työntekijöitä ja terveydenhuolto pitää työntekijät työkykyisinä. Siksi kumpikin sektori on toisen edellytys."},{"nro":20,"ryhma":"tilasto","tyyppi":"sanallinen","kysymys":"Selitä käsitteet palkansaaja, yrittäjä, julkinen sektori ja yksityinen sektori. Anna jokaisesta esimerkki, joka ei ole aineistossa 2.","vastaus":"Malliesimerkki: Palkansaaja tekee työtä työnantajalle ja saa siitä palkkaa työsopimuksen perusteella, esimerkiksi kaupan myyjä. Yrittäjä tekee työtä omaan lukuunsa ja hänen tulonsa syntyy myynnistä kulujen jälkeen, esimerkiksi oman kampaamon omistaja. Julkisella sektorilla työnantaja on valtio, kunta tai hyvinvointialue, esimerkiksi kunnan kirjasto. Yksityisellä sektorilla työnantaja on yritys, esimerkiksi rakennusliike."}]}],"virhesanakirja":[{"virhe":"Lukee suurimman lukumäärän suurimmaksi osuudeksi: \"Eniten yrittäjiä on muissa palveluissa, joten siellä osuus on suurin.\"","tehtava":"tilaston lukeminen (H02, H03, H05; kokeen tehtävät 4–6)","mita_kertoo":"Oppilas ei vielä erota lukumäärää ja osuutta. Kriteeri vaatii, että osuudet luetaan tilastosta oikein.","mita_tehda":"Käy läpi ansa 1 ja esimerkkitaulukon rivit 2 ja 4. Kirjoittakaa jokaiselle riville osuus = yrittäjät ÷ työlliset ja verratkaa pylväskuvaan."},{"virhe":"Laskee osuuden väärästä kokonaisuudesta, esimerkiksi yrittäjät ÷ palkansaajat tai toimialan yrittäjät ÷ kaikki yrittäjät","tehtava":"osuuden laskeminen (H01, H04, H07; kokeen tehtävät 2 ja 6)","mita_kertoo":"Oppilas tietää, että osuus on jakolasku, mutta ei vielä tunnista kokonaisuutta. Tällöin tilastosta luettu osuus on väärä.","mita_tehda":"Kysy ennen laskemista: \"Mistä joukosta osuus kysytään?\" Kirjoita kokonaisuus aina ensin näkyviin (esim. rakentamisen kaikki työlliset)."},{"virhe":"Laskee yhteisöveron liikevaihdosta tai pitää myyntiä yrityksen voittona","tehtava":"yhteisövero (H09; kokeen tehtävä 9)","mita_kertoo":"Oppilas ei erota myyntiä ja voittoa. Talouden näkökulman vaikutukset jäävät epätarkoiksi.","mita_tehda":"Käy läpi ansa 2. Piirrä palkki: liikevaihto, josta vähennetään kulut; jäljelle jää voitto, ja siitä 20 % on yhteisöveroa."},{"virhe":"Ratkaisee sektorin rahoituksesta: \"Hoivakoti on julkinen, koska hyvinvointialue maksaa.\"","tehtava":"sektorit (H11, H12; kokeen tehtävä 11)","mita_kertoo":"Oppilas sekoittaa työnantajan ja maksajan. Kriteerin julkisen ja yksityisen sektorin yhteys jää epäselväksi.","mita_tehda":"Käy läpi ansa 3. Kysy jokaisesta työpaikasta: \"Kuka maksaa työntekijälle palkan ja kuka omistaa työpaikan?\""},{"virhe":"Kertoo työehtosopimuksesta vain osan: \"TES on laki\" tai \"TES koskee vain liiton jäseniä\" tai jättää työnantajan näkökulman pois","tehtava":"työmarkkinajärjestöt ja TES (H15–H17; kokeen tehtävät 12, 13 ja 18)","mita_kertoo":"Kriteeri vaatii, että palkansaajia ja työnantajia edustavat järjestöt sopivat alan vähimmäispalkoista ja työehdoista ja että merkitys selitetään kummallekin osapuolelle.","mita_tehda":"Käy läpi ansa 4 ja TES-kappale. Täyttäkää kolmen kohdan kehys: kuka sopii, mistä sovitaan, mitä se merkitsee palkansaajalle ja työnantajalle."},{"virhe":"Selittää julkisen sektorin vain menona tai vain yksisuuntaisesti: \"Yritykset maksavat julkisen sektorin\" tai \"Valtio maksaa kaiken\"","tehtava":"sektorien riippuvuus (H19, H20; kokeen tehtävät 15, 16 ja 19)","mita_kertoo":"Oppilas näkee vain toisen suunnan. Kriteeri vaatii, että verotulot rahoittavat palveluja ja että julkiset palvelut ovat yritysten toiminnan edellytys.","mita_tehda":"Käy läpi verkostokuva. Pyydä nimeämään yksi nuoli yrityksestä julkiselle sektorille ja yksi takaisin yritykselle."},{"virhe":"Luettelee kasvun vaikutuksia vain rahassa (työpaikat, verot, tilaukset) ilman palvelujen tai osaamisen näkökulmaa","tehtava":"vaikutusten erittely (H10; kokeen tehtävät 10 ja 17)","mita_kertoo":"Kriteeri vaatii vähintään neljä vaikutusta, joista ainakin yksi on palvelujen tai osaamisen näkökulma.","mita_tehda":"Kysy: \"Mitä uutta ihmiset saavat käyttöönsä tai oppivat, kun yritys kasvaa?\" Käytä kappaletta palvelujen ja osaamisen näkökulmasta."}],"opettajalle":{"kesto":"3 · 45 min","huomiot":["Kesto: kaksi tuntia tekstiin ja harjoituksiin, kolmas koe ja purku. Taito on jakson J2 ydintaito ja aloittaa taitoalueen Työ ja yrittäjyys. Edeltäjät: Palkka vai oma putiikki (YH6-TAL-01: palkkatyön ja yrittäjyyden piirteet, perheen toimeentulo) ja Euron kierros korttelissa (YH6-TAL-03: lähialueen euron kierros). Ero 6. luokkaan: työ ja yrittäjyys tarkastellaan koko kansantalouden ja työmarkkinoiden tasolla (tilasto, sektorit, työmarkkinajärjestöt, verorahoitus). Rajaus naapuritaitoihin: palkkalaskelma ja ennakonpidätys ovat taidossa YH9-TAL-01, yksilön vertailu palkkatyön ja yrittäjyyden välillä taidossa YH9-TYO-02, työsopimus ja nuoren työntekijän oikeudet taidossa YH9-TYO-03, koko kiertokulku taidossa YH9-KAN-01 ja julkisen talouden tulot ja menot taidossa YH9-KAN-03. Tässä niistä käytetään vain käsitteitä.","Muoto: koeperustainen, koska kartan näyttö alkaa sanalla \"Paperikoe\". Kartan osat 1–4 ovat kokeessa näin: 1) tilaston lukeminen tehtävät 1–6; 2) uutisen vaikutukset tehtävät 7–11 ja 17; 3) työmarkkinajärjestöt ja TES tehtävät 12–13 ja 18; 4) julkisen sektorin rahoitus ja yhteys yksityiseen tehtävät 14–16 ja 19. Tehtävä 20 tarkistaa käsitteet. Tehtävät 1–16 ovat yksikäsitteisiä (15 lukua ja yksi järjestys, tehtävä 15), tehtävät 17–20 sanallisia. Kartassa ei ole lukurajaa, joten käytetään oletusta.","Mittaritehtävät: 2 (palkansaajien osuus luettu tilastosta oikein), 17 (vähintään neljä eri vaikutusta, joista ainakin yksi talouden näkökulmasta ja ainakin yksi palvelujen tai osaamisen näkökulmasta), 18 (järjestöt ja TES: palkansaajia ja työnantajia edustavat järjestöt sopivat alan vähimmäispalkoista ja työehdoista; merkitys sekä palkansaajalle että työnantajalle) ja 19 (verotulot yksityisestä työstä rahoittavat julkiset palvelut ja palkat, ja julkiset palvelut ovat yritysten edellytys: molemmat suunnat).","Mikä kelpaa: tehtävä 17 on väärin, jos kaikki neljä vaikutusta ovat rahaa (työpaikat, verot, tilaukset, kulutus) tai jos sama vaikutus toistuu eri sanoin. Haittojen mainitseminen (esim. liikenne) on sallittua mutta ei korvaa vaadittua neljää. Tehtävä 18 on väärin, jos TES kuvataan laiksi tai valtion päätökseksi tai jos jompikumpi osapuoli puuttuu. Tehtävä 19 on väärin, jos yhteys kuvataan vain yhteen suuntaan. Tehtävä 20: jokainen käsite oikein ja esimerkki oikeaan ryhmään. Hyväksy mikä tahansa oikea muotoilu, ei vain mallivastauksen sanamuotoa. Prosenttitehtävissä hyväksytään vain oikea kokonaisluku; järjestystehtävä 15 on oikein vain koko järjestyksen ollessa oikein.","Aineisto: kartan näytössä aineistona ovat opettajan antama ajantasainen tilasto ja luettelo Espoon suurimmista työnantajista. Kokeessa on keksitty, Suomen kaltainen tilasto (aineisto 1) ja keksityn Rantalan kaupungin työnantajat (tehtävä 11), jotta viisi rinnakkaista versiota ja vastausavaimet pysyvät yksikäsitteisinä. Todellinen tilasto ja Espoon työnantajaluettelo käytetään opetuksessa (1. tunti): Tilastokeskuksen työvoimatutkimus https://stat.fi/tilasto/tyti ja Espoon kaupungin tilastot https://www.espoo.fi/fi/espoon-kaupunki/tietoa-espoosta. Jos haluat koeaineistoksi todellisen tilaston, laske vastausavain uudelleen ja tarkista, että suurimman osuuden ja suurimman lukumäärän toimialat ovat eri rivillä. Huomaa, että Espoon luettelossa voi olla valtio-omisteisia pörssiyhtiöitä ja säätiöyliopisto, joiden sektori ei ole yksiselitteinen; siksi niitä ei ole koetehtävissä.","Versiot: tehtävät ovat samaa tyyppiä samassa kohdassa. Taulukon rivien järjestys vaihtelee, joten tehtävien 4 ja 5 oikean rivin numero vaihtelee; suurimman osuuden ja suurimman lukumäärän rivit ovat aina eri rivejä (ansa 1). Tehtävän 6 kysytty toimiala vaihtelee. Tehtävässä 9 annetaan aina sekä liikevaihto että voitto (ansa 2), ja tehtävässä 11 on aina yritys, joka myy palveluja julkiselle sektorille (ansa 3). Kokeen aineistot ja luvut eivät toista harjoituksia eivätkä opetustekstin esimerkkejä. Tehtävässä 10 on eri yritys kuin aineistossa 2 ja tehtävän 15 ketju kulkee vain yksityisestä työstä verotuloihin ja julkisiin palkkoihin, jotta ne eivät anna valmiita vastauksia mittaritehtäviin 17 ja 19 (paluusuunta julkisista palveluista yrityksiin jää oppilaan selitettäväksi).","Varamuoto: tehtävät 17–20 voi tehdä suullisesti opettajalle, jos kirjoittaminen estää osaamisen näyttämisen. Läpäisy ei riipu toisesta oppilaasta. Mitään oppilaan tai perheen taloudesta tai vanhempien ammateista ei kysytä.","Puolueettomuus: julkisen ja yksityisen sektorin suhde esitetään kuvaavasti (miten rahoitus ja palvelut kulkevat), ei arvottavasti. Kysymys siitä, kuinka suuri julkisen sektorin pitäisi olla, on arvovalinta, jota ei arvioida tässä taidossa (taito YH9-KAN-03 käsittelee sitä tasapuolisesti). Ammattiliittoja ja työnantajajärjestöjä ei arvoteta.","Tarkistettavat asiatiedot (yleisesti vakiintuneita, tarkista ennen käyttöä): palkansaajien osuus työllisistä noin 85–90 % ja yrittäjien suurin osuus maa-, metsä- ja kalataloudessa (Tilastokeskus, työvoimatutkimus); yhteisöverokanta 20 % vuodesta 2014 (tuloverolaki 124 §, https://www.vero.fi); Suomessa ei ole lakisääteistä yleistä minimipalkkaa; yleissitovuus (työsopimuslaki 2 luku 7 §) ja työsopimuksen huonomman ehdon mitättömyys (työsopimuslaki 13 luku 6 §, https://www.finlex.fi/fi/laki/ajantasa/2001/20010055); työrauhavelvollisuus (työehtosopimuslaki 8 §); keskusjärjestöt SAK, STTK, Akava ja EK; KT on kuntien ja hyvinvointialueiden työnantajajärjestö; hyvinvointialueilla ei ole verotusoikeutta ja ne rahoitetaan pääosin valtion rahoituksella (laki hyvinvointialueiden rahoituksesta 617/2021); PAM, Teollisuusliitto, Kaupan liitto ja Teknologiateollisuus ry ovat olemassa nykyisillä nimillään."]},"tuntirunko":{"kesto":"3 · 45 min","sanottava_aaneen":"Yksi yritys on verkon solmu: sen kasvu kulkee palkkoina, veroina, tilauksina ja osaamisena koko yhteiskuntaan, ja julkiset palvelut kulkevat takaisin yrityksille.","tarvikkeet":"Ajantasainen Tilastokeskuksen taulukko palkansaajista ja yrittäjistä toimialoittain ja Espoon suurimpien työnantajien luettelo näkyville; verkostokuva; tulostetut kokeet; laskimet.","vaiheet":[{"aika":"10 min","otsikko":"Aloitus (1. tunti)","sisalto":"Johdannon uutinen. Kysy: ketkä kaikki hyötyvät, kun leipomo palkkaa 24 ihmistä? Kerätkää vastaukset ja jaotelkaa ne talouteen sekä palveluihin ja osaamiseen."},{"aika":"20 min","otsikko":"Tilasto ja sektorit","sisalto":"Käsitteet, esimerkkitaulukko ja pylväskuva. Näytä todellinen tilasto ja Espoon työnantajaluettelo: luokitelkaa työnantajat sektoreihin. Ansat 1 ja 3."},{"aika":"15 min","otsikko":"Harjoitukset H01–H07","sisalto":"Tilaston lukeminen. Tarkista, että osuus lasketaan oikeasta kokonaisuudesta."},{"aika":"15 min","otsikko":"Kasvun vaikutukset (2. tunti)","sisalto":"Kappaleet kasvun vaikutuksista ja verkostokuva. Ansa 2. Harjoitukset H08–H14."},{"aika":"15 min","otsikko":"Työmarkkinat ja julkinen sektori","sisalto":"Työmarkkinajärjestöt, TES ja sektorien riippuvuus. Ansa 4 ja sääntö."},{"aika":"15 min","otsikko":"Harjoitukset H15–H20","sisalto":"Loput harjoitukset. Valmiit kirjoittavat harjoitukseksi oman vaikutusluettelon johdannon uutisesta."},{"aika":"45 min","otsikko":"Koe (3. tunti)","sisalto":"Koe paperilla (versiot A–E), laskin sallittu. Kirjoittamisen kestoa ei mitata. Purku seuraavalla tunnilla virhesanakirjan avulla."}]},"huoltajalle":{"mista_on_kyse":"Nuori oppii tarkastelemaan työtä ja yrittäjyyttä koko yhteiskunnan tasolla: lukemaan tilastoa palkansaajista ja yrittäjistä, erittelemään, miten yhden yrityksen kasvu vaikuttaa työpaikkoihin, verotuloihin, muihin yrityksiin ja osaamiseen, selittämään, mitä työmarkkinajärjestöt ja työehtosopimukset ovat, ja kertomaan, miten julkinen ja yksityinen sektori tarvitsevat toisiaan. Taito näytetään paperikokeella koulussa.","kotona":["Kun uutisissa kerrotaan yrityksen laajentumisesta tai lopettamisesta, kysykää: ketä kaikkia se koskee työntekijöiden lisäksi?","Kysy, mitä eroa on sanoilla lukumäärä ja osuus, kun puhutaan yrittäjistä tai työllisistä.","Kysy, mitä työehtosopimus tarkoittaa ja ketkä sen tekevät.","Kysy, miten opettajan palkka liittyy siihen, että yritykset maksavat veroja, ja miten yritykset hyötyvät kouluista."],"milloin_huolestua":"Tämä on ydintaito, joka vaaditaan perusopetuksen päättöön. Jos nuori ei erota lukumäärää ja osuutta tilastosta tai osaa kertoa yrityksen kasvusta vain yhden vaikutuksen, ottakaa yhteyttä opettajaan. Kokeen kirjoitustehtävät voi tehdä myös suullisesti."},"ulkoiset":{},"valmis_teksti":"Osaat katsoa työtä ja yrittäjyyttä koko yhteiskunnan tasolla. Luet tilastosta osuuksia, erittelet yrityksen kasvun vaikutuksia, selität työehtosopimuksen merkityksen ja näet, miten yksityinen ja julkinen sektori tarvitsevat toisiaan."};
+/* Kokeen osio-otsikot: ryhmanimet on kirjoitettu nimenomaan koetta varten
+   (esim. "Laske ilman sulkeita"), harjoitusryhmien nimet ovat oppilaan sivun
+   otsikoita ja toimivat varalla. Näyttötaidoilla kumpaakaan ei ole. */
+const RN = Object.assign(
+  Object.fromEntries((D.harjoitusryhmat||[]).map(r=>[r.id, r.nimi])),
+  D.ryhmanimet || {});
+
+document.getElementById("eyebrow").textContent = D.eyebrow + " · " + D.tavoite_id + " · opettajan sivu";
+document.getElementById("otsikko").textContent = D.otsikko;
+document.getElementById("johdanto").textContent =
+  D.kuvaus + " Tällä sivulla on tuntirunko, arviointikriteerit ja virheiden sanakirja" +
+  (D.kokeet && D.kokeet.length ? ", sekä " + D.kokeet.length + " tulostettavaa koetta vastausavaimineen."
+   : D.lukukokeet ? ", sekä " + D.lukukokeet.tekstit.length + " tulostettavaa lukutekstiä ja kirjauslomake."
+   : ". Tämä taito arvioidaan tekemällä, ei paperikokeella — koe-osiota ei siksi ole.") +
+  " Oppilas ei näe tätä sivua.";
+const ol=document.getElementById("oppilaslinkki");
+if(D.oppilas_url) ol.href=D.oppilas_url; else ol.remove();
+
+/* tuntirunko */
+(function(){ const k = String(D.tuntirunko.kesto); const m = k.match(/^(\d+)\s*·/);
+  const sanat = {2:"Kaksi",3:"Kolme",4:"Neljä",5:"Viisi"};
+  document.getElementById("kesto").textContent = m ? (sanat[m[1]] || m[1]) + " oppituntia, " + k + "." : "Yksi oppitunti, " + k + "."; })();
+
+const huomiot = (D.opettajalle && D.opettajalle.huomiot) || [];
+if(huomiot.length){
+  document.getElementById("opeHuomiot").innerHTML = huomiot.map(h=>`<li>${h}</li>`).join("");
+} else {
+  document.getElementById("huomiotlohko").style.display = "none";
+}
+document.getElementById("sanottava").textContent = D.tuntirunko.sanottava_aaneen;
+document.getElementById("vaiheet").innerHTML = D.tuntirunko.vaiheet.map(v=>
+  `<div class="vaihe"><span class="aika">${v.aika}</span>
+   <div><h4>${v.otsikko}</h4><p>${v.sisalto}</p></div></div>`).join("");
+document.getElementById("tarvikkeet").textContent = "Tarvikkeet: " + D.tuntirunko.tarvikkeet;
+
+/* kriteerit */
+document.getElementById("naytto").textContent = D.naytto;
+document.getElementById("osaakun").textContent = D.osaa_kun;
+document.getElementById("ops").textContent =
+  `Perusteiden tavoitteet ${D.ops.T.join(", ")} · sisältöalueet ${D.ops.S.join(", ")}`;
+
+/* virhesanakirja (kirjallisissa taidoissa) tai havainnointikriteerit (näyttötaidoissa) */
+if(D.havainnointikriteerit && D.havainnointikriteerit.length){
+  document.getElementById("virheotsikko").textContent = "Havainnointikriteerit";
+  document.getElementById("virheohje").textContent =
+    "Tätä taitoa ei arvioida paperikokeella vaan tekemällä. Nämä ovat kohdat, joita opettaja tarkkailee suorituksen aikana.";
+  document.getElementById("virheet").innerHTML = D.havainnointikriteerit.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+} else {
+  document.getElementById("virheet").innerHTML = D.virhesanakirja.map(v=>
+    `<div class="virhe"><div class="otsa"><span class="koodi">${v.virhe}</span>
+     <span class="missa">${v.tehtava}</span></div>
+     <dl><dt>Kertoo</dt><dd>${v.mita_kertoo}</dd><dt>Tee näin</dt><dd>${v.mita_tehda}</dd></dl></div>`).join("");
+}
+
+/* kokeet */
+const TUL = Object.assign(
+  {sarakkeita:2, sanalliset_sarakkeita:2, apuviivoja:1, sivuja:1, sivunvaihto_ennen:null}, D.tulostus||{});
+const VIIVAT = "<i></i>".repeat(Math.max(1, TUL.apuviivoja));
+
+function tehtava(t){
+  return `<div class="teht"><div class="rivi"><span class="nro">${t.nro}.</span><span class="kys">${t.kysymys}</span></div>
+    <span class="tila">${VIIVAT}</span></div>`;
+}
+/* Sanalliset tehtävät tarvitsevat leveämmän palstan kuin pelkät laskut, joten
+   ryhmän sisällä peräkkäiset samantyyppiset tehtävät kootaan omaksi ruudukokseen. */
+function ruudukot(tehtavat){
+  if(TUL.sanalliset_sarakkeita === TUL.sarakkeita)
+    return `<div class="tehtavat">${tehtavat.map(tehtava).join("")}</div>`;
+  const jonot=[];
+  tehtavat.forEach(t=>{
+    const san = t.tyyppi === "sanallinen";
+    const viim = jonot[jonot.length-1];
+    if(viim && viim.san === san) viim.lista.push(t);
+    else jonot.push({san, lista:[t]});
+  });
+  return jonot.map(j=>
+    `<div class="tehtavat${j.san?" sanalliset":""}">${j.lista.map(tehtava).join("")}</div>`).join("");
+}
+
+/* ---------- lukukokeet ----------
+   Ääneen lukemisen sujuvuuden seuranta. Jokaisesta tekstistä tulostuu kaksi
+   sivua: oppilaan kappale ilman merkintöjä ja opettajan kappale, jossa joka
+   kymmenennen sanan kohdalla on juokseva sanaluku. Näin opettaja voi merkitä
+   pysäytyskohdan eikä joudu laskemaan sanoja jälkikäteen.
+   Tämä osio EI päädy oppilaan sivulle: lukukokeet ei ole OPPILAAN_KENTAT-listalla. */
+const LK = D.lukukokeet;
+if(LK){
+  const sanoiksi = s => s.split(/\s+/).filter(Boolean);
+
+  function oppilaanKappale(teksti){
+    return `<div class="lukuteksti">${teksti}</div>`;
+  }
+  function opettajanKappale(teksti){
+    const sanat = sanoiksi(teksti);
+    return `<div class="lukuteksti ope">${sanat.map((s,i)=>
+      (i+1) % 10 === 0 ? `${s}<span class="sanamerkki">${i+1}</span>` : s).join(" ")}</div>`;
+  }
+
+  document.getElementById("lukukokeet").innerHTML = LK.tekstit.map(x=>{
+    const n = sanoiksi(x.teksti).length;
+    return `<section class="lukukoe" id="luku-${x.id}">
+      <div class="koe-head"><h3>${x.nimi}</h3>
+        <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${n} sanaa</span>
+        <button type="button" class="btn ghost tulosta-luku noprint" data-luku="${x.id}">Tulosta tämä</button></div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Oppilaan kappale · luettavaksi ääneen</div>
+        <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span></div>
+        ${oppilaanKappale(x.teksti)}
+      </div>
+      <div class="lukusivu">
+        <div class="kappale-otsikko">Opettajan kappale · sanaluku joka kymmenennen sanan kohdalla</div>
+        <div class="kentat"><span>Nimi</span><span>Päivämäärä</span><span>Oikein luetut sanat ___ / ${n}</span></div>
+        ${opettajanKappale(x.teksti)}
+      </div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("lukuohjeet").innerHTML =
+    `<section class="blk"><h2>Näin mittaus tehdään</h2><ol>${
+      LK.ohje.map(o=>`<li>${o}</li>`).join("")}</ol></section>`;
+
+  const va = LK.viiteasteikko;
+  document.getElementById("kirjauslomake").innerHTML =
+    `<section class="blk"><h2>Kirjauslomake</h2>
+      <p class="ali">${LK.kirjaus_ohje}</p>
+      <table class="kirjaus"><thead><tr>
+        <th>Ajankohta</th><th>Päivämäärä</th><th>Teksti</th>
+        <th>Oikein luetut sanat</th><th>Sanaa minuutissa</th><th>Huomiot</th>
+      </tr></thead><tbody>${
+        ["Syksy","Talvi","Kevät"].map(a=>
+          `<tr><td>${a}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}
+      </tbody></table></section>` +
+    (va ? `<div class="viiteasteikko"><h4>${va.otsikko}</h4>${
+        va.selite.map(s=>`<p>${s}</p>`).join("")}
+      ${va.rivit && va.rivit.length ? `<table class="kirjaus"><thead><tr>${
+        va.sarakkeet.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${
+        va.rivit.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <p class="lahde">${va.lahde}</p></div>` : "");
+
+  document.getElementById("lukutoolbar").style.display = "";
+  document.getElementById("lukuohje").textContent =
+    `${LK.tekstit.length} lukutekstiä: kolme lukuvuoden mittauspisteisiin ja kaksi varalle. ` +
+    `Jokaisesta tulostuu oppilaan kappale ja opettajan kappale sanalukuineen. Lukuaika on ` +
+    `${LK.kesto_sekuntia} sekuntia, ja tulos on oikein luettujen sanojen määrä.`;
+
+  document.getElementById("tulostaLuku").addEventListener("click", ()=> tulosta(["vain-luku"]));
+  document.querySelectorAll(".tulosta-luku").forEach(b=> b.addEventListener("click", ()=>{
+    const el = document.getElementById("luku-" + b.dataset.luku);
+    el.classList.add("valittu");
+    tulosta(["vain-yksi"], ()=> el.classList.remove("valittu"));
+  }));
+}
+
+document.getElementById("kokeet").innerHTML = (D.kokeet||[]).map(k=>{
+  const ryhmat=[...new Set(k.tehtavat.map(t=>t.ryhma))];
+  return `<section class="koe" id="koe-${k.id}"
+      style="--sar:${TUL.sarakkeita}; --sar-san:${TUL.sanalliset_sarakkeita}">
+    <div class="koe-head"><h3>${k.nimi}</h3>
+      <span class="taito">${D.otsikko} · ${D.tavoite_id} · ${k.tehtavat.length} tehtävää</span>
+      <button type="button" class="btn ghost tulosta noprint" data-koe="${k.id}">Tulosta tämä</button></div>
+    <div class="kentat"><span>Nimi</span><span>Luokka</span><span>Päivämäärä</span><span>Pisteet ___ / ${k.tehtavat.length}</span></div>
+    ${k.johdanto ? `<div class="koejohdanto">${k.johdanto_otsikko ? `<h4>${k.johdanto_otsikko}</h4>` : ""}${
+        k.johdanto.split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("")}</div>` : ""}
+    ${ryhmat.map(r=>`<div class="osio${r===TUL.sivunvaihto_ennen?" sivunvaihto":""}">${RN[r]||r}</div>
+      ${ruudukot(k.tehtavat.filter(t=>t.ryhma===r))}`).join("")}
+  </section>`;
+}).join("");
+
+if(!D.kokeet || !D.kokeet.length){
+  document.getElementById("koetoolbar").style.display="none";
+  document.getElementById("koeohje").style.display="none";
+  document.getElementById("avaimet").style.display="none";
+} else {
+  document.getElementById("koeohje").textContent =
+    `Viisi keskenään samantasoista koetta, kussakin ${D.kokeet[0].tehtavat.length} tehtävää. Sama osiojakauma ja samat ` +
+    `sudenkuopat, eri luvut. Yksikään tehtävä ei toistu harjoituksista eikä toisesta kokeesta. ` +
+    (TUL.sivuja === 1
+      ? "Koe tulostuu yhdelle A4:lle niin, että tehtävän alle jää tilaa laskea kynällä."
+      : `Koe tulostuu ${TUL.sivuja} A4-sivulle, ja jokaisen tehtävän alla on ${TUL.apuviivoja} apuviivaa laskemista varten.`) +
+    ` Oletusraja: taito merkitään osatuksi, kun vähintään ${Math.ceil(0.8*D.kokeet[0].tehtavat.length)}/${D.kokeet[0].tehtavat.length} tehtävää on oikein ja opettajan huomioissa taidon mittariksi nimetyt tehtävät ovat oikein. Koulu voi muuttaa rajaa.`;
+}
+
+document.getElementById("avainlista").innerHTML = (D.kokeet||[]).map(k=>
+  `<div class="avain"><h3>Vastaukset · ${k.nimi}</h3><ol>${
+    k.tehtavat.map(t=>`<li><b>${t.nro}.</b> ${t.kasikirjoitus ? `<span class="kasik">Lue ääneen kahdesti: <i>${t.kasikirjoitus}</i></span><br>` : ""}${
+      /* Murtolukutaidoissa vastausavain on merkkijono ("5/7"): se tulostetaan
+         sellaisenaan, vain luvut muotoillaan suomalaisittain. */
+      typeof t.vastaus === "number" ? t.vastaus.toLocaleString("fi-FI",{maximumFractionDigits:10}) : t.vastaus
+    }</li>`).join("")}</ol></div>`).join("");
+
+/* tulostus */
+function tulosta(luokat, jalkeen){
+  luokat.forEach(l=>document.body.classList.add(l));
+  window.print();
+  setTimeout(()=>{luokat.forEach(l=>document.body.classList.remove(l)); if(jalkeen) jalkeen();},400);
+}
+document.querySelectorAll(".tulosta").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById("koe-"+b.dataset.koe);
+  el.classList.add("valittu");
+  tulosta(["vain-yksi"], ()=>el.classList.remove("valittu"));
+}));
+document.getElementById("tulostaKaikki").addEventListener("click",()=>window.print());
+document.getElementById("tulostaOhje").addEventListener("click",()=>tulosta(["tulosta-ohje"]));
+</script>
